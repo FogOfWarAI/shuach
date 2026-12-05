@@ -1,0 +1,135 @@
+{
+  "record": 151,
+  "zero_based_columns": {
+    "kills": 18,
+    "deaths": 9,
+    "assists": 8,
+    "winner": 11
+  },
+  "source": "https://doi.org/10.7910/DVN/B0GRWX",
+  "source_sha256": "991bb626c4fa584f291715755991fdc3f717b1f2de6ccab5a1aaa7cfec310eca",
+  "eligible_players": 18658,
+  "players": 18658,
+  "rows": 970901,
+  "patches": 63,
+  "types": [
+    "Controllers",
+    "Fighters",
+    "Mages",
+    "Marksmen",
+    "Slayers",
+    "Tanks",
+    "Unique Playstyles"
+  ],
+  "observed_training_player_patch_pairs": 212975,
+  "cp_mse": 0.0774216428399086,
+  "paper_inputs": false,
+  "classification": "Reconstructed 2016 seven-class list with exact published class margins",
+  "limits": "Individual author assignments, regional patch dates, supplied folds and role/lane fields unavailable. Right-censor each player's final session. Retrospective inputs. Eight epochs per DNN and rank-six masked CP via projected Adam.",
+  "metrics": {
+    "win": {
+      "raw": {
+        "epoch": 7,
+        "train_rows": 701309,
+        "validation_rows": 76090,
+        "test_rows": 193502,
+        "auc": 0.9004251486792131
+      },
+      "nice_rank6": {
+        "epoch": 7,
+        "train_rows": 701309,
+        "validation_rows": 76090,
+        "test_rows": 193502,
+        "auc": 0.9007376189090864
+      }
+    },
+    "session_end": {
+      "raw": {
+        "epoch": 7,
+        "train_rows": 687614,
+        "validation_rows": 74722,
+        "test_rows": 189907,
+        "auc": 0.5656453006011378
+      },
+      "nice_rank6": {
+        "epoch": 8,
+        "train_rows": 687614,
+        "validation_rows": 74722,
+        "test_rows": 189907,
+        "auc": 0.6796850537093051
+      }
+    },
+    "kills": {
+      "raw": {
+        "epoch": 8,
+        "train_rows": 701309,
+        "validation_rows": 76090,
+        "test_rows": 193502,
+        "rmse": 3.6447856196161275,
+        "nrmse_test_range": 0.09111964049040319
+      },
+      "nice_rank6": {
+        "epoch": 8,
+        "train_rows": 701309,
+        "validation_rows": 76090,
+        "test_rows": 193502,
+        "rmse": 3.6049256478451945,
+        "nrmse_test_range": 0.09012314119612987
+      }
+    },
+    "deaths": {
+      "raw": {
+        "epoch": 8,
+        "train_rows": 701309,
+        "validation_rows": 76090,
+        "test_rows": 193502,
+        "rmse": 2.4537160071916326,
+        "nrmse_test_range": 0.09437369258429357
+      },
+      "nice_rank6": {
+        "epoch": 8,
+        "train_rows": 701309,
+        "validation_rows": 76090,
+        "test_rows": 193502,
+        "rmse": 2.433883142403937,
+        "nrmse_test_range": 0.09361089009245911
+      }
+    },
+    "assists": {
+      "raw": {
+        "epoch": 8,
+        "train_rows": 701309,
+        "validation_rows": 76090,
+        "test_rows": 193502,
+        "rmse": 4.060461693105498,
+        "nrmse_test_range": 0.08286656516541833
+      },
+      "nice_rank6": {
+        "epoch": 8,
+        "train_rows": 701309,
+        "validation_rows": 76090,
+        "test_rows": 193502,
+        "rmse": 4.0412586646774304,
+        "nrmse_test_range": 0.08247466662607
+      }
+    },
+    "kda": {
+      "raw": {
+        "epoch": 4,
+        "train_rows": 701309,
+        "validation_rows": 76090,
+        "test_rows": 193502,
+        "rmse": 2.158365573209502,
+        "nrmse_test_range": 0.047963679404655596
+      },
+      "nice_rank6": {
+        "epoch": 8,
+        "train_rows": 701309,
+        "validation_rows": 76090,
+        "test_rows": 193502,
+        "rmse": 2.1498089958232987,
+        "nrmse_test_range": 0.047773533240517745
+      }
+    }
+  }
+}

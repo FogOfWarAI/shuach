@@ -1,0 +1,65 @@
+{
+  "train": 12072,
+  "test": 2783,
+  "input_sha256": {
+    "atp_matches_2010.csv": "cba18c7d2c2419888843a0b8021cda2418c0fda2f438898b1079122f7bfecf6a",
+    "atp_matches_2011.csv": "cef324758afd4607ed14e3064443b31acc90ebceeb87bfd3ffb778eb91753ef8",
+    "atp_matches_2012.csv": "56b8695e5bab9bea13c3716338269b3c08e9ba098fa603542b0298284ea3259d",
+    "atp_matches_2013.csv": "2b43e8777639a5eb075dfea1ecfb6be7781cb53275792a67f4453ba0c0b2c0a1",
+    "atp_matches_2014.csv": "b89f6adf9df772660c298f4e3e5b9bec8c6e512dcadf1acac8cffbb9860a0960"
+  },
+  "source": "https://github.com/JeffSackmann/tennis_atp",
+  "fit": "SHUACH two-factor probit; frozen 2014; 4 chains of 100 sweeps (50 burn-in) per arm",
+  "results": {
+    "context_free": {
+      "by_surface": {
+        "all": {
+          "n": 2783,
+          "log_loss": 0.6088692747854951,
+          "auc": 0.7315295797406001
+        },
+        "Clay": {
+          "n": 880,
+          "log_loss": 0.637825048325012,
+          "auc": 0.6964503398830555
+        },
+        "Grass": {
+          "n": 302,
+          "log_loss": 0.5997882327795769,
+          "auc": 0.7587840505329648
+        },
+        "Hard": {
+          "n": 1601,
+          "log_loss": 0.5946665227374082,
+          "auc": 0.7452942003185608
+        }
+      },
+      "mean_posterior_chain_sd": 0.015133891369697656
+    },
+    "surface_specific": {
+      "by_surface": {
+        "all": {
+          "n": 2783,
+          "log_loss": 0.6026586595025085,
+          "auc": 0.7378474697445879
+        },
+        "Clay": {
+          "n": 880,
+          "log_loss": 0.6237158870060121,
+          "auc": 0.7137647472055207
+        },
+        "Grass": {
+          "n": 302,
+          "log_loss": 0.5956053683060443,
+          "auc": 0.7554064131245339
+        },
+        "Hard": {
+          "n": 1601,
+          "log_loss": 0.5924148954414523,
+          "auc": 0.7472586589212655
+        }
+      },
+      "mean_posterior_chain_sd": 0.01778334307308293
+    }
+  }
+}

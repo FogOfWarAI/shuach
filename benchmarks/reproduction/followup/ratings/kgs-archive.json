@@ -1,0 +1,50 @@
+{
+  "source_sha256": "4b6fe5f1dab7ad995854696b9f35b7465e6019e3cc6ebc6439d141b09550b74e",
+  "archive_sha256": [
+    "548756bfea57d1f5d920f2a04f765f175b45139763a4b587fd203eaf0857aa99",
+    "7ba2c4af9c2b82b0ac05b4979da9ba0efd66035284a6837a9e971cdafeab94c6",
+    "b254c1b2b59cbe77bdb2fc7a2cf1214488cb4efa42bb0ec085c31d3ab45dd438",
+    "95a21ee93ced3994069ce382e5ef56f8873c874b8cc84e95eaace884a9a28a91",
+    "a9dd51e4ca3a5cb571d2fcd3f3712f97c682e96cc002338e9007d08a6d006a67",
+    "2dd53c871af9d652fdc71b491ae64e04aacf94ba02814798cb15ac1a2e8f8674",
+    "b0fac62c9e9408042b22d13ff3bf0f5993b7f97459f60b1abab6535cc7902f3c"
+  ],
+  "date_bounds": [
+    "2000-11-07",
+    "2005-05-21",
+    "2007-10-01"
+  ],
+  "players": 2629,
+  "first_last_day_offset": [
+    0,
+    2519
+  ],
+  "test_published_accuracy": {
+    "WHR": 0.55793,
+    "Elo": 0.55121
+  },
+  "metrics": {
+    "train": {
+      "games": 6625,
+      "WHR": {
+        "accuracy": 0.5664150943396227,
+        "brier": 0.24707051692484572
+      },
+      "Elo": {
+        "accuracy": 0.554566037735849,
+        "brier": 0.24456368587651928
+      }
+    },
+    "test": {
+      "games": 9218,
+      "WHR": {
+        "accuracy": 0.601052288999783,
+        "brier": 0.23541064644792367
+      },
+      "Elo": {
+        "accuracy": 0.590258190496854,
+        "brier": 0.23805304342638042
+      }
+    }
+  }
+}

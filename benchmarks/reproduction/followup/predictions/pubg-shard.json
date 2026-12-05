@@ -1,0 +1,113 @@
+{
+  "record": 83,
+  "source_sha256": "63d437f51455b32c2dc58f730a5e891dbc38a8b834825ff9beb2306174b77f69",
+  "cutoff": "2017-12-29 10:23:53+08:00",
+  "games": 118571,
+  "train_games": 94856,
+  "fit_games": 4000,
+  "test_games": 23715,
+  "eligible_teams": 3259789,
+  "fit_teams": 110728,
+  "test_teams": 622713,
+  "metrics": {
+    "training_median": {
+      "all": {
+        "mae": 0.26029321551322937,
+        "balanced_accuracy": 0.5
+      },
+      "2": {
+        "mae": 0.25971007347106934,
+        "balanced_accuracy": 0.5
+      },
+      "4": {
+        "mae": 0.26131319999694824,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "deep_network": {
+      "all": {
+        "mae": 0.08586777746677399,
+        "balanced_accuracy": 0.9107481220379394
+      },
+      "2": {
+        "mae": 0.0792851448059082,
+        "balanced_accuracy": 0.9178384541787723
+      },
+      "4": {
+        "mae": 0.09738170355558395,
+        "balanced_accuracy": 0.8964392125927053
+      }
+    },
+    "xgboost": {
+      "all": {
+        "mae": 0.08698268979787827,
+        "balanced_accuracy": 0.9100986517873182
+      },
+      "2": {
+        "mae": 0.08031269162893295,
+        "balanced_accuracy": 0.917053543338868
+      },
+      "4": {
+        "mae": 0.09864943474531174,
+        "balanced_accuracy": 0.8955269490474589
+      }
+    },
+    "lightgbm": {
+      "all": {
+        "mae": 0.08616624903151841,
+        "balanced_accuracy": 0.9106255345577183
+      },
+      "2": {
+        "mae": 0.0795947093166219,
+        "balanced_accuracy": 0.9173256418242581
+      },
+      "4": {
+        "mae": 0.09766078621533965,
+        "balanced_accuracy": 0.8968097070125279
+      }
+    },
+    "catboost": {
+      "all": {
+        "mae": 0.08492444721696703,
+        "balanced_accuracy": 0.9112653945204284
+      },
+      "2": {
+        "mae": 0.07861453790058937,
+        "balanced_accuracy": 0.9179883742057017
+      },
+      "4": {
+        "mae": 0.09596135643616135,
+        "balanced_accuracy": 0.8978683627988094
+      }
+    },
+    "random_forest": {
+      "all": {
+        "mae": 0.08592968408820428,
+        "balanced_accuracy": 0.9098044762425055
+      },
+      "2": {
+        "mae": 0.07945096357060018,
+        "balanced_accuracy": 0.9162246490882142
+      },
+      "4": {
+        "mae": 0.09726186758309753,
+        "balanced_accuracy": 0.8964778567410936
+      }
+    },
+    "linear_svr": {
+      "all": {
+        "mae": 0.11435249815627596,
+        "balanced_accuracy": 0.8823024218416927
+      },
+      "2": {
+        "mae": 0.11239300938134959,
+        "balanced_accuracy": 0.8825987203945707
+      },
+      "4": {
+        "mae": 0.11777991662467767,
+        "balanced_accuracy": 0.8800080143408529
+      }
+    }
+  },
+  "endpoint": "Single-match normalized placement. Complete squad means include end-of-game observations. No author novice/expert labels."
+}

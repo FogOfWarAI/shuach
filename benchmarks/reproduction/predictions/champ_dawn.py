@@ -155,7 +155,7 @@ class PlainEncoder(nn.Module):
         return torch.cat((encoded, pad), dim=1)
 
 
-def evaluate(path):
+def evaluate(path, limits=(512, 64, 512), variants=None):
     dates, ts = data(path)
     h, s, valid, domain, y, gold = ts
     older = np.flatnonzero(dates < "2020-08-01")
@@ -167,9 +167,9 @@ def evaluate(path):
             indices[np.linspace(0, len(indices) - 1, min(n, len(indices)), dtype=int)]
         )
 
-    train = select(np.flatnonzero(dates < validation_start), 512)
-    val = select(np.flatnonzero((dates >= validation_start) & (dates < "2020-08-01")), 64)
-    test = select(np.flatnonzero(dates >= "2020-08-01"), 512)
+    train = select(np.flatnonzero(dates < validation_start), limits[0])
+    val = select(np.flatnonzero((dates >= validation_start) & (dates < "2020-08-01")), limits[1])
+    test = select(np.flatnonzero(dates >= "2020-08-01"), limits[2])
     if not unique_dates or set(train.tolist()) & set(val.tolist()):
         raise RuntimeError("overlap in chronological training and validation")
     mode_attr = torch.column_stack(
@@ -190,7 +190,7 @@ def evaluate(path):
 
     modes = {}
     torch.set_num_threads(2)
-    for variant in (
+    for variant in variants or (
         "dawn_ned",
         "dawn_bce",
         "without_dake",

@@ -28,7 +28,7 @@ def load_rows(path, digest):
     return [json.loads(line) for line in raw.splitlines() if line]
 
 
-def make_data(battles, people, graph):
+def make_data(battles, people, graph, limits=(3000, 512, 1000)):
     games = load_rows(battles, BATTLES)
     players = {row["battle_id"]: row["players"] for row in load_rows(people, PLAYERS)}
     source = json.loads(graph.read_text(encoding="utf-8"))
@@ -127,16 +127,34 @@ def make_data(battles, people, graph):
         "graph_snapshot": source["date"],
     }
     return (
-        [tensorize(rows, limit) for rows, limit in zip(examples, [3000, 512, 1000])],
+        [tensorize(rows, limit) for rows, limit in zip(examples, limits)],
         normalize(ally),
         normalize(enemy),
         meta,
     )
 
 
-def evaluate(battles, people, graph):
-    splits, allies, opponents, meta = make_data(battles, people, graph)
+def evaluate(battles, people, graph, limits=(3000, 512, 1000), train_graph=False):
+    splits, allies, opponents, meta = make_data(battles, people, graph, limits)
     x, h, y, b = splits[0]
+    if train_graph:
+        ally_counts, opponent_counts = np.zeros(allies.shape), np.zeros(opponents.shape)
+        for (blue, red), win in zip(x.numpy(), y.numpy()):
+            for members in (blue, red):
+                ally_counts[np.ix_(members, members)] += 1
+            winner, loser = (blue, red) if win else (red, blue)
+            opponent_counts[np.ix_(winner, loser)] += 1
+        np.fill_diagonal(ally_counts, 0)
+        total = opponent_counts + opponent_counts.T
+        # Positive, evidence-shrunk matchup advantage using training outcomes only.
+        counters = np.maximum((opponent_counts + 1) / (total + 2) - 0.5, 0)
+        allies, opponents = [
+            torch.tensor(m / m.sum(axis=1, keepdims=True).clip(1e-8), dtype=torch.float32)
+            for m in (ally_counts, counters)
+        ]
+        meta["graph_used"] = "Co-pick frequencies and Laplace-smoothed counters from pre-2025 training fixtures only; no guide edges used."
+        meta["training_partner_edges"] = int(np.count_nonzero(ally_counts))
+        meta["training_counter_edges"] = int(np.count_nonzero(counters))
     torch.set_num_threads(2)
     variants = {}
     for variant in ("both_views_joint", "no_developer_edges", "no_player_history", "outcome_only"):
@@ -194,6 +212,8 @@ def evaluate(battles, people, graph):
             "outcome": metrics(label, p),
             "economy_balance": metrics(balance, balances) if variant != "outcome_only" else None,
         }
+    if train_graph:
+        variants["no_graph_edges"] = variants.pop("no_developer_edges")
     return {
         "record": 62,
         "source": "https://www.sciencedirect.com/science/article/pii/S0306457324003698",

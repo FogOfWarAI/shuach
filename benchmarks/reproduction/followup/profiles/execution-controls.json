@@ -1,0 +1,60 @@
+{
+  "sources": [
+    "https://doi.org/10.1609/aaai.v33i01.33016014",
+    "https://doi.org/10.1145/3341215.3356310"
+  ],
+  "players": 192,
+  "seed": 163172,
+  "training_trials_per_mode": 30,
+  "test_trials_per_mode": 75,
+  "test_trials": 43200,
+  "log_loss_by_mode": {
+    "pooled_success": {
+      "decision_only": 0.6111549467859603,
+      "execution_only": 0.5440819737876371,
+      "joint": 0.6757881853549192
+    },
+    "all_probes": {
+      "decision_only": 0.5767043271784683,
+      "execution_only": 0.3954055481049092,
+      "joint": 0.6212668728162818
+    },
+    "joint_only_30": {
+      "decision_only": 0.6076606493426372,
+      "execution_only": 0.4496154253683781,
+      "joint": 0.6298156982696511
+    },
+    "joint_only_90": {
+      "decision_only": 0.5972031962111372,
+      "execution_only": 0.426843370176264,
+      "joint": 0.6197920831765618
+    },
+    "known_parameters": {
+      "decision_only": 0.5666092466977964,
+      "execution_only": 0.3813113769196082,
+      "joint": 0.6132722732910665
+    }
+  },
+  "parameter_recovery": {
+    "all_probes": {
+      "choice_mae": 0.04661041161334863,
+      "execution_scale_mae": 0.11678020905257347,
+      "choice_rank_correlation": 0.9315014377560157,
+      "execution_rank_correlation": 0.9540630171174349
+    },
+    "joint_only_30": {
+      "choice_mae": 0.09819399142964176,
+      "execution_scale_mae": 0.27637282955541315,
+      "choice_rank_correlation": 0.6146714755783265,
+      "execution_rank_correlation": 0.7104577720452769
+    },
+    "joint_only_90": {
+      "choice_mae": 0.07921433422232703,
+      "execution_scale_mae": 0.20808037940625534,
+      "choice_rank_correlation": 0.7309887285353879,
+      "execution_rank_correlation": 0.8278117624718554
+    }
+  },
+  "known_aim_gaussian_scale_mae": 0.08302242728090144,
+  "scope": "Synthetic game measurements with independently sampled decision proficiency and Gaussian movement noise, three target widths and held-out actions. Dedicated probes expose intended actions or abstract choices. Joint-only controls use 30 or 90 observations. The 90-observation control matches the total number of trials for the three dedicated probes. Numbers do not identify real players' intentions, reproduce the authors' domain or validate human motor skill."
+}

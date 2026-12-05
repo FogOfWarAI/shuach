@@ -1,0 +1,502 @@
+{
+  "lol": {
+    "source": "https://doi.org/10.7910/DVN/B0GRWX",
+    "csv_sha256": "991bb626c4fa584f291715755991fdc3f717b1f2de6ccab5a1aaa7cfec310eca",
+    "eligible_matches": 427916,
+    "matches": 52000,
+    "players": 312498,
+    "record_126": {
+      "all": {
+        "elo_sum": {
+          "games": 52000,
+          "accuracy": 0.5016826923076924,
+          "tied_forecasts": 241
+        },
+        "glicko_sum": {
+          "games": 52000,
+          "accuracy": 0.5014134615384616,
+          "tied_forecasts": 241
+        },
+        "trueskill_sum": {
+          "games": 52000,
+          "accuracy": 0.5008076923076923,
+          "tied_forecasts": 240
+        },
+        "previous_sum": {
+          "games": 52000,
+          "accuracy": 0.5010576923076923,
+          "tied_forecasts": 8628
+        },
+        "elo_max": {
+          "games": 52000,
+          "accuracy": 0.505423076923077,
+          "tied_forecasts": 6986
+        },
+        "glicko_max": {
+          "games": 52000,
+          "accuracy": 0.5072307692307693,
+          "tied_forecasts": 5670
+        },
+        "trueskill_max": {
+          "games": 52000,
+          "accuracy": 0.5020288461538461,
+          "tied_forecasts": 35063
+        },
+        "previous_max": {
+          "games": 52000,
+          "accuracy": 0.5069230769230769,
+          "tied_forecasts": 27352
+        },
+        "elo_min": {
+          "games": 52000,
+          "accuracy": 0.4959519230769231,
+          "tied_forecasts": 8299
+        },
+        "glicko_min": {
+          "games": 52000,
+          "accuracy": 0.4943942307692308,
+          "tied_forecasts": 6161
+        },
+        "trueskill_min": {
+          "games": 52000,
+          "accuracy": 0.4971057692307692,
+          "tied_forecasts": 35557
+        },
+        "previous_min": {
+          "games": 52000,
+          "accuracy": 0.4966346153846154,
+          "tied_forecasts": 27108
+        }
+      },
+      "best": {
+        "elo_sum": {
+          "games": 7429,
+          "accuracy": 0.5121819895006058,
+          "tied_forecasts": 230
+        },
+        "glicko_sum": {
+          "games": 7429,
+          "accuracy": 0.5090860142684076,
+          "tied_forecasts": 230
+        },
+        "trueskill_sum": {
+          "games": 7429,
+          "accuracy": 0.5092879256965944,
+          "tied_forecasts": 229
+        },
+        "previous_sum": {
+          "games": 7429,
+          "accuracy": 0.5034997980885718,
+          "tied_forecasts": 1043
+        },
+        "elo_max": {
+          "games": 7429,
+          "accuracy": 0.5189796742495625,
+          "tied_forecasts": 1609
+        },
+        "glicko_max": {
+          "games": 7429,
+          "accuracy": 0.5193834971059362,
+          "tied_forecasts": 1449
+        },
+        "trueskill_max": {
+          "games": 7429,
+          "accuracy": 0.5076053304617041,
+          "tied_forecasts": 4646
+        },
+        "previous_max": {
+          "games": 7429,
+          "accuracy": 0.5102974828375286,
+          "tied_forecasts": 3462
+        },
+        "elo_min": {
+          "games": 7429,
+          "accuracy": 0.49703863238659307,
+          "tied_forecasts": 1561
+        },
+        "glicko_min": {
+          "games": 7429,
+          "accuracy": 0.48775070668999865,
+          "tied_forecasts": 1303
+        },
+        "trueskill_min": {
+          "games": 7429,
+          "accuracy": 0.49003903620944944,
+          "tied_forecasts": 4841
+        },
+        "previous_min": {
+          "games": 7429,
+          "accuracy": 0.49636559429263694,
+          "tied_forecasts": 3331
+        }
+      },
+      "frequent": {
+        "elo_sum": {
+          "games": 20674,
+          "accuracy": 0.499806520267002,
+          "tied_forecasts": 150
+        },
+        "glicko_sum": {
+          "games": 20674,
+          "accuracy": 0.5034826351939634,
+          "tied_forecasts": 150
+        },
+        "trueskill_sum": {
+          "games": 20674,
+          "accuracy": 0.5017655025636064,
+          "tied_forecasts": 149
+        },
+        "previous_sum": {
+          "games": 20674,
+          "accuracy": 0.500386959465996,
+          "tied_forecasts": 3444
+        },
+        "elo_max": {
+          "games": 20674,
+          "accuracy": 0.5078601141530424,
+          "tied_forecasts": 3969
+        },
+        "glicko_max": {
+          "games": 20674,
+          "accuracy": 0.5096014317500241,
+          "tied_forecasts": 3313
+        },
+        "trueskill_max": {
+          "games": 20674,
+          "accuracy": 0.5010883234981136,
+          "tied_forecasts": 14587
+        },
+        "previous_max": {
+          "games": 20674,
+          "accuracy": 0.507715004353294,
+          "tied_forecasts": 10137
+        },
+        "elo_min": {
+          "games": 20674,
+          "accuracy": 0.4932282093450711,
+          "tied_forecasts": 4306
+        },
+        "glicko_min": {
+          "games": 20674,
+          "accuracy": 0.4915352616813389,
+          "tied_forecasts": 3450
+        },
+        "trueskill_min": {
+          "games": 20674,
+          "accuracy": 0.4979684628035213,
+          "tied_forecasts": 14964
+        },
+        "previous_min": {
+          "games": 20674,
+          "accuracy": 0.4929138047789494,
+          "tied_forecasts": 10115
+        }
+      }
+    },
+    "record_95": null
+  },
+  "csgo": {
+    "source": "https://www.kaggle.com/datasets/mateusdmachado/csgo-professional-matches",
+    "archive_sha256": {
+      "csgo-results.zip": "5381a31d1cc66e3dc13153ed55de725b4d40a2532f9655cfc0a373b1a70adf03",
+      "csgo-players.zip": "1de3a1f18a0e1962436b3059b45a6c7dc84879f738dfed23a7d9a305f2e0464c"
+    },
+    "unit": "series; same-day ties ordered by match_id; paper does not give a dataset slug",
+    "eligible_matches": 26347,
+    "matches": 26000,
+    "players": 4910,
+    "record_126": {
+      "all": {
+        "elo_sum": {
+          "games": 26000,
+          "accuracy": 0.6219807692307693,
+          "tied_forecasts": 55
+        },
+        "glicko_sum": {
+          "games": 26000,
+          "accuracy": 0.6195,
+          "tied_forecasts": 52
+        },
+        "trueskill_sum": {
+          "games": 26000,
+          "accuracy": 0.6389230769230769,
+          "tied_forecasts": 52
+        },
+        "previous_sum": {
+          "games": 26000,
+          "accuracy": 0.5301538461538462,
+          "tied_forecasts": 11796
+        },
+        "elo_max": {
+          "games": 26000,
+          "accuracy": 0.6239230769230769,
+          "tied_forecasts": 154
+        },
+        "glicko_max": {
+          "games": 26000,
+          "accuracy": 0.6258846153846154,
+          "tied_forecasts": 148
+        },
+        "trueskill_max": {
+          "games": 26000,
+          "accuracy": 0.6451153846153846,
+          "tied_forecasts": 330
+        },
+        "previous_max": {
+          "games": 26000,
+          "accuracy": 0.5270384615384616,
+          "tied_forecasts": 13132
+        },
+        "elo_min": {
+          "games": 26000,
+          "accuracy": 0.5790961538461539,
+          "tied_forecasts": 75
+        },
+        "glicko_min": {
+          "games": 26000,
+          "accuracy": 0.5958076923076923,
+          "tied_forecasts": 72
+        },
+        "trueskill_min": {
+          "games": 26000,
+          "accuracy": 0.6098653846153846,
+          "tied_forecasts": 189
+        },
+        "previous_min": {
+          "games": 26000,
+          "accuracy": 0.5348653846153846,
+          "tied_forecasts": 13905
+        }
+      },
+      "best": {
+        "elo_sum": {
+          "games": 4863,
+          "accuracy": 0.5852354513674687,
+          "tied_forecasts": 38
+        },
+        "glicko_sum": {
+          "games": 4863,
+          "accuracy": 0.5934608266502159,
+          "tied_forecasts": 36
+        },
+        "trueskill_sum": {
+          "games": 4863,
+          "accuracy": 0.6160806086777709,
+          "tied_forecasts": 36
+        },
+        "previous_sum": {
+          "games": 4863,
+          "accuracy": 0.5211803413530742,
+          "tied_forecasts": 1883
+        },
+        "elo_max": {
+          "games": 4863,
+          "accuracy": 0.6088834053053671,
+          "tied_forecasts": 108
+        },
+        "glicko_max": {
+          "games": 4863,
+          "accuracy": 0.6096031256426074,
+          "tied_forecasts": 105
+        },
+        "trueskill_max": {
+          "games": 4863,
+          "accuracy": 0.6199876619370759,
+          "tied_forecasts": 232
+        },
+        "previous_max": {
+          "games": 4863,
+          "accuracy": 0.5194324491054905,
+          "tied_forecasts": 2298
+        },
+        "elo_min": {
+          "games": 4863,
+          "accuracy": 0.53197614641168,
+          "tied_forecasts": 56
+        },
+        "glicko_min": {
+          "games": 4863,
+          "accuracy": 0.5548015628213038,
+          "tied_forecasts": 54
+        },
+        "trueskill_min": {
+          "games": 4863,
+          "accuracy": 0.563335389677154,
+          "tied_forecasts": 143
+        },
+        "previous_min": {
+          "games": 4863,
+          "accuracy": 0.5276578243882377,
+          "tied_forecasts": 2636
+        }
+      },
+      "frequent": {
+        "elo_sum": {
+          "games": 17819,
+          "accuracy": 0.6210786239407374,
+          "tied_forecasts": 34
+        },
+        "glicko_sum": {
+          "games": 17819,
+          "accuracy": 0.6314608002693753,
+          "tied_forecasts": 32
+        },
+        "trueskill_sum": {
+          "games": 17819,
+          "accuracy": 0.6444244907121611,
+          "tied_forecasts": 32
+        },
+        "previous_sum": {
+          "games": 17819,
+          "accuracy": 0.532858185083338,
+          "tied_forecasts": 7882
+        },
+        "elo_max": {
+          "games": 17819,
+          "accuracy": 0.62688703069757,
+          "tied_forecasts": 95
+        },
+        "glicko_max": {
+          "games": 17819,
+          "accuracy": 0.6296088444918345,
+          "tied_forecasts": 92
+        },
+        "trueskill_max": {
+          "games": 17819,
+          "accuracy": 0.6483248218194062,
+          "tied_forecasts": 205
+        },
+        "previous_max": {
+          "games": 17819,
+          "accuracy": 0.529294573208373,
+          "tied_forecasts": 8889
+        },
+        "elo_min": {
+          "games": 17819,
+          "accuracy": 0.5773893035523879,
+          "tied_forecasts": 53
+        },
+        "glicko_min": {
+          "games": 17819,
+          "accuracy": 0.6020820472529322,
+          "tied_forecasts": 51
+        },
+        "trueskill_min": {
+          "games": 17819,
+          "accuracy": 0.6123800437735002,
+          "tied_forecasts": 132
+        },
+        "previous_min": {
+          "games": 17819,
+          "accuracy": 0.5369829956787698,
+          "tied_forecasts": 9443
+        }
+      }
+    },
+    "record_95": {
+      "matches": 20000,
+      "players": 4271,
+      "folds": [
+        {
+          "train_games": 1596,
+          "test_games": 2536,
+          "coef": [
+            0.05957614518575774,
+            0.18362133140985462,
+            0.08423891207954698
+          ]
+        },
+        {
+          "train_games": 4132,
+          "test_games": 3268,
+          "coef": [
+            0.11280385361322776,
+            0.1915699231777572,
+            0.07184645511070371
+          ]
+        },
+        {
+          "train_games": 7400,
+          "test_games": 4210,
+          "coef": [
+            0.20170920752200752,
+            0.17141038945797096,
+            0.0016176753832157212
+          ]
+        },
+        {
+          "train_games": 11610,
+          "test_games": 4552,
+          "coef": [
+            0.2147049890729715,
+            0.1581660614311847,
+            -0.011432586590782674
+          ]
+        },
+        {
+          "train_games": 16162,
+          "test_games": 3838,
+          "coef": [
+            0.230394593977871,
+            0.15895534170388795,
+            -0.011551448123664413
+          ]
+        }
+      ],
+      "accuracy_by_group": {
+        "all": {
+          "unweighted": {
+            "games": 18404,
+            "accuracy": 0.6036459465333623,
+            "tied_forecasts": 19
+          },
+          "table_ii": {
+            "games": 18404,
+            "accuracy": 0.6341284503368833,
+            "tied_forecasts": 19
+          },
+          "trained_logistic": {
+            "games": 18404,
+            "accuracy": 0.6371712671158444,
+            "tied_forecasts": 19
+          }
+        },
+        "best": {
+          "unweighted": {
+            "games": 132,
+            "accuracy": 0.5454545454545454,
+            "tied_forecasts": 0
+          },
+          "table_ii": {
+            "games": 132,
+            "accuracy": 0.5681818181818182,
+            "tied_forecasts": 0
+          },
+          "trained_logistic": {
+            "games": 132,
+            "accuracy": 0.5075757575757576,
+            "tied_forecasts": 0
+          }
+        },
+        "frequent": {
+          "unweighted": {
+            "games": 12475,
+            "accuracy": 0.6118236472945892,
+            "tied_forecasts": 5
+          },
+          "table_ii": {
+            "games": 12475,
+            "accuracy": 0.6450100200400801,
+            "tied_forecasts": 5
+          },
+          "trained_logistic": {
+            "games": 12475,
+            "accuracy": 0.6486172344689379,
+            "tied_forecasts": 5
+          }
+        }
+      },
+      "caveat": "ADR is average damage per round; source headshot counts and assists are available. Authors' merged series IDs and definitions for weighting rounds across maps are unknown."
+    }
+  }
+}

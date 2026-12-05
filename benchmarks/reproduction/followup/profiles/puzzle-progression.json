@@ -1,0 +1,92 @@
+{
+  "sources_and_sha256": {
+    "candy": [
+      "https://raw.githubusercontent.com/ryanschaub/Level-Difficulty-in-Candy-Crush-Saga/master/candy_crush.csv",
+      "3ab0b9126993b8b7b9a900a7257e7684f8202e85655dd3cd49b69a8e7682a5dc"
+    ],
+    "cookie": [
+      "https://raw.githubusercontent.com/ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats/master/cookie_cats_original_order.csv",
+      "cad09a77a38885694960f051c78ce5b941a6951b21be583e62943b1d519682ea"
+    ]
+  },
+  "candy_crush": {
+    "rows_raw": 16865,
+    "zero_attempt_rows": 91,
+    "success_exceeds_attempt_rows": 124,
+    "invalid_rows_excluded_union": 167,
+    "test_rows": 4858,
+    "test_attempts": 26238,
+    "test_players": 2479,
+    "levels": 15,
+    "test_rows_with_prior_day_previous_level": 315,
+    "test_dates": [
+      "2014-01-06",
+      "2014-01-07"
+    ],
+    "prediction": {
+      "level": {
+        "attempt_log_loss": 0.2874578813585877,
+        "attempt_brier": 0.08288274618083136
+      },
+      "level_and_player": {
+        "attempt_log_loss": 0.286871743138057,
+        "attempt_brier": 0.08279195198811977
+      },
+      "with_previous_level": {
+        "attempt_log_loss": 0.2866043036351458,
+        "attempt_brier": 0.08278563414740621
+      }
+    },
+    "observed_level_reranking": {
+      "level": {
+        "groups": 839,
+        "mean_observed_success_fraction": 0.5484240176650236,
+        "mean_abs_observed_distance_to_half": 0.33325351628061656
+      },
+      "level_and_player": {
+        "groups": 839,
+        "mean_observed_success_fraction": 0.5479273947011778,
+        "mean_abs_observed_distance_to_half": 0.3325582441312324
+      },
+      "with_previous_level": {
+        "groups": 839,
+        "mean_observed_success_fraction": 0.5475300963301011,
+        "mean_abs_observed_distance_to_half": 0.33414743761553917
+      }
+    },
+    "scope": "Daily binomial counts. Jan 1 initializes histories, Jan 2-5 fit coefficients, Jan 6-7 score using preceding days only. The preceding numbered level proxies prerequisite exposure. The recommendation target is 50% attempt success and ties use lower level. Candidate sets are retrospectively restricted to levels actually played. This cannot estimate free-choice policy value or identify mechanism-specific skill prerequisites."
+  },
+  "cookie_cats": {
+    "randomized_players": 90189,
+    "group_sizes": {
+      "30": 44700,
+      "40": 45489
+    },
+    "intention_to_treat": {
+      "retention_7": {
+        "rate": {
+          "30": 0.19020134228187918,
+          "40": 0.18200004396667327
+        },
+        "risk_difference_40_minus_30": -0.008201298315205913,
+        "wald_95_interval": [
+          -0.013281552418885545,
+          -0.0031210442115262808
+        ]
+      },
+      "retention_1": {
+        "rate": {
+          "30": 0.4481879194630872,
+          "40": 0.44228274967574577
+        },
+        "risk_difference_40_minus_30": -0.005905169787341458,
+        "wald_95_interval": [
+          -0.012392439449445217,
+          0.0005820998747623016
+        ]
+      }
+    },
+    "primary_endpoint": "retention_7",
+    "scope": "Fixed progression-gate placement at level 30 or 40 as assigned at installation. Includes all assigned players regardless of reaching either gate. The proxy measures returns on days 1 and 7. Per-player adaptive difficulty, session duration and the original progression graph are unavailable."
+  }
+}

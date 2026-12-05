@@ -17,7 +17,7 @@ from replay import read  # noqa: E402
 from gamematch.models.team_profiles import GhostReconProfiles, enjoyment_targets  # noqa: E402
 
 
-def build(data, seed):
+def build(data, seed, target_fn=enjoyment_targets):
     df = read(data)
     # Player attributes available before the date of the match.
     fields = ["win", "kda", "gold_per_minute"]
@@ -48,7 +48,7 @@ def build(data, seed):
         "team_towers": df.tower_kills,
         "team_dragons": df.dragon_kills,
     }
-    latent, replies = enjoyment_targets(
+    latent, replies = target_fn(
         df.player_id, np.column_stack(list(measures.values())), seed=seed
     )
     _, ids = np.unique(df.player_id, return_inverse=True)

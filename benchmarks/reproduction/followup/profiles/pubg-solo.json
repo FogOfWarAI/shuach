@@ -1,0 +1,238 @@
+{
+  "party_size": 1,
+  "games": 75000,
+  "players": 1682105,
+  "player_rows": 6959106,
+  "players_over_100_games": 815,
+  "population": {
+    "133": {
+      "all": {
+        "games": 75000,
+        "metrics": {
+          "elo_sum": {
+            "extended_ndcg": 0.08543333103501646,
+            "mean_absolute_rank_error": 28.507330801741983,
+            "ndcg_with_sorted_observed_gains": 0.5649962128716803
+          },
+          "glicko_sum": {
+            "extended_ndcg": 0.08748880826486248,
+            "mean_absolute_rank_error": 28.581647041074806,
+            "ndcg_with_sorted_observed_gains": 0.5734884243717918
+          },
+          "trueskill_sum": {
+            "extended_ndcg": 0.08861651526862258,
+            "mean_absolute_rank_error": 28.416481128704543,
+            "ndcg_with_sorted_observed_gains": 0.5754946249502154
+          },
+          "previous_sum": {
+            "extended_ndcg": 0.08607089511261003,
+            "mean_absolute_rank_error": 29.365973665487928,
+            "ndcg_with_sorted_observed_gains": 0.5675190420086186
+          },
+          "experience": {
+            "extended_ndcg": 0.07387410786668533,
+            "mean_absolute_rank_error": 31.830474398847056,
+            "ndcg_with_sorted_observed_gains": 0.5398209272651969
+          },
+          "kd": {
+            "extended_ndcg": 0.08095836470700678,
+            "mean_absolute_rank_error": 31.379024286429534,
+            "ndcg_with_sorted_observed_gains": 0.5715670035644357
+          },
+          "kills_per_damage": {
+            "extended_ndcg": 0.07590188586869309,
+            "mean_absolute_rank_error": 31.546696189550666,
+            "ndcg_with_sorted_observed_gains": 0.5505610086571544
+          },
+          "survival": {
+            "extended_ndcg": 0.08579558648522212,
+            "mean_absolute_rank_error": 29.2660610113069,
+            "ndcg_with_sorted_observed_gains": 0.5724194084222965
+          },
+          "walking": {
+            "extended_ndcg": 0.08359728584808884,
+            "mean_absolute_rank_error": 29.603683116243296,
+            "ndcg_with_sorted_observed_gains": 0.5658254241290317
+          },
+          "riding": {
+            "extended_ndcg": 0.08327878571044522,
+            "mean_absolute_rank_error": 29.930668640191275,
+            "ndcg_with_sorted_observed_gains": 0.5691803927234886
+          },
+          "walking_per_second": {
+            "extended_ndcg": 0.0781017755619852,
+            "mean_absolute_rank_error": 30.900581408106387,
+            "ndcg_with_sorted_observed_gains": 0.5528938736136113
+          },
+          "riding_per_second": {
+            "extended_ndcg": 0.08034492302042383,
+            "mean_absolute_rank_error": 30.450209368364327,
+            "ndcg_with_sorted_observed_gains": 0.5601825090259982
+          },
+          "rank_percent": {
+            "extended_ndcg": 0.08625922558911023,
+            "mean_absolute_rank_error": 29.197560979684695,
+            "ndcg_with_sorted_observed_gains": 0.5737694589278496
+          },
+          "random_tie_baseline": {
+            "extended_ndcg": 0.07731432322444719,
+            "mean_absolute_rank_error": 30.927248767835213,
+            "ndcg_with_sorted_observed_gains": 0.5501324933083477
+          }
+        }
+      },
+      "best": {
+        "games": 4654,
+        "metrics": {
+          "elo_sum": {
+            "extended_ndcg": 0.08936273393234055,
+            "mean_absolute_rank_error": 27.78284683860678,
+            "ndcg_with_sorted_observed_gains": 0.5762236818009553
+          },
+          "glicko_sum": {
+            "extended_ndcg": 0.09471521351413265,
+            "mean_absolute_rank_error": 27.842861937528745,
+            "ndcg_with_sorted_observed_gains": 0.5983203604714318
+          },
+          "trueskill_sum": {
+            "extended_ndcg": 0.09632692283183648,
+            "mean_absolute_rank_error": 27.635082068833928,
+            "ndcg_with_sorted_observed_gains": 0.600250415750648
+          },
+          "previous_sum": {
+            "extended_ndcg": 0.0919431821039733,
+            "mean_absolute_rank_error": 29.082492741469974,
+            "ndcg_with_sorted_observed_gains": 0.5866970861596137
+          },
+          "experience": {
+            "extended_ndcg": 0.07413719469062574,
+            "mean_absolute_rank_error": 32.02169647716135,
+            "ndcg_with_sorted_observed_gains": 0.5398276290355283
+          },
+          "kd": {
+            "extended_ndcg": 0.08875071131570203,
+            "mean_absolute_rank_error": 31.411960841764103,
+            "ndcg_with_sorted_observed_gains": 0.6095377496149599
+          },
+          "kills_per_damage": {
+            "extended_ndcg": 0.076209971382534,
+            "mean_absolute_rank_error": 31.722557195832007,
+            "ndcg_with_sorted_observed_gains": 0.5558785546889559
+          },
+          "survival": {
+            "extended_ndcg": 0.09264952707385107,
+            "mean_absolute_rank_error": 28.101956921536573,
+            "ndcg_with_sorted_observed_gains": 0.5892749453991095
+          },
+          "walking": {
+            "extended_ndcg": 0.08840183784375409,
+            "mean_absolute_rank_error": 28.670764646899933,
+            "ndcg_with_sorted_observed_gains": 0.5787294851505198
+          },
+          "riding": {
+            "extended_ndcg": 0.08694580853386673,
+            "mean_absolute_rank_error": 29.233834092039785,
+            "ndcg_with_sorted_observed_gains": 0.5795545050859162
+          },
+          "walking_per_second": {
+            "extended_ndcg": 0.07945711093185705,
+            "mean_absolute_rank_error": 30.857063929970973,
+            "ndcg_with_sorted_observed_gains": 0.5562329625367146
+          },
+          "riding_per_second": {
+            "extended_ndcg": 0.0816239188761156,
+            "mean_absolute_rank_error": 30.18358709839472,
+            "ndcg_with_sorted_observed_gains": 0.5643198925668029
+          },
+          "rank_percent": {
+            "extended_ndcg": 0.09354938292520065,
+            "mean_absolute_rank_error": 28.028749913281153,
+            "ndcg_with_sorted_observed_gains": 0.5931812047661645
+          },
+          "random_tie_baseline": {
+            "extended_ndcg": 0.0766881708209008,
+            "mean_absolute_rank_error": 31.23769501341618,
+            "ndcg_with_sorted_observed_gains": 0.5479651211425759
+          }
+        }
+      },
+      "frequent": {
+        "games": 40695,
+        "metrics": {
+          "elo_sum": {
+            "extended_ndcg": 0.08707692896825707,
+            "mean_absolute_rank_error": 28.25917549382697,
+            "ndcg_with_sorted_observed_gains": 0.5701136329415983
+          },
+          "glicko_sum": {
+            "extended_ndcg": 0.08930542094296105,
+            "mean_absolute_rank_error": 28.335827856320243,
+            "ndcg_with_sorted_observed_gains": 0.5793177774893145
+          },
+          "trueskill_sum": {
+            "extended_ndcg": 0.09053396442448602,
+            "mean_absolute_rank_error": 28.159783166784745,
+            "ndcg_with_sorted_observed_gains": 0.5811988244696757
+          },
+          "previous_sum": {
+            "extended_ndcg": 0.08681525386010064,
+            "mean_absolute_rank_error": 29.328059787448264,
+            "ndcg_with_sorted_observed_gains": 0.5716303698927857
+          },
+          "experience": {
+            "extended_ndcg": 0.0739706909459548,
+            "mean_absolute_rank_error": 31.939876119502973,
+            "ndcg_with_sorted_observed_gains": 0.5408045551696163
+          },
+          "kd": {
+            "extended_ndcg": 0.08190845336735714,
+            "mean_absolute_rank_error": 31.533859993594998,
+            "ndcg_with_sorted_observed_gains": 0.5778011336486286
+          },
+          "kills_per_damage": {
+            "extended_ndcg": 0.0757630781715196,
+            "mean_absolute_rank_error": 31.72931006244076,
+            "ndcg_with_sorted_observed_gains": 0.5515346796346658
+          },
+          "survival": {
+            "extended_ndcg": 0.0877802049412526,
+            "mean_absolute_rank_error": 28.844263014157054,
+            "ndcg_with_sorted_observed_gains": 0.576748900642657
+          },
+          "walking": {
+            "extended_ndcg": 0.08516070587303619,
+            "mean_absolute_rank_error": 29.27650670186499,
+            "ndcg_with_sorted_observed_gains": 0.5693704001838957
+          },
+          "riding": {
+            "extended_ndcg": 0.08450616238358466,
+            "mean_absolute_rank_error": 29.713720868344495,
+            "ndcg_with_sorted_observed_gains": 0.5728039122073747
+          },
+          "walking_per_second": {
+            "extended_ndcg": 0.07850696220485431,
+            "mean_absolute_rank_error": 30.929245881832845,
+            "ndcg_with_sorted_observed_gains": 0.5541354287589882
+          },
+          "riding_per_second": {
+            "extended_ndcg": 0.08088400875962776,
+            "mean_absolute_rank_error": 30.394861156004474,
+            "ndcg_with_sorted_observed_gains": 0.5616996960131938
+          },
+          "rank_percent": {
+            "extended_ndcg": 0.0883416685052335,
+            "mean_absolute_rank_error": 28.770061510783314,
+            "ndcg_with_sorted_observed_gains": 0.5784941183817127
+          },
+          "random_tie_baseline": {
+            "extended_ndcg": 0.0769039362238221,
+            "mean_absolute_rank_error": 31.122842962255632,
+            "ndcg_with_sorted_observed_gains": 0.5495294541471233
+          }
+        }
+      }
+    }
+  },
+  "ordinal_fits": {},
+  "assumptions": "Rank within complete teams, midrank for tied observed finishes, seeded common random tie-break for forecasts. Each eligible match contributes once per cohort. A win proxies survival for cumulative deaths. Top group selection is retrospective and is used only for reporting."
+}

@@ -1,0 +1,39 @@
+{
+  "record": 12,
+  "author_zip_sha256": "8d4ead95b0f3f52baa876d28df8ecef013bf1eb9c91726c8acbdb157ec98f6db",
+  "data_sha256": "dd5d01b8fc84ca4e9c788eab942f73bf9a580be542a2ef6041dbf03733e80a7c",
+  "device": "cuda",
+  "parameters": 13297153,
+  "seed": 1339,
+  "d_model": 384,
+  "batch_size": 12,
+  "original_warmup_steps": 5000,
+  "initial_test": {
+    "log_loss": 0.694461397764248,
+    "auc": 0.485030930584994,
+    "accuracy": 0.4965711980637354,
+    "side_swap_max_logit_error_first_batch": 0.0
+  },
+  "train_fixtures": 3280,
+  "test_fixtures": 2479,
+  "test_start": "2020-07-01",
+  "evaluations": [
+    {
+      "epoch": 1,
+      "step": 274,
+      "log_loss": 0.6926235074893626,
+      "auc": 0.5126546692696041,
+      "accuracy": 0.5123033481242436,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 2,
+      "step": 548,
+      "log_loss": 0.6887946931447418,
+      "auc": 0.5674225950832726,
+      "accuracy": 0.5562726906010488,
+      "side_swap_max_logit_error_first_batch": 0.0
+    }
+  ],
+  "protocol": "Original full architecture, random side swap and learning rate; one local device, observed professional matches sampled without replacement per epoch."
+}

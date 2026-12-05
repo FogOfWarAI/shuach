@@ -1,0 +1,50 @@
+{
+  "source_sha256": {
+    "raw/game_metadata.csv": "e05b8b9a1f3f5b28b271da8937febcfa627ea116fefa9b0ea496e1100c1a8caa",
+    "raw/game_players_stats.csv": "fa33ab1d7ccf2ac9ca0eb9006773c1a5be1bf9193ae3cc6e7a59ace70d66c753",
+    "preprocessing/game_features.csv": "1667277b4fce6bd48c0be2843cba680b61a7c95c486781fe5f60da8b052101b1"
+  },
+  "train_appearances": 300200,
+  "test_appearances": 73680,
+  "train_games": 30020,
+  "test_games": 7368,
+  "opponent_tier_cutoffs": [
+    0.4382517482517483,
+    0.5001346503513686,
+    0.548961682234905,
+    0.5961696306429548
+  ],
+  "target": "Distribution of observed player kills, capped at ten. Levels are five bands of opponent prior-day mean win rate. All learned rating arrays and FM parameters are frozen before 2024.",
+  "metrics": {
+    "training_score_distribution": {
+      "ranked_probability_score_divided_by_10": 0.14252457612292327,
+      "capped_kill_mae": 2.0967760860295095,
+      "fraction_with_threshold_crossings_before_sort": 0.0
+    },
+    "role_curve": {
+      "ranked_probability_score_divided_by_10": 0.12373449217732302,
+      "capped_kill_mae": 1.8346516008681646,
+      "fraction_with_threshold_crossings_before_sort": 0.0
+    },
+    "role_opponent_curve": {
+      "ranked_probability_score_divided_by_10": 0.12322398712315835,
+      "capped_kill_mae": 1.8236892047114797,
+      "fraction_with_threshold_crossings_before_sort": 0.0
+    },
+    "player_threshold_array": {
+      "ranked_probability_score_divided_by_10": 0.12319022137221251,
+      "capped_kill_mae": 1.8135558521302604,
+      "fraction_with_threshold_crossings_before_sort": 0.0014250814332247557
+    },
+    "player_opponent_threshold_array": {
+      "ranked_probability_score_divided_by_10": 0.12249336348270486,
+      "capped_kill_mae": 1.8022618308711307,
+      "fraction_with_threshold_crossings_before_sort": 0.0021308360477741584
+    },
+    "two_field_factorization_machine": {
+      "ranked_probability_score_divided_by_10": 0.12457023991316726,
+      "capped_kill_mae": 1.8223545014647915,
+      "fraction_with_threshold_crossings_before_sort": 0.0014657980456026058
+    }
+  }
+}

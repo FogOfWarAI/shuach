@@ -1,0 +1,742 @@
+{
+  "published_mean": {
+    "elo": 0.3319,
+    "gelo": 0.3263
+  },
+  "windows": [
+    {
+      "first_train_year": 2003,
+      "files_sha256": [
+        "3de52554b02c22637b753636025a6c5482e00ef8a7380211bf4a44a46e488651",
+        "16db55f8858217c4be80e6d2cd99723d42956e64147935cb36f9ffe356436ce2",
+        "d6a28569145fa4685e70610a92dda6f3eea4054429703b0e5649ffbd276b641f",
+        "12ea9156e0a663ca7bb4fed52149c99def9d6a7fd2cf7022b9dad1ad3545e10c"
+      ],
+      "train": 6491,
+      "test": 6514,
+      "runs": [
+        {
+          "elo": {
+            "errors": 2231,
+            "equal_predictions": 11,
+            "error_rate": 0.34249309180227205
+          },
+          "gelo": {
+            "errors": 2221,
+            "equal_predictions": 11,
+            "error_rate": 0.3409579367516119
+          }
+        },
+        {
+          "elo": {
+            "errors": 2231,
+            "equal_predictions": 11,
+            "error_rate": 0.34249309180227205
+          },
+          "gelo": {
+            "errors": 2210,
+            "equal_predictions": 11,
+            "error_rate": 0.33926926619588577
+          }
+        },
+        {
+          "elo": {
+            "errors": 2231,
+            "equal_predictions": 11,
+            "error_rate": 0.34249309180227205
+          },
+          "gelo": {
+            "errors": 2208,
+            "equal_predictions": 11,
+            "error_rate": 0.33896223518575375
+          }
+        },
+        {
+          "elo": {
+            "errors": 2231,
+            "equal_predictions": 11,
+            "error_rate": 0.34249309180227205
+          },
+          "gelo": {
+            "errors": 2223,
+            "equal_predictions": 11,
+            "error_rate": 0.3412649677617439
+          }
+        },
+        {
+          "elo": {
+            "errors": 2231,
+            "equal_predictions": 11,
+            "error_rate": 0.34249309180227205
+          },
+          "gelo": {
+            "errors": 2216,
+            "equal_predictions": 11,
+            "error_rate": 0.3401903592262819
+          }
+        }
+      ]
+    },
+    {
+      "first_train_year": 2004,
+      "files_sha256": [
+        "16db55f8858217c4be80e6d2cd99723d42956e64147935cb36f9ffe356436ce2",
+        "d6a28569145fa4685e70610a92dda6f3eea4054429703b0e5649ffbd276b641f",
+        "12ea9156e0a663ca7bb4fed52149c99def9d6a7fd2cf7022b9dad1ad3545e10c",
+        "286473b633f8b29311f78c59303e7a06b6462931e1cbaa17eb60bd68f2130ccf"
+      ],
+      "train": 6534,
+      "test": 6409,
+      "runs": [
+        {
+          "elo": {
+            "errors": 2158,
+            "equal_predictions": 16,
+            "error_rate": 0.3367139959432049
+          },
+          "gelo": {
+            "errors": 2136,
+            "equal_predictions": 16,
+            "error_rate": 0.3332813231393353
+          }
+        },
+        {
+          "elo": {
+            "errors": 2158,
+            "equal_predictions": 16,
+            "error_rate": 0.3367139959432049
+          },
+          "gelo": {
+            "errors": 2136,
+            "equal_predictions": 16,
+            "error_rate": 0.3332813231393353
+          }
+        },
+        {
+          "elo": {
+            "errors": 2158,
+            "equal_predictions": 16,
+            "error_rate": 0.3367139959432049
+          },
+          "gelo": {
+            "errors": 2137,
+            "equal_predictions": 16,
+            "error_rate": 0.3334373537213294
+          }
+        },
+        {
+          "elo": {
+            "errors": 2158,
+            "equal_predictions": 16,
+            "error_rate": 0.3367139959432049
+          },
+          "gelo": {
+            "errors": 2154,
+            "equal_predictions": 16,
+            "error_rate": 0.3360898736152286
+          }
+        },
+        {
+          "elo": {
+            "errors": 2158,
+            "equal_predictions": 16,
+            "error_rate": 0.3367139959432049
+          },
+          "gelo": {
+            "errors": 2133,
+            "equal_predictions": 16,
+            "error_rate": 0.3328132313933531
+          }
+        }
+      ]
+    },
+    {
+      "first_train_year": 2005,
+      "files_sha256": [
+        "d6a28569145fa4685e70610a92dda6f3eea4054429703b0e5649ffbd276b641f",
+        "12ea9156e0a663ca7bb4fed52149c99def9d6a7fd2cf7022b9dad1ad3545e10c",
+        "286473b633f8b29311f78c59303e7a06b6462931e1cbaa17eb60bd68f2130ccf",
+        "4cf904cb1e60c78e7f73072bf18edbc15fa9837d462cdf392644108b6d855546"
+      ],
+      "train": 6514,
+      "test": 6262,
+      "runs": [
+        {
+          "elo": {
+            "errors": 2083,
+            "equal_predictions": 13,
+            "error_rate": 0.33264132864899393
+          },
+          "gelo": {
+            "errors": 2072,
+            "equal_predictions": 13,
+            "error_rate": 0.3308847013733631
+          }
+        },
+        {
+          "elo": {
+            "errors": 2083,
+            "equal_predictions": 13,
+            "error_rate": 0.33264132864899393
+          },
+          "gelo": {
+            "errors": 2074,
+            "equal_predictions": 13,
+            "error_rate": 0.3312040881507506
+          }
+        },
+        {
+          "elo": {
+            "errors": 2083,
+            "equal_predictions": 13,
+            "error_rate": 0.33264132864899393
+          },
+          "gelo": {
+            "errors": 2079,
+            "equal_predictions": 13,
+            "error_rate": 0.3320025550942191
+          }
+        },
+        {
+          "elo": {
+            "errors": 2083,
+            "equal_predictions": 13,
+            "error_rate": 0.33264132864899393
+          },
+          "gelo": {
+            "errors": 2073,
+            "equal_predictions": 13,
+            "error_rate": 0.3310443947620568
+          }
+        },
+        {
+          "elo": {
+            "errors": 2083,
+            "equal_predictions": 13,
+            "error_rate": 0.33264132864899393
+          },
+          "gelo": {
+            "errors": 2070,
+            "equal_predictions": 13,
+            "error_rate": 0.3305653145959757
+          }
+        }
+      ]
+    },
+    {
+      "first_train_year": 2006,
+      "files_sha256": [
+        "12ea9156e0a663ca7bb4fed52149c99def9d6a7fd2cf7022b9dad1ad3545e10c",
+        "286473b633f8b29311f78c59303e7a06b6462931e1cbaa17eb60bd68f2130ccf",
+        "4cf904cb1e60c78e7f73072bf18edbc15fa9837d462cdf392644108b6d855546",
+        "a7a99716de694ae6beedf87967cd68b7e5cd64f1543e1aab1f0e9c0f9a3deb4b"
+      ],
+      "train": 6409,
+      "test": 6184,
+      "runs": [
+        {
+          "elo": {
+            "errors": 2058,
+            "equal_predictions": 15,
+            "error_rate": 0.33279430789133246
+          },
+          "gelo": {
+            "errors": 2028,
+            "equal_predictions": 15,
+            "error_rate": 0.3279430789133247
+          }
+        },
+        {
+          "elo": {
+            "errors": 2058,
+            "equal_predictions": 15,
+            "error_rate": 0.33279430789133246
+          },
+          "gelo": {
+            "errors": 2027,
+            "equal_predictions": 15,
+            "error_rate": 0.32778137128072443
+          }
+        },
+        {
+          "elo": {
+            "errors": 2058,
+            "equal_predictions": 15,
+            "error_rate": 0.33279430789133246
+          },
+          "gelo": {
+            "errors": 2024,
+            "equal_predictions": 15,
+            "error_rate": 0.32729624838292365
+          }
+        },
+        {
+          "elo": {
+            "errors": 2058,
+            "equal_predictions": 15,
+            "error_rate": 0.33279430789133246
+          },
+          "gelo": {
+            "errors": 2030,
+            "equal_predictions": 15,
+            "error_rate": 0.3282664941785252
+          }
+        },
+        {
+          "elo": {
+            "errors": 2058,
+            "equal_predictions": 15,
+            "error_rate": 0.33279430789133246
+          },
+          "gelo": {
+            "errors": 2031,
+            "equal_predictions": 15,
+            "error_rate": 0.3284282018111255
+          }
+        }
+      ]
+    },
+    {
+      "first_train_year": 2007,
+      "files_sha256": [
+        "286473b633f8b29311f78c59303e7a06b6462931e1cbaa17eb60bd68f2130ccf",
+        "4cf904cb1e60c78e7f73072bf18edbc15fa9837d462cdf392644108b6d855546",
+        "a7a99716de694ae6beedf87967cd68b7e5cd64f1543e1aab1f0e9c0f9a3deb4b",
+        "cba18c7d2c2419888843a0b8021cda2418c0fda2f438898b1079122f7bfecf6a"
+      ],
+      "train": 6262,
+      "test": 6132,
+      "runs": [
+        {
+          "elo": {
+            "errors": 2022,
+            "equal_predictions": 11,
+            "error_rate": 0.32974559686888455
+          },
+          "gelo": {
+            "errors": 1985,
+            "equal_predictions": 11,
+            "error_rate": 0.3237116764514025
+          }
+        },
+        {
+          "elo": {
+            "errors": 2022,
+            "equal_predictions": 11,
+            "error_rate": 0.32974559686888455
+          },
+          "gelo": {
+            "errors": 1984,
+            "equal_predictions": 11,
+            "error_rate": 0.32354859752120024
+          }
+        },
+        {
+          "elo": {
+            "errors": 2022,
+            "equal_predictions": 11,
+            "error_rate": 0.32974559686888455
+          },
+          "gelo": {
+            "errors": 1985,
+            "equal_predictions": 11,
+            "error_rate": 0.3237116764514025
+          }
+        },
+        {
+          "elo": {
+            "errors": 2022,
+            "equal_predictions": 11,
+            "error_rate": 0.32974559686888455
+          },
+          "gelo": {
+            "errors": 1990,
+            "equal_predictions": 11,
+            "error_rate": 0.3245270711024136
+          }
+        },
+        {
+          "elo": {
+            "errors": 2022,
+            "equal_predictions": 11,
+            "error_rate": 0.32974559686888455
+          },
+          "gelo": {
+            "errors": 1987,
+            "equal_predictions": 11,
+            "error_rate": 0.32403783431180694
+          }
+        }
+      ]
+    },
+    {
+      "first_train_year": 2008,
+      "files_sha256": [
+        "4cf904cb1e60c78e7f73072bf18edbc15fa9837d462cdf392644108b6d855546",
+        "a7a99716de694ae6beedf87967cd68b7e5cd64f1543e1aab1f0e9c0f9a3deb4b",
+        "cba18c7d2c2419888843a0b8021cda2418c0fda2f438898b1079122f7bfecf6a",
+        "cef324758afd4607ed14e3064443b31acc90ebceeb87bfd3ffb778eb91753ef8"
+      ],
+      "train": 6184,
+      "test": 6088,
+      "runs": [
+        {
+          "elo": {
+            "errors": 2011,
+            "equal_predictions": 10,
+            "error_rate": 0.33032194480946125
+          },
+          "gelo": {
+            "errors": 1988,
+            "equal_predictions": 10,
+            "error_rate": 0.32654402102496716
+          }
+        },
+        {
+          "elo": {
+            "errors": 2011,
+            "equal_predictions": 10,
+            "error_rate": 0.33032194480946125
+          },
+          "gelo": {
+            "errors": 1977,
+            "equal_predictions": 10,
+            "error_rate": 0.3247371879106439
+          }
+        },
+        {
+          "elo": {
+            "errors": 2011,
+            "equal_predictions": 10,
+            "error_rate": 0.33032194480946125
+          },
+          "gelo": {
+            "errors": 1972,
+            "equal_predictions": 10,
+            "error_rate": 0.32391590013140603
+          }
+        },
+        {
+          "elo": {
+            "errors": 2011,
+            "equal_predictions": 10,
+            "error_rate": 0.33032194480946125
+          },
+          "gelo": {
+            "errors": 1976,
+            "equal_predictions": 10,
+            "error_rate": 0.32457293035479634
+          }
+        },
+        {
+          "elo": {
+            "errors": 2011,
+            "equal_predictions": 10,
+            "error_rate": 0.33032194480946125
+          },
+          "gelo": {
+            "errors": 1978,
+            "equal_predictions": 10,
+            "error_rate": 0.32490144546649147
+          }
+        }
+      ]
+    },
+    {
+      "first_train_year": 2009,
+      "files_sha256": [
+        "a7a99716de694ae6beedf87967cd68b7e5cd64f1543e1aab1f0e9c0f9a3deb4b",
+        "cba18c7d2c2419888843a0b8021cda2418c0fda2f438898b1079122f7bfecf6a",
+        "cef324758afd4607ed14e3064443b31acc90ebceeb87bfd3ffb778eb91753ef8",
+        "56b8695e5bab9bea13c3716338269b3c08e9ba098fa603542b0298284ea3259d"
+      ],
+      "train": 6132,
+      "test": 6055,
+      "runs": [
+        {
+          "elo": {
+            "errors": 1937,
+            "equal_predictions": 12,
+            "error_rate": 0.3199009083402147
+          },
+          "gelo": {
+            "errors": 1899,
+            "equal_predictions": 12,
+            "error_rate": 0.31362510322047893
+          }
+        },
+        {
+          "elo": {
+            "errors": 1937,
+            "equal_predictions": 12,
+            "error_rate": 0.3199009083402147
+          },
+          "gelo": {
+            "errors": 1917,
+            "equal_predictions": 12,
+            "error_rate": 0.316597853014038
+          }
+        },
+        {
+          "elo": {
+            "errors": 1937,
+            "equal_predictions": 12,
+            "error_rate": 0.3199009083402147
+          },
+          "gelo": {
+            "errors": 1900,
+            "equal_predictions": 12,
+            "error_rate": 0.3137902559867878
+          }
+        },
+        {
+          "elo": {
+            "errors": 1937,
+            "equal_predictions": 12,
+            "error_rate": 0.3199009083402147
+          },
+          "gelo": {
+            "errors": 1912,
+            "equal_predictions": 12,
+            "error_rate": 0.31577208918249383
+          }
+        },
+        {
+          "elo": {
+            "errors": 1937,
+            "equal_predictions": 12,
+            "error_rate": 0.3199009083402147
+          },
+          "gelo": {
+            "errors": 1912,
+            "equal_predictions": 12,
+            "error_rate": 0.31577208918249383
+          }
+        }
+      ]
+    },
+    {
+      "first_train_year": 2010,
+      "files_sha256": [
+        "cba18c7d2c2419888843a0b8021cda2418c0fda2f438898b1079122f7bfecf6a",
+        "cef324758afd4607ed14e3064443b31acc90ebceeb87bfd3ffb778eb91753ef8",
+        "56b8695e5bab9bea13c3716338269b3c08e9ba098fa603542b0298284ea3259d",
+        "2b43e8777639a5eb075dfea1ecfb6be7781cb53275792a67f4453ba0c0b2c0a1"
+      ],
+      "train": 6088,
+      "test": 5984,
+      "runs": [
+        {
+          "elo": {
+            "errors": 1975,
+            "equal_predictions": 8,
+            "error_rate": 0.33004679144385024
+          },
+          "gelo": {
+            "errors": 1914,
+            "equal_predictions": 8,
+            "error_rate": 0.31985294117647056
+          }
+        },
+        {
+          "elo": {
+            "errors": 1975,
+            "equal_predictions": 8,
+            "error_rate": 0.33004679144385024
+          },
+          "gelo": {
+            "errors": 1912,
+            "equal_predictions": 8,
+            "error_rate": 0.3195187165775401
+          }
+        },
+        {
+          "elo": {
+            "errors": 1975,
+            "equal_predictions": 8,
+            "error_rate": 0.33004679144385024
+          },
+          "gelo": {
+            "errors": 1905,
+            "equal_predictions": 8,
+            "error_rate": 0.31834893048128343
+          }
+        },
+        {
+          "elo": {
+            "errors": 1975,
+            "equal_predictions": 8,
+            "error_rate": 0.33004679144385024
+          },
+          "gelo": {
+            "errors": 1896,
+            "equal_predictions": 8,
+            "error_rate": 0.31684491978609625
+          }
+        },
+        {
+          "elo": {
+            "errors": 1975,
+            "equal_predictions": 8,
+            "error_rate": 0.33004679144385024
+          },
+          "gelo": {
+            "errors": 1899,
+            "equal_predictions": 8,
+            "error_rate": 0.31734625668449196
+          }
+        }
+      ]
+    },
+    {
+      "first_train_year": 2011,
+      "files_sha256": [
+        "cef324758afd4607ed14e3064443b31acc90ebceeb87bfd3ffb778eb91753ef8",
+        "56b8695e5bab9bea13c3716338269b3c08e9ba098fa603542b0298284ea3259d",
+        "2b43e8777639a5eb075dfea1ecfb6be7781cb53275792a67f4453ba0c0b2c0a1",
+        "b89f6adf9df772660c298f4e3e5b9bec8c6e512dcadf1acac8cffbb9860a0960"
+      ],
+      "train": 6055,
+      "test": 5860,
+      "runs": [
+        {
+          "elo": {
+            "errors": 1978,
+            "equal_predictions": 6,
+            "error_rate": 0.33754266211604095
+          },
+          "gelo": {
+            "errors": 1956,
+            "equal_predictions": 6,
+            "error_rate": 0.3337883959044369
+          }
+        },
+        {
+          "elo": {
+            "errors": 1978,
+            "equal_predictions": 6,
+            "error_rate": 0.33754266211604095
+          },
+          "gelo": {
+            "errors": 1951,
+            "equal_predictions": 6,
+            "error_rate": 0.33293515358361775
+          }
+        },
+        {
+          "elo": {
+            "errors": 1978,
+            "equal_predictions": 6,
+            "error_rate": 0.33754266211604095
+          },
+          "gelo": {
+            "errors": 1959,
+            "equal_predictions": 6,
+            "error_rate": 0.3343003412969283
+          }
+        },
+        {
+          "elo": {
+            "errors": 1978,
+            "equal_predictions": 6,
+            "error_rate": 0.33754266211604095
+          },
+          "gelo": {
+            "errors": 1956,
+            "equal_predictions": 6,
+            "error_rate": 0.3337883959044369
+          }
+        },
+        {
+          "elo": {
+            "errors": 1978,
+            "equal_predictions": 6,
+            "error_rate": 0.33754266211604095
+          },
+          "gelo": {
+            "errors": 1953,
+            "equal_predictions": 6,
+            "error_rate": 0.3332764505119454
+          }
+        }
+      ]
+    },
+    {
+      "first_train_year": 2012,
+      "files_sha256": [
+        "56b8695e5bab9bea13c3716338269b3c08e9ba098fa603542b0298284ea3259d",
+        "2b43e8777639a5eb075dfea1ecfb6be7781cb53275792a67f4453ba0c0b2c0a1",
+        "b89f6adf9df772660c298f4e3e5b9bec8c6e512dcadf1acac8cffbb9860a0960",
+        "5a3eed6720e4f6cbd0e044739abf120d0ad4c33980d653fbf5938f8823231204"
+      ],
+      "train": 5984,
+      "test": 5859,
+      "runs": [
+        {
+          "elo": {
+            "errors": 1916,
+            "equal_predictions": 8,
+            "error_rate": 0.32701826250213345
+          },
+          "gelo": {
+            "errors": 1894,
+            "equal_predictions": 7,
+            "error_rate": 0.32326335552142005
+          }
+        },
+        {
+          "elo": {
+            "errors": 1916,
+            "equal_predictions": 8,
+            "error_rate": 0.32701826250213345
+          },
+          "gelo": {
+            "errors": 1901,
+            "equal_predictions": 7,
+            "error_rate": 0.32445809865164704
+          }
+        },
+        {
+          "elo": {
+            "errors": 1916,
+            "equal_predictions": 8,
+            "error_rate": 0.32701826250213345
+          },
+          "gelo": {
+            "errors": 1894,
+            "equal_predictions": 7,
+            "error_rate": 0.32326335552142005
+          }
+        },
+        {
+          "elo": {
+            "errors": 1916,
+            "equal_predictions": 8,
+            "error_rate": 0.32701826250213345
+          },
+          "gelo": {
+            "errors": 1892,
+            "equal_predictions": 7,
+            "error_rate": 0.32292200034135515
+          }
+        },
+        {
+          "elo": {
+            "errors": 1916,
+            "equal_predictions": 8,
+            "error_rate": 0.32701826250213345
+          },
+          "gelo": {
+            "errors": 1891,
+            "equal_predictions": 7,
+            "error_rate": 0.32275132275132273
+          }
+        }
+      ]
+    }
+  ],
+  "mean_window_errors": {
+    "elo": 0.33192188903663883,
+    "gelo": 0.3272277736936017
+  }
+}

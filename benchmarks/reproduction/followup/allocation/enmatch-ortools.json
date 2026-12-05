@@ -1,0 +1,100 @@
+{
+  "release": "347a27d2f02fd12835a514269330e2e548c623b1",
+  "ortools_version": "9.10.4067",
+  "workers": 8,
+  "instances": {
+    "18": {
+      "pools_per_budget": 6,
+      "seconds_upper_limits": [
+        2
+      ],
+      "mean_cost": {
+        "2": 21.333333333333332
+      },
+      "checked_against_exhaustive_optimum": {},
+      "first_six_costs": {
+        "2": [
+          6,
+          12,
+          30,
+          19,
+          36,
+          25
+        ]
+      }
+    },
+    "20": {
+      "pools_per_budget": 6,
+      "seconds_upper_limits": [
+        2
+      ],
+      "mean_cost": {
+        "2": 18.833333333333332
+      },
+      "checked_against_exhaustive_optimum": {},
+      "first_six_costs": {
+        "2": [
+          39,
+          12,
+          9,
+          2,
+          4,
+          47
+        ]
+      }
+    },
+    "60": {
+      "pools_per_budget": 6,
+      "seconds_upper_limits": [
+        2
+      ],
+      "mean_cost": {
+        "2": 480.8333333333333
+      },
+      "checked_against_exhaustive_optimum": {},
+      "first_six_costs": {
+        "2": [
+          674,
+          81,
+          144,
+          480,
+          289,
+          1217
+        ]
+      }
+    },
+    "6": {
+      "pools_per_budget": 1000,
+      "seconds_upper_limits": [
+        2,
+        120
+      ],
+      "mean_cost": {
+        "2": 1245.806,
+        "120": 1245.806
+      },
+      "checked_against_exhaustive_optimum": {
+        "2": 1000,
+        "120": 1000
+      },
+      "first_six_costs": {
+        "2": [
+          728,
+          225,
+          3891,
+          816,
+          4313,
+          2485
+        ],
+        "120": [
+          728,
+          225,
+          3891,
+          816,
+          4313,
+          2485
+        ]
+      }
+    }
+  }
+}

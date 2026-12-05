@@ -1,0 +1,134 @@
+{
+  "source": "https://doi.org/10.22215/etd/2021-14932",
+  "tables_5_1_and_5_2": {
+    "30": {
+      "matched_n": 5,
+      "unmatched_n": 11,
+      "scales": {
+        "enjoyment": {
+          "matched_minus_unmatched": 0.0,
+          "pooled_from_groups": 5.06,
+          "printed_pooled": 4.59,
+          "consistent_with_rounding": false
+        },
+        "relatedness": {
+          "matched_minus_unmatched": 1.06,
+          "pooled_from_groups": 4.52125,
+          "printed_pooled": 4.52,
+          "consistent_with_rounding": true
+        },
+        "value": {
+          "matched_minus_unmatched": 0.1,
+          "pooled_from_groups": 5.30125,
+          "printed_pooled": 5.3,
+          "consistent_with_rounding": true
+        },
+        "choice": {
+          "matched_minus_unmatched": 0.85,
+          "pooled_from_groups": 5.815625,
+          "printed_pooled": 5.81,
+          "consistent_with_rounding": true
+        },
+        "pressure": {
+          "matched_minus_unmatched": -0.58,
+          "pooled_from_groups": 2.4387499999999998,
+          "printed_pooled": 2.44,
+          "consistent_with_rounding": true
+        },
+        "effort": {
+          "matched_minus_unmatched": 0.51,
+          "pooled_from_groups": 4.009375,
+          "printed_pooled": 4.01,
+          "consistent_with_rounding": true
+        },
+        "competence": {
+          "matched_minus_unmatched": 0.79,
+          "pooled_from_groups": 4.386875,
+          "printed_pooled": 4.39,
+          "consistent_with_rounding": true
+        },
+        "presence": {
+          "matched_minus_unmatched": 0.88,
+          "pooled_from_groups": 4.225,
+          "printed_pooled": 4.23,
+          "consistent_with_rounding": true
+        },
+        "intention": {
+          "matched_minus_unmatched": 0.46,
+          "pooled_from_groups": 4.35375,
+          "printed_pooled": 4.35,
+          "consistent_with_rounding": true
+        }
+      }
+    },
+    "60": {
+      "matched_n": 7,
+      "unmatched_n": 10,
+      "scales": {
+        "enjoyment": {
+          "matched_minus_unmatched": -0.91,
+          "pooled_from_groups": 4.6352941176470575,
+          "printed_pooled": 4.64,
+          "consistent_with_rounding": true
+        },
+        "relatedness": {
+          "matched_minus_unmatched": 0.11,
+          "pooled_from_groups": 4.295294117647059,
+          "printed_pooled": 4.29,
+          "consistent_with_rounding": true
+        },
+        "value": {
+          "matched_minus_unmatched": -1.34,
+          "pooled_from_groups": 4.888235294117647,
+          "printed_pooled": 4.89,
+          "consistent_with_rounding": true
+        },
+        "choice": {
+          "matched_minus_unmatched": 0.33,
+          "pooled_from_groups": 5.235882352941176,
+          "printed_pooled": 5.24,
+          "consistent_with_rounding": true
+        },
+        "pressure": {
+          "matched_minus_unmatched": -0.38,
+          "pooled_from_groups": 2.2235294117647055,
+          "printed_pooled": 2.22,
+          "consistent_with_rounding": true
+        },
+        "effort": {
+          "matched_minus_unmatched": -0.05,
+          "pooled_from_groups": 3.599411764705882,
+          "printed_pooled": 3.6,
+          "consistent_with_rounding": true
+        },
+        "competence": {
+          "matched_minus_unmatched": -1.08,
+          "pooled_from_groups": 4.255294117647059,
+          "printed_pooled": 4.25,
+          "consistent_with_rounding": true
+        },
+        "presence": {
+          "matched_minus_unmatched": -1.1,
+          "pooled_from_groups": 4.167058823529412,
+          "printed_pooled": 4.17,
+          "consistent_with_rounding": true
+        },
+        "intention": {
+          "matched_minus_unmatched": -0.89,
+          "pooled_from_groups": 4.233529411764706,
+          "printed_pooled": 4.24,
+          "consistent_with_rounding": true
+        }
+      }
+    }
+  },
+  "pilot_resolution": {
+    "pairs": 5,
+    "participants": 10,
+    "smallest_two_sided_exact_signed_rank_p": {
+      "five_independent_nonzero_pair_differences": 0.0625,
+      "ten_independent_nonzero_participant_differences": 0.001953125
+    },
+    "interpretation": "Sensitivity of exact sign randomization to independent unit, assuming no zeros or ties. These bounds do not recover the pilot's paired outcomes, observed p-value or participant ICC."
+  }
+}

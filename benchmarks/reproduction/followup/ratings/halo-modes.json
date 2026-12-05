@@ -1,0 +1,130 @@
+{
+  "SmallTeam": {
+    "hash": "ce619d1a0505bf15e1e8e6c34c36e43f404af44c9d3395fef80b6229700b4521",
+    "matches": 25557,
+    "test_start": "2004-08-20T10:20:51",
+    "rows": [
+      {
+        "variant": "Assault",
+        "train": 4550,
+        "test": 666,
+        "scores": {
+          "shared": {
+            "accuracy": 0.35135135135135137,
+            "nll": 3.9776115978363906
+          },
+          "independent": {
+            "accuracy": 0.33483483483483484,
+            "nll": 4.0471304203364085
+          },
+          "training_frequency": {
+            "accuracy": 0.2972972972972973,
+            "nll": 1.1125909487590084
+          }
+        }
+      },
+      {
+        "variant": "CaptureTheFlag",
+        "train": 10317,
+        "test": 3178,
+        "scores": {
+          "shared": {
+            "accuracy": 0.4751415984896161,
+            "nll": 2.351200847852593
+          },
+          "independent": {
+            "accuracy": 0.4590937696664569,
+            "nll": 2.370651992441107
+          },
+          "training_frequency": {
+            "accuracy": 0.3870358716173694,
+            "nll": 1.0764383895239444
+          }
+        }
+      },
+      {
+        "variant": "Slayer",
+        "train": 5578,
+        "test": 1268,
+        "scores": {
+          "shared": {
+            "accuracy": 0.6159305993690851,
+            "nll": 0.8688727821487037
+          },
+          "independent": {
+            "accuracy": 0.5867507886435331,
+            "nll": 0.9148732737492444
+          },
+          "training_frequency": {
+            "accuracy": 0.4913249211356467,
+            "nll": 0.8069921165064109
+          }
+        }
+      }
+    ]
+  },
+  "LargeTeam": {
+    "hash": "5a7826c2e8759925bf554904d1a8dc81dfb6b2c02a085d0b2f8e852e3dfc3444",
+    "matches": 972,
+    "test_start": "2004-08-07T06:52:06",
+    "rows": [
+      {
+        "variant": "Assault",
+        "train": 218,
+        "test": 53,
+        "scores": {
+          "shared": {
+            "accuracy": 0.4716981132075472,
+            "nll": 3.050245066261934
+          },
+          "independent": {
+            "accuracy": 0.5094339622641509,
+            "nll": 3.046174202401633
+          },
+          "training_frequency": {
+            "accuracy": 0.32075471698113206,
+            "nll": 1.1842824163231396
+          }
+        }
+      },
+      {
+        "variant": "CaptureTheFlag",
+        "train": 453,
+        "test": 137,
+        "scores": {
+          "shared": {
+            "accuracy": 0.49635036496350365,
+            "nll": 1.891385551495686
+          },
+          "independent": {
+            "accuracy": 0.45985401459854014,
+            "nll": 1.894060363649356
+          },
+          "training_frequency": {
+            "accuracy": 0.5109489051094891,
+            "nll": 1.0141347749436054
+          }
+        }
+      },
+      {
+        "variant": "Slayer",
+        "train": 106,
+        "test": 5,
+        "scores": {
+          "shared": {
+            "accuracy": 0.4,
+            "nll": 0.8697430418547022
+          },
+          "independent": {
+            "accuracy": 0.2,
+            "nll": 0.7232349695294633
+          },
+          "training_frequency": {
+            "accuracy": 0.6,
+            "nll": 0.7034066146983238
+          }
+        }
+      }
+    ]
+  }
+}

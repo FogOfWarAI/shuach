@@ -1,0 +1,106 @@
+{
+  "archives_sha256": {
+    "Alekhine": "59f4c4e46a8bc2d9b4c7798e75a91b6a1676c30ebbc71ab04959fb86fed35b3f",
+    "Capablanca": "feed0a7fd1c9101b02ea6b867110f60223abd27460105507983eb02c6d36067a",
+    "Fischer": "c07174dd3a66116ca74ac3b466e771a53de95068bcafa0a453f6df65d36e0b2b",
+    "Kasparov": "c5acd2fa3175af0a32a3b45fc57282b21aaeda973a47b1e126668166a34a5702",
+    "Lasker": "bb1bb16d87a198905f043d4f8be900dc96c966f69b1f278887e3143139eb7a1d",
+    "Steinitz": "b402eb57e0f64ad1291221bc89654a87e1eb1e9c015ff364e3fd31dee0cb593b"
+  },
+  "games": 6411,
+  "players": 2213,
+  "year_range": [
+    1859,
+    2006
+  ],
+  "archive_key": "date, white, black, result, moves without annotations or whitespace differences",
+  "baseline_log_evidence": -7052.025602438624,
+  "models": [
+    {
+      "annual_gamma": 0,
+      "forward_log_evidence": -6194.951246785892,
+      "smoothed_event_log_evidence": -6107.977679231056,
+      "champions": {
+        "Alekhine": {
+          "games": 1653,
+          "peak_year": 1946,
+          "peak_mean": 1713.6898611096015,
+          "peak_sd": 21.526413933861722
+        },
+        "Capablanca": {
+          "games": 596,
+          "peak_year": 1939,
+          "peak_mean": 1754.6683867141612,
+          "peak_sd": 33.693683779493234
+        },
+        "Fischer": {
+          "games": 827,
+          "peak_year": 1992,
+          "peak_mean": 1811.273490814161,
+          "peak_sd": 30.29221463343456
+        },
+        "Kasparov": {
+          "games": 1563,
+          "peak_year": 1999,
+          "peak_mean": 1849.969802695473,
+          "peak_sd": 21.071061808695998
+        },
+        "Lasker": {
+          "games": 895,
+          "peak_year": 1936,
+          "peak_mean": 1611.554560590436,
+          "peak_sd": 28.69570173607605
+        },
+        "Steinitz": {
+          "games": 583,
+          "peak_year": 1899,
+          "peak_mean": 1541.7777148805394,
+          "peak_sd": 34.731476259215874
+        }
+      }
+    },
+    {
+      "annual_gamma": 60,
+      "forward_log_evidence": -6175.592063863348,
+      "smoothed_event_log_evidence": -6077.199728101993,
+      "champions": {
+        "Alekhine": {
+          "games": 1653,
+          "peak_year": 1944,
+          "peak_mean": 1886.2393367101583,
+          "peak_sd": 88.48883717921701
+        },
+        "Capablanca": {
+          "games": 596,
+          "peak_year": 1918,
+          "peak_mean": 1871.0839366993816,
+          "peak_sd": 88.83909767885332
+        },
+        "Fischer": {
+          "games": 827,
+          "peak_year": 1977,
+          "peak_mean": 2094.9092864734575,
+          "peak_sd": 135.20906058528436
+        },
+        "Kasparov": {
+          "games": 1563,
+          "peak_year": 1999,
+          "peak_mean": 1974.0425923922621,
+          "peak_sd": 65.2872075843514
+        },
+        "Lasker": {
+          "games": 895,
+          "peak_year": 1896,
+          "peak_mean": 1696.1367086925545,
+          "peak_sd": 68.37074690343925
+        },
+        "Steinitz": {
+          "games": 583,
+          "peak_year": 1873,
+          "peak_mean": 1877.26830391035,
+          "peak_sd": 89.87211959419754
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,15 @@
 
 [70 条逐篇结果](../../docs/literature-reproduction.csv)按原综述编号排序。可按 `previous_assessment` 查看原先的 21 条组件、47 条适配和 PIE、CEMOP 两条待核文献。每行给出原始来源、本次执行的实验、指标文件，以及仍缺的输入或未重现的结果。[224 条总目录](../../docs/literature-coverage.csv)保留原来的覆盖分类。
 
+第二轮的 49 条部分复现和 9 条受阻工作逐项保留前后状态。对相邻领域的工作另标明原任务、迁移输入、比较基线、指标和缺口。[58 条复核](../../docs/literature-followup.csv) · [64 条迁移核查](../../docs/literature-transfers.csv)
+
+| 第二轮实验 | 可复跑内容 |
+| --- | --- |
+| [评级](followup/ratings/README.md) | 作者模型、比赛网络、评分库与模拟器。 |
+| [分配](followup/allocation/README.md) | 队列、求解器、真实延迟、策略训练与论文图表。 |
+| [预测](followup/predictions/README.md) | 英雄熟练度、多队交互、公开排位时间序列和完整数据分片。 |
+| [行为测量及相邻任务](followup/profiles/README.md) | PUBG、Halo、CS:GO、AoE、条件棋力、局内坐标、聊天、分数分布及遮蔽选角。 |
+
 | 实验目录 | 包含的实验 |
 | --- | --- |
 | [技能评级与队列索引](ratings/README.md) | 棋类、Halo、炉石等原始对局评级，作者程序的数值对照，策略矩阵与 Fenwick 队列。 |

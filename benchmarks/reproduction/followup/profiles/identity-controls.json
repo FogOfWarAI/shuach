@@ -1,0 +1,26 @@
+{
+  "source": "https://database.lichess.org/",
+  "archive_sha256": "aa40b3671fa3cf1072eb182892cd90b0e1e003a4a5943492f64b77e7f3fd1635",
+  "train_source_players": 144,
+  "test_source_players": 55,
+  "test_pairs": 110,
+  "games_per_window": 4,
+  "controls": {
+    "iqr_shift": {
+      "auc_for_continuous_score": 0.6548760330578512,
+      "switch_recall": 0.05454545454545454,
+      "same_player_false_alarm_fraction": 0.0
+    },
+    "kmeans_and_iqr": {
+      "auc_for_continuous_score": 0.6193388429752065,
+      "switch_recall": 0.05454545454545454,
+      "same_player_false_alarm_fraction": 0.0
+    },
+    "supervised_window_differences": {
+      "auc_for_continuous_score": 0.6618181818181819,
+      "switch_recall": 0.5818181818181818,
+      "same_player_false_alarm_fraction": 0.34545454545454546
+    }
+  },
+  "scope": "Each identity's first four qualifying white games are compared with its next four. Synthetic positives substitute four games from a different, deranged donor in the same split. Observed same-person windows are controls. No identities cross train/test. Detectors see only move frequency changes. The intervention is simulated and neither the labels nor the output identify actual account misuse."
+}

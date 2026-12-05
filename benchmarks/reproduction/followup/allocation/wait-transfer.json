@@ -1,0 +1,24 @@
+{
+  "uncompressed_sha256": "f2fe8d01093dfe5e719f49ad6f966ae6453818cfe856fcb79027897033c6b19e",
+  "seed": 9,
+  "eligible_chess_game_starts": 118082,
+  "train": 16384,
+  "test": 4096,
+  "windows": "train Sep 1-2, test first 4096 eligible starts Sep 3 UTC",
+  "target": "next distinct game in the same rating band starts within timeout; rating of White only",
+  "proxy_brier_score": 0.1092936247587204,
+  "policies": {
+    "uniform_four_seconds": {
+      "proxy_success_rate": 0.1337890625,
+      "mean_budget_seconds": 4.0
+    },
+    "training_prevalence": {
+      "proxy_success_rate": 0.1337890625,
+      "mean_budget_seconds": 4.0
+    },
+    "trained_transformer": {
+      "proxy_success_rate": 0.181884765625,
+      "mean_budget_seconds": 4.0
+    }
+  }
+}

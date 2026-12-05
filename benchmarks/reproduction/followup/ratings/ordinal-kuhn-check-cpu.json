@@ -1,0 +1,108 @@
+{
+  "matrix": "Kuhn-poker.npy",
+  "sha256": "d10ab46126470c69b4f6f19b88d9da5c4d632251d063cae516b6a4335519edde",
+  "players": 64,
+  "epochs": 120,
+  "components": 3,
+  "bases": 3,
+  "hidden": 200,
+  "paper_epochs": 60000,
+  "results": [
+    {
+      "seed": 1,
+      "withheld_unordered_pairs": 202,
+      "ordinal": {
+        "train": {
+          "pairs": 3592,
+          "sign_accuracy": 0.8691536748329621
+        },
+        "test": {
+          "pairs": 404,
+          "sign_accuracy": 0.8762376237623762
+        },
+        "all": {
+          "pairs": 3996,
+          "sign_accuracy": 0.8698698698698699
+        }
+      },
+      "row_mean": {
+        "train": {
+          "pairs": 3592,
+          "sign_accuracy": 0.8040089086859689
+        },
+        "test": {
+          "pairs": 404,
+          "sign_accuracy": 0.8168316831683168
+        },
+        "all": {
+          "pairs": 3996,
+          "sign_accuracy": 0.8053053053053053
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "withheld_unordered_pairs": 202,
+      "ordinal": {
+        "train": {
+          "pairs": 3596,
+          "sign_accuracy": 0.8487208008898777
+        },
+        "test": {
+          "pairs": 400,
+          "sign_accuracy": 0.835
+        },
+        "all": {
+          "pairs": 3996,
+          "sign_accuracy": 0.8473473473473474
+        }
+      },
+      "row_mean": {
+        "train": {
+          "pairs": 3596,
+          "sign_accuracy": 0.7997775305895439
+        },
+        "test": {
+          "pairs": 400,
+          "sign_accuracy": 0.79
+        },
+        "all": {
+          "pairs": 3996,
+          "sign_accuracy": 0.7987987987987988
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "withheld_unordered_pairs": 202,
+      "ordinal": {
+        "train": {
+          "pairs": 3594,
+          "sign_accuracy": 0.8714524207011686
+        },
+        "test": {
+          "pairs": 402,
+          "sign_accuracy": 0.845771144278607
+        },
+        "all": {
+          "pairs": 3996,
+          "sign_accuracy": 0.8688688688688688
+        }
+      },
+      "row_mean": {
+        "train": {
+          "pairs": 3594,
+          "sign_accuracy": 0.8091263216471898
+        },
+        "test": {
+          "pairs": 402,
+          "sign_accuracy": 0.7512437810945274
+        },
+        "all": {
+          "pairs": 3996,
+          "sign_accuracy": 0.8033033033033034
+        }
+      }
+    }
+  ]
+}

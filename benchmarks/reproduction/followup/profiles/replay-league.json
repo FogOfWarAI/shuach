@@ -1,0 +1,231 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/272/skillcraft1+master+table+dataset",
+  "archive_sha256": "d6f4f88c2d077a0938cf774ff242df511c9a5801dcc66e4461ffdf893ce23fc2",
+  "games": 3395,
+  "seed": 181,
+  "class_counts": {
+    "1": 167,
+    "2": 347,
+    "3": 553,
+    "4": 811,
+    "5": 806,
+    "6": 621,
+    "7": 35,
+    "8": 55
+  },
+  "models": {
+    "training_league_frequency": {
+      "features": [],
+      "folds": [
+        {
+          "test": 679,
+          "log_loss": 1.784372649132584,
+          "balanced_accuracy": 0.125,
+          "median_absolute_class_error_mean": 1.2135493372606774
+        },
+        {
+          "test": 679,
+          "log_loss": 1.7843635316442594,
+          "balanced_accuracy": 0.125,
+          "median_absolute_class_error_mean": 1.2120765832106037
+        },
+        {
+          "test": 679,
+          "log_loss": 1.7860035505264378,
+          "balanced_accuracy": 0.125,
+          "median_absolute_class_error_mean": 1.215022091310751
+        },
+        {
+          "test": 679,
+          "log_loss": 1.7860035505264378,
+          "balanced_accuracy": 0.125,
+          "median_absolute_class_error_mean": 1.215022091310751
+        },
+        {
+          "test": 679,
+          "log_loss": 1.7840688367657977,
+          "balanced_accuracy": 0.125,
+          "median_absolute_class_error_mean": 1.2135493372606774
+        }
+      ],
+      "pooled_log_loss": 1.7849624237191033
+    },
+    "apm": {
+      "features": [
+        "APM"
+      ],
+      "folds": [
+        {
+          "test": 679,
+          "log_loss": 1.4903514920619394,
+          "balanced_accuracy": 0.2737534717373427,
+          "median_absolute_class_error_mean": 0.8159057437407953
+        },
+        {
+          "test": 679,
+          "log_loss": 1.5123844402581832,
+          "balanced_accuracy": 0.2687153340504449,
+          "median_absolute_class_error_mean": 0.8232695139911634
+        },
+        {
+          "test": 679,
+          "log_loss": 1.5484591102561283,
+          "balanced_accuracy": 0.26490596518595444,
+          "median_absolute_class_error_mean": 0.8939617083946981
+        },
+        {
+          "test": 679,
+          "log_loss": 1.5228374462915102,
+          "balanced_accuracy": 0.3337061999619063,
+          "median_absolute_class_error_mean": 0.8703976435935199
+        },
+        {
+          "test": 679,
+          "log_loss": 1.5342964390705953,
+          "balanced_accuracy": 0.2604373332489275,
+          "median_absolute_class_error_mean": 0.8777614138438881
+        }
+      ],
+      "pooled_log_loss": 1.5216657855876712
+    },
+    "apm_and_inputs": {
+      "features": [
+        "APM",
+        "SelectByHotkeys",
+        "AssignToHotkeys",
+        "UniqueHotkeys",
+        "NumberOfPACs",
+        "GapBetweenPACs",
+        "ActionLatency",
+        "ActionsInPAC"
+      ],
+      "folds": [
+        {
+          "test": 679,
+          "log_loss": 1.4334041676025315,
+          "balanced_accuracy": 0.32164275887394167,
+          "median_absolute_class_error_mean": 0.7614138438880707
+        },
+        {
+          "test": 679,
+          "log_loss": 1.4654528554736235,
+          "balanced_accuracy": 0.34729063648458286,
+          "median_absolute_class_error_mean": 0.8026509572901326
+        },
+        {
+          "test": 679,
+          "log_loss": 1.4447009805072808,
+          "balanced_accuracy": 0.34277247829055296,
+          "median_absolute_class_error_mean": 0.8070692194403535
+        },
+        {
+          "test": 679,
+          "log_loss": 1.426865107657564,
+          "balanced_accuracy": 0.32427364635412653,
+          "median_absolute_class_error_mean": 0.7879234167893961
+        },
+        {
+          "test": 679,
+          "log_loss": 1.4784376952442422,
+          "balanced_accuracy": 0.3278094643674354,
+          "median_absolute_class_error_mean": 0.792341678939617
+        }
+      ],
+      "pooled_log_loss": 1.4497721612970484
+    },
+    "apm_and_macro": {
+      "features": [
+        "APM",
+        "WorkersMade",
+        "UniqueUnitsMade",
+        "ComplexUnitsMade",
+        "ComplexAbilitiesUsed",
+        "TotalMapExplored"
+      ],
+      "folds": [
+        {
+          "test": 679,
+          "log_loss": 1.515314225745162,
+          "balanced_accuracy": 0.2933602538441248,
+          "median_absolute_class_error_mean": 0.8556701030927835
+        },
+        {
+          "test": 679,
+          "log_loss": 1.5201496456376418,
+          "balanced_accuracy": 0.3168563883944437,
+          "median_absolute_class_error_mean": 0.8497790868924889
+        },
+        {
+          "test": 679,
+          "log_loss": 1.5380445677533545,
+          "balanced_accuracy": 0.2651245746261628,
+          "median_absolute_class_error_mean": 0.8645066273932254
+        },
+        {
+          "test": 679,
+          "log_loss": 1.5023472922557926,
+          "balanced_accuracy": 0.314132368540352,
+          "median_absolute_class_error_mean": 0.8615611192930781
+        },
+        {
+          "test": 679,
+          "log_loss": 1.510238627242644,
+          "balanced_accuracy": 0.25626959238553443,
+          "median_absolute_class_error_mean": 0.845360824742268
+        }
+      ],
+      "pooled_log_loss": 1.5172188717269188
+    },
+    "inputs_and_macro": {
+      "features": [
+        "APM",
+        "SelectByHotkeys",
+        "AssignToHotkeys",
+        "UniqueHotkeys",
+        "NumberOfPACs",
+        "GapBetweenPACs",
+        "ActionLatency",
+        "ActionsInPAC",
+        "WorkersMade",
+        "UniqueUnitsMade",
+        "ComplexUnitsMade",
+        "ComplexAbilitiesUsed",
+        "TotalMapExplored"
+      ],
+      "folds": [
+        {
+          "test": 679,
+          "log_loss": 1.4331906194186452,
+          "balanced_accuracy": 0.3211137229954434,
+          "median_absolute_class_error_mean": 0.7584683357879234
+        },
+        {
+          "test": 679,
+          "log_loss": 1.4656314015414793,
+          "balanced_accuracy": 0.3261461667904999,
+          "median_absolute_class_error_mean": 0.7879234167893961
+        },
+        {
+          "test": 679,
+          "log_loss": 1.4312678809561137,
+          "balanced_accuracy": 0.32627934576773365,
+          "median_absolute_class_error_mean": 0.7776141384388807
+        },
+        {
+          "test": 679,
+          "log_loss": 1.4115241386667359,
+          "balanced_accuracy": 0.34206137438647133,
+          "median_absolute_class_error_mean": 0.7614138438880707
+        },
+        {
+          "test": 679,
+          "log_loss": 1.4561404245406762,
+          "balanced_accuracy": 0.3372738035419195,
+          "median_absolute_class_error_mean": 0.7820324005891016
+        }
+      ],
+      "pooled_log_loss": 1.43955089302473
+    }
+  },
+  "protocol": "Same stratified five-fold splits. All features are post-replay control or economy summaries. GameID and the demographic/play-time answers are excluded. Player IDs and time stamps for account-disjoint or prospective evaluation are unavailable."
+}

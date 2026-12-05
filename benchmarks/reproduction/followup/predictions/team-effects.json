@@ -1,0 +1,126 @@
+{
+  "records": [
+    40,
+    53
+  ],
+  "source_sha256": "dd5d01b8fc84ca4e9c788eab942f73bf9a580be542a2ef6041dbf03733e80a7c",
+  "train": 3280,
+  "test": 2479,
+  "cutoff": "2020-07-01",
+  "PIE": {
+    "original_status": "blocked",
+    "adaptation": "Monotone log-mean-exp pooling and multiway softmax. Daily simultaneous outcome-gradient updates, using only earlier dates. Two teams per observed match.",
+    "tests": {
+      "within_team_permutation": "all fixtures",
+      "team_order_equivariance": "all fixtures"
+    },
+    "metrics": {
+      "mean_team_elo": {
+        "log_loss": 0.6301308089720218,
+        "brier": 0.22028846453907264,
+        "auc": 0.697465404948109,
+        "accuracy": 0.6413876563130294
+      },
+      "monotone_online": {
+        "log_loss": 0.6683648742146954,
+        "brier": 0.2377025893182289,
+        "auc": 0.6871990135686612,
+        "accuracy": 0.6313029447357805
+      },
+      "monotone_with_antisymmetric_champion_matchups": {
+        "log_loss": 0.6650177112993698,
+        "brier": 0.2360747230510212,
+        "auc": 0.6809148287670785,
+        "accuracy": 0.6300927793465106
+      }
+    }
+  },
+  "CEMOP": {
+    "original_status": "blocked",
+    "adaptation": "Signed champion, unordered within-team pair and antisymmetric between-team pair terms; logistic regularization chosen locally.",
+    "metrics": {
+      "individual": {
+        "train_features": 144,
+        "log_loss": 0.6915017710341922,
+        "brier": 0.24897470668068028,
+        "auc": 0.5578848474784153,
+        "accuracy": 0.5445744251714401
+      },
+      "allies": {
+        "train_features": 4799,
+        "log_loss": 0.7214703225083716,
+        "brier": 0.2619480664656755,
+        "auc": 0.5342544297226512,
+        "accuracy": 0.5336829366680113
+      },
+      "opponents": {
+        "train_features": 5453,
+        "log_loss": 0.7301266630235431,
+        "brier": 0.26532428233449623,
+        "auc": 0.5284769285687201,
+        "accuracy": 0.5231948366276724
+      },
+      "both": {
+        "train_features": 10108,
+        "log_loss": 0.7488597685525599,
+        "brier": 0.2726206432102461,
+        "auc": 0.5195939469936988,
+        "accuracy": 0.5106897942718839
+      }
+    },
+    "validation_selected": {
+      "individual": {
+        "C": 0.01,
+        "june_validation_logloss": {
+          "0.001": 0.6895182183510863,
+          "0.01": 0.6877512541086732,
+          "0.1": 0.6951590579918726,
+          "1.0": 0.7122409237844578
+        },
+        "log_loss": 0.6850309141273316,
+        "brier": 0.24597963889764907,
+        "auc": 0.5602868548609594,
+        "accuracy": 0.5490116982654296
+      },
+      "allies": {
+        "C": 0.01,
+        "june_validation_logloss": {
+          "0.001": 0.689156061136479,
+          "0.01": 0.688875900284303,
+          "0.1": 0.7225694889599851,
+          "1.0": 0.9611313726993709
+        },
+        "log_loss": 0.685911489806227,
+        "brier": 0.2464167051006563,
+        "auc": 0.5543347930180955,
+        "accuracy": 0.5514320290439694
+      },
+      "opponents": {
+        "C": 0.01,
+        "june_validation_logloss": {
+          "0.001": 0.6889454728035634,
+          "0.01": 0.687847626003576,
+          "0.1": 0.7272449121319631,
+          "1.0": 1.0060827423103644
+        },
+        "log_loss": 0.687151721727592,
+        "brier": 0.24701775530837886,
+        "auc": 0.5509527613931904,
+        "accuracy": 0.5433642597821702
+      },
+      "both": {
+        "C": 0.001,
+        "june_validation_logloss": {
+          "0.001": 0.6886692143283065,
+          "0.01": 0.6890514583503967,
+          "0.1": 0.7490709127137236,
+          "1.0": 1.0917695016469966
+        },
+        "log_loss": 0.6883564972914792,
+        "brier": 0.2476109815577421,
+        "auc": 0.5525035402476801,
+        "accuracy": 0.5429608713190803
+      }
+    }
+  }
+}

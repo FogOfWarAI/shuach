@@ -1,0 +1,383 @@
+{
+  "data_sha256": "f2b15f737d8d5cb8015676067ae62dfd42f9d5e79ae2f6645a953d8babbb5b43",
+  "test": 1132,
+  "teams": 30,
+  "band": 20,
+  "reference": "mean post-game rating in final 200 league games",
+  "results": {
+    "elo": {
+      "teams": [
+        {
+          "team": 1610612737,
+          "censored": false,
+          "league_games": 859,
+          "appearances": 58
+        },
+        {
+          "team": 1610612738,
+          "censored": false,
+          "league_games": 1121,
+          "appearances": 75
+        },
+        {
+          "team": 1610612739,
+          "censored": false,
+          "league_games": 1113,
+          "appearances": 77
+        },
+        {
+          "team": 1610612740,
+          "censored": false,
+          "league_games": 1130,
+          "appearances": 76
+        },
+        {
+          "team": 1610612741,
+          "censored": false,
+          "league_games": 1102,
+          "appearances": 74
+        },
+        {
+          "team": 1610612742,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612743,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612744,
+          "censored": false,
+          "league_games": 1077,
+          "appearances": 72
+        },
+        {
+          "team": 1610612745,
+          "censored": false,
+          "league_games": 1072,
+          "appearances": 70
+        },
+        {
+          "team": 1610612746,
+          "censored": false,
+          "league_games": 1104,
+          "appearances": 74
+        },
+        {
+          "team": 1610612747,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612748,
+          "censored": false,
+          "league_games": 1071,
+          "appearances": 72
+        },
+        {
+          "team": 1610612749,
+          "censored": false,
+          "league_games": 1125,
+          "appearances": 75
+        },
+        {
+          "team": 1610612750,
+          "censored": false,
+          "league_games": 1045,
+          "appearances": 70
+        },
+        {
+          "team": 1610612751,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612752,
+          "censored": false,
+          "league_games": 1110,
+          "appearances": 75
+        },
+        {
+          "team": 1610612753,
+          "censored": false,
+          "league_games": 1120,
+          "appearances": 75
+        },
+        {
+          "team": 1610612754,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612755,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612756,
+          "censored": false,
+          "league_games": 1126,
+          "appearances": 75
+        },
+        {
+          "team": 1610612757,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612758,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612759,
+          "censored": false,
+          "league_games": 1072,
+          "appearances": 72
+        },
+        {
+          "team": 1610612760,
+          "censored": false,
+          "league_games": 1081,
+          "appearances": 72
+        },
+        {
+          "team": 1610612761,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612762,
+          "censored": false,
+          "league_games": 1118,
+          "appearances": 76
+        },
+        {
+          "team": 1610612763,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612764,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612765,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612766,
+          "censored": false,
+          "league_games": 1128,
+          "appearances": 78
+        }
+      ],
+      "converged": 18,
+      "mean_league_games_among_converged": 1087.4444444444443,
+      "median_league_games_among_converged": 1107.0
+    },
+    "movda": {
+      "teams": [
+        {
+          "team": 1610612737,
+          "censored": false,
+          "league_games": 1009,
+          "appearances": 68
+        },
+        {
+          "team": 1610612738,
+          "censored": false,
+          "league_games": 1099,
+          "appearances": 74
+        },
+        {
+          "team": 1610612739,
+          "censored": false,
+          "league_games": 1027,
+          "appearances": 72
+        },
+        {
+          "team": 1610612740,
+          "censored": false,
+          "league_games": 1130,
+          "appearances": 76
+        },
+        {
+          "team": 1610612741,
+          "censored": false,
+          "league_games": 1102,
+          "appearances": 74
+        },
+        {
+          "team": 1610612742,
+          "censored": false,
+          "league_games": 926,
+          "appearances": 63
+        },
+        {
+          "team": 1610612743,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612744,
+          "censored": false,
+          "league_games": 1077,
+          "appearances": 72
+        },
+        {
+          "team": 1610612745,
+          "censored": false,
+          "league_games": 1072,
+          "appearances": 70
+        },
+        {
+          "team": 1610612746,
+          "censored": false,
+          "league_games": 1104,
+          "appearances": 74
+        },
+        {
+          "team": 1610612747,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612748,
+          "censored": false,
+          "league_games": 1071,
+          "appearances": 72
+        },
+        {
+          "team": 1610612749,
+          "censored": false,
+          "league_games": 1125,
+          "appearances": 75
+        },
+        {
+          "team": 1610612750,
+          "censored": false,
+          "league_games": 1093,
+          "appearances": 73
+        },
+        {
+          "team": 1610612751,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612752,
+          "censored": false,
+          "league_games": 1110,
+          "appearances": 75
+        },
+        {
+          "team": 1610612753,
+          "censored": false,
+          "league_games": 1120,
+          "appearances": 75
+        },
+        {
+          "team": 1610612754,
+          "censored": false,
+          "league_games": 1057,
+          "appearances": 71
+        },
+        {
+          "team": 1610612755,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612756,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612757,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612758,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612759,
+          "censored": false,
+          "league_games": 1131,
+          "appearances": 75
+        },
+        {
+          "team": 1610612760,
+          "censored": false,
+          "league_games": 1064,
+          "appearances": 71
+        },
+        {
+          "team": 1610612761,
+          "censored": false,
+          "league_games": 814,
+          "appearances": 56
+        },
+        {
+          "team": 1610612762,
+          "censored": false,
+          "league_games": 1118,
+          "appearances": 76
+        },
+        {
+          "team": 1610612763,
+          "censored": false,
+          "league_games": 1065,
+          "appearances": 69
+        },
+        {
+          "team": 1610612764,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612765,
+          "censored": true,
+          "league_games": null,
+          "appearances": null
+        },
+        {
+          "team": 1610612766,
+          "censored": false,
+          "league_games": 1118,
+          "appearances": 77
+        }
+      ],
+      "converged": 21,
+      "mean_league_games_among_converged": 1068.1904761904761,
+      "median_league_games_among_converged": 1093.0
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "record": 12,
+  "author_zip_sha256": "8d4ead95b0f3f52baa876d28df8ecef013bf1eb9c91726c8acbdb157ec98f6db",
+  "data_sha256": "dd5d01b8fc84ca4e9c788eab942f73bf9a580be542a2ef6041dbf03733e80a7c",
+  "device": "cuda",
+  "parameters": 13297153,
+  "seed": 1339,
+  "d_model": 384,
+  "batch_size": 12,
+  "original_warmup_steps": 5000,
+  "initial_test": {
+    "log_loss": 0.694461397764248,
+    "auc": 0.485030930584994,
+    "accuracy": 0.4965711980637354,
+    "side_swap_max_logit_error_first_batch": 0.0
+  },
+  "train_fixtures": 3280,
+  "test_fixtures": 2479,
+  "test_start": "2020-07-01",
+  "evaluations": [
+    {
+      "epoch": 1,
+      "step": 274,
+      "log_loss": 0.6926336558823037,
+      "auc": 0.5125850411296365,
+      "accuracy": 0.5102864058087939,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 2,
+      "step": 548,
+      "log_loss": 0.6888071922066494,
+      "auc": 0.5674189992638377,
+      "accuracy": 0.5574828559903187,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 3,
+      "step": 822,
+      "log_loss": 0.6786835350239125,
+      "auc": 0.626655221064441,
+      "accuracy": 0.5869302137958854,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 4,
+      "step": 1096,
+      "log_loss": 0.6435466719049409,
+      "auc": 0.6811103105872692,
+      "accuracy": 0.6304961678096006,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 5,
+      "step": 1370,
+      "log_loss": 0.638505172552196,
+      "auc": 0.6941425408975427,
+      "accuracy": 0.6446147640177491,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 6,
+      "step": 1644,
+      "log_loss": 0.6362439038553025,
+      "auc": 0.6867295956860627,
+      "accuracy": 0.6349334409035902,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 7,
+      "step": 1918,
+      "log_loss": 0.6398533141227141,
+      "auc": 0.6849578373826619,
+      "accuracy": 0.6236385639370714,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 8,
+      "step": 2192,
+      "log_loss": 0.6374272711853496,
+      "auc": 0.6849032463057859,
+      "accuracy": 0.6357402178297701,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 9,
+      "step": 2466,
+      "log_loss": 0.6395654360646239,
+      "auc": 0.6837643522229355,
+      "accuracy": 0.6345300524405002,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 10,
+      "step": 2740,
+      "log_loss": 0.6734420142657334,
+      "auc": 0.673356743207497,
+      "accuracy": 0.6187979023799919,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 11,
+      "step": 3014,
+      "log_loss": 0.7069162666447099,
+      "auc": 0.6707608884681416,
+      "accuracy": 0.6192012908430818,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 12,
+      "step": 3288,
+      "log_loss": 0.7278696003528853,
+      "auc": 0.6585305258918613,
+      "accuracy": 0.6183945139169019,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 13,
+      "step": 3562,
+      "log_loss": 0.6992896913256028,
+      "auc": 0.6437199994246688,
+      "accuracy": 0.6046793061718435,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 14,
+      "step": 3836,
+      "log_loss": 0.7852404342533127,
+      "auc": 0.6440540837394431,
+      "accuracy": 0.6062928600242034,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 15,
+      "step": 4110,
+      "log_loss": 0.8671716672090172,
+      "auc": 0.6295818911918114,
+      "accuracy": 0.5937878176684147,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 16,
+      "step": 4384,
+      "log_loss": 1.0495206346903612,
+      "auc": 0.6551246311016152,
+      "accuracy": 0.6159741831383623,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 17,
+      "step": 4658,
+      "log_loss": 1.0204528699992883,
+      "auc": 0.638743712219379,
+      "accuracy": 0.6026623638563937,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 18,
+      "step": 4932,
+      "log_loss": 0.936550277625963,
+      "auc": 0.6584448800107744,
+      "accuracy": 0.6183945139169019,
+      "side_swap_max_logit_error_first_batch": 0.0
+    },
+    {
+      "epoch": 19,
+      "step": 5206,
+      "log_loss": 1.1540308800655685,
+      "auc": 0.620668835490607,
+      "accuracy": 0.600242033077854,
+      "side_swap_max_logit_error_first_batch": 0.0
+    }
+  ],
+  "protocol": "Original full architecture, random side swap and learning rate; one local device, observed professional matches sampled without replacement per epoch."
+}

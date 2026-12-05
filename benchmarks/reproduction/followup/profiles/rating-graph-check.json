@@ -1,0 +1,7 @@
+{
+  "cases": 24,
+  "seed": 947,
+  "reference": "trueskill 0.4.5",
+  "max_absolute_mu_error": 7.728912514437525e-07,
+  "max_absolute_sigma_error": 9.795174236160165e-07
+}

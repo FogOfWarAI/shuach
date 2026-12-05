@@ -1,0 +1,36 @@
+{
+  "input_sha256": {
+    "raw/game_metadata.csv": "e05b8b9a1f3f5b28b271da8937febcfa627ea116fefa9b0ea496e1100c1a8caa",
+    "raw/game_players_stats.csv": "fa33ab1d7ccf2ac9ca0eb9006773c1a5be1bf9193ae3cc6e7a59ace70d66c753",
+    "preprocessing/game_features.csv": "1667277b4fce6bd48c0be2843cba680b61a7c95c486781fe5f60da8b052101b1"
+  },
+  "seed": 384,
+  "train_games": 30020,
+  "test_games": 7368,
+  "test_slots": 14736,
+  "eligible_known_truths": 14321,
+  "training_champions": 165,
+  "metrics": {
+    "role_frequency": {
+      "top_1": 0.11054560260586319,
+      "top_5": 0.36278501628664495,
+      "mrr": 0.246154595747655
+    },
+    "player_role": {
+      "top_1": 0.10613463626492943,
+      "top_5": 0.37954668838219324,
+      "mrr": 0.24550788263318962
+    },
+    "role_and_co_pick": {
+      "top_1": 0.12954668838219327,
+      "top_5": 0.4100841476655809,
+      "mrr": 0.2704130473022868
+    },
+    "player_role_and_co_pick": {
+      "top_1": 0.123914223669924,
+      "top_5": 0.4138165038002172,
+      "mrr": 0.2674786450770861
+    }
+  },
+  "protocol": "Known role, four final allies and five final opponents. Predict a masked pick, conditional on the finished draft; bans and pick order are unobserved. No counterfactual win outcome is assumed."
+}

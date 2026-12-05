@@ -1,0 +1,60 @@
+{
+  "source": "https://doi.org/10.7910/DVN/B0GRWX",
+  "file": 3036290,
+  "sha256": "991bb626c4fa584f291715755991fdc3f717b1f2de6ccab5a1aaa7cfec310eca",
+  "columns_zero_based": {
+    "0": "player ID",
+    "1": "match ID",
+    "2": "match timestamp",
+    "3": "independent epoch milliseconds",
+    "7": "side",
+    "8": "assists",
+    "9": "deaths",
+    "10": "final champion level",
+    "11": "side win",
+    "18": "kills"
+  },
+  "observations": {
+    "parsed_rows": 4330993,
+    "player_rows": 4330992,
+    "missing_match_rows": 1,
+    "players": 1187312,
+    "games": 436554,
+    "other_side": 0,
+    "invalid_win": 0,
+    "maximum_clock_discrepancy_ms": 5.0,
+    "min_level": 1.0,
+    "max_level": 18.0,
+    "max_kills": 47.0,
+    "max_deaths": 51.0,
+    "max_assists": 56.0
+  },
+  "games": {
+    "games_with_both_sides": 436554,
+    "five_vs_five": 427917,
+    "three_vs_three": 8637,
+    "conflicting_winners": 1,
+    "mixed_winner_within_side": 1,
+    "differing_game_timestamp": 0,
+    "repeated_within_side": 0
+  },
+  "unique_players": {
+    "games_checked": 436554,
+    "repeated_players_across_slots": 0
+  },
+  "kills_check": {
+    "sides_checked": 873108,
+    "kills_equal_opposing_deaths": 763071,
+    "kills_exceed_opposing_deaths": 0
+  },
+  "assists_check": {
+    "player_rows_checked": 4330992,
+    "assists_exceed_other_teammate_kills": 1,
+    "outside_level_range": 0
+  },
+  "mixed_side_check": {
+    "eligible_players_in_mixed_side": 1,
+    "eligible_label_disagrees_with_majority": 0
+  },
+  "interpretation": "Executions can yield a death without a player kill. An assist requires a kill by a different allied player. Harvard's DDI ingests the first observation as column labels; the author lab confirms the contents but supplies no column dictionary at its dataset URL."
+}

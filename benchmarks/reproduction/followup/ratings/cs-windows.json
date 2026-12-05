@@ -1,0 +1,1174 @@
+{
+  "archive_sha256": "40514eeb8b5c2e3780a6a6e0afc39d7715406e896b192b96169736f031a589cc",
+  "excluded_roster_series_all_years": 898,
+  "windows": [
+    {
+      "series": "CS1",
+      "first_month": "2015-12",
+      "train": 122,
+      "test": 591,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.350253807106599,
+            "ties": 14
+          },
+          "gelo": {
+            "error_rate": 0.34348561759729274,
+            "ties": 14
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.350253807106599,
+            "ties": 14
+          },
+          "gelo": {
+            "error_rate": 0.34348561759729274,
+            "ties": 14
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.350253807106599,
+            "ties": 14
+          },
+          "gelo": {
+            "error_rate": 0.34517766497461927,
+            "ties": 14
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.350253807106599,
+            "ties": 14
+          },
+          "gelo": {
+            "error_rate": 0.34517766497461927,
+            "ties": 14
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.350253807106599,
+            "ties": 14
+          },
+          "gelo": {
+            "error_rate": 0.34517766497461927,
+            "ties": 14
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS1",
+      "first_month": "2016-01",
+      "train": 270,
+      "test": 756,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.3439153439153439,
+            "ties": 14
+          },
+          "gelo": {
+            "error_rate": 0.34656084656084657,
+            "ties": 14
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3439153439153439,
+            "ties": 14
+          },
+          "gelo": {
+            "error_rate": 0.3478835978835979,
+            "ties": 14
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3439153439153439,
+            "ties": 14
+          },
+          "gelo": {
+            "error_rate": 0.3478835978835979,
+            "ties": 14
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3439153439153439,
+            "ties": 14
+          },
+          "gelo": {
+            "error_rate": 0.3478835978835979,
+            "ties": 14
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3439153439153439,
+            "ties": 14
+          },
+          "gelo": {
+            "error_rate": 0.34656084656084657,
+            "ties": 14
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS1",
+      "first_month": "2016-02",
+      "train": 591,
+      "test": 620,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.38870967741935486,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.36612903225806454,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38870967741935486,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.36612903225806454,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38870967741935486,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.36129032258064514,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38870967741935486,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.36612903225806454,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38870967741935486,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.36451612903225805,
+            "ties": 5
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS1",
+      "first_month": "2016-03",
+      "train": 756,
+      "test": 536,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.3917910447761194,
+            "ties": 1
+          },
+          "gelo": {
+            "error_rate": 0.3787313432835821,
+            "ties": 1
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3917910447761194,
+            "ties": 1
+          },
+          "gelo": {
+            "error_rate": 0.375,
+            "ties": 1
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3917910447761194,
+            "ties": 1
+          },
+          "gelo": {
+            "error_rate": 0.3805970149253731,
+            "ties": 1
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3917910447761194,
+            "ties": 1
+          },
+          "gelo": {
+            "error_rate": 0.3787313432835821,
+            "ties": 1
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3917910447761194,
+            "ties": 1
+          },
+          "gelo": {
+            "error_rate": 0.376865671641791,
+            "ties": 1
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS1",
+      "first_month": "2016-04",
+      "train": 620,
+      "test": 475,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.38105263157894737,
+            "ties": 7
+          },
+          "gelo": {
+            "error_rate": 0.3663157894736842,
+            "ties": 7
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38105263157894737,
+            "ties": 7
+          },
+          "gelo": {
+            "error_rate": 0.3663157894736842,
+            "ties": 7
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38105263157894737,
+            "ties": 7
+          },
+          "gelo": {
+            "error_rate": 0.3642105263157895,
+            "ties": 7
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38105263157894737,
+            "ties": 7
+          },
+          "gelo": {
+            "error_rate": 0.3642105263157895,
+            "ties": 7
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38105263157894737,
+            "ties": 7
+          },
+          "gelo": {
+            "error_rate": 0.3642105263157895,
+            "ties": 7
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS1",
+      "first_month": "2016-05",
+      "train": 536,
+      "test": 596,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.36073825503355705,
+            "ties": 10
+          },
+          "gelo": {
+            "error_rate": 0.34563758389261745,
+            "ties": 10
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.36073825503355705,
+            "ties": 10
+          },
+          "gelo": {
+            "error_rate": 0.34563758389261745,
+            "ties": 10
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.36073825503355705,
+            "ties": 10
+          },
+          "gelo": {
+            "error_rate": 0.34731543624161076,
+            "ties": 10
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.36073825503355705,
+            "ties": 10
+          },
+          "gelo": {
+            "error_rate": 0.34563758389261745,
+            "ties": 10
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.36073825503355705,
+            "ties": 10
+          },
+          "gelo": {
+            "error_rate": 0.34563758389261745,
+            "ties": 10
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS1",
+      "first_month": "2016-06",
+      "train": 475,
+      "test": 940,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.3627659574468085,
+            "ties": 6
+          },
+          "gelo": {
+            "error_rate": 0.34361702127659577,
+            "ties": 6
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3627659574468085,
+            "ties": 6
+          },
+          "gelo": {
+            "error_rate": 0.3446808510638298,
+            "ties": 6
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3627659574468085,
+            "ties": 6
+          },
+          "gelo": {
+            "error_rate": 0.3414893617021277,
+            "ties": 6
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3627659574468085,
+            "ties": 6
+          },
+          "gelo": {
+            "error_rate": 0.34893617021276596,
+            "ties": 6
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3627659574468085,
+            "ties": 6
+          },
+          "gelo": {
+            "error_rate": 0.3478723404255319,
+            "ties": 6
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS1",
+      "first_month": "2016-07",
+      "train": 596,
+      "test": 1157,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.37251512532411407,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.3707865168539326,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.37251512532411407,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.36992221261884184,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.37251512532411407,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.3690579083837511,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.37251512532411407,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.3716508210890233,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.37251512532411407,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.37337942955920483,
+            "ties": 5
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS1",
+      "first_month": "2016-08",
+      "train": 940,
+      "test": 1099,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.3958143767060964,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.37579617834394907,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3958143767060964,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.3739763421292084,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3958143767060964,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.37306642402183804,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3958143767060964,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.37488626023657873,
+            "ties": 5
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3958143767060964,
+            "ties": 5
+          },
+          "gelo": {
+            "error_rate": 0.3721565059144677,
+            "ties": 5
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS1",
+      "first_month": "2016-09",
+      "train": 1157,
+      "test": 655,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.40610687022900765,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.4030534351145038,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.40610687022900765,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.4015267175572519,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.40610687022900765,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.4015267175572519,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.40610687022900765,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.4015267175572519,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.40610687022900765,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.4015267175572519,
+            "ties": 3
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS2",
+      "first_month": "2019-02",
+      "train": 1053,
+      "test": 1171,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.3825789923142613,
+            "ties": 8
+          },
+          "gelo": {
+            "error_rate": 0.376601195559351,
+            "ties": 8
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3825789923142613,
+            "ties": 8
+          },
+          "gelo": {
+            "error_rate": 0.37574722459436377,
+            "ties": 8
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3825789923142613,
+            "ties": 8
+          },
+          "gelo": {
+            "error_rate": 0.3740392826643894,
+            "ties": 8
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3825789923142613,
+            "ties": 8
+          },
+          "gelo": {
+            "error_rate": 0.3783091374893254,
+            "ties": 8
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.3825789923142613,
+            "ties": 8
+          },
+          "gelo": {
+            "error_rate": 0.3740392826643894,
+            "ties": 8
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS2",
+      "first_month": "2019-03",
+      "train": 1006,
+      "test": 1375,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.36727272727272725,
+            "ties": 7
+          },
+          "gelo": {
+            "error_rate": 0.3578181818181818,
+            "ties": 7
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.36727272727272725,
+            "ties": 7
+          },
+          "gelo": {
+            "error_rate": 0.3512727272727273,
+            "ties": 7
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.36727272727272725,
+            "ties": 7
+          },
+          "gelo": {
+            "error_rate": 0.3563636363636364,
+            "ties": 7
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.36727272727272725,
+            "ties": 7
+          },
+          "gelo": {
+            "error_rate": 0.3512727272727273,
+            "ties": 7
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.36727272727272725,
+            "ties": 7
+          },
+          "gelo": {
+            "error_rate": 0.3461818181818182,
+            "ties": 7
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS2",
+      "first_month": "2019-04",
+      "train": 1171,
+      "test": 1071,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.38468720821662,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.3426704014939309,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38468720821662,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.34827264239028943,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38468720821662,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.3464052287581699,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38468720821662,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.3464052287581699,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38468720821662,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.3473389355742297,
+            "ties": 3
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS2",
+      "first_month": "2019-05",
+      "train": 1375,
+      "test": 677,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.42836041358936483,
+            "ties": 4
+          },
+          "gelo": {
+            "error_rate": 0.4076809453471196,
+            "ties": 4
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.42836041358936483,
+            "ties": 4
+          },
+          "gelo": {
+            "error_rate": 0.4017725258493353,
+            "ties": 4
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.42836041358936483,
+            "ties": 4
+          },
+          "gelo": {
+            "error_rate": 0.40620384047267355,
+            "ties": 4
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.42836041358936483,
+            "ties": 4
+          },
+          "gelo": {
+            "error_rate": 0.40620384047267355,
+            "ties": 4
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.42836041358936483,
+            "ties": 4
+          },
+          "gelo": {
+            "error_rate": 0.40472673559822747,
+            "ties": 4
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS2",
+      "first_month": "2019-06",
+      "train": 1071,
+      "test": 811,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.40197287299630086,
+            "ties": 1
+          },
+          "gelo": {
+            "error_rate": 0.376078914919852,
+            "ties": 1
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.40197287299630086,
+            "ties": 1
+          },
+          "gelo": {
+            "error_rate": 0.3810110974106042,
+            "ties": 1
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.40197287299630086,
+            "ties": 1
+          },
+          "gelo": {
+            "error_rate": 0.3810110974106042,
+            "ties": 1
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.40197287299630086,
+            "ties": 1
+          },
+          "gelo": {
+            "error_rate": 0.3797780517879161,
+            "ties": 1
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.40197287299630086,
+            "ties": 1
+          },
+          "gelo": {
+            "error_rate": 0.376078914919852,
+            "ties": 1
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS2",
+      "first_month": "2019-07",
+      "train": 677,
+      "test": 1155,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.38181818181818183,
+            "ties": 2
+          },
+          "gelo": {
+            "error_rate": 0.36363636363636365,
+            "ties": 2
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38181818181818183,
+            "ties": 2
+          },
+          "gelo": {
+            "error_rate": 0.36536796536796534,
+            "ties": 2
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38181818181818183,
+            "ties": 2
+          },
+          "gelo": {
+            "error_rate": 0.3645021645021645,
+            "ties": 2
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38181818181818183,
+            "ties": 2
+          },
+          "gelo": {
+            "error_rate": 0.36623376623376624,
+            "ties": 2
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38181818181818183,
+            "ties": 2
+          },
+          "gelo": {
+            "error_rate": 0.36623376623376624,
+            "ties": 2
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS2",
+      "first_month": "2019-08",
+      "train": 811,
+      "test": 1201,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.38467943380516234,
+            "ties": 13
+          },
+          "gelo": {
+            "error_rate": 0.3813488759367194,
+            "ties": 13
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38467943380516234,
+            "ties": 13
+          },
+          "gelo": {
+            "error_rate": 0.3813488759367194,
+            "ties": 13
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38467943380516234,
+            "ties": 13
+          },
+          "gelo": {
+            "error_rate": 0.3755203996669442,
+            "ties": 13
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38467943380516234,
+            "ties": 13
+          },
+          "gelo": {
+            "error_rate": 0.3771856786011657,
+            "ties": 13
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38467943380516234,
+            "ties": 13
+          },
+          "gelo": {
+            "error_rate": 0.37801831806827646,
+            "ties": 13
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS2",
+      "first_month": "2019-09",
+      "train": 1155,
+      "test": 974,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.4106776180698152,
+            "ties": 11
+          },
+          "gelo": {
+            "error_rate": 0.4086242299794661,
+            "ties": 11
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.4106776180698152,
+            "ties": 11
+          },
+          "gelo": {
+            "error_rate": 0.406570841889117,
+            "ties": 11
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.4106776180698152,
+            "ties": 11
+          },
+          "gelo": {
+            "error_rate": 0.4086242299794661,
+            "ties": 11
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.4106776180698152,
+            "ties": 11
+          },
+          "gelo": {
+            "error_rate": 0.4075975359342916,
+            "ties": 11
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.4106776180698152,
+            "ties": 11
+          },
+          "gelo": {
+            "error_rate": 0.406570841889117,
+            "ties": 11
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS2",
+      "first_month": "2019-10",
+      "train": 1201,
+      "test": 634,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.4069400630914827,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.39747634069400634,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.4069400630914827,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.3943217665615142,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.4069400630914827,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.3990536277602524,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.4069400630914827,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.3990536277602524,
+            "ties": 3
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.4069400630914827,
+            "ties": 3
+          },
+          "gelo": {
+            "error_rate": 0.39747634069400634,
+            "ties": 3
+          }
+        }
+      ]
+    },
+    {
+      "series": "CS2",
+      "first_month": "2019-11",
+      "train": 974,
+      "test": 687,
+      "seeds": [
+        {
+          "elo": {
+            "error_rate": 0.38282387190684136,
+            "ties": 2
+          },
+          "gelo": {
+            "error_rate": 0.38427947598253276,
+            "ties": 2
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38282387190684136,
+            "ties": 2
+          },
+          "gelo": {
+            "error_rate": 0.38573508005822416,
+            "ties": 2
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38282387190684136,
+            "ties": 2
+          },
+          "gelo": {
+            "error_rate": 0.38573508005822416,
+            "ties": 2
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38282387190684136,
+            "ties": 2
+          },
+          "gelo": {
+            "error_rate": 0.3799126637554585,
+            "ties": 2
+          }
+        },
+        {
+          "elo": {
+            "error_rate": 0.38282387190684136,
+            "ties": 2
+          },
+          "gelo": {
+            "error_rate": 0.3813682678311499,
+            "ties": 2
+          }
+        }
+      ]
+    }
+  ],
+  "CS1": {
+    "elo": 0.3753663089535948,
+    "gelo": 0.36377918434588663
+  },
+  "CS2": {
+    "elo": 0.3931811383080758,
+    "gelo": 0.3791015948011097
+  }
+}

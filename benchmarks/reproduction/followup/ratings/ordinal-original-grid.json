@@ -1,0 +1,798 @@
+{
+  "epochs": 500,
+  "expected_cells": 72,
+  "results": [
+    {
+      "game": "5,3-Blotto",
+      "sha256": "774b3dddcb039eca709803f41519762ce2a141bd2ae0d208861ed34b3562029b",
+      "players": 21,
+      "seed": 1,
+      "nonzero_test_pairs": 9,
+      "accuracy": {
+        "ordinal": 1.0,
+        "row_mean": 0.5555555555555556
+      }
+    },
+    {
+      "game": "5,3-Blotto",
+      "sha256": "774b3dddcb039eca709803f41519762ce2a141bd2ae0d208861ed34b3562029b",
+      "players": 21,
+      "seed": 2,
+      "nonzero_test_pairs": 14,
+      "accuracy": {
+        "ordinal": 1.0,
+        "row_mean": 0.5714285714285714
+      }
+    },
+    {
+      "game": "5,3-Blotto",
+      "sha256": "774b3dddcb039eca709803f41519762ce2a141bd2ae0d208861ed34b3562029b",
+      "players": 21,
+      "seed": 3,
+      "nonzero_test_pairs": 16,
+      "accuracy": {
+        "ordinal": 1.0,
+        "row_mean": 0.6875
+      }
+    },
+    {
+      "game": "AlphaStar",
+      "sha256": "2806ad73ab2d34294cdfc45a5466675c8745c18f805511b614eba8fd0e720291",
+      "players": 50,
+      "seed": 1,
+      "nonzero_test_pairs": 122,
+      "accuracy": {
+        "ordinal": 0.8770491803278688,
+        "row_mean": 0.819672131147541
+      }
+    },
+    {
+      "game": "AlphaStar",
+      "sha256": "2806ad73ab2d34294cdfc45a5466675c8745c18f805511b614eba8fd0e720291",
+      "players": 50,
+      "seed": 2,
+      "nonzero_test_pairs": 122,
+      "accuracy": {
+        "ordinal": 0.8934426229508197,
+        "row_mean": 0.819672131147541
+      }
+    },
+    {
+      "game": "AlphaStar",
+      "sha256": "2806ad73ab2d34294cdfc45a5466675c8745c18f805511b614eba8fd0e720291",
+      "players": 50,
+      "seed": 3,
+      "nonzero_test_pairs": 122,
+      "accuracy": {
+        "ordinal": 0.8688524590163934,
+        "row_mean": 0.8524590163934426
+      }
+    },
+    {
+      "game": "AlphaStar",
+      "sha256": "2806ad73ab2d34294cdfc45a5466675c8745c18f805511b614eba8fd0e720291",
+      "players": 75,
+      "seed": 1,
+      "nonzero_test_pairs": 278,
+      "accuracy": {
+        "ordinal": 0.8597122302158273,
+        "row_mean": 0.8309352517985612
+      }
+    },
+    {
+      "game": "AlphaStar",
+      "sha256": "2806ad73ab2d34294cdfc45a5466675c8745c18f805511b614eba8fd0e720291",
+      "players": 75,
+      "seed": 2,
+      "nonzero_test_pairs": 278,
+      "accuracy": {
+        "ordinal": 0.8848920863309353,
+        "row_mean": 0.8597122302158273
+      }
+    },
+    {
+      "game": "AlphaStar",
+      "sha256": "2806ad73ab2d34294cdfc45a5466675c8745c18f805511b614eba8fd0e720291",
+      "players": 75,
+      "seed": 3,
+      "nonzero_test_pairs": 278,
+      "accuracy": {
+        "ordinal": 0.8669064748201439,
+        "row_mean": 0.8489208633093526
+      }
+    },
+    {
+      "game": "AlphaStar",
+      "sha256": "2806ad73ab2d34294cdfc45a5466675c8745c18f805511b614eba8fd0e720291",
+      "players": 100,
+      "seed": 1,
+      "nonzero_test_pairs": 494,
+      "accuracy": {
+        "ordinal": 0.8805668016194332,
+        "row_mean": 0.819838056680162
+      }
+    },
+    {
+      "game": "AlphaStar",
+      "sha256": "2806ad73ab2d34294cdfc45a5466675c8745c18f805511b614eba8fd0e720291",
+      "players": 100,
+      "seed": 2,
+      "nonzero_test_pairs": 494,
+      "accuracy": {
+        "ordinal": 0.8522267206477733,
+        "row_mean": 0.8360323886639676
+      }
+    },
+    {
+      "game": "AlphaStar",
+      "sha256": "2806ad73ab2d34294cdfc45a5466675c8745c18f805511b614eba8fd0e720291",
+      "players": 100,
+      "seed": 3,
+      "nonzero_test_pairs": 495,
+      "accuracy": {
+        "ordinal": 0.8868686868686869,
+        "row_mean": 0.8686868686868687
+      }
+    },
+    {
+      "game": "Blotto",
+      "sha256": "116d2559e5d9da0a292c3d2efb1f491f1615cf7f515565d36635cd113888867e",
+      "players": 50,
+      "seed": 1,
+      "nonzero_test_pairs": 79,
+      "accuracy": {
+        "ordinal": 0.8607594936708861,
+        "row_mean": 0.7468354430379747
+      }
+    },
+    {
+      "game": "Blotto",
+      "sha256": "116d2559e5d9da0a292c3d2efb1f491f1615cf7f515565d36635cd113888867e",
+      "players": 50,
+      "seed": 2,
+      "nonzero_test_pairs": 77,
+      "accuracy": {
+        "ordinal": 0.7792207792207793,
+        "row_mean": 0.7272727272727273
+      }
+    },
+    {
+      "game": "Blotto",
+      "sha256": "116d2559e5d9da0a292c3d2efb1f491f1615cf7f515565d36635cd113888867e",
+      "players": 50,
+      "seed": 3,
+      "nonzero_test_pairs": 75,
+      "accuracy": {
+        "ordinal": 0.8933333333333333,
+        "row_mean": 0.7466666666666667
+      }
+    },
+    {
+      "game": "Blotto",
+      "sha256": "116d2559e5d9da0a292c3d2efb1f491f1615cf7f515565d36635cd113888867e",
+      "players": 75,
+      "seed": 1,
+      "nonzero_test_pairs": 183,
+      "accuracy": {
+        "ordinal": 0.8633879781420765,
+        "row_mean": 0.7158469945355191
+      }
+    },
+    {
+      "game": "Blotto",
+      "sha256": "116d2559e5d9da0a292c3d2efb1f491f1615cf7f515565d36635cd113888867e",
+      "players": 75,
+      "seed": 2,
+      "nonzero_test_pairs": 175,
+      "accuracy": {
+        "ordinal": 0.8685714285714285,
+        "row_mean": 0.7085714285714285
+      }
+    },
+    {
+      "game": "Blotto",
+      "sha256": "116d2559e5d9da0a292c3d2efb1f491f1615cf7f515565d36635cd113888867e",
+      "players": 75,
+      "seed": 3,
+      "nonzero_test_pairs": 182,
+      "accuracy": {
+        "ordinal": 0.8076923076923077,
+        "row_mean": 0.7417582417582418
+      }
+    },
+    {
+      "game": "Blotto",
+      "sha256": "116d2559e5d9da0a292c3d2efb1f491f1615cf7f515565d36635cd113888867e",
+      "players": 100,
+      "seed": 1,
+      "nonzero_test_pairs": 322,
+      "accuracy": {
+        "ordinal": 0.8695652173913043,
+        "row_mean": 0.7670807453416149
+      }
+    },
+    {
+      "game": "Blotto",
+      "sha256": "116d2559e5d9da0a292c3d2efb1f491f1615cf7f515565d36635cd113888867e",
+      "players": 100,
+      "seed": 2,
+      "nonzero_test_pairs": 317,
+      "accuracy": {
+        "ordinal": 0.9022082018927445,
+        "row_mean": 0.7381703470031545
+      }
+    },
+    {
+      "game": "Blotto",
+      "sha256": "116d2559e5d9da0a292c3d2efb1f491f1615cf7f515565d36635cd113888867e",
+      "players": 100,
+      "seed": 3,
+      "nonzero_test_pairs": 324,
+      "accuracy": {
+        "ordinal": 0.8703703703703703,
+        "row_mean": 0.7530864197530864
+      }
+    },
+    {
+      "game": "Kuhn-poker",
+      "sha256": "d10ab46126470c69b4f6f19b88d9da5c4d632251d063cae516b6a4335519edde",
+      "players": 50,
+      "seed": 1,
+      "nonzero_test_pairs": 121,
+      "accuracy": {
+        "ordinal": 0.8925619834710744,
+        "row_mean": 0.8264462809917356
+      }
+    },
+    {
+      "game": "Kuhn-poker",
+      "sha256": "d10ab46126470c69b4f6f19b88d9da5c4d632251d063cae516b6a4335519edde",
+      "players": 50,
+      "seed": 2,
+      "nonzero_test_pairs": 121,
+      "accuracy": {
+        "ordinal": 0.9008264462809917,
+        "row_mean": 0.8429752066115702
+      }
+    },
+    {
+      "game": "Kuhn-poker",
+      "sha256": "d10ab46126470c69b4f6f19b88d9da5c4d632251d063cae516b6a4335519edde",
+      "players": 50,
+      "seed": 3,
+      "nonzero_test_pairs": 122,
+      "accuracy": {
+        "ordinal": 0.860655737704918,
+        "row_mean": 0.8278688524590164
+      }
+    },
+    {
+      "game": "Kuhn-poker",
+      "sha256": "d10ab46126470c69b4f6f19b88d9da5c4d632251d063cae516b6a4335519edde",
+      "players": 64,
+      "seed": 1,
+      "nonzero_test_pairs": 202,
+      "accuracy": {
+        "ordinal": 0.8663366336633663,
+        "row_mean": 0.8168316831683168
+      }
+    },
+    {
+      "game": "Kuhn-poker",
+      "sha256": "d10ab46126470c69b4f6f19b88d9da5c4d632251d063cae516b6a4335519edde",
+      "players": 64,
+      "seed": 2,
+      "nonzero_test_pairs": 200,
+      "accuracy": {
+        "ordinal": 0.845,
+        "row_mean": 0.79
+      }
+    },
+    {
+      "game": "Kuhn-poker",
+      "sha256": "d10ab46126470c69b4f6f19b88d9da5c4d632251d063cae516b6a4335519edde",
+      "players": 64,
+      "seed": 3,
+      "nonzero_test_pairs": 201,
+      "accuracy": {
+        "ordinal": 0.8507462686567164,
+        "row_mean": 0.7512437810945274
+      }
+    },
+    {
+      "game": "connect_four",
+      "sha256": "de9e6161327a01a472c02f9e097f9665b253260593cb37605bfeddc9645f1271",
+      "players": 50,
+      "seed": 1,
+      "nonzero_test_pairs": 93,
+      "accuracy": {
+        "ordinal": 0.8817204301075269,
+        "row_mean": 0.9139784946236559
+      }
+    },
+    {
+      "game": "connect_four",
+      "sha256": "de9e6161327a01a472c02f9e097f9665b253260593cb37605bfeddc9645f1271",
+      "players": 50,
+      "seed": 2,
+      "nonzero_test_pairs": 82,
+      "accuracy": {
+        "ordinal": 0.8414634146341463,
+        "row_mean": 0.8048780487804879
+      }
+    },
+    {
+      "game": "connect_four",
+      "sha256": "de9e6161327a01a472c02f9e097f9665b253260593cb37605bfeddc9645f1271",
+      "players": 50,
+      "seed": 3,
+      "nonzero_test_pairs": 88,
+      "accuracy": {
+        "ordinal": 0.9204545454545454,
+        "row_mean": 0.9090909090909091
+      }
+    },
+    {
+      "game": "connect_four",
+      "sha256": "de9e6161327a01a472c02f9e097f9665b253260593cb37605bfeddc9645f1271",
+      "players": 75,
+      "seed": 1,
+      "nonzero_test_pairs": 181,
+      "accuracy": {
+        "ordinal": 0.8397790055248618,
+        "row_mean": 0.861878453038674
+      }
+    },
+    {
+      "game": "connect_four",
+      "sha256": "de9e6161327a01a472c02f9e097f9665b253260593cb37605bfeddc9645f1271",
+      "players": 75,
+      "seed": 2,
+      "nonzero_test_pairs": 190,
+      "accuracy": {
+        "ordinal": 0.8526315789473684,
+        "row_mean": 0.868421052631579
+      }
+    },
+    {
+      "game": "connect_four",
+      "sha256": "de9e6161327a01a472c02f9e097f9665b253260593cb37605bfeddc9645f1271",
+      "players": 75,
+      "seed": 3,
+      "nonzero_test_pairs": 184,
+      "accuracy": {
+        "ordinal": 0.8152173913043478,
+        "row_mean": 0.8315217391304348
+      }
+    },
+    {
+      "game": "connect_four",
+      "sha256": "de9e6161327a01a472c02f9e097f9665b253260593cb37605bfeddc9645f1271",
+      "players": 100,
+      "seed": 1,
+      "nonzero_test_pairs": 306,
+      "accuracy": {
+        "ordinal": 0.8627450980392157,
+        "row_mean": 0.8202614379084967
+      }
+    },
+    {
+      "game": "connect_four",
+      "sha256": "de9e6161327a01a472c02f9e097f9665b253260593cb37605bfeddc9645f1271",
+      "players": 100,
+      "seed": 2,
+      "nonzero_test_pairs": 329,
+      "accuracy": {
+        "ordinal": 0.8844984802431611,
+        "row_mean": 0.8693009118541033
+      }
+    },
+    {
+      "game": "connect_four",
+      "sha256": "de9e6161327a01a472c02f9e097f9665b253260593cb37605bfeddc9645f1271",
+      "players": 100,
+      "seed": 3,
+      "nonzero_test_pairs": 317,
+      "accuracy": {
+        "ordinal": 0.8580441640378549,
+        "row_mean": 0.8706624605678234
+      }
+    },
+    {
+      "game": "go(board_size=4,komi=6.5)",
+      "sha256": "f0d2e8f5b6d3c69fabd3d3d0e5ea10d6a5832dddc09c3a95bd9cc7920a95e1a5",
+      "players": 50,
+      "seed": 1,
+      "nonzero_test_pairs": 66,
+      "accuracy": {
+        "ordinal": 0.8636363636363636,
+        "row_mean": 0.8181818181818182
+      }
+    },
+    {
+      "game": "go(board_size=4,komi=6.5)",
+      "sha256": "f0d2e8f5b6d3c69fabd3d3d0e5ea10d6a5832dddc09c3a95bd9cc7920a95e1a5",
+      "players": 50,
+      "seed": 2,
+      "nonzero_test_pairs": 50,
+      "accuracy": {
+        "ordinal": 0.84,
+        "row_mean": 0.8
+      }
+    },
+    {
+      "game": "go(board_size=4,komi=6.5)",
+      "sha256": "f0d2e8f5b6d3c69fabd3d3d0e5ea10d6a5832dddc09c3a95bd9cc7920a95e1a5",
+      "players": 50,
+      "seed": 3,
+      "nonzero_test_pairs": 62,
+      "accuracy": {
+        "ordinal": 0.7580645161290323,
+        "row_mean": 0.7419354838709677
+      }
+    },
+    {
+      "game": "go(board_size=4,komi=6.5)",
+      "sha256": "f0d2e8f5b6d3c69fabd3d3d0e5ea10d6a5832dddc09c3a95bd9cc7920a95e1a5",
+      "players": 75,
+      "seed": 1,
+      "nonzero_test_pairs": 132,
+      "accuracy": {
+        "ordinal": 0.8409090909090909,
+        "row_mean": 0.9015151515151515
+      }
+    },
+    {
+      "game": "go(board_size=4,komi=6.5)",
+      "sha256": "f0d2e8f5b6d3c69fabd3d3d0e5ea10d6a5832dddc09c3a95bd9cc7920a95e1a5",
+      "players": 75,
+      "seed": 2,
+      "nonzero_test_pairs": 132,
+      "accuracy": {
+        "ordinal": 0.7878787878787878,
+        "row_mean": 0.8560606060606061
+      }
+    },
+    {
+      "game": "go(board_size=4,komi=6.5)",
+      "sha256": "f0d2e8f5b6d3c69fabd3d3d0e5ea10d6a5832dddc09c3a95bd9cc7920a95e1a5",
+      "players": 75,
+      "seed": 3,
+      "nonzero_test_pairs": 108,
+      "accuracy": {
+        "ordinal": 0.6296296296296297,
+        "row_mean": 0.7777777777777778
+      }
+    },
+    {
+      "game": "go(board_size=4,komi=6.5)",
+      "sha256": "f0d2e8f5b6d3c69fabd3d3d0e5ea10d6a5832dddc09c3a95bd9cc7920a95e1a5",
+      "players": 100,
+      "seed": 1,
+      "nonzero_test_pairs": 235,
+      "accuracy": {
+        "ordinal": 0.825531914893617,
+        "row_mean": 0.8170212765957446
+      }
+    },
+    {
+      "game": "go(board_size=4,komi=6.5)",
+      "sha256": "f0d2e8f5b6d3c69fabd3d3d0e5ea10d6a5832dddc09c3a95bd9cc7920a95e1a5",
+      "players": 100,
+      "seed": 2,
+      "nonzero_test_pairs": 242,
+      "accuracy": {
+        "ordinal": 0.8305785123966942,
+        "row_mean": 0.8140495867768595
+      }
+    },
+    {
+      "game": "go(board_size=4,komi=6.5)",
+      "sha256": "f0d2e8f5b6d3c69fabd3d3d0e5ea10d6a5832dddc09c3a95bd9cc7920a95e1a5",
+      "players": 100,
+      "seed": 3,
+      "nonzero_test_pairs": 211,
+      "accuracy": {
+        "ordinal": 0.8483412322274881,
+        "row_mean": 0.8246445497630331
+      }
+    },
+    {
+      "game": "hex(board_size=3)",
+      "sha256": "1f9d48064700ddd3115dbc8c947c264838489ede84ceee71200ea12b9175e4d6",
+      "players": 50,
+      "seed": 1,
+      "nonzero_test_pairs": 66,
+      "accuracy": {
+        "ordinal": 0.8787878787878788,
+        "row_mean": 0.9545454545454546
+      }
+    },
+    {
+      "game": "hex(board_size=3)",
+      "sha256": "1f9d48064700ddd3115dbc8c947c264838489ede84ceee71200ea12b9175e4d6",
+      "players": 50,
+      "seed": 2,
+      "nonzero_test_pairs": 67,
+      "accuracy": {
+        "ordinal": 0.9104477611940298,
+        "row_mean": 0.9104477611940298
+      }
+    },
+    {
+      "game": "hex(board_size=3)",
+      "sha256": "1f9d48064700ddd3115dbc8c947c264838489ede84ceee71200ea12b9175e4d6",
+      "players": 50,
+      "seed": 3,
+      "nonzero_test_pairs": 53,
+      "accuracy": {
+        "ordinal": 0.8679245283018868,
+        "row_mean": 0.9811320754716981
+      }
+    },
+    {
+      "game": "hex(board_size=3)",
+      "sha256": "1f9d48064700ddd3115dbc8c947c264838489ede84ceee71200ea12b9175e4d6",
+      "players": 75,
+      "seed": 1,
+      "nonzero_test_pairs": 168,
+      "accuracy": {
+        "ordinal": 0.8928571428571429,
+        "row_mean": 0.9464285714285714
+      }
+    },
+    {
+      "game": "hex(board_size=3)",
+      "sha256": "1f9d48064700ddd3115dbc8c947c264838489ede84ceee71200ea12b9175e4d6",
+      "players": 75,
+      "seed": 2,
+      "nonzero_test_pairs": 143,
+      "accuracy": {
+        "ordinal": 0.8531468531468531,
+        "row_mean": 0.8461538461538461
+      }
+    },
+    {
+      "game": "hex(board_size=3)",
+      "sha256": "1f9d48064700ddd3115dbc8c947c264838489ede84ceee71200ea12b9175e4d6",
+      "players": 75,
+      "seed": 3,
+      "nonzero_test_pairs": 126,
+      "accuracy": {
+        "ordinal": 0.873015873015873,
+        "row_mean": 0.9206349206349206
+      }
+    },
+    {
+      "game": "hex(board_size=3)",
+      "sha256": "1f9d48064700ddd3115dbc8c947c264838489ede84ceee71200ea12b9175e4d6",
+      "players": 100,
+      "seed": 1,
+      "nonzero_test_pairs": 265,
+      "accuracy": {
+        "ordinal": 0.9207547169811321,
+        "row_mean": 0.9245283018867925
+      }
+    },
+    {
+      "game": "hex(board_size=3)",
+      "sha256": "1f9d48064700ddd3115dbc8c947c264838489ede84ceee71200ea12b9175e4d6",
+      "players": 100,
+      "seed": 2,
+      "nonzero_test_pairs": 260,
+      "accuracy": {
+        "ordinal": 0.9,
+        "row_mean": 0.9153846153846154
+      }
+    },
+    {
+      "game": "hex(board_size=3)",
+      "sha256": "1f9d48064700ddd3115dbc8c947c264838489ede84ceee71200ea12b9175e4d6",
+      "players": 100,
+      "seed": 3,
+      "nonzero_test_pairs": 266,
+      "accuracy": {
+        "ordinal": 0.8947368421052632,
+        "row_mean": 0.9323308270676691
+      }
+    },
+    {
+      "game": "quoridor(board_size=4)",
+      "sha256": "1627cc9af2f0816cffc3d0bef18a4631735a5258595bc5cf1229762176fd0b0a",
+      "players": 50,
+      "seed": 1,
+      "nonzero_test_pairs": 76,
+      "accuracy": {
+        "ordinal": 0.7763157894736842,
+        "row_mean": 0.8157894736842105
+      }
+    },
+    {
+      "game": "quoridor(board_size=4)",
+      "sha256": "1627cc9af2f0816cffc3d0bef18a4631735a5258595bc5cf1229762176fd0b0a",
+      "players": 50,
+      "seed": 2,
+      "nonzero_test_pairs": 74,
+      "accuracy": {
+        "ordinal": 0.8783783783783784,
+        "row_mean": 0.918918918918919
+      }
+    },
+    {
+      "game": "quoridor(board_size=4)",
+      "sha256": "1627cc9af2f0816cffc3d0bef18a4631735a5258595bc5cf1229762176fd0b0a",
+      "players": 50,
+      "seed": 3,
+      "nonzero_test_pairs": 82,
+      "accuracy": {
+        "ordinal": 0.8658536585365854,
+        "row_mean": 0.8658536585365854
+      }
+    },
+    {
+      "game": "quoridor(board_size=4)",
+      "sha256": "1627cc9af2f0816cffc3d0bef18a4631735a5258595bc5cf1229762176fd0b0a",
+      "players": 75,
+      "seed": 1,
+      "nonzero_test_pairs": 170,
+      "accuracy": {
+        "ordinal": 0.8764705882352941,
+        "row_mean": 0.8588235294117647
+      }
+    },
+    {
+      "game": "quoridor(board_size=4)",
+      "sha256": "1627cc9af2f0816cffc3d0bef18a4631735a5258595bc5cf1229762176fd0b0a",
+      "players": 75,
+      "seed": 2,
+      "nonzero_test_pairs": 181,
+      "accuracy": {
+        "ordinal": 0.8342541436464088,
+        "row_mean": 0.9005524861878453
+      }
+    },
+    {
+      "game": "quoridor(board_size=4)",
+      "sha256": "1627cc9af2f0816cffc3d0bef18a4631735a5258595bc5cf1229762176fd0b0a",
+      "players": 75,
+      "seed": 3,
+      "nonzero_test_pairs": 170,
+      "accuracy": {
+        "ordinal": 0.8352941176470589,
+        "row_mean": 0.888235294117647
+      }
+    },
+    {
+      "game": "quoridor(board_size=4)",
+      "sha256": "1627cc9af2f0816cffc3d0bef18a4631735a5258595bc5cf1229762176fd0b0a",
+      "players": 100,
+      "seed": 1,
+      "nonzero_test_pairs": 328,
+      "accuracy": {
+        "ordinal": 0.8780487804878049,
+        "row_mean": 0.8689024390243902
+      }
+    },
+    {
+      "game": "quoridor(board_size=4)",
+      "sha256": "1627cc9af2f0816cffc3d0bef18a4631735a5258595bc5cf1229762176fd0b0a",
+      "players": 100,
+      "seed": 2,
+      "nonzero_test_pairs": 309,
+      "accuracy": {
+        "ordinal": 0.8478964401294499,
+        "row_mean": 0.8446601941747572
+      }
+    },
+    {
+      "game": "quoridor(board_size=4)",
+      "sha256": "1627cc9af2f0816cffc3d0bef18a4631735a5258595bc5cf1229762176fd0b0a",
+      "players": 100,
+      "seed": 3,
+      "nonzero_test_pairs": 315,
+      "accuracy": {
+        "ordinal": 0.8317460317460318,
+        "row_mean": 0.8698412698412699
+      }
+    },
+    {
+      "game": "tic_tac_toe",
+      "sha256": "98220ebc7e45c493bf7efe505846a8dcbcd388c2d445fe001852d2b258c8637a",
+      "players": 50,
+      "seed": 1,
+      "nonzero_test_pairs": 89,
+      "accuracy": {
+        "ordinal": 0.9101123595505618,
+        "row_mean": 0.9213483146067416
+      }
+    },
+    {
+      "game": "tic_tac_toe",
+      "sha256": "98220ebc7e45c493bf7efe505846a8dcbcd388c2d445fe001852d2b258c8637a",
+      "players": 50,
+      "seed": 2,
+      "nonzero_test_pairs": 80,
+      "accuracy": {
+        "ordinal": 0.85,
+        "row_mean": 0.925
+      }
+    },
+    {
+      "game": "tic_tac_toe",
+      "sha256": "98220ebc7e45c493bf7efe505846a8dcbcd388c2d445fe001852d2b258c8637a",
+      "players": 50,
+      "seed": 3,
+      "nonzero_test_pairs": 77,
+      "accuracy": {
+        "ordinal": 0.9090909090909091,
+        "row_mean": 0.948051948051948
+      }
+    },
+    {
+      "game": "tic_tac_toe",
+      "sha256": "98220ebc7e45c493bf7efe505846a8dcbcd388c2d445fe001852d2b258c8637a",
+      "players": 75,
+      "seed": 1,
+      "nonzero_test_pairs": 189,
+      "accuracy": {
+        "ordinal": 0.873015873015873,
+        "row_mean": 0.9153439153439153
+      }
+    },
+    {
+      "game": "tic_tac_toe",
+      "sha256": "98220ebc7e45c493bf7efe505846a8dcbcd388c2d445fe001852d2b258c8637a",
+      "players": 75,
+      "seed": 2,
+      "nonzero_test_pairs": 174,
+      "accuracy": {
+        "ordinal": 0.8563218390804598,
+        "row_mean": 0.9022988505747126
+      }
+    },
+    {
+      "game": "tic_tac_toe",
+      "sha256": "98220ebc7e45c493bf7efe505846a8dcbcd388c2d445fe001852d2b258c8637a",
+      "players": 75,
+      "seed": 3,
+      "nonzero_test_pairs": 200,
+      "accuracy": {
+        "ordinal": 0.885,
+        "row_mean": 0.865
+      }
+    },
+    {
+      "game": "tic_tac_toe",
+      "sha256": "98220ebc7e45c493bf7efe505846a8dcbcd388c2d445fe001852d2b258c8637a",
+      "players": 100,
+      "seed": 1,
+      "nonzero_test_pairs": 334,
+      "accuracy": {
+        "ordinal": 0.9041916167664671,
+        "row_mean": 0.9131736526946108
+      }
+    },
+    {
+      "game": "tic_tac_toe",
+      "sha256": "98220ebc7e45c493bf7efe505846a8dcbcd388c2d445fe001852d2b258c8637a",
+      "players": 100,
+      "seed": 2,
+      "nonzero_test_pairs": 319,
+      "accuracy": {
+        "ordinal": 0.8840125391849529,
+        "row_mean": 0.9153605015673981
+      }
+    },
+    {
+      "game": "tic_tac_toe",
+      "sha256": "98220ebc7e45c493bf7efe505846a8dcbcd388c2d445fe001852d2b258c8637a",
+      "players": 100,
+      "seed": 3,
+      "nonzero_test_pairs": 333,
+      "accuracy": {
+        "ordinal": 0.8918918918918919,
+        "row_mean": 0.9279279279279279
+      }
+    }
+  ]
+}

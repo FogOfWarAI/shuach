@@ -1,0 +1,49 @@
+{
+  "data_source": "https://www.kaggle.com/datasets/mateusdmachado/csgo-professional-matches",
+  "ocr_release": "rapidocr_onnxruntime==1.4.4/ch_PP-OCRv4_rec_infer.onnx",
+  "onnxruntime": "1.23.2",
+  "archive_sha256": "1de3a1f18a0e1962436b3059b45a6c7dc84879f738dfed23a7d9a305f2e0464c",
+  "model_sha256": "48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b",
+  "font_sha256": "602ec86b8948cfcd956482fe64f94c36c867770149ef2f791d4613f443bcecb3",
+  "scorecards_per_scale": 100,
+  "fields_per_scale": 300,
+  "results_by_scale": {
+    "1": {
+      "full_line": {
+        "field_exact": 0.16666666666666666,
+        "three_fields_exact": 0.13,
+        "extra_fields_rows": 0
+      },
+      "known_column_crops": {
+        "field_exact": 0.9966666666666667,
+        "three_fields_exact": 0.99,
+        "extra_fields_rows": 0
+      }
+    },
+    "0.5": {
+      "full_line": {
+        "field_exact": 0.0,
+        "three_fields_exact": 0.0,
+        "extra_fields_rows": 0
+      },
+      "known_column_crops": {
+        "field_exact": 0.9966666666666667,
+        "three_fields_exact": 0.99,
+        "extra_fields_rows": 0
+      }
+    },
+    "0.3": {
+      "full_line": {
+        "field_exact": 0.006666666666666667,
+        "three_fields_exact": 0.0,
+        "extra_fields_rows": 0
+      },
+      "known_column_crops": {
+        "field_exact": 1.0,
+        "three_fields_exact": 1.0,
+        "extra_fields_rows": 0
+      }
+    }
+  },
+  "scope": "Real archived kills, deaths and assists rendered into synthetic, fixed-layout scorecards. The upstream PP-OCRv4 recognizer uses CTC greedy decoding. Bounding boxes come from the renderer. This only stress-tests numeric transcription; real BGMI screenshots, layout detection and independent ratings of coaching advice are unavailable."
+}

@@ -1,0 +1,71 @@
+{
+  "source": "https://zenodo.org/records/20844868",
+  "archive_md5": "b1226fda7e9cd69a6204eeed3ba672ff",
+  "archive_sha256": "0996e100b14313e5f531725861d5720460e7263ea280adea94d73b8e675fbb0e",
+  "results": {
+    "base": {
+      "files": 15,
+      "original_verifier_passed": 12,
+      "original_fraction": 0.8,
+      "tier_by_jump_budget": {
+        "original": {
+          "files": 15,
+          "span_1_success": 2,
+          "span_2_success": 4,
+          "span_4_success": 12
+        }
+      }
+    },
+    "modified_level": {
+      "files": 85,
+      "original_verifier_passed": 63,
+      "original_fraction": 0.7411764705882353,
+      "tier_by_jump_budget": {
+        "beginner": {
+          "files": 28,
+          "span_1_success": 4,
+          "span_2_success": 7,
+          "span_4_success": 20
+        },
+        "expert": {
+          "files": 30,
+          "span_1_success": 3,
+          "span_2_success": 5,
+          "span_4_success": 23
+        },
+        "normal": {
+          "files": 27,
+          "span_1_success": 3,
+          "span_2_success": 7,
+          "span_4_success": 20
+        }
+      }
+    },
+    "chunk": {
+      "files": 85,
+      "original_verifier_passed": 71,
+      "original_fraction": 0.8352941176470589,
+      "tier_by_jump_budget": {
+        "beginner": {
+          "files": 28,
+          "span_1_success": 20,
+          "span_2_success": 21,
+          "span_4_success": 22
+        },
+        "expert": {
+          "files": 30,
+          "span_1_success": 17,
+          "span_2_success": 23,
+          "span_4_success": 25
+        },
+        "normal": {
+          "files": 27,
+          "span_1_success": 17,
+          "span_2_success": 21,
+          "span_4_success": 24
+        }
+      }
+    }
+  },
+  "scope": "Author functions replay all released originals and edited levels/chunks. SHUACH limits the maximum horizontal tile span of a jump while preserving start/end and all other physics rules. The same released maps are scored at each budget. This measures graph reachability, with no claim about human completion rates or fresh LLM generation."
+}

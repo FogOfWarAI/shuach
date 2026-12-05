@@ -1,0 +1,605 @@
+{
+  "source": "https://web.archive.org/web/20160611005932id_/http://halofit.org/datasets/complete.zip",
+  "csv_sha256": "bee2b2890a58b1aec517d752f046a1ed6384c8d10097aae302b7e7b3222ac307",
+  "archive_player_rows": 60864,
+  "modes": {
+    "Slayer": {
+      "matches": 2310,
+      "players": 271,
+      "folds": [
+        {
+          "train": 385,
+          "test": 385,
+          "factor_columns": [
+            "kd",
+            "spree_or_steal",
+            "survival_or_stops",
+            "win_rate",
+            "grenades",
+            "accuracy",
+            "melee"
+          ],
+          "pca_loadings": [
+            0.1811161159909339,
+            0.172822483353505,
+            0.15685456715248053,
+            0.13590351783344443,
+            0.10891363917335986,
+            0.15855519006373617,
+            0.08583448643254016
+          ],
+          "logistic_coefficients": [
+            0.6748245878896131,
+            0.15589313586959178,
+            0.014542077829287002,
+            -0.0039356424176591,
+            -0.14419257696969062
+          ]
+        },
+        {
+          "train": 770,
+          "test": 385,
+          "factor_columns": [
+            "kd",
+            "spree_or_steal",
+            "survival_or_stops",
+            "win_rate",
+            "grenades",
+            "accuracy",
+            "melee"
+          ],
+          "pca_loadings": [
+            0.1836404711137453,
+            0.17561567897468894,
+            0.153655327250091,
+            0.143939276190674,
+            0.10972194098433737,
+            0.15777394854755344,
+            0.07565335693890984
+          ],
+          "logistic_coefficients": [
+            0.5928225789892448,
+            0.13049976967461546,
+            0.053261489151728916,
+            -0.05413238077018939,
+            -0.08232470172341312
+          ]
+        },
+        {
+          "train": 1155,
+          "test": 385,
+          "factor_columns": [
+            "kd",
+            "spree_or_steal",
+            "survival_or_stops",
+            "win_rate",
+            "grenades",
+            "accuracy",
+            "melee"
+          ],
+          "pca_loadings": [
+            0.18397967441978727,
+            0.17637550275735397,
+            0.15337479920721045,
+            0.14573317224386098,
+            0.10751807115154696,
+            0.1590231303987475,
+            0.07399564982149295
+          ],
+          "logistic_coefficients": [
+            0.5423348211833894,
+            0.0812994666305883,
+            0.07108563688181664,
+            -0.03738627410881421,
+            -0.07061674385622543
+          ]
+        },
+        {
+          "train": 1540,
+          "test": 385,
+          "factor_columns": [
+            "kd",
+            "spree_or_steal",
+            "survival_or_stops",
+            "win_rate",
+            "grenades",
+            "accuracy",
+            "melee"
+          ],
+          "pca_loadings": [
+            0.18420345533937757,
+            0.17717243377476247,
+            0.15274476112328605,
+            0.1449064518362984,
+            0.10554861631170294,
+            0.15940967590152916,
+            0.0760146057130434
+          ],
+          "logistic_coefficients": [
+            0.46741763265747954,
+            0.08336485718671878,
+            0.04246768722660496,
+            -0.04723569683862364,
+            -0.048846430720432446
+          ]
+        },
+        {
+          "train": 1925,
+          "test": 385,
+          "factor_columns": [
+            "kd",
+            "spree_or_steal",
+            "survival_or_stops",
+            "win_rate",
+            "grenades",
+            "accuracy",
+            "melee"
+          ],
+          "pca_loadings": [
+            0.1842266874577561,
+            0.17743688754688655,
+            0.15324372197289518,
+            0.14368946853146522,
+            0.10288264769888085,
+            0.1604754933272064,
+            0.0780450934649099
+          ],
+          "logistic_coefficients": [
+            0.4198027307537042,
+            0.10775654764935641,
+            0.004963015767915008,
+            -0.026585459112754655,
+            -0.0400475887782321
+          ]
+        }
+      ],
+      "results": {
+        "all": {
+          "all_ratings": {
+            "elo": {
+              "games": 2310,
+              "accuracy": 0.6134199134199134,
+              "tied_forecasts": 12
+            },
+            "glicko": {
+              "games": 2310,
+              "accuracy": 0.598917748917749,
+              "tied_forecasts": 13
+            },
+            "trueskill": {
+              "games": 2310,
+              "accuracy": 0.6181818181818182,
+              "tied_forecasts": 16
+            }
+          },
+          "same_forward_test": {
+            "elo": {
+              "games": 1925,
+              "accuracy": 0.5987012987012987,
+              "tied_forecasts": 9
+            },
+            "glicko": {
+              "games": 1925,
+              "accuracy": 0.5833766233766233,
+              "tied_forecasts": 10
+            },
+            "trueskill": {
+              "games": 1925,
+              "accuracy": 0.6062337662337662,
+              "tied_forecasts": 10
+            },
+            "equal_normalized": {
+              "games": 1925,
+              "accuracy": 0.5872727272727273,
+              "tied_forecasts": 5
+            },
+            "table_ii": {
+              "games": 1925,
+              "accuracy": 0.6054545454545455,
+              "tied_forecasts": 5
+            },
+            "refit_pca_logit": {
+              "games": 1925,
+              "accuracy": 0.5862337662337662,
+              "tied_forecasts": 5
+            }
+          }
+        },
+        "best": {
+          "all_ratings": {
+            "elo": {
+              "games": 370,
+              "accuracy": 0.6162162162162163,
+              "tied_forecasts": 8
+            },
+            "glicko": {
+              "games": 370,
+              "accuracy": 0.6283783783783784,
+              "tied_forecasts": 9
+            },
+            "trueskill": {
+              "games": 370,
+              "accuracy": 0.6162162162162163,
+              "tied_forecasts": 10
+            }
+          },
+          "same_forward_test": {
+            "elo": {
+              "games": 237,
+              "accuracy": 0.5928270042194093,
+              "tied_forecasts": 5
+            },
+            "glicko": {
+              "games": 237,
+              "accuracy": 0.5949367088607594,
+              "tied_forecasts": 6
+            },
+            "trueskill": {
+              "games": 237,
+              "accuracy": 0.569620253164557,
+              "tied_forecasts": 4
+            },
+            "equal_normalized": {
+              "games": 237,
+              "accuracy": 0.5548523206751055,
+              "tied_forecasts": 3
+            },
+            "table_ii": {
+              "games": 237,
+              "accuracy": 0.5548523206751055,
+              "tied_forecasts": 3
+            },
+            "refit_pca_logit": {
+              "games": 237,
+              "accuracy": 0.5464135021097046,
+              "tied_forecasts": 3
+            }
+          }
+        },
+        "frequent": {
+          "all_ratings": {
+            "elo": {
+              "games": 1481,
+              "accuracy": 0.6293045239702904,
+              "tied_forecasts": 4
+            },
+            "glicko": {
+              "games": 1481,
+              "accuracy": 0.6171505739365294,
+              "tied_forecasts": 4
+            },
+            "trueskill": {
+              "games": 1481,
+              "accuracy": 0.6293045239702904,
+              "tied_forecasts": 6
+            }
+          },
+          "same_forward_test": {
+            "elo": {
+              "games": 1096,
+              "accuracy": 0.6090328467153284,
+              "tied_forecasts": 1
+            },
+            "glicko": {
+              "games": 1096,
+              "accuracy": 0.5962591240875912,
+              "tied_forecasts": 1
+            },
+            "trueskill": {
+              "games": 1096,
+              "accuracy": 0.6122262773722628,
+              "tied_forecasts": 0
+            },
+            "equal_normalized": {
+              "games": 1096,
+              "accuracy": 0.593978102189781,
+              "tied_forecasts": 0
+            },
+            "table_ii": {
+              "games": 1096,
+              "accuracy": 0.6195255474452555,
+              "tied_forecasts": 0
+            },
+            "refit_pca_logit": {
+              "games": 1096,
+              "accuracy": 0.6003649635036497,
+              "tied_forecasts": 0
+            }
+          }
+        }
+      }
+    },
+    "Ctf": {
+      "matches": 1805,
+      "players": 264,
+      "folds": [
+        {
+          "train": 300,
+          "test": 301,
+          "factor_columns": [
+            "kd",
+            "accuracy",
+            "win_rate",
+            "grenades",
+            "assist"
+          ],
+          "pca_loadings": [
+            0.2278426698113313,
+            0.22755916355310987,
+            0.1678653519643452,
+            0.1650338466250465,
+            0.2116989680461672
+          ],
+          "logistic_coefficients": [
+            0.48712858246992446,
+            0.04093865621169604,
+            0.13891200777647011,
+            -0.020039541291592137,
+            -0.056020855338678524,
+            -0.03741594317543937
+          ]
+        },
+        {
+          "train": 601,
+          "test": 301,
+          "factor_columns": [
+            "kd",
+            "accuracy",
+            "win_rate",
+            "grenades",
+            "assist"
+          ],
+          "pca_loadings": [
+            0.2261977308989665,
+            0.22927203976649013,
+            0.17274867056812296,
+            0.16240879654935905,
+            0.20937276221706133
+          ],
+          "logistic_coefficients": [
+            0.4717854844356732,
+            0.049044841133970944,
+            0.07234737013937377,
+            -0.026236603108207607,
+            -0.04412635716867476,
+            -0.011796137553902537
+          ]
+        },
+        {
+          "train": 902,
+          "test": 301,
+          "factor_columns": [
+            "kd",
+            "accuracy",
+            "win_rate",
+            "grenades",
+            "assist"
+          ],
+          "pca_loadings": [
+            0.21812827565835494,
+            0.22998572422090435,
+            0.17160953833473494,
+            0.16998066059884165,
+            0.21029580118716407
+          ],
+          "logistic_coefficients": [
+            0.3942815666677979,
+            0.031069402211080562,
+            0.09917447449796085,
+            -0.01758027637284477,
+            -0.026630539547261564,
+            -0.019600491872702186
+          ]
+        },
+        {
+          "train": 1203,
+          "test": 301,
+          "factor_columns": [
+            "kd",
+            "accuracy",
+            "win_rate",
+            "grenades",
+            "assist"
+          ],
+          "pca_loadings": [
+            0.21748929471640713,
+            0.22867473304615835,
+            0.17112136992658486,
+            0.1723511956017027,
+            0.21036340670914708
+          ],
+          "logistic_coefficients": [
+            0.3541448845124566,
+            0.047275489272962434,
+            0.10539830370475026,
+            -0.022813505208129255,
+            -0.043663114112029826,
+            -0.01567762073786053
+          ]
+        },
+        {
+          "train": 1504,
+          "test": 301,
+          "factor_columns": [
+            "kd",
+            "accuracy",
+            "win_rate",
+            "grenades",
+            "assist"
+          ],
+          "pca_loadings": [
+            0.2197358835388549,
+            0.22882561711435911,
+            0.16997517307945637,
+            0.17068311603378244,
+            0.2107802102335471
+          ],
+          "logistic_coefficients": [
+            0.3250614651563587,
+            0.05009621222116836,
+            0.15798423096653724,
+            -0.020429488329791648,
+            -0.02942447003178669,
+            -0.028099084198497576
+          ]
+        }
+      ],
+      "results": {
+        "all": {
+          "all_ratings": {
+            "elo": {
+              "games": 1805,
+              "accuracy": 0.6204986149584487,
+              "tied_forecasts": 12
+            },
+            "glicko": {
+              "games": 1805,
+              "accuracy": 0.6182825484764543,
+              "tied_forecasts": 12
+            },
+            "trueskill": {
+              "games": 1805,
+              "accuracy": 0.6412742382271468,
+              "tied_forecasts": 19
+            }
+          },
+          "same_forward_test": {
+            "elo": {
+              "games": 1505,
+              "accuracy": 0.6142857142857143,
+              "tied_forecasts": 9
+            },
+            "glicko": {
+              "games": 1505,
+              "accuracy": 0.6109634551495017,
+              "tied_forecasts": 9
+            },
+            "trueskill": {
+              "games": 1505,
+              "accuracy": 0.6428571428571429,
+              "tied_forecasts": 13
+            },
+            "equal_normalized": {
+              "games": 1505,
+              "accuracy": 0.5946843853820598,
+              "tied_forecasts": 4
+            },
+            "table_ii": {
+              "games": 1505,
+              "accuracy": 0.6259136212624584,
+              "tied_forecasts": 4
+            },
+            "refit_pca_logit": {
+              "games": 1505,
+              "accuracy": 0.6159468438538206,
+              "tied_forecasts": 4
+            }
+          }
+        },
+        "best": {
+          "all_ratings": {
+            "elo": {
+              "games": 351,
+              "accuracy": 0.5754985754985755,
+              "tied_forecasts": 8
+            },
+            "glicko": {
+              "games": 351,
+              "accuracy": 0.5925925925925926,
+              "tied_forecasts": 8
+            },
+            "trueskill": {
+              "games": 351,
+              "accuracy": 0.6153846153846154,
+              "tied_forecasts": 14
+            }
+          },
+          "same_forward_test": {
+            "elo": {
+              "games": 235,
+              "accuracy": 0.5468085106382978,
+              "tied_forecasts": 5
+            },
+            "glicko": {
+              "games": 235,
+              "accuracy": 0.5595744680851064,
+              "tied_forecasts": 5
+            },
+            "trueskill": {
+              "games": 235,
+              "accuracy": 0.6212765957446809,
+              "tied_forecasts": 8
+            },
+            "equal_normalized": {
+              "games": 235,
+              "accuracy": 0.5914893617021276,
+              "tied_forecasts": 2
+            },
+            "table_ii": {
+              "games": 235,
+              "accuracy": 0.5702127659574469,
+              "tied_forecasts": 2
+            },
+            "refit_pca_logit": {
+              "games": 235,
+              "accuracy": 0.5617021276595745,
+              "tied_forecasts": 2
+            }
+          }
+        },
+        "frequent": {
+          "all_ratings": {
+            "elo": {
+              "games": 1293,
+              "accuracy": 0.6249033255993813,
+              "tied_forecasts": 4
+            },
+            "glicko": {
+              "games": 1293,
+              "accuracy": 0.6125290023201856,
+              "tied_forecasts": 4
+            },
+            "trueskill": {
+              "games": 1293,
+              "accuracy": 0.6272235112142305,
+              "tied_forecasts": 8
+            }
+          },
+          "same_forward_test": {
+            "elo": {
+              "games": 993,
+              "accuracy": 0.6168177240684793,
+              "tied_forecasts": 1
+            },
+            "glicko": {
+              "games": 993,
+              "accuracy": 0.5996978851963746,
+              "tied_forecasts": 1
+            },
+            "trueskill": {
+              "games": 993,
+              "accuracy": 0.6253776435045317,
+              "tied_forecasts": 2
+            },
+            "equal_normalized": {
+              "games": 993,
+              "accuracy": 0.6143001007049346,
+              "tied_forecasts": 0
+            },
+            "table_ii": {
+              "games": 993,
+              "accuracy": 0.6334340382678751,
+              "tied_forecasts": 0
+            },
+            "refit_pca_logit": {
+              "games": 993,
+              "accuracy": 0.6183282980866063,
+              "tied_forecasts": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "interpretation": "Bungie-recorded online scrims have complete statistics. CTF typestat1 is flag grabs, used for steals; Slayer typestat2 is average time alive. Source tournament matches lack the same telemetry. Forward folds and tie-half accuracy are explicit reconstruction choices."
+}

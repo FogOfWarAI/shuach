@@ -1,0 +1,101 @@
+{
+  "source": "https://github.com/szhan/game-on/tree/fe9c411a296a29c76c580d1a5a138fb30bc82dae/example_data",
+  "files": {
+    "challengers-endpoints-BR1-RANKED_SOLO_5x5-2017_06_23.json": "48b437ed83a9548776c30c57c2b19b5e49a5e3889cf4d4540a41164410e8add5",
+    "challengers-timelines-BR1-RANKED_SOLO_5x5-2017_06_23.csv": "0364be4007304b3f6ae9f7d96e7ec6e40b924072d00feedda720cef3c380c8cf",
+    "challengers-endpoints-EUN1-RANKED_SOLO_5x5-2017_06_22.json": "786dc087e03b4d3b70bc7b80c62cb165ef2bda039f1d2c317ad15cf3d5a612cf",
+    "challengers-timelines-EUN1-RANKED_SOLO_5x5-2017_06_22.csv": "0ff978a5f934507a100e14792f7c1ba9a36af9e5520b26deadf7f8fca803ba4c",
+    "challengers-endpoints-EUW1-RANKED_SOLO_5x5-2017_06_23.json": "2e92e817f17a1565dc2cd2f2b407a3e1075ec9d6da3620f8ce8fbba6da56b7a9",
+    "challengers-timelines-EUW1-RANKED_SOLO_5x5-2017_06_23.csv": "11fdc9ebf78f56f1a9be911f1ce63e7b82eaafe04c2683da4d77c1b461b3082f",
+    "challengers-endpoints-KR-RANKED_SOLO_5x5-2017_06_22.json": "0cc3cdffa00e3ab8eccbf7bffb6f24e87d861c1d606aca4f1e0e854ed1257f65",
+    "challengers-timelines-KR-RANKED_SOLO_5x5-2017_06_22.csv": "1bcbc04527058d066e893c278e7ab451257c6eae491a7797cb0b07d38817c341",
+    "challengers-endpoints-LA1-RANKED_SOLO_5x5-2017_06_23.json": "8e34658eb596365dda8cc3827da8fcf9caa8f9d8942ea65f853257afc7dbc32c",
+    "challengers-timelines-LA1-RANKED_SOLO_5x5-2017_06_23.csv": "6d48cd9c26f77254a0ffa07ba2f6450192ddbb8b37057307487d010f893889ba",
+    "challengers-endpoints-NA1-RANKED_SOLO_5x5-2017_06_23.json": "305aa57b075d7dc919fb4937ee5db2cd21de9695af7276525e383377a0f5afe2",
+    "challengers-timelines-NA1-RANKED_SOLO_5x5-2017_06_23.csv": "a88dd6cdc2325aa0c7eb0692236f85ef54088c0a607b7d4f4ae93f9ad0c1dd1e",
+    "challengers-endpoints-OC1-RANKED_SOLO_5x5-2017_06_23.json": "8212eb77f2848b145f8b0213e43081a9b28b7fe2bb5b4f35714dfe2530e42673",
+    "challengers-timelines-OC1-RANKED_SOLO_5x5-2017_06_23.csv": "6954702e15e028188387ecc66df4ee09588132d6077e49a9cb162147ba6f09f6"
+  },
+  "usable_games": 2064,
+  "regions": [
+    "BR1",
+    "EUN1",
+    "EUW1",
+    "KR",
+    "LA1",
+    "NA1",
+    "OC1"
+  ],
+  "split": "BR1/EUN1/EUW1/KR train; LA1 validation; NA1/OC1 test",
+  "record": 146,
+  "observations": [
+    34066,
+    5878,
+    14060
+  ],
+  "distinct_champions_training": 133,
+  "dimensions": 270,
+  "minutes": "every complete minute from 1 through min(30, game end)",
+  "metrics": {
+    "train": 34066,
+    "validate": 5878,
+    "test": 14060,
+    "seeds": {
+      "0": {
+        "ce": {
+          "log_loss": 2.3783312508778045,
+          "accuracy": 0.5965149359886202,
+          "ece_10_bins": 0.33686073865015503
+        },
+        "temperature_scaled_ce": {
+          "log_loss": 0.6719953545360374,
+          "accuracy": 0.5965149359886202,
+          "ece_10_bins": 0.025361414642472775
+        },
+        "temperature": 20.085443837306578,
+        "du_loss": {
+          "log_loss": 2.4166147600700487,
+          "accuracy": 0.5924608819345661,
+          "ece_10_bins": 0.3413375480458204
+        }
+      },
+      "1": {
+        "ce": {
+          "log_loss": 2.3768445096421065,
+          "accuracy": 0.6150782361308678,
+          "ece_10_bins": 0.31745094830331894
+        },
+        "temperature_scaled_ce": {
+          "log_loss": 0.6694240365008644,
+          "accuracy": 0.6150782361308678,
+          "ece_10_bins": 0.04499179877166684
+        },
+        "temperature": 20.085404411382523,
+        "du_loss": {
+          "log_loss": 2.335766532384929,
+          "accuracy": 0.6100284495021338,
+          "ece_10_bins": 0.32043206779071653
+        }
+      },
+      "2": {
+        "ce": {
+          "log_loss": 2.390901932674184,
+          "accuracy": 0.6228307254623044,
+          "ece_10_bins": 0.3096269787248134
+        },
+        "temperature_scaled_ce": {
+          "log_loss": 0.6699830832785435,
+          "accuracy": 0.6228307254623044,
+          "ece_10_bins": 0.0589977248202338
+        },
+        "temperature": 20.085446455886835,
+        "du_loss": {
+          "log_loss": 2.4090555690080646,
+          "accuracy": 0.6218349928876244,
+          "ece_10_bins": 0.31283915511320526
+        }
+      }
+    }
+  },
+  "inputs": "Game clock, actual blue-minus-red gold, experience and kills and side-specific champions. Full input frame uses only observations at the clock."
+}

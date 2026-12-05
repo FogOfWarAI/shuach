@@ -1,0 +1,313 @@
+{
+  "accessed": "2026-12-06",
+  "records": {
+    "9": {
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1109/TG.2026.3724202",
+        "http": 429
+      },
+      "openalex": {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/TG.2026.3724202",
+        "http": 200,
+        "access": {
+          "is_oa": false,
+          "oa_status": "closed",
+          "oa_url": null,
+          "any_repository_has_fulltext": false
+        },
+        "locations": [
+          [
+            "https://doi.org/10.1109/tg.2026.3724202",
+            null
+          ]
+        ]
+      },
+      "semantic_scholar": {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/TG.2026.3724202?fields=title%2CopenAccessPdf%2Curl",
+        "http": 200,
+        "title": "Data-Driven Predict-Then-Optimize Matchmaking in Online Multiplayer Games",
+        "pdf": {
+          "url": "",
+          "status": "CLOSED",
+          "license": null
+        }
+      },
+      "github": {
+        "url": "https://api.github.com/search/repositories?q=%22Predict-Then-Optimize+Matchmaking%22&per_page=10",
+        "http": 200,
+        "matches": 0,
+        "returned": []
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1109%2FTG.2026.3724202%22&page%5Bsize%5D=10",
+        "http": 200,
+        "matches": 0,
+        "returned": []
+      },
+      "publisher_conference_author_sources": [
+        {
+          "url": "https://ieeexplore.ieee.org/document/11656271",
+          "final_url": "https://ieeexplore.ieee.org/document/11656271",
+          "http": 202,
+          "kind": "html",
+          "html_title": null,
+          "exact_article_title_present": false
+        },
+        {
+          "url": "https://eurekamag.com/research/110/182/110182472.php",
+          "final_url": "https://eurekamag.com/research/110/182/110182472.php",
+          "http": 403
+        }
+      ]
+    },
+    "69": {
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1145/3637528.3671553",
+        "http": 200,
+        "title": [
+          "MGMatch: Fast Matchmaking with Nonlinear Objective and Constraints via Multimodal Deep Graph Learning"
+        ],
+        "links": [
+          {
+            "URL": "https://dl.acm.org/doi/10.1145/3637528.3671553",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "text-mining"
+          },
+          {
+            "URL": "https://dl.acm.org/doi/pdf/10.1145/3637528.3671553",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "relations": {}
+      },
+      "openalex": {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1145/3637528.3671553",
+        "http": 200,
+        "access": {
+          "is_oa": true,
+          "oa_status": "bronze",
+          "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3637528.3671553",
+          "any_repository_has_fulltext": false
+        },
+        "locations": [
+          [
+            "https://doi.org/10.1145/3637528.3671553",
+            "https://dl.acm.org/doi/pdf/10.1145/3637528.3671553"
+          ]
+        ]
+      },
+      "semantic_scholar": {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3637528.3671553?fields=title%2CopenAccessPdf%2Curl",
+        "http": 200,
+        "title": "MGMatch: Fast Matchmaking with Nonlinear Objective and Constraints via Multimodal Deep Graph Learning",
+        "pdf": {
+          "url": "https://dl.acm.org/doi/pdf/10.1145/3637528.3671553",
+          "status": "BRONZE",
+          "license": null
+        }
+      },
+      "github": {
+        "url": "https://api.github.com/search/repositories?q=%22MGMatch%22+matchmaking&per_page=10",
+        "http": 200,
+        "matches": 0,
+        "returned": []
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1145%2F3637528.3671553%22&page%5Bsize%5D=10",
+        "http": 200,
+        "matches": 0,
+        "returned": []
+      },
+      "publisher_conference_author_sources": [
+        {
+          "url": "https://dl.acm.org/doi/pdf/10.1145/3637528.3671553",
+          "final_url": "https://dl.acm.org/doi/pdf/10.1145/3637528.3671553",
+          "http": 403
+        },
+        {
+          "url": "https://homepages.ecs.vuw.ac.nz/~yimei/ieee-tf-esco/files/esco-tf-webinar-24.pdf",
+          "final_url": "https://homepages.ecs.vuw.ac.nz/~yimei/ieee-tf-esco/files/esco-tf-webinar-24.pdf",
+          "http": 200,
+          "kind": "pdf",
+          "sha256": "f7d1d9d17c37e414686633d535c105aca18d181b3066a8708b6e2b5287b7b9a3",
+          "bytes": 1739163
+        }
+      ]
+    },
+    "70": {
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1109/MSMC.2024.3353175",
+        "http": 200,
+        "title": [
+          "Multiplayer Online Battle Arena Games: Attractive Matchmaking via Group Role Assignment"
+        ],
+        "links": [
+          {
+            "URL": "http://xplorestaging.ieee.org/ielx7/6745853/10505028/10505066.pdf?arnumber=10505066",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "relations": {}
+      },
+      "openalex": {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/MSMC.2024.3353175",
+        "http": 200,
+        "access": {
+          "is_oa": false,
+          "oa_status": "closed",
+          "oa_url": null,
+          "any_repository_has_fulltext": false
+        },
+        "locations": [
+          [
+            "https://doi.org/10.1109/msmc.2024.3353175",
+            null
+          ]
+        ]
+      },
+      "semantic_scholar": {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/MSMC.2024.3353175?fields=title%2CopenAccessPdf%2Curl",
+        "http": 200,
+        "title": "Multiplayer Online Battle Arena Games: Attractive Matchmaking via Group Role Assignment",
+        "pdf": {
+          "url": "",
+          "status": "CLOSED",
+          "license": null
+        }
+      },
+      "github": {
+        "url": "https://api.github.com/search/repositories?q=%22PDUMP%22+matchmaking&per_page=10",
+        "http": 200,
+        "matches": 0,
+        "returned": []
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1109%2FMSMC.2024.3353175%22&page%5Bsize%5D=10",
+        "http": 200,
+        "matches": 0,
+        "returned": []
+      },
+      "publisher_conference_author_sources": [
+        {
+          "url": "https://ieeexplore.ieee.org/document/10505066",
+          "final_url": "https://ieeexplore.ieee.org/document/10505066",
+          "http": 202,
+          "kind": "html",
+          "html_title": null,
+          "exact_article_title_present": false
+        },
+        {
+          "url": "https://uts.nipissingu.ca/haibinz/",
+          "error": "SSLError"
+        },
+        {
+          "url": "https://uts.nipissingu.ca/haibinz/research/CTS09Zhu.pdf",
+          "error": "SSLError"
+        }
+      ]
+    },
+    "199": {
+      "crossref": {
+        "url": "https://api.crossref.org/works/10.1109/NETGAMES.2017.7991548",
+        "http": 200,
+        "title": [
+          "On matchmaking for multiplayer cloud gaming"
+        ],
+        "links": [
+          {
+            "URL": "http://xplorestaging.ieee.org/ielx7/7990362/7991537/07991548.pdf?arnumber=7991548",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "relations": {}
+      },
+      "openalex": {
+        "url": "https://api.openalex.org/works/https://doi.org/10.1109/NETGAMES.2017.7991548",
+        "http": 200,
+        "access": {
+          "is_oa": false,
+          "oa_status": "closed",
+          "oa_url": null,
+          "any_repository_has_fulltext": false
+        },
+        "locations": [
+          [
+            "https://doi.org/10.1109/netgames.2017.7991548",
+            null
+          ]
+        ]
+      },
+      "semantic_scholar": {
+        "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/NETGAMES.2017.7991548?fields=title%2CopenAccessPdf%2Curl",
+        "http": 200,
+        "title": "On matchmaking for multiplayer cloud gaming",
+        "pdf": {
+          "url": "",
+          "status": "CLOSED",
+          "license": null
+        }
+      },
+      "github": {
+        "url": "https://api.github.com/search/repositories?q=%22matchmaking+for+multiplayer+cloud+gaming%22&per_page=10",
+        "http": 200,
+        "matches": 0,
+        "returned": []
+      },
+      "datacite": {
+        "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1109%2FNETGAMES.2017.7991548%22&page%5Bsize%5D=10",
+        "http": 200,
+        "matches": 0,
+        "returned": []
+      },
+      "publisher_conference_author_sources": [
+        {
+          "url": "https://ieeexplore.ieee.org/document/7991548",
+          "final_url": "https://ieeexplore.ieee.org/document/7991548",
+          "http": 202,
+          "kind": "html",
+          "html_title": null,
+          "exact_article_title_present": false
+        },
+        {
+          "url": "https://2017.acmmmsys.org/accepted-paper-list/",
+          "final_url": "https://2017.acmmmsys.org/accepted-paper-list/",
+          "http": 200,
+          "kind": "html",
+          "html_title": "Accepted Paper List - ACM Multimedia Systems 2017",
+          "exact_article_title_present": true
+        },
+        {
+          "url": "https://personal.ntu.edu.sg/asxytang/",
+          "final_url": "https://personal.ntu.edu.sg/asxytang/",
+          "http": 200,
+          "kind": "html",
+          "html_title": "Xueyan Tang's Homepage",
+          "exact_article_title_present": false
+        },
+        {
+          "url": "https://www3.ntu.edu.sg/home/asxytang/",
+          "final_url": "https://www3.ntu.edu.sg/home/asxytang/",
+          "http": 200,
+          "kind": "html",
+          "html_title": "Xueyan Tang's Homepage",
+          "exact_article_title_present": false
+        },
+        {
+          "url": "https://www.proceedings.com/content/035/035501webtoc.pdf",
+          "final_url": "https://www.proceedings.com/content/035/035501webtoc.pdf",
+          "http": 200,
+          "kind": "pdf",
+          "sha256": "899a908e202c3e693834f90fc5efe1c5ad2f878f950d0c372cac4823136439c6",
+          "bytes": 104150
+        }
+      ]
+    }
+  }
+}

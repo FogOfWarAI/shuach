@@ -1,0 +1,46 @@
+{
+  "archive": "https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst",
+  "sha256": "aa40b3671fa3cf1072eb182892cd90b0e1e003a4a5943492f64b77e7f3fd1635",
+  "eligible_games": 7648,
+  "rating_band": {
+    "train_games": 1247,
+    "test_games": 125,
+    "test_white_players": 44,
+    "test_high_games": 59,
+    "results": {
+      "training_prevalence": {
+        "log_loss": 1.163565858170785,
+        "auc": 0.5
+      },
+      "action_counts": {
+        "log_loss": 1.2404171973453766,
+        "auc": 0.5657421674370826
+      },
+      "counts_and_patterns": {
+        "log_loss": 1.5004149569206235,
+        "auc": 0.5865434001027222
+      }
+    },
+    "scope": "White moves 6-15 classify pre-game white rating <=1400 versus >=1800. Counts and contiguous actionable motifs are trained on Jan 1-14. All test white players are disjoint and all test games are on Jan 22-31. Opponent identity and the ratings are excluded from features."
+  },
+  "return_proxy": {
+    "train_players": 223,
+    "test_players": 81,
+    "test_returns": 62,
+    "results": {
+      "activity_and_recency": {
+        "log_loss": 0.5449705140398999,
+        "auc": 0.6112054329371817
+      },
+      "plus_style_mix": {
+        "log_loss": 0.5514131561289678,
+        "auc": 0.5887096774193549
+      },
+      "plus_style_transitions": {
+        "log_loss": 1.073821181155736,
+        "auc": 0.4197792869269949
+      }
+    },
+    "scope": "A six-cluster game-style model uses only training-window move counts. The outcome is any recorded rated standard game of either color in the next seven days. Cohorts use 3+0 white games lasting at least 29 plies and disjoint white identities. This is a transfer of pattern aggregation and engagement prediction. Psychological style and original Rummy engagement classes are unobserved."
+  }
+}

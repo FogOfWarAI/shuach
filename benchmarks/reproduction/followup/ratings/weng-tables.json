@@ -1,0 +1,569 @@
+{
+  "author_archive_sha256": "0062ea3d6ad1172ff1d3b3e7a3a330266a07dfe99db1dd063807556dd33860be",
+  "modes": {
+    "FreeForAll": {
+      "games": 57772,
+      "players": 5933,
+      "sha256": "8bcb93d3eb8bc34ea7f9497e1cc9b24bd709eb111e8ffa6750bfedca62d22d01",
+      "table3_gamma_one_over_k": {
+        "BT-full": {
+          "correct": 409753,
+          "pairs": 595500,
+          "error": 0.31191771620486985
+        },
+        "BT-partial": {
+          "correct": 399891,
+          "pairs": 595500,
+          "error": 0.3284785894206549
+        },
+        "PL": {
+          "correct": 406332,
+          "pairs": 595500,
+          "error": 0.31766246851385394
+        },
+        "TM-full": {
+          "correct": 399226,
+          "pairs": 595500,
+          "error": 0.3295952980688497
+        },
+        "TM-partial": {
+          "correct": 399234,
+          "pairs": 595500,
+          "error": 0.3295818639798489
+        }
+      },
+      "standard": {
+        "BT-full": {
+          "all": {
+            "correct": 413351,
+            "pairs": 595500,
+            "error": 0.30587573467674223
+          },
+          "close": {
+            "correct": 222187,
+            "pairs": 344230,
+            "error": 0.35453911628852797
+          },
+          "novice": {
+            "correct": 15737,
+            "pairs": 25582,
+            "error": 0.38484090376045654
+          }
+        },
+        "BT-partial": {
+          "all": {
+            "correct": 402640,
+            "pairs": 595500,
+            "error": 0.32386230058774135
+          },
+          "close": {
+            "correct": 217911,
+            "pairs": 344230,
+            "error": 0.36696104348836533
+          },
+          "novice": {
+            "correct": 14903,
+            "pairs": 25582,
+            "error": 0.41744195137205853
+          }
+        },
+        "PL": {
+          "all": {
+            "correct": 406323,
+            "pairs": 595500,
+            "error": 0.3176775818639799
+          },
+          "close": {
+            "correct": 219150,
+            "pairs": 344230,
+            "error": 0.3633617058362142
+          },
+          "novice": {
+            "correct": 15513,
+            "pairs": 25582,
+            "error": 0.39359706043311704
+          }
+        },
+        "TM-full": {
+          "all": {
+            "correct": 332044,
+            "pairs": 595500,
+            "error": 0.4424114189756507
+          },
+          "close": {
+            "correct": 186537,
+            "pairs": 344230,
+            "error": 0.45810359352758334
+          },
+          "novice": {
+            "correct": 13790,
+            "pairs": 25582,
+            "error": 0.46094910483934015
+          }
+        },
+        "TM-partial": {
+          "all": {
+            "correct": 399234,
+            "pairs": 595500,
+            "error": 0.3295818639798489
+          },
+          "close": {
+            "correct": 216166,
+            "pairs": 344230,
+            "error": 0.37203032855939344
+          },
+          "novice": {
+            "correct": 14875,
+            "pairs": 25582,
+            "error": 0.418536470956141
+          }
+        }
+      },
+      "table5_BT_full": {
+        "5": {
+          "correct": 15737,
+          "pairs": 25582,
+          "error": 0.38484090376045654
+        },
+        "10": {
+          "correct": 46703,
+          "pairs": 73221,
+          "error": 0.3621638600947815
+        },
+        "20": {
+          "correct": 101631,
+          "pairs": 154986,
+          "error": 0.34425690062328207
+        },
+        "40": {
+          "correct": 193925,
+          "pairs": 287116,
+          "error": 0.3245761295086307
+        }
+      }
+    },
+    "HeadToHead": {
+      "games": 6028,
+      "players": 1653,
+      "sha256": "7f36ec1008a33c5c8145070484e58ae9f5e8e55ee6e99488bc2641cb2273c739",
+      "table3_gamma_one_over_k": {
+        "BT-full": {
+          "correct": 3854,
+          "pairs": 5715,
+          "error": 0.3256342957130358
+        },
+        "BT-partial": {
+          "correct": 3854,
+          "pairs": 5715,
+          "error": 0.3256342957130358
+        },
+        "PL": {
+          "correct": 3854,
+          "pairs": 5715,
+          "error": 0.3256342957130358
+        },
+        "TM-full": {
+          "correct": 3845,
+          "pairs": 5715,
+          "error": 0.32720909886264216
+        },
+        "TM-partial": {
+          "correct": 3836,
+          "pairs": 5715,
+          "error": 0.3287839020122485
+        }
+      },
+      "standard": {
+        "BT-full": {
+          "all": {
+            "correct": 3854,
+            "pairs": 5715,
+            "error": 0.3256342957130358
+          },
+          "close": {
+            "correct": 3854,
+            "pairs": 5715,
+            "error": 0.3256342957130358
+          },
+          "novice": {
+            "correct": 1504,
+            "pairs": 2435,
+            "error": 0.3823408624229979
+          }
+        },
+        "BT-partial": {
+          "all": {
+            "correct": 3854,
+            "pairs": 5715,
+            "error": 0.3256342957130358
+          },
+          "close": {
+            "correct": 3854,
+            "pairs": 5715,
+            "error": 0.3256342957130358
+          },
+          "novice": {
+            "correct": 1504,
+            "pairs": 2435,
+            "error": 0.3823408624229979
+          }
+        },
+        "PL": {
+          "all": {
+            "correct": 3854,
+            "pairs": 5715,
+            "error": 0.3256342957130358
+          },
+          "close": {
+            "correct": 3854,
+            "pairs": 5715,
+            "error": 0.3256342957130358
+          },
+          "novice": {
+            "correct": 1504,
+            "pairs": 2435,
+            "error": 0.3823408624229979
+          }
+        },
+        "TM-full": {
+          "all": {
+            "correct": 3855,
+            "pairs": 5715,
+            "error": 0.3254593175853019
+          },
+          "close": {
+            "correct": 3855,
+            "pairs": 5715,
+            "error": 0.3254593175853019
+          },
+          "novice": {
+            "correct": 1513,
+            "pairs": 2435,
+            "error": 0.3786447638603696
+          }
+        },
+        "TM-partial": {
+          "all": {
+            "correct": 3836,
+            "pairs": 5715,
+            "error": 0.3287839020122485
+          },
+          "close": {
+            "correct": 3836,
+            "pairs": 5715,
+            "error": 0.3287839020122485
+          },
+          "novice": {
+            "correct": 1493,
+            "pairs": 2435,
+            "error": 0.3868583162217659
+          }
+        }
+      },
+      "table5_BT_full": {
+        "5": {
+          "correct": 1504,
+          "pairs": 2435,
+          "error": 0.3823408624229979
+        },
+        "10": {
+          "correct": 2469,
+          "pairs": 3799,
+          "error": 0.35009212950776525
+        },
+        "20": {
+          "correct": 3264,
+          "pairs": 4896,
+          "error": 0.33333333333333337
+        },
+        "40": {
+          "correct": 3715,
+          "pairs": 5519,
+          "error": 0.32687080992933504
+        }
+      }
+    },
+    "LargeTeam": {
+      "games": 972,
+      "players": 2486,
+      "sha256": "5a7826c2e8759925bf554904d1a8dc81dfb6b2c02a085d0b2f8e852e3dfc3444",
+      "table3_gamma_one_over_k": {
+        "BT-full": {
+          "correct": 518,
+          "pairs": 823,
+          "error": 0.3705953827460511
+        },
+        "BT-partial": {
+          "correct": 518,
+          "pairs": 823,
+          "error": 0.3705953827460511
+        },
+        "PL": {
+          "correct": 518,
+          "pairs": 823,
+          "error": 0.3705953827460511
+        },
+        "TM-full": {
+          "correct": 509,
+          "pairs": 823,
+          "error": 0.38153098420413123
+        },
+        "TM-partial": {
+          "correct": 513,
+          "pairs": 823,
+          "error": 0.3766707168894289
+        }
+      },
+      "standard": {
+        "BT-full": {
+          "all": {
+            "correct": 516,
+            "pairs": 823,
+            "error": 0.3730255164034022
+          },
+          "close": {
+            "correct": 516,
+            "pairs": 823,
+            "error": 0.3730255164034022
+          },
+          "novice": {
+            "correct": 265,
+            "pairs": 436,
+            "error": 0.39220183486238536
+          }
+        },
+        "BT-partial": {
+          "all": {
+            "correct": 516,
+            "pairs": 823,
+            "error": 0.3730255164034022
+          },
+          "close": {
+            "correct": 516,
+            "pairs": 823,
+            "error": 0.3730255164034022
+          },
+          "novice": {
+            "correct": 265,
+            "pairs": 436,
+            "error": 0.39220183486238536
+          }
+        },
+        "PL": {
+          "all": {
+            "correct": 516,
+            "pairs": 823,
+            "error": 0.3730255164034022
+          },
+          "close": {
+            "correct": 516,
+            "pairs": 823,
+            "error": 0.3730255164034022
+          },
+          "novice": {
+            "correct": 265,
+            "pairs": 436,
+            "error": 0.39220183486238536
+          }
+        },
+        "TM-full": {
+          "all": {
+            "correct": 506,
+            "pairs": 823,
+            "error": 0.3851761846901579
+          },
+          "close": {
+            "correct": 506,
+            "pairs": 823,
+            "error": 0.3851761846901579
+          },
+          "novice": {
+            "correct": 265,
+            "pairs": 436,
+            "error": 0.39220183486238536
+          }
+        },
+        "TM-partial": {
+          "all": {
+            "correct": 513,
+            "pairs": 823,
+            "error": 0.3766707168894289
+          },
+          "close": {
+            "correct": 513,
+            "pairs": 823,
+            "error": 0.3766707168894289
+          },
+          "novice": {
+            "correct": 263,
+            "pairs": 436,
+            "error": 0.3967889908256881
+          }
+        }
+      },
+      "table5_BT_full": {
+        "5": {
+          "correct": 265,
+          "pairs": 436,
+          "error": 0.39220183486238536
+        },
+        "10": {
+          "correct": 421,
+          "pairs": 687,
+          "error": 0.38719068413391555
+        },
+        "20": {
+          "correct": 507,
+          "pairs": 813,
+          "error": 0.3763837638376384
+        },
+        "40": {
+          "correct": 516,
+          "pairs": 823,
+          "error": 0.3730255164034022
+        }
+      }
+    },
+    "SmallTeam": {
+      "games": 25557,
+      "players": 4960,
+      "sha256": "ce619d1a0505bf15e1e8e6c34c36e43f404af44c9d3395fef80b6229700b4521",
+      "table3_gamma_one_over_k": {
+        "BT-full": {
+          "correct": 14086,
+          "pairs": 21249,
+          "error": 0.3370982163866535
+        },
+        "BT-partial": {
+          "correct": 14086,
+          "pairs": 21249,
+          "error": 0.3370982163866535
+        },
+        "PL": {
+          "correct": 14086,
+          "pairs": 21249,
+          "error": 0.3370982163866535
+        },
+        "TM-full": {
+          "correct": 13768,
+          "pairs": 21249,
+          "error": 0.3520636265236011
+        },
+        "TM-partial": {
+          "correct": 13996,
+          "pairs": 21249,
+          "error": 0.3413337098216387
+        }
+      },
+      "standard": {
+        "BT-full": {
+          "all": {
+            "correct": 14060,
+            "pairs": 21249,
+            "error": 0.33832180337898254
+          },
+          "close": {
+            "correct": 14060,
+            "pairs": 21249,
+            "error": 0.33832180337898254
+          },
+          "novice": {
+            "correct": 443,
+            "pairs": 728,
+            "error": 0.39148351648351654
+          }
+        },
+        "BT-partial": {
+          "all": {
+            "correct": 14060,
+            "pairs": 21249,
+            "error": 0.33832180337898254
+          },
+          "close": {
+            "correct": 14060,
+            "pairs": 21249,
+            "error": 0.33832180337898254
+          },
+          "novice": {
+            "correct": 443,
+            "pairs": 728,
+            "error": 0.39148351648351654
+          }
+        },
+        "PL": {
+          "all": {
+            "correct": 14060,
+            "pairs": 21249,
+            "error": 0.33832180337898254
+          },
+          "close": {
+            "correct": 14060,
+            "pairs": 21249,
+            "error": 0.33832180337898254
+          },
+          "novice": {
+            "correct": 443,
+            "pairs": 728,
+            "error": 0.39148351648351654
+          }
+        },
+        "TM-full": {
+          "all": {
+            "correct": 13772,
+            "pairs": 21249,
+            "error": 0.3518753823709351
+          },
+          "close": {
+            "correct": 13772,
+            "pairs": 21249,
+            "error": 0.3518753823709351
+          },
+          "novice": {
+            "correct": 430,
+            "pairs": 728,
+            "error": 0.40934065934065933
+          }
+        },
+        "TM-partial": {
+          "all": {
+            "correct": 13996,
+            "pairs": 21249,
+            "error": 0.3413337098216387
+          },
+          "close": {
+            "correct": 13996,
+            "pairs": 21249,
+            "error": 0.3413337098216387
+          },
+          "novice": {
+            "correct": 439,
+            "pairs": 728,
+            "error": 0.396978021978022
+          }
+        }
+      },
+      "table5_BT_full": {
+        "5": {
+          "correct": 443,
+          "pairs": 728,
+          "error": 0.39148351648351654
+        },
+        "10": {
+          "correct": 1147,
+          "pairs": 1883,
+          "error": 0.3908656399362719
+        },
+        "20": {
+          "correct": 2675,
+          "pairs": 4254,
+          "error": 0.3711800658204043
+        },
+        "40": {
+          "correct": 5801,
+          "pairs": 8956,
+          "error": 0.35227780259044217
+        }
+      }
+    }
+  }
+}

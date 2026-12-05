@@ -1,0 +1,51 @@
+{
+  "source": "https://arxiv.org/abs/2405.05066",
+  "author_code": "https://github.com/CSSLab/senior-partner-chess",
+  "syzygy": "https://tablebase.lichess.ovh/tables/standard/",
+  "sha256": {
+    "KRvK.rtbw": "386fbde73308e49a4207836922c68b30b664e83c5a37f7fa37305a15cd16f2f1",
+    "KRvK.rtbz": "cab59f42e75c2a25da3939231850a79fa838593fff5c28d7772da92062ed965a"
+  },
+  "paired_initial_positions": 180,
+  "results": {
+    "0.35": {
+      "best_single_move": {
+        "outcomes": {
+          "draw": 172,
+          "white_mate": 6,
+          "unfinished_at_80": 2
+        },
+        "mate_fraction": 0.03333333333333333,
+        "mean_plies": 23.955555555555556
+      },
+      "partner_expected_value": {
+        "outcomes": {
+          "draw": 165,
+          "white_mate": 4,
+          "unfinished_at_80": 11
+        },
+        "mate_fraction": 0.022222222222222223,
+        "mean_plies": 34.02777777777778
+      }
+    },
+    "0.8": {
+      "best_single_move": {
+        "outcomes": {
+          "draw": 58,
+          "white_mate": 122
+        },
+        "mate_fraction": 0.6777777777777778,
+        "mean_plies": 22.833333333333332
+      },
+      "partner_expected_value": {
+        "outcomes": {
+          "draw": 101,
+          "white_mate": 79
+        },
+        "mate_fraction": 0.4388888888888889,
+        "mean_plies": 25.822222222222223
+      }
+    }
+  },
+  "scope": "Synthetic Hand and Brain endgames on distinct, legal, tablebase-winning KRvK positions. The senior names a piece. A controlled junior plays a tablebase-best move for that piece with the stated probability or samples uniformly. Black optimizes the same outcome/distance order. The same starts and RNG seeds are paired. This is not the paper's full-board trained Leela/Maia evaluation or a human trial."
+}

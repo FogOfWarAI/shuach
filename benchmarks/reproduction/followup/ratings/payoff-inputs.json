@@ -1,0 +1,77 @@
+{
+  "archive_sha256": "d6d27088c8606b0518ffff9c3b59e76a20e14e0485fcb4d7eced828f9b26e27e",
+  "games": [
+    {
+      "game": "connect_four",
+      "supplement_name": "connect_four",
+      "original_players": 1470,
+      "mirror_players": 100,
+      "equal_values": false,
+      "npy_sha256": "de9e6161327a01a472c02f9e097f9665b253260593cb37605bfeddc9645f1271"
+    },
+    {
+      "game": "5,3-Blotto",
+      "supplement_name": "5,3-Blotto",
+      "original_players": 21,
+      "mirror_players": 21,
+      "equal_values": true,
+      "npy_sha256": "774b3dddcb039eca709803f41519762ce2a141bd2ae0d208861ed34b3562029b"
+    },
+    {
+      "game": "tic_tac_toe",
+      "supplement_name": "tic_tac_toe",
+      "original_players": 880,
+      "mirror_players": 100,
+      "equal_values": false,
+      "npy_sha256": "98220ebc7e45c493bf7efe505846a8dcbcd388c2d445fe001852d2b258c8637a"
+    },
+    {
+      "game": "Kuhn-poker",
+      "supplement_name": "Kuhn-poker",
+      "original_players": 64,
+      "mirror_players": 64,
+      "equal_values": true,
+      "npy_sha256": "d10ab46126470c69b4f6f19b88d9da5c4d632251d063cae516b6a4335519edde"
+    },
+    {
+      "game": "AlphaStar",
+      "supplement_name": "AlphaStar",
+      "original_players": 888,
+      "mirror_players": 100,
+      "equal_values": false,
+      "npy_sha256": "2806ad73ab2d34294cdfc45a5466675c8745c18f805511b614eba8fd0e720291"
+    },
+    {
+      "game": "quoridor(board_size=4)",
+      "supplement_name": "quoridor(board_size=4)",
+      "original_players": 1540,
+      "mirror_players": 100,
+      "equal_values": false,
+      "npy_sha256": "1627cc9af2f0816cffc3d0bef18a4631735a5258595bc5cf1229762176fd0b0a"
+    },
+    {
+      "game": "Blotto",
+      "supplement_name": "Blotto",
+      "original_players": 1001,
+      "mirror_players": 100,
+      "equal_values": false,
+      "npy_sha256": "116d2559e5d9da0a292c3d2efb1f491f1615cf7f515565d36635cd113888867e"
+    },
+    {
+      "game": "go(board_size=4,komi=6.5)",
+      "supplement_name": "go(board_size=4,komi=6.5)",
+      "original_players": 1679,
+      "mirror_players": 100,
+      "equal_values": false,
+      "npy_sha256": "f0d2e8f5b6d3c69fabd3d3d0e5ea10d6a5832dddc09c3a95bd9cc7920a95e1a5"
+    },
+    {
+      "game": "hex(board_size=3)",
+      "supplement_name": "hex(board_size=3)",
+      "original_players": 766,
+      "mirror_players": 100,
+      "equal_values": false,
+      "npy_sha256": "1f9d48064700ddd3115dbc8c947c264838489ede84ceee71200ea12b9175e4d6"
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+{
+  "games": {
+    "Elo game": {
+      "MaxInELO": {
+        "configurations": 180,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.8,
+          "eta": 5,
+          "delta": 3,
+          "mean_final_reciprocal_rank": 1.0,
+          "mean_final_regret": 2097.5095822371554
+        },
+        "least_mean_regret": {
+          "alpha": 0.6,
+          "eta": 5,
+          "delta": 1,
+          "mean_final_reciprocal_rank": 0.7051282051282051,
+          "mean_final_regret": 1064.6572719730018
+        }
+      },
+      "DBGD": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.64,
+          "mean_final_regret": 6911.463478810423
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.64,
+          "mean_final_regret": 6911.463478810423
+        }
+      },
+      "MaxInP": {
+        "configurations": 10,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.4,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.7333333333333333,
+          "mean_final_regret": 4795.433391765535
+        },
+        "least_mean_regret": {
+          "alpha": 0.2,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.4438596491228071,
+          "mean_final_regret": 2066.4904302989153
+        }
+      },
+      "RGUCB": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.625,
+          "mean_final_regret": 11580.869049691792
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.625,
+          "mean_final_regret": 11580.869049691792
+        }
+      },
+      "random": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.625,
+          "mean_final_regret": 11583.441206856194
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.625,
+          "mean_final_regret": 11583.441206856194
+        }
+      }
+    },
+    "Elo game + noise=0.01": {
+      "MaxInELO": {
+        "configurations": 180,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.6,
+          "eta": 5,
+          "delta": 5,
+          "mean_final_reciprocal_rank": 1.0,
+          "mean_final_regret": 1381.2769245923814
+        },
+        "least_mean_regret": {
+          "alpha": 0.6,
+          "eta": 5,
+          "delta": 1,
+          "mean_final_reciprocal_rank": 0.8051282051282052,
+          "mean_final_regret": 633.8350430450082
+        }
+      },
+      "DBGD": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.1,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.7066666666666667,
+          "mean_final_regret": 4820.279039905582
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.64,
+          "mean_final_regret": 4820.279039905582
+        }
+      },
+      "MaxInP": {
+        "configurations": 10,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.4,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.7666666666666667,
+          "mean_final_regret": 3044.3462258596364
+        },
+        "least_mean_regret": {
+          "alpha": 0.2,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.643859649122807,
+          "mean_final_regret": 1246.0244412078716
+        }
+      },
+      "RGUCB": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.1,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.7222222222222222,
+          "mean_final_regret": 8252.322268976146
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.625,
+          "mean_final_regret": 8252.322268976146
+        }
+      },
+      "random": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.625,
+          "mean_final_regret": 8254.234510825987
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.625,
+          "mean_final_regret": 8254.234510825987
+        }
+      }
+    },
+    "Elo game + noise=0.05": {
+      "MaxInELO": {
+        "configurations": 180,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.6,
+          "eta": 0.5,
+          "delta": 5,
+          "mean_final_reciprocal_rank": 1.0,
+          "mean_final_regret": 1382.244643732704
+        },
+        "least_mean_regret": {
+          "alpha": 0.4,
+          "eta": 1,
+          "delta": 1,
+          "mean_final_reciprocal_rank": 0.6777777777777777,
+          "mean_final_regret": 588.1074773064453
+        }
+      },
+      "DBGD": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.1,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.6900000000000001,
+          "mean_final_regret": 4270.157979551411
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.6166666666666666,
+          "mean_final_regret": 4270.157979551411
+        }
+      },
+      "MaxInP": {
+        "configurations": 10,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.2,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.9,
+          "mean_final_regret": 1689.0844480682088
+        },
+        "least_mean_regret": {
+          "alpha": 0.2,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.9,
+          "mean_final_regret": 1689.0844480682088
+        }
+      },
+      "RGUCB": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.05,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.5888888888888888,
+          "mean_final_regret": 7214.005021852303
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.475,
+          "mean_final_regret": 7214.005021852303
+        }
+      },
+      "random": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.625,
+          "mean_final_regret": 7214.005021852303
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.625,
+          "mean_final_regret": 7214.005021852303
+        }
+      }
+    },
+    "Elo game + noise=0.1": {
+      "MaxInELO": {
+        "configurations": 180,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.8,
+          "eta": 1,
+          "delta": 3,
+          "mean_final_reciprocal_rank": 0.9,
+          "mean_final_regret": 690.7202145107477
+        },
+        "least_mean_regret": {
+          "alpha": 0.4,
+          "eta": 0.5,
+          "delta": 3,
+          "mean_final_reciprocal_rank": 0.48577777777777775,
+          "mean_final_regret": 552.9950893224247
+        }
+      },
+      "DBGD": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.1,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.6458333333333334,
+          "mean_final_regret": 2457.3350794679586
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.5428571428571429,
+          "mean_final_regret": 2457.3350794679586
+        }
+      },
+      "MaxInP": {
+        "configurations": 10,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.2,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.7048780487804878,
+          "mean_final_regret": 1144.8016219235217
+        },
+        "least_mean_regret": {
+          "alpha": 0.2,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.7048780487804878,
+          "mean_final_regret": 1144.8016219235217
+        }
+      },
+      "RGUCB": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.05,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.2641269841269841,
+          "mean_final_regret": 3407.1359930099075
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.2619047619047619,
+          "mean_final_regret": 3407.1359930099075
+        }
+      },
+      "random": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.05,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.2641269841269841,
+          "mean_final_regret": 3407.1359930099075
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.2619047619047619,
+          "mean_final_regret": 3407.1359930099075
+        }
+      }
+    },
+    "Transitive game": {
+      "MaxInELO": {
+        "configurations": 180,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.8,
+          "eta": 1,
+          "delta": 3,
+          "mean_final_reciprocal_rank": 0.6347222222222222,
+          "mean_final_regret": 916.0216745381258
+        },
+        "least_mean_regret": {
+          "alpha": 0.4,
+          "eta": 0.5,
+          "delta": 5,
+          "mean_final_reciprocal_rank": 0.16401255358236372,
+          "mean_final_regret": 698.0406001541519
+        }
+      },
+      "DBGD": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.1,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.28327985739750444,
+          "mean_final_regret": 2261.8287828064954
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.22817460317460317,
+          "mean_final_regret": 2261.8287828064954
+        }
+      },
+      "MaxInP": {
+        "configurations": 10,
+        "best_mean_reciprocal_rank": {
+          "alpha": 1.6,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.37356643356643354,
+          "mean_final_regret": 2616.4092887896377
+        },
+        "least_mean_regret": {
+          "alpha": 0.2,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.12484741167499787,
+          "mean_final_regret": 1578.6168865963405
+        }
+      },
+      "RGUCB": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.38095238095238093,
+          "mean_final_regret": 2717.421157345922
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.38095238095238093,
+          "mean_final_regret": 2717.421157345922
+        }
+      },
+      "random": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.38095238095238093,
+          "mean_final_regret": 2717.421157345922
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.38095238095238093,
+          "mean_final_regret": 2717.421157345922
+        }
+      }
+    },
+    "Triangular game": {
+      "MaxInELO": {
+        "configurations": 180,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.4,
+          "eta": 5,
+          "delta": 5,
+          "mean_final_reciprocal_rank": 1.0,
+          "mean_final_regret": 1074.3114502423675
+        },
+        "least_mean_regret": {
+          "alpha": 0.2,
+          "eta": 5,
+          "delta": 5,
+          "mean_final_reciprocal_rank": 0.8166666666666668,
+          "mean_final_regret": 857.2931299602069
+        }
+      },
+      "DBGD": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 1.0,
+          "mean_final_regret": 4886.4780193522265
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 1.0,
+          "mean_final_regret": 4886.4780193522265
+        }
+      },
+      "MaxInP": {
+        "configurations": 10,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0.4,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 1.0,
+          "mean_final_regret": 978.5675330449618
+        },
+        "least_mean_regret": {
+          "alpha": 0.2,
+          "eta": 0,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.8117647058823529,
+          "mean_final_regret": 600.4810717759062
+        }
+      },
+      "RGUCB": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.5,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.7066666666666667,
+          "mean_final_regret": 9122.746579910401
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0.2,
+          "mean_final_reciprocal_rank": 0.42857142857142855,
+          "mean_final_regret": 9122.746579910401
+        }
+      },
+      "random": {
+        "configurations": 6,
+        "best_mean_reciprocal_rank": {
+          "alpha": 0,
+          "eta": 0.5,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.7066666666666667,
+          "mean_final_regret": 9116.386934037815
+        },
+        "least_mean_regret": {
+          "alpha": 0,
+          "eta": 0.01,
+          "delta": 0,
+          "mean_final_reciprocal_rank": 0.42857142857142855,
+          "mean_final_regret": 9116.386934037815
+        }
+      }
+    }
+  },
+  "configurations": 1248,
+  "seeds_per_setting": 5,
+  "rounds": 2000
+}

@@ -1,0 +1,49 @@
+{
+  "source_sha256": {
+    "raw/game_metadata.csv": "e05b8b9a1f3f5b28b271da8937febcfa627ea116fefa9b0ea496e1100c1a8caa",
+    "raw/game_players_stats.csv": "fa33ab1d7ccf2ac9ca0eb9006773c1a5be1bf9193ae3cc6e7a59ace70d66c753",
+    "preprocessing/game_features.csv": "1667277b4fce6bd48c0be2843cba680b61a7c95c486781fe5f60da8b052101b1"
+  },
+  "reference_ends": "2022-01-01",
+  "frozen_test_starts": "2024-01-01",
+  "next_ten_match_days": {
+    "train": 7535,
+    "test": 2526,
+    "mae_in_role_reference_sd": {
+      "past_level": {
+        "win": 0.30251234953482603,
+        "kda": 0.28590882681441604,
+        "gold_per_minute": 0.3301129306885773
+      },
+      "level_trend_and_exposure": {
+        "win": 0.30124224615722384,
+        "kda": 0.2859494199534522,
+        "gold_per_minute": 0.3249366131724035
+      },
+      "repeat_last_level": {
+        "win": 0.34090680457196487,
+        "kda": 0.3319273390305894,
+        "gold_per_minute": 0.3658689574075887
+      }
+    }
+  },
+  "reappearance_in_30_days": {
+    "train": 9859,
+    "test": 3996,
+    "metrics": {
+      "training_rate": {
+        "log_loss": 0.2211589615902391,
+        "auc": 0.5
+      },
+      "exposure_and_spacing": {
+        "log_loss": 0.21630755250461053,
+        "auc": 0.6770286201823928
+      },
+      "exposure_and_performance": {
+        "log_loss": 0.21052869144002262,
+        "auc": 0.6972791757424566
+      }
+    }
+  },
+  "scope": "Complete professional match-day histories for future performance; reappearance includes those without a later game and censors the final 30 days. League participation and change in observed performance do not identify player churn, learning causality or an intervention effect."
+}

@@ -1,0 +1,55 @@
+{
+  "source": "https://github.com/sertalpbilal/rocket_league_analytics/tree/60bc32c6b0bc1b3e064ccc48a17bd915df13c04f/data/shots",
+  "manifest_sha256": "0f4dde7aaa863d2fafdbc0645a869991693aa12826781651f310106fbeb20b28",
+  "all_contacts": {
+    "excluded_incomplete_rows": 211,
+    "train_games": 92,
+    "train_events": 13454,
+    "test_games": 28,
+    "test_events": 4025,
+    "test_goals": 158,
+    "models": {
+      "training_frequency": {
+        "log_loss": 0.16564425080162687,
+        "brier": 0.037719698321698504,
+        "auc": 0.5
+      },
+      "distance": {
+        "log_loss": 0.12980860738221026,
+        "brier": 0.033301256275156656,
+        "auc": 0.8529671710972101
+      },
+      "geometry": {
+        "log_loss": 0.12458067704196875,
+        "brier": 0.03181086119588404,
+        "auc": 0.8593453859826576
+      }
+    }
+  },
+  "tagged_shots": {
+    "excluded_incomplete_rows": 23,
+    "train_games": 92,
+    "train_events": 1257,
+    "test_games": 28,
+    "test_events": 350,
+    "test_goals": 131,
+    "models": {
+      "training_frequency": {
+        "log_loss": 0.6615201127578652,
+        "brier": 0.23434841939350345,
+        "auc": 0.5
+      },
+      "distance": {
+        "log_loss": 0.5941428868913925,
+        "brier": 0.2026490929031462,
+        "auc": 0.7310118860887448
+      },
+      "geometry": {
+        "log_loss": 0.5914653529670709,
+        "brier": 0.20186430331543534,
+        "auc": 0.7303844679145317
+      }
+    }
+  },
+  "scope": "Estimate eventual credited goal at contact using recorded contact state. Score every test contact, and separately train/evaluate on the upstream shot flag, without selecting on goal. Split by replay ID. The same players can recur. This proxy does not recover tactical FPS kill opportunities or causal player value."
+}

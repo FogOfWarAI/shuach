@@ -1,0 +1,53 @@
+{
+  "seed": 150,
+  "train_fixtures": 7010,
+  "test_fixtures": 2337,
+  "metrics": {
+    "observed_match_win": {
+      "heldout_labels": 2337,
+      "models": {
+        "constant": {
+          "log_loss": 0.6946167932680543,
+          "auc": 0.5
+        },
+        "history_only": {
+          "log_loss": 0.6357159985913056,
+          "auc": 0.7012828458650913
+        },
+        "identity_only": {
+          "log_loss": 0.6943656739544917,
+          "auc": 0.6049137296961492
+        },
+        "both": {
+          "log_loss": 0.6356938197344654,
+          "auc": 0.7012985966423739
+        }
+      }
+    },
+    "simulated_reply": {
+      "heldout_labels": 13939,
+      "models": {
+        "constant": {
+          "log_loss": 0.6934517600952581,
+          "auc": 0.5
+        },
+        "history_only": {
+          "log_loss": 0.6646555050838724,
+          "auc": 0.6408562237591089,
+          "match_rank_tau_vs_simulated_latent": 0.01997552292548128
+        },
+        "identity_only": {
+          "log_loss": 0.6932095891948288,
+          "auc": 0.5979089466931987,
+          "match_rank_tau_vs_simulated_latent": 0.055508724077954985
+        },
+        "both": {
+          "log_loss": 0.6646459540574003,
+          "auc": 0.6408837821910353,
+          "match_rank_tau_vs_simulated_latent": 0.020071504182002795
+        }
+      }
+    }
+  },
+  "target": "Four fixed preferences over 11 positively oriented LoL measurements; percentile reference fitted on the first quarter only. No observed satisfaction labels."
+}

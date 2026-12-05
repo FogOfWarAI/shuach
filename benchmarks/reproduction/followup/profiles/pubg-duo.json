@@ -1,0 +1,1044 @@
+{
+  "party_size": 2,
+  "games": 25000,
+  "players": 804864,
+  "player_rows": 2334574,
+  "players_over_100_games": 13,
+  "population": {
+    "95": {
+      "all": {
+        "games": 25000,
+        "metrics": {
+          "elo_sum": {
+            "extended_ndcg": 0.13896861212221975,
+            "mean_absolute_rank_error": 14.633940519994109,
+            "ndcg_with_sorted_observed_gains": 0.6268008328177542
+          },
+          "glicko_sum": {
+            "extended_ndcg": 0.1390676660158775,
+            "mean_absolute_rank_error": 14.663543610243227,
+            "ndcg_with_sorted_observed_gains": 0.6288324349704487
+          },
+          "trueskill_sum": {
+            "extended_ndcg": 0.13845197838564063,
+            "mean_absolute_rank_error": 14.740165799228924,
+            "ndcg_with_sorted_observed_gains": 0.6274325413483245
+          },
+          "previous_sum": {
+            "extended_ndcg": 0.13638241073033924,
+            "mean_absolute_rank_error": 14.909376127582604,
+            "ndcg_with_sorted_observed_gains": 0.6232492272030733
+          },
+          "elo_max": {
+            "extended_ndcg": 0.13818726847124285,
+            "mean_absolute_rank_error": 14.725802007316712,
+            "ndcg_with_sorted_observed_gains": 0.625712793828933
+          },
+          "glicko_max": {
+            "extended_ndcg": 0.13863949497137734,
+            "mean_absolute_rank_error": 14.739765848201436,
+            "ndcg_with_sorted_observed_gains": 0.6288682292866538
+          },
+          "trueskill_max": {
+            "extended_ndcg": 0.1364938631574838,
+            "mean_absolute_rank_error": 14.970249022917008,
+            "ndcg_with_sorted_observed_gains": 0.6270759701045634
+          },
+          "previous_max": {
+            "extended_ndcg": 0.13630262207416977,
+            "mean_absolute_rank_error": 14.963528803265847,
+            "ndcg_with_sorted_observed_gains": 0.6237906613529826
+          },
+          "elo_min": {
+            "extended_ndcg": 0.13816177933597096,
+            "mean_absolute_rank_error": 14.67895609408434,
+            "ndcg_with_sorted_observed_gains": 0.6242988664285498
+          },
+          "glicko_min": {
+            "extended_ndcg": 0.13850040086745116,
+            "mean_absolute_rank_error": 14.6935580117178,
+            "ndcg_with_sorted_observed_gains": 0.6258870937465281
+          },
+          "trueskill_min": {
+            "extended_ndcg": 0.13497064403613898,
+            "mean_absolute_rank_error": 14.89957135088876,
+            "ndcg_with_sorted_observed_gains": 0.6190468578305748
+          },
+          "previous_min": {
+            "extended_ndcg": 0.13623565059775183,
+            "mean_absolute_rank_error": 14.939008507277856,
+            "ndcg_with_sorted_observed_gains": 0.6215962295223052
+          },
+          "experience": {
+            "extended_ndcg": 0.12414048745503951,
+            "mean_absolute_rank_error": 15.75969732240253,
+            "ndcg_with_sorted_observed_gains": 0.6039996040571923
+          },
+          "kd": {
+            "extended_ndcg": 0.13503263691107845,
+            "mean_absolute_rank_error": 15.417294508516578,
+            "ndcg_with_sorted_observed_gains": 0.6323892607716414
+          },
+          "damage": {
+            "extended_ndcg": 0.13519761614365883,
+            "mean_absolute_rank_error": 15.387777849396986,
+            "ndcg_with_sorted_observed_gains": 0.6319143566779509
+          },
+          "dbno": {
+            "extended_ndcg": 0.13346344124268825,
+            "mean_absolute_rank_error": 15.44250153710169,
+            "ndcg_with_sorted_observed_gains": 0.6283066778729111
+          },
+          "assists": {
+            "extended_ndcg": 0.13091533058029214,
+            "mean_absolute_rank_error": 15.449381573976874,
+            "ndcg_with_sorted_observed_gains": 0.619137968437033
+          },
+          "survival": {
+            "extended_ndcg": 0.13436109495040713,
+            "mean_absolute_rank_error": 15.075452252896167,
+            "ndcg_with_sorted_observed_gains": 0.6260747269983425
+          },
+          "walking": {
+            "extended_ndcg": 0.13208759767332384,
+            "mean_absolute_rank_error": 15.170372088295295,
+            "ndcg_with_sorted_observed_gains": 0.6198267211567995
+          },
+          "riding": {
+            "extended_ndcg": 0.13305156073283161,
+            "mean_absolute_rank_error": 15.174817241752653,
+            "ndcg_with_sorted_observed_gains": 0.6231446771298115
+          },
+          "rank_percent": {
+            "extended_ndcg": 0.1289034013195716,
+            "mean_absolute_rank_error": 15.090160529467598,
+            "ndcg_with_sorted_observed_gains": 0.6048121735375291
+          },
+          "win_rate": {
+            "extended_ndcg": 0.13312069872851442,
+            "mean_absolute_rank_error": 15.387587068107281,
+            "ndcg_with_sorted_observed_gains": 0.6245392135569582
+          },
+          "random_tie_baseline": {
+            "extended_ndcg": 0.1260981987096705,
+            "mean_absolute_rank_error": 15.570112006299228,
+            "ndcg_with_sorted_observed_gains": 0.6056218522150966
+          }
+        },
+        "forward_test": {
+          "games": 20834,
+          "extended_ndcg": {
+            "elo_sum": 0.14000283117336765,
+            "glicko_sum": 0.13999224290804982,
+            "trueskill_sum": 0.13925279703786675,
+            "previous_sum": 0.1369798795135717,
+            "elo_max": 0.139071658159969,
+            "glicko_max": 0.13949470740861336,
+            "trueskill_max": 0.13714252345244476,
+            "previous_max": 0.1368197086728403,
+            "elo_min": 0.13909343072211194,
+            "glicko_min": 0.13937539433200458,
+            "trueskill_min": 0.13566345663142354,
+            "previous_min": 0.13680124730278223,
+            "experience": 0.1241663446552554,
+            "kd": 0.13545790215909437,
+            "damage": 0.13566183983112493,
+            "dbno": 0.13379495314348303,
+            "assists": 0.13132274528484103,
+            "survival": 0.1350772358652793,
+            "walking": 0.13261856326617966,
+            "riding": 0.13360880175331652,
+            "rank_percent": 0.12914577947305125,
+            "win_rate": 0.1337357380500114,
+            "random_tie_baseline": 0.1261699955379892,
+            "equal_z": 0.13800566998835692,
+            "printed_weights": 0.13448454219011324,
+            "promax_ordinal": 0.1395584093413391
+          }
+        }
+      },
+      "best": {
+        "games": 485,
+        "metrics": {
+          "elo_sum": {
+            "extended_ndcg": 0.14459737607836237,
+            "mean_absolute_rank_error": 14.461812526083285,
+            "ndcg_with_sorted_observed_gains": 0.6383673066870996
+          },
+          "glicko_sum": {
+            "extended_ndcg": 0.14341626179326059,
+            "mean_absolute_rank_error": 14.502039263833007,
+            "ndcg_with_sorted_observed_gains": 0.6420316498494574
+          },
+          "trueskill_sum": {
+            "extended_ndcg": 0.14207053138093576,
+            "mean_absolute_rank_error": 14.577279685743187,
+            "ndcg_with_sorted_observed_gains": 0.6405412785144263
+          },
+          "previous_sum": {
+            "extended_ndcg": 0.1394403318643423,
+            "mean_absolute_rank_error": 14.815960438280172,
+            "ndcg_with_sorted_observed_gains": 0.6284951853523382
+          },
+          "elo_max": {
+            "extended_ndcg": 0.14388295183332353,
+            "mean_absolute_rank_error": 14.528592267832307,
+            "ndcg_with_sorted_observed_gains": 0.6407844838856788
+          },
+          "glicko_max": {
+            "extended_ndcg": 0.14399409341419228,
+            "mean_absolute_rank_error": 14.555109520863029,
+            "ndcg_with_sorted_observed_gains": 0.6456055366162101
+          },
+          "trueskill_max": {
+            "extended_ndcg": 0.141749346440264,
+            "mean_absolute_rank_error": 14.804206398585002,
+            "ndcg_with_sorted_observed_gains": 0.6377532641001339
+          },
+          "previous_max": {
+            "extended_ndcg": 0.14186776524031053,
+            "mean_absolute_rank_error": 14.837597235282258,
+            "ndcg_with_sorted_observed_gains": 0.6270009741069561
+          },
+          "elo_min": {
+            "extended_ndcg": 0.14189611077057046,
+            "mean_absolute_rank_error": 14.55366208764019,
+            "ndcg_with_sorted_observed_gains": 0.6350896247352136
+          },
+          "glicko_min": {
+            "extended_ndcg": 0.14182506174330847,
+            "mean_absolute_rank_error": 14.549631351751868,
+            "ndcg_with_sorted_observed_gains": 0.6307781703830141
+          },
+          "trueskill_min": {
+            "extended_ndcg": 0.13832838067283365,
+            "mean_absolute_rank_error": 14.782437359731254,
+            "ndcg_with_sorted_observed_gains": 0.6291219154999025
+          },
+          "previous_min": {
+            "extended_ndcg": 0.1390305112893538,
+            "mean_absolute_rank_error": 14.877863557846059,
+            "ndcg_with_sorted_observed_gains": 0.627386119751921
+          },
+          "experience": {
+            "extended_ndcg": 0.12415713191459085,
+            "mean_absolute_rank_error": 15.888904845961948,
+            "ndcg_with_sorted_observed_gains": 0.6065887756884569
+          },
+          "kd": {
+            "extended_ndcg": 0.1393303474181317,
+            "mean_absolute_rank_error": 15.380138030114145,
+            "ndcg_with_sorted_observed_gains": 0.6435206809736866
+          },
+          "damage": {
+            "extended_ndcg": 0.1400422493571087,
+            "mean_absolute_rank_error": 15.386787390730996,
+            "ndcg_with_sorted_observed_gains": 0.6416650196487328
+          },
+          "dbno": {
+            "extended_ndcg": 0.13922355346594076,
+            "mean_absolute_rank_error": 15.401571223194054,
+            "ndcg_with_sorted_observed_gains": 0.6356992539305468
+          },
+          "assists": {
+            "extended_ndcg": 0.1302514372539256,
+            "mean_absolute_rank_error": 15.516809580098561,
+            "ndcg_with_sorted_observed_gains": 0.6181111365326364
+          },
+          "survival": {
+            "extended_ndcg": 0.13855923615261148,
+            "mean_absolute_rank_error": 14.856588919857007,
+            "ndcg_with_sorted_observed_gains": 0.6355558474112429
+          },
+          "walking": {
+            "extended_ndcg": 0.13417433614661536,
+            "mean_absolute_rank_error": 15.03025423718202,
+            "ndcg_with_sorted_observed_gains": 0.6193539920408625
+          },
+          "riding": {
+            "extended_ndcg": 0.13837188654990987,
+            "mean_absolute_rank_error": 15.00164120986652,
+            "ndcg_with_sorted_observed_gains": 0.6222170149246963
+          },
+          "rank_percent": {
+            "extended_ndcg": 0.12905955345979347,
+            "mean_absolute_rank_error": 15.005209644313444,
+            "ndcg_with_sorted_observed_gains": 0.6068925659421345
+          },
+          "win_rate": {
+            "extended_ndcg": 0.13683295834211132,
+            "mean_absolute_rank_error": 15.31322360580305,
+            "ndcg_with_sorted_observed_gains": 0.63936507945567
+          },
+          "random_tie_baseline": {
+            "extended_ndcg": 0.12539001495495186,
+            "mean_absolute_rank_error": 15.635498817169644,
+            "ndcg_with_sorted_observed_gains": 0.6006608991717003
+          }
+        },
+        "forward_test": {
+          "games": 415,
+          "extended_ndcg": {
+            "elo_sum": 0.14563092278642242,
+            "glicko_sum": 0.1441886076196441,
+            "trueskill_sum": 0.14264374993030687,
+            "previous_sum": 0.13948875076803946,
+            "elo_max": 0.14488150807616718,
+            "glicko_max": 0.14474007597288263,
+            "trueskill_max": 0.14287204203824352,
+            "previous_max": 0.1413077274115523,
+            "elo_min": 0.14305699441144715,
+            "glicko_min": 0.14283115333769075,
+            "trueskill_min": 0.13940379713313,
+            "previous_min": 0.13917399597238225,
+            "experience": 0.12467246902478926,
+            "kd": 0.1388678828977431,
+            "damage": 0.13954648779188686,
+            "dbno": 0.13927640165806984,
+            "assists": 0.13080360246396433,
+            "survival": 0.13872365695787645,
+            "walking": 0.13403869881440303,
+            "riding": 0.1392990589727952,
+            "rank_percent": 0.1295898858895391,
+            "win_rate": 0.13738079189362803,
+            "random_tie_baseline": 0.12544823137422614,
+            "equal_z": 0.14260662156271373,
+            "printed_weights": 0.14052052838812829,
+            "promax_ordinal": 0.14296416831645262
+          }
+        }
+      },
+      "frequent": {
+        "games": 900,
+        "metrics": {
+          "elo_sum": {
+            "extended_ndcg": 0.13638948908584583,
+            "mean_absolute_rank_error": 14.708172815335505,
+            "ndcg_with_sorted_observed_gains": 0.6231759659463296
+          },
+          "glicko_sum": {
+            "extended_ndcg": 0.13648037355474968,
+            "mean_absolute_rank_error": 14.746587862185812,
+            "ndcg_with_sorted_observed_gains": 0.6304968501417471
+          },
+          "trueskill_sum": {
+            "extended_ndcg": 0.1366415732136752,
+            "mean_absolute_rank_error": 14.810014797553427,
+            "ndcg_with_sorted_observed_gains": 0.627913224294073
+          },
+          "previous_sum": {
+            "extended_ndcg": 0.13452244121449625,
+            "mean_absolute_rank_error": 15.026877184193099,
+            "ndcg_with_sorted_observed_gains": 0.6222561676828289
+          },
+          "elo_max": {
+            "extended_ndcg": 0.134922133773518,
+            "mean_absolute_rank_error": 14.85166769850514,
+            "ndcg_with_sorted_observed_gains": 0.620460784791081
+          },
+          "glicko_max": {
+            "extended_ndcg": 0.13521898379267697,
+            "mean_absolute_rank_error": 14.87948002357644,
+            "ndcg_with_sorted_observed_gains": 0.6286281606780516
+          },
+          "trueskill_max": {
+            "extended_ndcg": 0.13623049138588283,
+            "mean_absolute_rank_error": 14.997937540899315,
+            "ndcg_with_sorted_observed_gains": 0.6259536718406844
+          },
+          "previous_max": {
+            "extended_ndcg": 0.13538084586778554,
+            "mean_absolute_rank_error": 15.102481200445649,
+            "ndcg_with_sorted_observed_gains": 0.6238401586178317
+          },
+          "elo_min": {
+            "extended_ndcg": 0.13687406915557987,
+            "mean_absolute_rank_error": 14.723615875808727,
+            "ndcg_with_sorted_observed_gains": 0.6172504459123306
+          },
+          "glicko_min": {
+            "extended_ndcg": 0.13720784191591817,
+            "mean_absolute_rank_error": 14.740567164223268,
+            "ndcg_with_sorted_observed_gains": 0.6230919166365615
+          },
+          "trueskill_min": {
+            "extended_ndcg": 0.1341626419665693,
+            "mean_absolute_rank_error": 15.00119501541566,
+            "ndcg_with_sorted_observed_gains": 0.6147774645436933
+          },
+          "previous_min": {
+            "extended_ndcg": 0.13563595425515793,
+            "mean_absolute_rank_error": 15.019829282434992,
+            "ndcg_with_sorted_observed_gains": 0.6207873255912476
+          },
+          "experience": {
+            "extended_ndcg": 0.12552857964167768,
+            "mean_absolute_rank_error": 15.745929463347878,
+            "ndcg_with_sorted_observed_gains": 0.6004556308684423
+          },
+          "kd": {
+            "extended_ndcg": 0.13621318212556655,
+            "mean_absolute_rank_error": 15.396819944293238,
+            "ndcg_with_sorted_observed_gains": 0.6347920001603665
+          },
+          "damage": {
+            "extended_ndcg": 0.13776727143170375,
+            "mean_absolute_rank_error": 15.365771944263537,
+            "ndcg_with_sorted_observed_gains": 0.6359951977202571
+          },
+          "dbno": {
+            "extended_ndcg": 0.1339776913820458,
+            "mean_absolute_rank_error": 15.41913940440649,
+            "ndcg_with_sorted_observed_gains": 0.6285335351750183
+          },
+          "assists": {
+            "extended_ndcg": 0.12916724245042804,
+            "mean_absolute_rank_error": 15.495659341152999,
+            "ndcg_with_sorted_observed_gains": 0.6211785312548295
+          },
+          "survival": {
+            "extended_ndcg": 0.13478331303446128,
+            "mean_absolute_rank_error": 15.082805287025844,
+            "ndcg_with_sorted_observed_gains": 0.6241435866159978
+          },
+          "walking": {
+            "extended_ndcg": 0.13310899097958662,
+            "mean_absolute_rank_error": 15.168563092572274,
+            "ndcg_with_sorted_observed_gains": 0.6214757413278739
+          },
+          "riding": {
+            "extended_ndcg": 0.13276783953700036,
+            "mean_absolute_rank_error": 15.163034612923305,
+            "ndcg_with_sorted_observed_gains": 0.6216730599058974
+          },
+          "rank_percent": {
+            "extended_ndcg": 0.12634221469209186,
+            "mean_absolute_rank_error": 15.20349408442306,
+            "ndcg_with_sorted_observed_gains": 0.6062520864480868
+          },
+          "win_rate": {
+            "extended_ndcg": 0.1334673755136326,
+            "mean_absolute_rank_error": 15.453816285229188,
+            "ndcg_with_sorted_observed_gains": 0.6250805842189215
+          },
+          "random_tie_baseline": {
+            "extended_ndcg": 0.12558555527377221,
+            "mean_absolute_rank_error": 15.647078874118776,
+            "ndcg_with_sorted_observed_gains": 0.6030138894848445
+          }
+        },
+        "forward_test": {
+          "games": 765,
+          "extended_ndcg": {
+            "elo_sum": 0.13739675613914049,
+            "glicko_sum": 0.13729800020131908,
+            "trueskill_sum": 0.13702587689322493,
+            "previous_sum": 0.13472044231595012,
+            "elo_max": 0.1351949871252878,
+            "glicko_max": 0.1357314558536281,
+            "trueskill_max": 0.13655725108321531,
+            "previous_max": 0.13529523270446037,
+            "elo_min": 0.1379120585040059,
+            "glicko_min": 0.13830369625580616,
+            "trueskill_min": 0.1350141134341258,
+            "previous_min": 0.13627968447470065,
+            "experience": 0.1259181010925907,
+            "kd": 0.1368744706707711,
+            "damage": 0.13865633176042602,
+            "dbno": 0.13464357157917647,
+            "assists": 0.129394766668786,
+            "survival": 0.13570207454746816,
+            "walking": 0.13343196763527884,
+            "riding": 0.13376910711446086,
+            "rank_percent": 0.12607102346085783,
+            "win_rate": 0.1341398985575542,
+            "random_tie_baseline": 0.12599978103304282,
+            "equal_z": 0.13743417563937324,
+            "printed_weights": 0.13235602737638535,
+            "promax_ordinal": 0.1388676925627499
+          }
+        }
+      }
+    },
+    "126": {
+      "all": {
+        "games": 25000,
+        "metrics": {
+          "elo_sum": {
+            "extended_ndcg": 0.13896861212221975,
+            "mean_absolute_rank_error": 14.633940519994109,
+            "ndcg_with_sorted_observed_gains": 0.6268008328177542
+          },
+          "glicko_sum": {
+            "extended_ndcg": 0.1390676660158775,
+            "mean_absolute_rank_error": 14.663543610243227,
+            "ndcg_with_sorted_observed_gains": 0.6288324349704487
+          },
+          "trueskill_sum": {
+            "extended_ndcg": 0.13845197838564063,
+            "mean_absolute_rank_error": 14.740165799228924,
+            "ndcg_with_sorted_observed_gains": 0.6274325413483245
+          },
+          "previous_sum": {
+            "extended_ndcg": 0.13638241073033924,
+            "mean_absolute_rank_error": 14.909376127582604,
+            "ndcg_with_sorted_observed_gains": 0.6232492272030733
+          },
+          "elo_max": {
+            "extended_ndcg": 0.13818726847124285,
+            "mean_absolute_rank_error": 14.725802007316712,
+            "ndcg_with_sorted_observed_gains": 0.625712793828933
+          },
+          "glicko_max": {
+            "extended_ndcg": 0.13863949497137734,
+            "mean_absolute_rank_error": 14.739765848201436,
+            "ndcg_with_sorted_observed_gains": 0.6288682292866538
+          },
+          "trueskill_max": {
+            "extended_ndcg": 0.1364938631574838,
+            "mean_absolute_rank_error": 14.970249022917008,
+            "ndcg_with_sorted_observed_gains": 0.6270759701045634
+          },
+          "previous_max": {
+            "extended_ndcg": 0.13630262207416977,
+            "mean_absolute_rank_error": 14.963528803265847,
+            "ndcg_with_sorted_observed_gains": 0.6237906613529826
+          },
+          "elo_min": {
+            "extended_ndcg": 0.13816177933597096,
+            "mean_absolute_rank_error": 14.67895609408434,
+            "ndcg_with_sorted_observed_gains": 0.6242988664285498
+          },
+          "glicko_min": {
+            "extended_ndcg": 0.13850040086745116,
+            "mean_absolute_rank_error": 14.6935580117178,
+            "ndcg_with_sorted_observed_gains": 0.6258870937465281
+          },
+          "trueskill_min": {
+            "extended_ndcg": 0.13497064403613898,
+            "mean_absolute_rank_error": 14.89957135088876,
+            "ndcg_with_sorted_observed_gains": 0.6190468578305748
+          },
+          "previous_min": {
+            "extended_ndcg": 0.13623565059775183,
+            "mean_absolute_rank_error": 14.939008507277856,
+            "ndcg_with_sorted_observed_gains": 0.6215962295223052
+          },
+          "experience": {
+            "extended_ndcg": 0.12414048745503951,
+            "mean_absolute_rank_error": 15.75969732240253,
+            "ndcg_with_sorted_observed_gains": 0.6039996040571923
+          },
+          "kd": {
+            "extended_ndcg": 0.13503263691107845,
+            "mean_absolute_rank_error": 15.417294508516578,
+            "ndcg_with_sorted_observed_gains": 0.6323892607716414
+          },
+          "damage": {
+            "extended_ndcg": 0.13519761614365883,
+            "mean_absolute_rank_error": 15.387777849396986,
+            "ndcg_with_sorted_observed_gains": 0.6319143566779509
+          },
+          "dbno": {
+            "extended_ndcg": 0.13346344124268825,
+            "mean_absolute_rank_error": 15.44250153710169,
+            "ndcg_with_sorted_observed_gains": 0.6283066778729111
+          },
+          "assists": {
+            "extended_ndcg": 0.13091533058029214,
+            "mean_absolute_rank_error": 15.449381573976874,
+            "ndcg_with_sorted_observed_gains": 0.619137968437033
+          },
+          "survival": {
+            "extended_ndcg": 0.13436109495040713,
+            "mean_absolute_rank_error": 15.075452252896167,
+            "ndcg_with_sorted_observed_gains": 0.6260747269983425
+          },
+          "walking": {
+            "extended_ndcg": 0.13208759767332384,
+            "mean_absolute_rank_error": 15.170372088295295,
+            "ndcg_with_sorted_observed_gains": 0.6198267211567995
+          },
+          "riding": {
+            "extended_ndcg": 0.13305156073283161,
+            "mean_absolute_rank_error": 15.174817241752653,
+            "ndcg_with_sorted_observed_gains": 0.6231446771298115
+          },
+          "rank_percent": {
+            "extended_ndcg": 0.1289034013195716,
+            "mean_absolute_rank_error": 15.090160529467598,
+            "ndcg_with_sorted_observed_gains": 0.6048121735375291
+          },
+          "win_rate": {
+            "extended_ndcg": 0.13312069872851442,
+            "mean_absolute_rank_error": 15.387587068107281,
+            "ndcg_with_sorted_observed_gains": 0.6245392135569582
+          },
+          "random_tie_baseline": {
+            "extended_ndcg": 0.1260981987096705,
+            "mean_absolute_rank_error": 15.570112006299228,
+            "ndcg_with_sorted_observed_gains": 0.6056218522150966
+          }
+        }
+      },
+      "best": {
+        "games": 7284,
+        "metrics": {
+          "elo_sum": {
+            "extended_ndcg": 0.1394363881357861,
+            "mean_absolute_rank_error": 14.633304254053941,
+            "ndcg_with_sorted_observed_gains": 0.6284469072112101
+          },
+          "glicko_sum": {
+            "extended_ndcg": 0.13950766044993526,
+            "mean_absolute_rank_error": 14.660179934836835,
+            "ndcg_with_sorted_observed_gains": 0.6292397826906633
+          },
+          "trueskill_sum": {
+            "extended_ndcg": 0.13878904735937983,
+            "mean_absolute_rank_error": 14.740313270703835,
+            "ndcg_with_sorted_observed_gains": 0.6271526873931264
+          },
+          "previous_sum": {
+            "extended_ndcg": 0.1366921099874349,
+            "mean_absolute_rank_error": 14.927975045594607,
+            "ndcg_with_sorted_observed_gains": 0.6231987681535252
+          },
+          "elo_max": {
+            "extended_ndcg": 0.1386395407400573,
+            "mean_absolute_rank_error": 14.719009624100702,
+            "ndcg_with_sorted_observed_gains": 0.6273023814675625
+          },
+          "glicko_max": {
+            "extended_ndcg": 0.13915236832756903,
+            "mean_absolute_rank_error": 14.731808566376136,
+            "ndcg_with_sorted_observed_gains": 0.6302729402381121
+          },
+          "trueskill_max": {
+            "extended_ndcg": 0.13735120714877652,
+            "mean_absolute_rank_error": 14.970226369178425,
+            "ndcg_with_sorted_observed_gains": 0.6290855080652257
+          },
+          "previous_max": {
+            "extended_ndcg": 0.13635300044677942,
+            "mean_absolute_rank_error": 14.981286059827548,
+            "ndcg_with_sorted_observed_gains": 0.6242630263289433
+          },
+          "elo_min": {
+            "extended_ndcg": 0.13848532202079777,
+            "mean_absolute_rank_error": 14.682910823563567,
+            "ndcg_with_sorted_observed_gains": 0.6259374094405004
+          },
+          "glicko_min": {
+            "extended_ndcg": 0.1387673337582713,
+            "mean_absolute_rank_error": 14.694582485947473,
+            "ndcg_with_sorted_observed_gains": 0.627235412775701
+          },
+          "trueskill_min": {
+            "extended_ndcg": 0.1359591136176181,
+            "mean_absolute_rank_error": 14.888080903964557,
+            "ndcg_with_sorted_observed_gains": 0.6217229679409152
+          },
+          "previous_min": {
+            "extended_ndcg": 0.13652276284790021,
+            "mean_absolute_rank_error": 14.959123540845333,
+            "ndcg_with_sorted_observed_gains": 0.62254615631567
+          },
+          "experience": {
+            "extended_ndcg": 0.12392029301449375,
+            "mean_absolute_rank_error": 15.826316010126018,
+            "ndcg_with_sorted_observed_gains": 0.6035918474911425
+          },
+          "kd": {
+            "extended_ndcg": 0.13466723318128634,
+            "mean_absolute_rank_error": 15.49002053920204,
+            "ndcg_with_sorted_observed_gains": 0.6329945434473976
+          },
+          "damage": {
+            "extended_ndcg": 0.1348852048785913,
+            "mean_absolute_rank_error": 15.466201004325274,
+            "ndcg_with_sorted_observed_gains": 0.6325397924970432
+          },
+          "dbno": {
+            "extended_ndcg": 0.13300608208172254,
+            "mean_absolute_rank_error": 15.52296312531598,
+            "ndcg_with_sorted_observed_gains": 0.628408448127122
+          },
+          "assists": {
+            "extended_ndcg": 0.13084632121194467,
+            "mean_absolute_rank_error": 15.502732370057208,
+            "ndcg_with_sorted_observed_gains": 0.618714555968313
+          },
+          "survival": {
+            "extended_ndcg": 0.13510014547152713,
+            "mean_absolute_rank_error": 15.045510861406795,
+            "ndcg_with_sorted_observed_gains": 0.626646040623006
+          },
+          "walking": {
+            "extended_ndcg": 0.1326475279104414,
+            "mean_absolute_rank_error": 15.15478799798049,
+            "ndcg_with_sorted_observed_gains": 0.6194144726947293
+          },
+          "riding": {
+            "extended_ndcg": 0.13350936002314537,
+            "mean_absolute_rank_error": 15.175555061475547,
+            "ndcg_with_sorted_observed_gains": 0.6227622678147936
+          },
+          "rank_percent": {
+            "extended_ndcg": 0.12911429387877946,
+            "mean_absolute_rank_error": 15.092079917858012,
+            "ndcg_with_sorted_observed_gains": 0.6052955444420031
+          },
+          "win_rate": {
+            "extended_ndcg": 0.13375398893574722,
+            "mean_absolute_rank_error": 15.435266562694995,
+            "ndcg_with_sorted_observed_gains": 0.6251271055929202
+          },
+          "random_tie_baseline": {
+            "extended_ndcg": 0.12590403537426678,
+            "mean_absolute_rank_error": 15.64811902278327,
+            "ndcg_with_sorted_observed_gains": 0.6045149433148287
+          }
+        }
+      },
+      "frequent": {
+        "games": 900,
+        "metrics": {
+          "elo_sum": {
+            "extended_ndcg": 0.13638948908584583,
+            "mean_absolute_rank_error": 14.708172815335505,
+            "ndcg_with_sorted_observed_gains": 0.6231759659463296
+          },
+          "glicko_sum": {
+            "extended_ndcg": 0.13648037355474968,
+            "mean_absolute_rank_error": 14.746587862185812,
+            "ndcg_with_sorted_observed_gains": 0.6304968501417471
+          },
+          "trueskill_sum": {
+            "extended_ndcg": 0.1366415732136752,
+            "mean_absolute_rank_error": 14.810014797553427,
+            "ndcg_with_sorted_observed_gains": 0.627913224294073
+          },
+          "previous_sum": {
+            "extended_ndcg": 0.13452244121449625,
+            "mean_absolute_rank_error": 15.026877184193099,
+            "ndcg_with_sorted_observed_gains": 0.6222561676828289
+          },
+          "elo_max": {
+            "extended_ndcg": 0.134922133773518,
+            "mean_absolute_rank_error": 14.85166769850514,
+            "ndcg_with_sorted_observed_gains": 0.620460784791081
+          },
+          "glicko_max": {
+            "extended_ndcg": 0.13521898379267697,
+            "mean_absolute_rank_error": 14.87948002357644,
+            "ndcg_with_sorted_observed_gains": 0.6286281606780516
+          },
+          "trueskill_max": {
+            "extended_ndcg": 0.13623049138588283,
+            "mean_absolute_rank_error": 14.997937540899315,
+            "ndcg_with_sorted_observed_gains": 0.6259536718406844
+          },
+          "previous_max": {
+            "extended_ndcg": 0.13538084586778554,
+            "mean_absolute_rank_error": 15.102481200445649,
+            "ndcg_with_sorted_observed_gains": 0.6238401586178317
+          },
+          "elo_min": {
+            "extended_ndcg": 0.13687406915557987,
+            "mean_absolute_rank_error": 14.723615875808727,
+            "ndcg_with_sorted_observed_gains": 0.6172504459123306
+          },
+          "glicko_min": {
+            "extended_ndcg": 0.13720784191591817,
+            "mean_absolute_rank_error": 14.740567164223268,
+            "ndcg_with_sorted_observed_gains": 0.6230919166365615
+          },
+          "trueskill_min": {
+            "extended_ndcg": 0.1341626419665693,
+            "mean_absolute_rank_error": 15.00119501541566,
+            "ndcg_with_sorted_observed_gains": 0.6147774645436933
+          },
+          "previous_min": {
+            "extended_ndcg": 0.13563595425515793,
+            "mean_absolute_rank_error": 15.019829282434992,
+            "ndcg_with_sorted_observed_gains": 0.6207873255912476
+          },
+          "experience": {
+            "extended_ndcg": 0.12552857964167768,
+            "mean_absolute_rank_error": 15.745929463347878,
+            "ndcg_with_sorted_observed_gains": 0.6004556308684423
+          },
+          "kd": {
+            "extended_ndcg": 0.13621318212556655,
+            "mean_absolute_rank_error": 15.396819944293238,
+            "ndcg_with_sorted_observed_gains": 0.6347920001603665
+          },
+          "damage": {
+            "extended_ndcg": 0.13776727143170375,
+            "mean_absolute_rank_error": 15.365771944263537,
+            "ndcg_with_sorted_observed_gains": 0.6359951977202571
+          },
+          "dbno": {
+            "extended_ndcg": 0.1339776913820458,
+            "mean_absolute_rank_error": 15.41913940440649,
+            "ndcg_with_sorted_observed_gains": 0.6285335351750183
+          },
+          "assists": {
+            "extended_ndcg": 0.12916724245042804,
+            "mean_absolute_rank_error": 15.495659341152999,
+            "ndcg_with_sorted_observed_gains": 0.6211785312548295
+          },
+          "survival": {
+            "extended_ndcg": 0.13478331303446128,
+            "mean_absolute_rank_error": 15.082805287025844,
+            "ndcg_with_sorted_observed_gains": 0.6241435866159978
+          },
+          "walking": {
+            "extended_ndcg": 0.13310899097958662,
+            "mean_absolute_rank_error": 15.168563092572274,
+            "ndcg_with_sorted_observed_gains": 0.6214757413278739
+          },
+          "riding": {
+            "extended_ndcg": 0.13276783953700036,
+            "mean_absolute_rank_error": 15.163034612923305,
+            "ndcg_with_sorted_observed_gains": 0.6216730599058974
+          },
+          "rank_percent": {
+            "extended_ndcg": 0.12634221469209186,
+            "mean_absolute_rank_error": 15.20349408442306,
+            "ndcg_with_sorted_observed_gains": 0.6062520864480868
+          },
+          "win_rate": {
+            "extended_ndcg": 0.1334673755136326,
+            "mean_absolute_rank_error": 15.453816285229188,
+            "ndcg_with_sorted_observed_gains": 0.6250805842189215
+          },
+          "random_tie_baseline": {
+            "extended_ndcg": 0.12558555527377221,
+            "mean_absolute_rank_error": 15.647078874118776,
+            "ndcg_with_sorted_observed_gains": 0.6030138894848445
+          }
+        }
+      }
+    }
+  },
+  "ordinal_fits": [
+    {
+      "train_matches": 4166,
+      "test_matches": 4167,
+      "fit": {
+        "converged": true,
+        "iterations": 12,
+        "loss": 3.9012424445299465,
+        "levels": 50,
+        "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+      },
+      "rotation": [
+        [
+          0.011732306713576786,
+          0.27138474309998867
+        ],
+        [
+          -0.028995393250199706,
+          0.27301880263703143
+        ],
+        [
+          -0.021782053396810313,
+          0.273675991971855
+        ],
+        [
+          0.2300741593430892,
+          0.11852919094615474
+        ],
+        [
+          0.35833720036411987,
+          -0.05699254889425469
+        ],
+        [
+          0.34907888693220407,
+          0.006398722450715337
+        ]
+      ],
+      "weights": [
+        0.3792025002646755,
+        0.20410293805185944,
+        -0.06670397910275291,
+        0.34999058258071225
+      ]
+    },
+    {
+      "train_matches": 8333,
+      "test_matches": 4167,
+      "fit": {
+        "converged": true,
+        "iterations": 11,
+        "loss": 3.901265618116578,
+        "levels": 50,
+        "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+      },
+      "rotation": [
+        [
+          0.02009986634327987,
+          0.2763277716054856
+        ],
+        [
+          -0.022874022901774035,
+          0.2803701233834895
+        ],
+        [
+          -0.015814960636287,
+          0.28055047480191253
+        ],
+        [
+          0.25397890751869834,
+          0.1050185578491785
+        ],
+        [
+          0.344377074701804,
+          -0.05551269644701362
+        ],
+        [
+          0.3428551678981568,
+          0.002220375912920295
+        ]
+      ],
+      "weights": [
+        0.4021430509449567,
+        0.13396698581788297,
+        -0.10643165412829485,
+        0.3574583091088655
+      ]
+    },
+    {
+      "train_matches": 12500,
+      "test_matches": 4166,
+      "fit": {
+        "converged": true,
+        "iterations": 12,
+        "loss": 3.9012424852937744,
+        "levels": 51,
+        "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+      },
+      "rotation": [
+        [
+          0.0263490322861795,
+          0.28059338678651996
+        ],
+        [
+          -0.018101708756211303,
+          0.2866284742019474
+        ],
+        [
+          -0.010930136674317905,
+          0.2863637366745224
+        ],
+        [
+          0.27232047440302043,
+          0.09274297606697211
+        ],
+        [
+          0.3338257429359412,
+          -0.052351976607716635
+        ],
+        [
+          0.33847290494432974,
+          -0.0013194496623214677
+        ]
+      ],
+      "weights": [
+        0.42954712366069747,
+        0.11769035039253188,
+        -0.08645523517302503,
+        0.36630729077374563
+      ]
+    },
+    {
+      "train_matches": 16666,
+      "test_matches": 4167,
+      "fit": {
+        "converged": true,
+        "iterations": 12,
+        "loss": 3.9010652478186585,
+        "levels": 51,
+        "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+      },
+      "rotation": [
+        [
+          0.02123456443582782,
+          0.2777741304211127
+        ],
+        [
+          -0.021351965640174973,
+          0.2814325238110357
+        ],
+        [
+          -0.013818811502306724,
+          0.281685610507409
+        ],
+        [
+          0.26049193075136634,
+          0.10134623623044964
+        ],
+        [
+          0.3398144225162974,
+          -0.05637250144772264
+        ],
+        [
+          0.34328830515402664,
+          0.0013889975822703685
+        ]
+      ],
+      "weights": [
+        0.4355225058365566,
+        0.12353630596929856,
+        -0.07635833672281793,
+        0.3645828514713269
+      ]
+    },
+    {
+      "train_matches": 20833,
+      "test_matches": 4167,
+      "fit": {
+        "converged": true,
+        "iterations": 12,
+        "loss": 3.9008977823261994,
+        "levels": 51,
+        "termination": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+      },
+      "rotation": [
+        [
+          0.02171384753145295,
+          0.27903708388831067
+        ],
+        [
+          -0.022090127382400605,
+          0.2826363378165445
+        ],
+        [
+          -0.012949894168438222,
+          0.2829086949282324
+        ],
+        [
+          0.2619321017078826,
+          0.09981150894736525
+        ],
+        [
+          0.33761954077605844,
+          -0.055005257882414685
+        ],
+        [
+          0.3436944884337672,
+          -0.000601116537132481
+        ]
+      ],
+      "weights": [
+        0.4432815919386476,
+        0.12891606020164706,
+        -0.06463650056871567,
+        0.3631658472909896
+      ]
+    }
+  ],
+  "assumptions": "Rank within complete teams, midrank for tied observed finishes, seeded common random tie-break for forecasts. Each eligible match contributes once per cohort. A win proxies survival for cumulative deaths. Top group selection is retrospective and is used only for reporting."
+}

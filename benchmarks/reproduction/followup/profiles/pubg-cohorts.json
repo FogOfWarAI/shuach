@@ -1,0 +1,60 @@
+{
+  "source_manifests": [
+    {
+      "shard": 0,
+      "source": "https://api.kaggle.com/v1/datasets/download/skihikingkevin/pubg-match-deaths/aggregate%2Fagg_match_stats_0.csv",
+      "rows_file_bytes": 2164643468,
+      "crc32": "b1a47ac8",
+      "csv_sha256": "63d437f51455b32c2dc58f730a5e891dbc38a8b834825ff9beb2306174b77f69"
+    },
+    {
+      "shard": 1,
+      "source": "https://api.kaggle.com/v1/datasets/download/skihikingkevin/pubg-match-deaths/aggregate%2Fagg_match_stats_1.csv",
+      "rows_file_bytes": 2163801011,
+      "crc32": "3749c0c1",
+      "csv_sha256": "e0ed422fc3dba8025245472cebfbfe093458584562fc32371366ee8295bd1043"
+    },
+    {
+      "shard": 2,
+      "source": "https://api.kaggle.com/v1/datasets/download/skihikingkevin/pubg-match-deaths/aggregate%2Fagg_match_stats_2.csv",
+      "rows_file_bytes": 2163465683,
+      "crc32": "88d4efe3",
+      "csv_sha256": "4f82464cea87982ebc3f4e5bafbde6bc092c86ca73b58aac71678b8ac0b242c7"
+    },
+    {
+      "shard": 3,
+      "source": "https://api.kaggle.com/v1/datasets/download/skihikingkevin/pubg-match-deaths/aggregate%2Fagg_match_stats_3.csv",
+      "rows_file_bytes": 2163358264,
+      "crc32": "8fa0eee8",
+      "csv_sha256": "4f7b2aa346be2d63252ff3c7d6b37d5aa209d82b69799c5dae420d28cf6d96a1"
+    },
+    {
+      "shard": 4,
+      "source": "https://api.kaggle.com/v1/datasets/download/skihikingkevin/pubg-match-deaths/aggregate%2Fagg_match_stats_4.csv",
+      "rows_file_bytes": 1874565038,
+      "crc32": "c4f75d7a",
+      "csv_sha256": "d061f9aeafdea2ebdd9b534a5f684b8f9a62ddd270a2c0f8034ed6015250519d"
+    }
+  ],
+  "cohort_selection": "Earliest eligible matches across the complete archive, ordered by time then match ID. Repeated player handles and matches with fewer than two complete teams excluded. Retained teams must have the expected number of players and a single placement.",
+  "1": {
+    "archive_matches": 152738,
+    "archive_rows": 14017283,
+    "repeat_handle_rows_in_archive": 0,
+    "rows": 6959106,
+    "matches": 75000,
+    "players": 1682105,
+    "first": "2017-10-20 16:02:23+08:00",
+    "last": "2017-11-29 15:42:36+08:00"
+  },
+  "2": {
+    "archive_matches": 232673,
+    "archive_rows": 21579462,
+    "repeat_handle_rows_in_archive": 0,
+    "rows": 2334574,
+    "matches": 25000,
+    "players": 804864,
+    "first": "2017-10-20 16:01:21+08:00",
+    "last": "2017-10-30 02:38:32+08:00"
+  }
+}

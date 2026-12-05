@@ -1,0 +1,364 @@
+{
+  "source": "https://github.com/szhan/game-on/tree/fe9c411a296a29c76c580d1a5a138fb30bc82dae/example_data",
+  "input_sha256": {
+    "challengers-endpoints-BR1-RANKED_SOLO_5x5-2017_06_23.json": "48b437ed83a9548776c30c57c2b19b5e49a5e3889cf4d4540a41164410e8add5",
+    "challengers-timelines-BR1-RANKED_SOLO_5x5-2017_06_23.csv": "0364be4007304b3f6ae9f7d96e7ec6e40b924072d00feedda720cef3c380c8cf",
+    "challengers-endpoints-EUN1-RANKED_SOLO_5x5-2017_06_22.json": "786dc087e03b4d3b70bc7b80c62cb165ef2bda039f1d2c317ad15cf3d5a612cf",
+    "challengers-timelines-EUN1-RANKED_SOLO_5x5-2017_06_22.csv": "0ff978a5f934507a100e14792f7c1ba9a36af9e5520b26deadf7f8fca803ba4c",
+    "challengers-endpoints-EUW1-RANKED_SOLO_5x5-2017_06_23.json": "2e92e817f17a1565dc2cd2f2b407a3e1075ec9d6da3620f8ce8fbba6da56b7a9",
+    "challengers-timelines-EUW1-RANKED_SOLO_5x5-2017_06_23.csv": "11fdc9ebf78f56f1a9be911f1ce63e7b82eaafe04c2683da4d77c1b461b3082f",
+    "challengers-endpoints-KR-RANKED_SOLO_5x5-2017_06_22.json": "0cc3cdffa00e3ab8eccbf7bffb6f24e87d861c1d606aca4f1e0e854ed1257f65",
+    "challengers-timelines-KR-RANKED_SOLO_5x5-2017_06_22.csv": "1bcbc04527058d066e893c278e7ab451257c6eae491a7797cb0b07d38817c341",
+    "challengers-endpoints-LA1-RANKED_SOLO_5x5-2017_06_23.json": "8e34658eb596365dda8cc3827da8fcf9caa8f9d8942ea65f853257afc7dbc32c",
+    "challengers-timelines-LA1-RANKED_SOLO_5x5-2017_06_23.csv": "6d48cd9c26f77254a0ffa07ba2f6450192ddbb8b37057307487d010f893889ba",
+    "challengers-endpoints-NA1-RANKED_SOLO_5x5-2017_06_23.json": "305aa57b075d7dc919fb4937ee5db2cd21de9695af7276525e383377a0f5afe2",
+    "challengers-timelines-NA1-RANKED_SOLO_5x5-2017_06_23.csv": "a88dd6cdc2325aa0c7eb0692236f85ef54088c0a607b7d4f4ae93f9ad0c1dd1e",
+    "challengers-endpoints-OC1-RANKED_SOLO_5x5-2017_06_23.json": "8212eb77f2848b145f8b0213e43081a9b28b7fe2bb5b4f35714dfe2530e42673",
+    "challengers-timelines-OC1-RANKED_SOLO_5x5-2017_06_23.csv": "6954702e15e028188387ecc66df4ee09588132d6077e49a9cb162147ba6f09f6"
+  },
+  "train_regions": [
+    "BR1",
+    "EUN1",
+    "EUW1",
+    "KR"
+  ],
+  "validation": [
+    "LA1"
+  ],
+  "test": [
+    "NA1",
+    "OC1"
+  ],
+  "results": [
+    {
+      "minute": 5,
+      "games_by_fold": [
+        1316,
+        219,
+        529
+      ],
+      "models": {
+        "resources": {
+          "C": 1.0,
+          "log_loss": 0.6553186826749401,
+          "auc": 0.6541187019147336,
+          "standardized_logit_coefficients": [
+            0.48924917422933445,
+            0.21370865928859434,
+            -0.04802051490314937
+          ]
+        },
+        "positions": {
+          "C": 0.01,
+          "log_loss": 0.6934245770690555,
+          "auc": 0.47665876091860937,
+          "standardized_logit_coefficients": [
+            0.07406699138010789,
+            0.02179809155814194,
+            0.08361887103734002,
+            -0.02015136924833466
+          ]
+        },
+        "resources_and_positions": {
+          "C": 0.1,
+          "log_loss": 0.6587039294905297,
+          "auc": 0.6517469774975415,
+          "standardized_logit_coefficients": [
+            0.4561974627469531,
+            0.25171350953587107,
+            -0.051870080834409825,
+            -0.04459333380484945,
+            -0.037746931002175105,
+            0.13040433910078697,
+            -0.02248356603241764
+          ],
+          "two_minute_value_change_by_net_eliminations": {
+            "negative": {
+              "n": 159,
+              "mean_win_probability_change": -0.0587191405690232
+            },
+            "zero": {
+              "n": 213,
+              "mean_win_probability_change": 0.00445961551507242
+            },
+            "positive": {
+              "n": 157,
+              "mean_win_probability_change": 0.08481280879931034
+            }
+          }
+        },
+        "two_minute_dynamics": {
+          "C": 0.01,
+          "log_loss": 0.656851337047352,
+          "auc": 0.6557818013536183,
+          "standardized_logit_coefficients": [
+            0.2579302566900848,
+            0.19206440348665715,
+            0.0681741312925062,
+            0.012280325778792985,
+            -0.06328602804032606,
+            0.07992805035036657,
+            -0.008991600036018777,
+            0.1035313882443777,
+            0.029363006984379925,
+            -0.10090532083294804,
+            -0.05218889712019463,
+            0.06414929834459919,
+            0.025280422532150324,
+            -0.01362513377284003
+          ]
+        }
+      }
+    },
+    {
+      "minute": 10,
+      "games_by_fold": [
+        1316,
+        219,
+        529
+      ],
+      "models": {
+        "resources": {
+          "C": 1.0,
+          "log_loss": 0.5617856054836449,
+          "auc": 0.7792994735928733,
+          "standardized_logit_coefficients": [
+            0.8150569177128072,
+            0.286125203206837,
+            0.1445595054418896
+          ]
+        },
+        "positions": {
+          "C": 0.01,
+          "log_loss": 0.6813744820793798,
+          "auc": 0.584037137733557,
+          "standardized_logit_coefficients": [
+            0.2540187924262348,
+            0.07237662980375997,
+            0.10052805312872153,
+            -0.015240913379172149
+          ]
+        },
+        "resources_and_positions": {
+          "C": 1.0,
+          "log_loss": 0.5634113687628604,
+          "auc": 0.7770868282524441,
+          "standardized_logit_coefficients": [
+            0.8200908859317496,
+            0.3029741481462785,
+            0.13555474498531628,
+            -0.06206242878746554,
+            0.020490468798387066,
+            0.1255816019343123,
+            -0.03395094891797211
+          ],
+          "two_minute_value_change_by_net_eliminations": {
+            "negative": {
+              "n": 200,
+              "mean_win_probability_change": -0.09376244881468755
+            },
+            "zero": {
+              "n": 131,
+              "mean_win_probability_change": 0.00935651547296978
+            },
+            "positive": {
+              "n": 198,
+              "mean_win_probability_change": 0.09315834928416684
+            }
+          }
+        },
+        "two_minute_dynamics": {
+          "C": 1.0,
+          "log_loss": 0.5730327643998149,
+          "auc": 0.7643315786429109,
+          "standardized_logit_coefficients": [
+            0.7716725287636562,
+            0.490609659708631,
+            0.0803528720713841,
+            -0.05872718760352863,
+            0.038897229866336196,
+            0.16345139631243166,
+            0.042193699896990663,
+            0.01145624170607359,
+            -0.21137300544395066,
+            0.13725975172090524,
+            -0.012913884363015025,
+            -0.0183625286683057,
+            -0.05097508445488372,
+            -0.10712518250475568
+          ]
+        }
+      }
+    },
+    {
+      "minute": 15,
+      "games_by_fold": [
+        1316,
+        219,
+        529
+      ],
+      "models": {
+        "resources": {
+          "C": 1.0,
+          "log_loss": 0.45870980886273693,
+          "auc": 0.8692948458379128,
+          "standardized_logit_coefficients": [
+            1.14340306315359,
+            0.6184102370192613,
+            0.038427530564498796
+          ]
+        },
+        "positions": {
+          "C": 0.01,
+          "log_loss": 0.6233512774054527,
+          "auc": 0.7072366518192861,
+          "standardized_logit_coefficients": [
+            0.59908622440539,
+            0.14841485276997465,
+            -0.014492820750086531,
+            0.12204182355268127
+          ]
+        },
+        "resources_and_positions": {
+          "C": 1.0,
+          "log_loss": 0.4604298233506343,
+          "auc": 0.8651443281078267,
+          "standardized_logit_coefficients": [
+            1.072612388924331,
+            0.6494202532154462,
+            -0.01715327398715229,
+            0.1363572604330186,
+            0.014238895193355626,
+            0.01922059286048277,
+            0.2173017352810221
+          ],
+          "two_minute_value_change_by_net_eliminations": {
+            "negative": {
+              "n": 195,
+              "mean_win_probability_change": -0.03715884317273453
+            },
+            "zero": {
+              "n": 129,
+              "mean_win_probability_change": 0.0012045542905644814
+            },
+            "positive": {
+              "n": 205,
+              "mean_win_probability_change": 0.06961723662805457
+            }
+          }
+        },
+        "two_minute_dynamics": {
+          "C": 1.0,
+          "log_loss": 0.45902657342563336,
+          "auc": 0.8674148203852605,
+          "standardized_logit_coefficients": [
+            1.1307973450059718,
+            0.5812906440784128,
+            -0.013434380034004755,
+            0.15558033106284933,
+            0.1717394555134897,
+            0.048158217336493454,
+            0.2604198586046655,
+            -0.09329916123022446,
+            0.11208123070266728,
+            -0.014690442282514461,
+            -0.028035592417881845,
+            -0.22463663856949292,
+            -0.030589549194434948,
+            -0.056944986288878646
+          ]
+        }
+      }
+    },
+    {
+      "minute": 20,
+      "games_by_fold": [
+        1182,
+        203,
+        493
+      ],
+      "models": {
+        "resources": {
+          "C": 1.0,
+          "log_loss": 0.423110028400107,
+          "auc": 0.8845450616668329,
+          "standardized_logit_coefficients": [
+            1.414142176825001,
+            0.5742491076872669,
+            0.06399751625621138
+          ]
+        },
+        "positions": {
+          "C": 1.0,
+          "log_loss": 0.5324145810664017,
+          "auc": 0.8080515940294538,
+          "standardized_logit_coefficients": [
+            1.1865274868075868,
+            0.21139763403511325,
+            0.023606621452592902,
+            0.06812812778812156
+          ]
+        },
+        "resources_and_positions": {
+          "C": 1.0,
+          "log_loss": 0.4241335467178718,
+          "auc": 0.8833482929423889,
+          "standardized_logit_coefficients": [
+            1.2917983561934478,
+            0.6268017584908253,
+            -0.012564944818699724,
+            0.25367030378326944,
+            -0.1418000242452415,
+            0.005462420945693405,
+            0.02554410352709984
+          ],
+          "two_minute_value_change_by_net_eliminations": {
+            "negative": {
+              "n": 195,
+              "mean_win_probability_change": -0.04655161653379157
+            },
+            "zero": {
+              "n": 128,
+              "mean_win_probability_change": -0.009162860240544446
+            },
+            "positive": {
+              "n": 170,
+              "mean_win_probability_change": 0.05500184618516952
+            }
+          }
+        },
+        "two_minute_dynamics": {
+          "C": 1.0,
+          "log_loss": 0.42700055204705384,
+          "auc": 0.8808051594029455,
+          "standardized_logit_coefficients": [
+            1.0731441860840798,
+            0.7705493995335004,
+            -0.31372650237160093,
+            0.46377886796070644,
+            -0.1715297650236822,
+            0.06269495935414217,
+            -0.032103241113468683,
+            0.29001217611368385,
+            -0.15550120737478917,
+            0.33438672393926894,
+            -0.23332734939478517,
+            0.0063341626331793275,
+            -0.08157903467208577,
+            0.09999998652172745
+          ]
+        }
+      }
+    }
+  ],
+  "features": [
+    "gold gap",
+    "experience gap",
+    "eliminations gap",
+    "advance toward opposing base gap",
+    "within-team spread gap",
+    "nearby-opponent player count gap",
+    "cross-team near pairs"
+  ],
+  "scope": "Minute-resolution omniscient replay coordinates stand in for minimap video. Visible area and action identities are unavailable. Value changes are associated with observed joint state changes over two minutes; attribution to a specific player is unidentified."
+}

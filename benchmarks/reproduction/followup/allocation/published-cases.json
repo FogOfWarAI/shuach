@@ -1,0 +1,903 @@
+{
+  "57": {
+    "initial": {
+      "mmr": [
+        272,
+        273
+      ],
+      "preferred_role_assignments": 8
+    },
+    "published_reassignment": {
+      "mmr": [
+        277,
+        268
+      ],
+      "preferred_role_assignments": 10
+    },
+    "possible_full_preference_oriented_allocations": 32,
+    "best_full_preference_mmr_difference": 1,
+    "printed_owo_abs_margin_before_after": [
+      0.0229,
+      0.0049
+    ]
+  },
+  "70_transfer": {
+    "queues": 128,
+    "baseline_order": "CUPID Figure 11 initial slots",
+    "columns": [
+      "sum_utility",
+      "negative_choices",
+      "positive_choices"
+    ],
+    "means": {
+      "fifo_slots": [
+        5.9765625,
+        0.7578125,
+        6.734375
+      ],
+      "mixed_preference_assignment": [
+        8.6484375,
+        0.03125,
+        8.6796875
+      ]
+    }
+  },
+  "108": [
+    {
+      "r": 0.7,
+      "table_scale": [
+        33.0,
+        29.400000000000002,
+        27.0,
+        27.8,
+        26.0,
+        23.8
+      ],
+      "literal_formula": [
+        21.400000000000002,
+        21.220000000000002,
+        21.1,
+        18.48,
+        14.4,
+        15.619999999999997
+      ],
+      "teams": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "team_totals": [
+        62.400000000000006,
+        54.8,
+        49.8
+      ],
+      "literal_abs_error": [
+        10.599999999999998,
+        8.379999999999999,
+        6.899999999999999,
+        8.719999999999999,
+        9.6,
+        7.580000000000002
+      ]
+    },
+    {
+      "r": 0.8,
+      "table_scale": [
+        32.0,
+        29.599999999999998,
+        28.0,
+        27.2,
+        24.0,
+        23.2
+      ],
+      "literal_formula": [
+        24.3,
+        24.18,
+        24.1,
+        21.020000000000003,
+        16.3,
+        17.78
+      ],
+      "teams": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "team_totals": [
+        61.599999999999994,
+        55.2,
+        47.2
+      ],
+      "literal_abs_error": [
+        7.699999999999999,
+        5.420000000000002,
+        3.8999999999999986,
+        6.179999999999996,
+        7.699999999999999,
+        5.419999999999998
+      ]
+    },
+    {
+      "r": 0.9,
+      "table_scale": [
+        31.0,
+        29.8,
+        29.0,
+        26.6,
+        22.0,
+        22.6
+      ],
+      "literal_formula": [
+        27.200000000000003,
+        27.14,
+        27.1,
+        23.560000000000002,
+        18.200000000000003,
+        19.94
+      ],
+      "teams": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "team_totals": [
+        60.8,
+        55.6,
+        44.6
+      ],
+      "literal_abs_error": [
+        4.799999999999997,
+        2.460000000000001,
+        0.8999999999999986,
+        3.639999999999997,
+        5.799999999999997,
+        3.259999999999998
+      ]
+    }
+  ],
+  "108_figure3": {
+    "n": 6,
+    "constant_omitted": "know_what_ER_is",
+    "checked_labels": [
+      30,
+      12
+    ],
+    "pairs": {
+      "times_played": {
+        "look": {
+          "r": -0.13936662018318777,
+          "two_sided_p": 0.7923035324772559
+        },
+        "pick": {
+          "r": -0.30397068135315247,
+          "two_sided_p": 0.5580871460941281
+        },
+        "drop": {
+          "r": -0.2196705132991013,
+          "two_sided_p": 0.6757943451242685
+        },
+        "inspect": {
+          "r": -0.6372293192561231,
+          "two_sided_p": 0.17353307383688713
+        },
+        "throw": {
+          "r": -0.21035158095583564,
+          "two_sided_p": 0.6891264246050924
+        },
+        "bad_idea": {
+          "r": -0.8006002804785932,
+          "two_sided_p": 0.055676281053694765
+        },
+        "good_idea": {
+          "r": -0.20113458206170762,
+          "two_sided_p": 0.7023665887443378
+        },
+        "bad_use": {
+          "r": -0.6317384426811055,
+          "two_sided_p": 0.17845367641837678
+        },
+        "good_use": {
+          "r": -0.4421479059274279,
+          "two_sided_p": 0.37999694285478114
+        },
+        "open": {
+          "r": -0.5070663092064629,
+          "two_sided_p": 0.30458802810712027
+        },
+        "close": {
+          "r": -0.21035158095583556,
+          "two_sided_p": 0.6891264246050924
+        }
+      },
+      "conqueror": {
+        "look": {
+          "r": -0.7163585631430622,
+          "two_sided_p": 0.10926887070998563
+        },
+        "pick": {
+          "r": -0.5325966397515138,
+          "two_sided_p": 0.27664300360370997
+        },
+        "drop": {
+          "r": -0.5393677478048239,
+          "two_sided_p": 0.2694041548479242
+        },
+        "inspect": {
+          "r": -0.18440721175549823,
+          "two_sided_p": 0.7265246600090164
+        },
+        "throw": {
+          "r": -0.5803269113660561,
+          "two_sided_p": 0.22723068542150238
+        },
+        "bad_idea": {
+          "r": 0.1213588018148852,
+          "two_sided_p": 0.8188554809929074
+        },
+        "good_idea": {
+          "r": -0.1441295225415844,
+          "two_sided_p": 0.7853027404814785
+        },
+        "bad_use": {
+          "r": 0.45532464979402715,
+          "two_sided_p": 0.3642121006952667
+        },
+        "good_use": {
+          "r": 0.2728305296255213,
+          "two_sided_p": 0.6009084801339002
+        },
+        "open": {
+          "r": -0.13789185693564243,
+          "two_sided_p": 0.7944731638019766
+        },
+        "close": {
+          "r": -0.21856468090409908,
+          "two_sided_p": 0.6773734528455084
+        }
+      },
+      "manager": {
+        "look": {
+          "r": -0.5664117991352822,
+          "two_sided_p": 0.24124107678983675
+        },
+        "pick": {
+          "r": 0.5913212015287604,
+          "two_sided_p": 0.21639910907075816
+        },
+        "drop": {
+          "r": 0.7163835899939522,
+          "two_sided_p": 0.10925059563494031
+        },
+        "inspect": {
+          "r": 0.5636894950504286,
+          "two_sided_p": 0.24402075540140208
+        },
+        "throw": {
+          "r": 0.35929551771831986,
+          "two_sided_p": 0.4842480398915999
+        },
+        "bad_idea": {
+          "r": 0.45463888015730974,
+          "two_sided_p": 0.36502781499048614
+        },
+        "good_idea": {
+          "r": 0.9025524570480679,
+          "two_sided_p": 0.013781353355902705
+        },
+        "bad_use": {
+          "r": 0.5890777652059922,
+          "two_sided_p": 0.21859205960869083
+        },
+        "good_use": {
+          "r": 0.8462448447736242,
+          "two_sided_p": 0.0336435359051359
+        },
+        "open": {
+          "r": 0.8559669218712083,
+          "two_sided_p": 0.029624270294406778
+        },
+        "close": {
+          "r": 0.06698729991358496,
+          "two_sided_p": 0.8996693461297995
+        }
+      },
+      "wanderer": {
+        "look": {
+          "r": 0.23656072247736062,
+          "two_sided_p": 0.6517780006717886
+        },
+        "pick": {
+          "r": -0.5397168663843651,
+          "two_sided_p": 0.269032922701987
+        },
+        "drop": {
+          "r": -0.49298989378195657,
+          "two_sided_p": 0.32042305344331007
+        },
+        "inspect": {
+          "r": -0.7693853347932434,
+          "two_sided_p": 0.0736422815667719
+        },
+        "throw": {
+          "r": -0.25160381303830803,
+          "two_sided_p": 0.6305581045586545
+        },
+        "bad_idea": {
+          "r": -0.876324433726384,
+          "two_sided_p": 0.02199761971834202
+        },
+        "good_idea": {
+          "r": -0.7881044738840203,
+          "two_sided_p": 0.0625925467229831
+        },
+        "bad_use": {
+          "r": -0.930145030103956,
+          "two_sided_p": 0.007149138993013399
+        },
+        "good_use": {
+          "r": -0.9827436398969791,
+          "two_sided_p": 0.00044410362960616836
+        },
+        "open": {
+          "r": -0.8809480431791084,
+          "two_sided_p": 0.02041636901158132
+        },
+        "close": {
+          "r": 0.164843877507857,
+          "two_sided_p": 0.7549738766166616
+        }
+      },
+      "participant": {
+        "look": {
+          "r": 0.02884239655031786,
+          "two_sided_p": 0.9567484019363038
+        },
+        "pick": {
+          "r": -0.20490357066085135,
+          "two_sided_p": 0.696946130703133
+        },
+        "drop": {
+          "r": -0.4329788208776332,
+          "two_sided_p": 0.39111718119617184
+        },
+        "inspect": {
+          "r": -0.6780331272371325,
+          "two_sided_p": 0.13880602835170036
+        },
+        "throw": {
+          "r": -0.7923001607551667,
+          "two_sided_p": 0.06022882996928196
+        },
+        "bad_idea": {
+          "r": -0.3163114573683141,
+          "two_sided_p": 0.5413567592737891
+        },
+        "good_idea": {
+          "r": -0.6395188390177967,
+          "two_sided_p": 0.1714983383653961
+        },
+        "bad_use": {
+          "r": -0.24075033237774363,
+          "two_sided_p": 0.6458515330415635
+        },
+        "good_use": {
+          "r": -0.39651739624729415,
+          "two_sided_p": 0.4363953367263183
+        },
+        "open": {
+          "r": -0.5736991036135253,
+          "two_sided_p": 0.23386232731311057
+        },
+        "close": {
+          "r": 0.6894040359817682,
+          "two_sided_p": 0.12972320582206204
+        }
+      },
+      "total": {
+        "look": {
+          "r": -0.7738690429331954,
+          "two_sided_p": 0.07092118765631807
+        },
+        "pick": {
+          "r": -0.2727691759174243,
+          "two_sided_p": 0.6009936618036997
+        },
+        "drop": {
+          "r": -0.25876864941677,
+          "two_sided_p": 0.6205107573196644
+        },
+        "inspect": {
+          "r": -0.42359099520334753,
+          "two_sided_p": 0.4026158316844954
+        },
+        "throw": {
+          "r": -0.6073762837779967,
+          "two_sided_p": 0.20096793684944558
+        },
+        "bad_idea": {
+          "r": -0.2007662863317624,
+          "two_sided_p": 0.7028967240656642
+        },
+        "good_idea": {
+          "r": -0.11708927596817209,
+          "two_sided_p": 0.8251687270949599
+        },
+        "bad_use": {
+          "r": 0.1299998379504415,
+          "two_sided_p": 0.8060987389663867
+        },
+        "good_use": {
+          "r": 0.11439720862014188,
+          "two_sided_p": 0.8291527292654346
+        },
+        "open": {
+          "r": -0.17158988749212128,
+          "two_sided_p": 0.7451412369682849
+        },
+        "close": {
+          "r": 0.33307731691051445,
+          "two_sided_p": 0.5188599065127577
+        }
+      }
+    }
+  },
+  "183": {
+    "mean_kills_per_second": {
+      "observed_mean": 0.008,
+      "observed_range": [
+        0,
+        0.142
+      ],
+      "linear_and_quadratic_coefficients": [
+        36.899,
+        -777.908
+      ],
+      "stationary_point": 0.031716814841857906,
+      "stationary_within_observed_range": true,
+      "within_range_maximum_at": 0.031716814841857906,
+      "maximum_increment_over_mean": 0.4375633754248575,
+      "within_range_minimum_at": 0.142,
+      "minimum_increment_over_mean": -9.023650047999997
+    },
+    "std_kills_per_second": {
+      "observed_mean": 0.006,
+      "observed_range": [
+        0,
+        0.118
+      ],
+      "linear_and_quadratic_coefficients": [
+        -4.738,
+        354.664
+      ],
+      "stationary_point": 0.01267956150046241,
+      "stationary_within_observed_range": true,
+      "within_range_maximum_at": 0.118,
+      "maximum_increment_over_mean": 3.918249215999999,
+      "within_range_minimum_at": 0.01267956150046241,
+      "minimum_increment_over_mean": -0.01582388119459545
+    },
+    "proportion_assault": {
+      "observed_mean": 0.396,
+      "observed_range": [
+        0,
+        1
+      ],
+      "linear_and_quadratic_coefficients": [
+        0.023,
+        -0.06
+      ],
+      "stationary_point": 0.5876666666666667,
+      "stationary_within_observed_range": true,
+      "within_range_maximum_at": 0.5876666666666667,
+      "maximum_increment_over_mean": 0.0022041666666666663,
+      "within_range_minimum_at": 0,
+      "minimum_increment_over_mean": -0.01851696
+    },
+    "proportion_recon": {
+      "observed_mean": 0.317,
+      "observed_range": [
+        0,
+        1
+      ],
+      "linear_and_quadratic_coefficients": [
+        0.083,
+        -0.019
+      ],
+      "stationary_point": 2.50121052631579,
+      "stationary_within_observed_range": false,
+      "within_range_maximum_at": 1,
+      "maximum_increment_over_mean": 0.04782570900000001,
+      "within_range_minimum_at": 0,
+      "minimum_increment_over_mean": -0.028220291
+    },
+    "proportion_engineer": {
+      "observed_mean": 0.45,
+      "observed_range": [
+        0,
+        1
+      ],
+      "linear_and_quadratic_coefficients": [
+        0.055,
+        -0.025
+      ],
+      "stationary_point": 1.5499999999999998,
+      "stationary_within_observed_range": false,
+      "within_range_maximum_at": 1,
+      "maximum_increment_over_mean": 0.0226875,
+      "within_range_minimum_at": 0,
+      "minimum_increment_over_mean": -0.029812500000000002
+    },
+    "proportion_armored_land": {
+      "observed_mean": 0.277,
+      "observed_range": [
+        0,
+        1
+      ],
+      "linear_and_quadratic_coefficients": [
+        0.167,
+        -0.138
+      ],
+      "stationary_point": 0.882072463768116,
+      "stationary_within_observed_range": true,
+      "within_range_maximum_at": 0.882072463768116,
+      "maximum_increment_over_mean": 0.05052355072463768,
+      "within_range_minimum_at": 0,
+      "minimum_increment_over_mean": -0.05684760200000001
+    },
+    "proportion_unarmored_land": {
+      "observed_mean": 0.155,
+      "observed_range": [
+        0,
+        1
+      ],
+      "linear_and_quadratic_coefficients": [
+        0.154,
+        -0.139
+      ],
+      "stationary_point": 0.7089568345323741,
+      "stationary_within_observed_range": true,
+      "within_range_maximum_at": 0.7089568345323741,
+      "maximum_increment_over_mean": 0.042654676258992795,
+      "within_range_minimum_at": 0,
+      "minimum_increment_over_mean": -0.027209475
+    },
+    "proportion_jet": {
+      "observed_mean": 0.066,
+      "observed_range": [
+        0,
+        1
+      ],
+      "linear_and_quadratic_coefficients": [
+        0.034,
+        0.07
+      ],
+      "stationary_point": -0.17685714285714285,
+      "stationary_within_observed_range": false,
+      "within_range_maximum_at": 1,
+      "maximum_increment_over_mean": 0.09282092,
+      "within_range_minimum_at": 0,
+      "minimum_increment_over_mean": -0.0019390800000000001
+    },
+    "proportion_helicopter": {
+      "observed_mean": 0.155,
+      "observed_range": [
+        0,
+        1
+      ],
+      "linear_and_quadratic_coefficients": [
+        0.209,
+        -0.265
+      ],
+      "stationary_point": 0.5493396226415094,
+      "stationary_within_observed_range": true,
+      "within_range_maximum_at": 0.5493396226415094,
+      "maximum_increment_over_mean": 0.04120849056603773,
+      "within_range_minimum_at": 0,
+      "minimum_increment_over_mean": -0.038761625
+    },
+    "proportion_boat": {
+      "observed_mean": 0.01,
+      "observed_range": [
+        0,
+        1
+      ],
+      "linear_and_quadratic_coefficients": [
+        0.141,
+        -0.125
+      ],
+      "stationary_point": 0.574,
+      "stationary_within_observed_range": true,
+      "within_range_maximum_at": 0.574,
+      "maximum_increment_over_mean": 0.03976199999999999,
+      "within_range_minimum_at": 0,
+      "minimum_increment_over_mean": -0.0014224999999999997
+    },
+    "std_age": {
+      "observed_mean": 9.56,
+      "observed_range": [
+        0,
+        41.012
+      ],
+      "linear_and_quadratic_coefficients": [
+        -0.005,
+        0.001
+      ],
+      "stationary_point": 12.06,
+      "stationary_within_observed_range": true,
+      "within_range_maximum_at": 41.012,
+      "maximum_increment_over_mean": 0.8319683039999999,
+      "within_range_minimum_at": 12.06,
+      "minimum_increment_over_mean": -0.00625
+    }
+  },
+  "196": {
+    "outcomes": "win/loss only",
+    "ratings": [
+      0,
+      80,
+      160,
+      240,
+      320,
+      400,
+      480,
+      560
+    ],
+    "histories": [
+      "WW",
+      "LL",
+      "WW",
+      "WW",
+      "LL",
+      "LL",
+      "WW",
+      "LL"
+    ],
+    "matchings": 105,
+    "bounds": [
+      {
+        "llw_risk": 0.026,
+        "pairing": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "expected_churn_sum": 0.31536363636363635,
+        "uniform_matching_mean": 0.32226794618426435,
+        "adjacent": 0.3230584426760183
+      },
+      {
+        "llw_risk": 0.027,
+        "pairing": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "expected_churn_sum": 0.3181818181818182,
+        "uniform_matching_mean": 0.32455502724701324,
+        "adjacent": 0.32528471631632455
+      }
+    ]
+  },
+  "220": {
+    "inferred_cluster_sizes": [
+      124,
+      118,
+      25
+    ],
+    "degrees_of_freedom": [
+      2,
+      264
+    ],
+    "tables": {
+      "2": {
+        "xbox_hours": {
+          "F": 102.5710235136832,
+          "p": 1.0953250642673557e-33,
+          "eta_squared": 0.4372706482550686
+        },
+        "mechassault_hours": {
+          "F": 68.4125629719795,
+          "p": 1.1525680334369329e-24,
+          "eta_squared": 0.34135865515349223
+        },
+        "skill": {
+          "F": 134.74034249724247,
+          "p": 4.699481329023323e-41,
+          "eta_squared": 0.505136722986083
+        },
+        "gaming_style": {
+          "F": 218.4161484452555,
+          "p": 1.0731394464387674e-56,
+          "eta_squared": 0.6233050315013607
+        },
+        "gaming_personality": {
+          "F": 274.8454072380134,
+          "p": 2.9585286445148744e-65,
+          "eta_squared": 0.6755524392025959
+        },
+        "trash_talking": {
+          "F": 265.04394593263606,
+          "p": 7.397186647197072e-64,
+          "eta_squared": 0.6675430985606928
+        },
+        "voice_masking": {
+          "F": 0.38807160259107465,
+          "p": 0.6787500966884745,
+          "eta_squared": 0.0029313184933761013
+        },
+        "age": {
+          "F": 58.88936780286234,
+          "p": 7.121464057812061e-22,
+          "eta_squared": 0.30849998866191075
+        },
+        "education": {
+          "F": 22.628996318913323,
+          "p": 8.498753713502127e-10,
+          "eta_squared": 0.14634380910189917
+        }
+      },
+      "3": {
+        "honesty": {
+          "F": 163.13188864289873,
+          "p": 7.475303528428698e-47,
+          "eta_squared": 0.552742332904201
+        },
+        "team_player": {
+          "F": 92.07530322196594,
+          "p": 4.610540815289281e-31,
+          "eta_squared": 0.41091232232209635
+        },
+        "commitment": {
+          "F": 106.62357440009507,
+          "p": 1.1418186673296174e-34,
+          "eta_squared": 0.4468274966886616
+        },
+        "socioeconomic_status": {
+          "F": 33.790685655089185,
+          "p": 8.586616558273214e-14,
+          "eta_squared": 0.20381534415864175
+        },
+        "intelligence": {
+          "F": 53.99984415231293,
+          "p": 2.1882569480102456e-20,
+          "eta_squared": 0.290321986012489
+        },
+        "trustworthiness": {
+          "F": 286.3865486410747,
+          "p": 7.37056476622882e-67,
+          "eta_squared": 0.6845022851983702
+        },
+        "gaming_role": {
+          "F": 343.6050013869246,
+          "p": 3.3054638412212555e-74,
+          "eta_squared": 0.7224587638585145
+        },
+        "friendliness": {
+          "F": 387.6428146425405,
+          "p": 2.771460074015945e-79,
+          "eta_squared": 0.745979360667573
+        },
+        "likeability": {
+          "F": 370.5977097707904,
+          "p": 2.262831537139817e-77,
+          "eta_squared": 0.7373645016006966
+        },
+        "aggressiveness": {
+          "F": 436.0353925612023,
+          "p": 2.1787461398504106e-84,
+          "eta_squared": 0.7676201135904083
+        },
+        "trash_talking": {
+          "F": 336.231020453668,
+          "p": 2.6002483791107546e-73,
+          "eta_squared": 0.7180878792009434
+        }
+      },
+      "4": {
+        "xbox_hours": {
+          "F": 8.738825902860457,
+          "p": 0.0002114077950486818,
+          "eta_squared": 0.062092502525863714
+        },
+        "mechassault_hours": {
+          "F": 11.919032723145255,
+          "p": 1.1070120953296469e-05,
+          "eta_squared": 0.08281762667258685
+        },
+        "skill": {
+          "F": 27.043430349680758,
+          "p": 2.0686260644696483e-11,
+          "eta_squared": 0.17003802225732767
+        },
+        "gaming_style": {
+          "F": 25.93585127696158,
+          "p": 5.203590828428201e-11,
+          "eta_squared": 0.1642176305586222
+        },
+        "gaming_personality": {
+          "F": 12.178261574735735,
+          "p": 8.729459116896557e-06,
+          "eta_squared": 0.08446669727962461
+        },
+        "trash_talking": {
+          "F": 12.72303719229234,
+          "p": 5.306237966187539e-06,
+          "eta_squared": 0.08791300569091388
+        },
+        "voice_masking": {
+          "F": 1.4202963107416564,
+          "p": 0.24348264392958985,
+          "eta_squared": 0.010645279241725897
+        },
+        "age": {
+          "F": 11.498959333014955,
+          "p": 1.6282598568467606e-05,
+          "eta_squared": 0.08013270191269867
+        },
+        "education": {
+          "F": 2.9084788087438036,
+          "p": 0.05630909348786203,
+          "eta_squared": 0.02155890300169404
+        }
+      }
+    },
+    "excluded_media_dependent_table3": [
+      "I8",
+      "I14",
+      "I15"
+    ]
+  }
+}

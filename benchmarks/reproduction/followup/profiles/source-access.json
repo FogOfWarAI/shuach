@@ -1,0 +1,106 @@
+{
+  "checked_date_hong_kong": "2026-12-06",
+  "title_queries": {
+    "5": [
+      {
+        "index": "DataCite",
+        "url": "https://api.datacite.org/dois?query=titles.title%3A%22Beyond+Elo%3A+Improving+Matchmaking+Using+the+Team+Player+Effect%22&page%5Bsize%5D=5",
+        "http": 200,
+        "returned_total": 0,
+        "first_ids": []
+      },
+      {
+        "index": "GitHub repositories",
+        "url": "https://api.github.com/search/repositories?q=%22Beyond+Elo%3A+Improving+Matchmaking+Using+the+Team+Player+Effect%22&per_page=5",
+        "http": 200,
+        "returned_total": 0,
+        "first_ids": []
+      },
+      {
+        "index": "OpenAlex publication",
+        "url": "https://api.openalex.org/works?filter=title.search%3ABeyond+Elo%3A+Improving+Matchmaking+Using+the+Team+Player+Effect&per_page=1",
+        "http": 429
+      }
+    ],
+    "33": [
+      {
+        "index": "DataCite",
+        "url": "https://api.datacite.org/dois?query=titles.title%3A%22Matchmaking+Beyond+Elo%3A+Why+Teams+are+More+Than+the+Sum+of+Individual+Skill%22&page%5Bsize%5D=5",
+        "http": 200,
+        "returned_total": 0,
+        "first_ids": []
+      },
+      {
+        "index": "GitHub repositories",
+        "url": "https://api.github.com/search/repositories?q=%22Matchmaking+Beyond+Elo%3A+Why+Teams+are+More+Than+the+Sum+of+Individual+Skill%22&per_page=5",
+        "http": 200,
+        "returned_total": 0,
+        "first_ids": []
+      },
+      {
+        "index": "OpenAlex publication",
+        "url": "https://api.openalex.org/works?filter=title.search%3AMatchmaking+Beyond+Elo%3A+Why+Teams+are+More+Than+the+Sum+of+Individual+Skill&per_page=1",
+        "http": 429
+      }
+    ],
+    "177": [
+      {
+        "index": "DataCite",
+        "url": "https://api.datacite.org/dois?query=titles.title%3A%22Keeping+Players+Engaged+in+Exergames%3A+A+Personality+Matchmaking+Approach%22&page%5Bsize%5D=5",
+        "http": 200,
+        "returned_total": 0,
+        "first_ids": []
+      },
+      {
+        "index": "GitHub repositories",
+        "url": "https://api.github.com/search/repositories?q=%22Keeping+Players+Engaged+in+Exergames%3A+A+Personality+Matchmaking+Approach%22&per_page=5",
+        "http": 200,
+        "returned_total": 0,
+        "first_ids": []
+      },
+      {
+        "index": "OpenAlex publication",
+        "url": "https://api.openalex.org/works?filter=title.search%3AKeeping+Players+Engaged+in+Exergames%3A+A+Personality+Matchmaking+Approach&per_page=1",
+        "http": 429
+      }
+    ],
+    "217": [
+      {
+        "index": "DataCite",
+        "url": "https://api.datacite.org/dois?query=titles.title%3A%22A+Factor-Based+Model+for+Context-Sensitive+Skill+Rating+Systems%22&page%5Bsize%5D=5",
+        "http": 200,
+        "returned_total": 0,
+        "first_ids": []
+      },
+      {
+        "index": "GitHub repositories",
+        "url": "https://api.github.com/search/repositories?q=%22A+Factor-Based+Model+for+Context-Sensitive+Skill+Rating+Systems%22&per_page=5",
+        "http": 200,
+        "returned_total": 0,
+        "first_ids": []
+      },
+      {
+        "index": "OpenAlex publication",
+        "url": "https://api.openalex.org/works?filter=title.search%3AA+Factor-Based+Model+for+Context-Sensitive+Skill+Rating+Systems&per_page=1",
+        "http": 429
+      }
+    ]
+  },
+  "additional_primary_records": {
+    "5,33": [
+      "https://www.wiwi.uni-wuerzburg.de/econai/forschung/",
+      "https://arxiv.org/abs/2506.04475",
+      "https://zenodo.org/records/13365584"
+    ],
+    "95": [
+      "https://web.archive.org/web/20130929143640/http://halofit.org/resources.php",
+      "https://web.archive.org/web/20160611005932id_/http://halofit.org/datasets/complete.zip"
+    ],
+    "158,177": [
+      "https://doi.org/10.22215/etd/2021-14932",
+      "https://doi.org/10.1145/3170427.3188455",
+      "https://interactivemediainstitute.com/wordpress/wp-content/uploads/2019/04/ARCTT-16.pdf"
+    ]
+  },
+  "coverage": "Repository title searches can miss renamed files and unindexed datasets. HTTP failure leaves availability unverified."
+}

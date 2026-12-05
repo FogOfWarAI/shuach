@@ -1,0 +1,603 @@
+{
+  "48": {
+    "matchings": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "cases": [
+      {
+        "instance": "A",
+        "epsilon": 0.1,
+        "eta1": 0.001,
+        "eta2": 0.004,
+        "costs": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "instance": "B",
+        "epsilon": 0.1,
+        "eta1": 0.001,
+        "eta2": 0.004,
+        "costs": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "instance": "C",
+        "epsilon": 0.1,
+        "eta1": 0.001,
+        "eta2": 0.004,
+        "costs": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "instance": "A",
+        "epsilon": 0.15,
+        "eta1": 0.002,
+        "eta2": 0.009,
+        "costs": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "instance": "B",
+        "epsilon": 0.15,
+        "eta1": 0.002,
+        "eta2": 0.009,
+        "costs": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "instance": "C",
+        "epsilon": 0.15,
+        "eta1": 0.002,
+        "eta2": 0.009,
+        "costs": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "instance": "A",
+        "epsilon": 0.2,
+        "eta1": 0.002,
+        "eta2": 0.008,
+        "costs": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "instance": "B",
+        "epsilon": 0.2,
+        "eta1": 0.002,
+        "eta2": 0.008,
+        "costs": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "instance": "C",
+        "epsilon": 0.2,
+        "eta1": 0.002,
+        "eta2": 0.008,
+        "costs": [
+          2,
+          0,
+          1
+        ]
+      }
+    ],
+    "algorithm2": {
+      "epsilon": 0.08,
+      "delta": 0.05,
+      "repeats_per_probability": 512,
+      "rounds_per_comparison": 1153,
+      "probabilities": [
+        {
+          "p": 0.3,
+          "empirical_left": 0.0,
+          "exact_left": 5.954573346205339e-46,
+          "empirical_confident": 1.0,
+          "exact_confident": 0.9984784052947031
+        },
+        {
+          "p": 0.46,
+          "empirical_left": 0.005859375,
+          "exact_left": 0.0032501048095521,
+          "empirical_confident": 0.0,
+          "exact_confident": 8.567884125829779e-17
+        },
+        {
+          "p": 0.5,
+          "empirical_left": 0.51171875,
+          "exact_left": 0.49999999999999983,
+          "empirical_confident": 0.0,
+          "exact_confident": 8.073593984626327e-28
+        },
+        {
+          "p": 0.54,
+          "empirical_left": 0.99609375,
+          "exact_left": 0.9967498951904478,
+          "empirical_confident": 0.0,
+          "exact_confident": 8.567884125829874e-17
+        },
+        {
+          "p": 0.7,
+          "empirical_left": 1.0,
+          "exact_left": 1.0000000000000002,
+          "empirical_confident": 0.998046875,
+          "exact_confident": 0.9984784052947038
+        }
+      ]
+    },
+    "algorithm4": {
+      "skill_logits": [
+        3.1,
+        2.45,
+        2.41,
+        1.6,
+        1.5,
+        0.65,
+        0.1,
+        -0.7
+      ],
+      "repeats": 8,
+      "epsilon": 0.04,
+      "delta": 0.05,
+      "perfect_matching_rounds_per_run": 3680,
+      "certificates_by_rank": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8
+      ],
+      "certificates_by_edge": [
+        4,
+        0,
+        8,
+        0,
+        8,
+        0,
+        8
+      ]
+    }
+  },
+  "101": {
+    "cases": [
+      {
+        "n": 1,
+        "q": 0.1,
+        "alpha": 1.3888888888888893,
+        "cap": 4,
+        "occupation_lp": 0.75,
+        "theorem": 0.75
+      },
+      {
+        "n": 1,
+        "q": 0.1,
+        "alpha": 2.7777777777777786,
+        "cap": 4,
+        "occupation_lp": 1.0,
+        "theorem": 1
+      },
+      {
+        "n": 1,
+        "q": 0.1,
+        "alpha": 5.555555555555557,
+        "cap": 4,
+        "occupation_lp": 0.9999999999999997,
+        "theorem": 1
+      },
+      {
+        "n": 1,
+        "q": 0.3,
+        "alpha": 0.5952380952380952,
+        "cap": 4,
+        "occupation_lp": 0.7499999999999998,
+        "theorem": 0.75
+      },
+      {
+        "n": 1,
+        "q": 0.3,
+        "alpha": 1.1904761904761905,
+        "cap": 4,
+        "occupation_lp": 0.9999999999999998,
+        "theorem": 1
+      },
+      {
+        "n": 1,
+        "q": 0.3,
+        "alpha": 2.380952380952381,
+        "cap": 4,
+        "occupation_lp": 0.9999999999999997,
+        "theorem": 1
+      },
+      {
+        "n": 1,
+        "q": 0.5,
+        "alpha": 0.5,
+        "cap": 4,
+        "occupation_lp": 0.75,
+        "theorem": 0.75
+      },
+      {
+        "n": 1,
+        "q": 0.5,
+        "alpha": 1.0,
+        "cap": 4,
+        "occupation_lp": 1.0,
+        "theorem": 1
+      },
+      {
+        "n": 1,
+        "q": 0.5,
+        "alpha": 2.0,
+        "cap": 4,
+        "occupation_lp": 1.0,
+        "theorem": 1
+      },
+      {
+        "n": 1,
+        "q": 0.8,
+        "alpha": 0.7812500000000001,
+        "cap": 4,
+        "occupation_lp": 0.75,
+        "theorem": 0.75
+      },
+      {
+        "n": 1,
+        "q": 0.8,
+        "alpha": 1.5625000000000002,
+        "cap": 4,
+        "occupation_lp": 0.9999999999999999,
+        "theorem": 1
+      },
+      {
+        "n": 1,
+        "q": 0.8,
+        "alpha": 3.1250000000000004,
+        "cap": 4,
+        "occupation_lp": 1.0,
+        "theorem": 1
+      },
+      {
+        "n": 2,
+        "q": 0.1,
+        "alpha": 0.8468834688346885,
+        "cap": 6,
+        "occupation_lp": 1.7499999999999998,
+        "theorem": 1.75
+      },
+      {
+        "n": 2,
+        "q": 0.1,
+        "alpha": 1.693766937669377,
+        "cap": 6,
+        "occupation_lp": 1.999999999999999,
+        "theorem": 2
+      },
+      {
+        "n": 2,
+        "q": 0.1,
+        "alpha": 3.387533875338754,
+        "cap": 6,
+        "occupation_lp": 2.0,
+        "theorem": 2
+      },
+      {
+        "n": 2,
+        "q": 0.3,
+        "alpha": 0.513136288998358,
+        "cap": 6,
+        "occupation_lp": 1.7499999999999996,
+        "theorem": 1.75
+      },
+      {
+        "n": 2,
+        "q": 0.3,
+        "alpha": 1.026272577996716,
+        "cap": 6,
+        "occupation_lp": 1.9999999999999996,
+        "theorem": 2
+      },
+      {
+        "n": 2,
+        "q": 0.3,
+        "alpha": 2.052545155993432,
+        "cap": 6,
+        "occupation_lp": 2.0000000000000004,
+        "theorem": 2
+      },
+      {
+        "n": 2,
+        "q": 0.5,
+        "alpha": 0.5,
+        "cap": 6,
+        "occupation_lp": 1.75,
+        "theorem": 1.75
+      },
+      {
+        "n": 2,
+        "q": 0.5,
+        "alpha": 1.0,
+        "cap": 6,
+        "occupation_lp": 2.0,
+        "theorem": 2
+      },
+      {
+        "n": 2,
+        "q": 0.5,
+        "alpha": 2.0,
+        "cap": 6,
+        "occupation_lp": 2.0,
+        "theorem": 2
+      },
+      {
+        "n": 2,
+        "q": 0.8,
+        "alpha": 0.5744485294117647,
+        "cap": 6,
+        "occupation_lp": 1.7500000000000004,
+        "theorem": 1.75
+      },
+      {
+        "n": 2,
+        "q": 0.8,
+        "alpha": 1.1488970588235294,
+        "cap": 6,
+        "occupation_lp": 1.9999999999999998,
+        "theorem": 2
+      },
+      {
+        "n": 2,
+        "q": 0.8,
+        "alpha": 2.297794117647059,
+        "cap": 6,
+        "occupation_lp": 2.0000000000000004,
+        "theorem": 2
+      },
+      {
+        "n": 3,
+        "q": 0.1,
+        "alpha": 0.6776389973111286,
+        "cap": 8,
+        "occupation_lp": 2.7499999999999987,
+        "theorem": 2.75
+      },
+      {
+        "n": 3,
+        "q": 0.1,
+        "alpha": 1.3552779946222573,
+        "cap": 8,
+        "occupation_lp": 2.9999999999999996,
+        "theorem": 3
+      },
+      {
+        "n": 3,
+        "q": 0.1,
+        "alpha": 2.7105559892445146,
+        "cap": 8,
+        "occupation_lp": 3.000000000000001,
+        "theorem": 3
+      },
+      {
+        "n": 3,
+        "q": 0.3,
+        "alpha": 0.5020564231090546,
+        "cap": 8,
+        "occupation_lp": 2.750000000000001,
+        "theorem": 2.75
+      },
+      {
+        "n": 3,
+        "q": 0.3,
+        "alpha": 1.0041128462181093,
+        "cap": 8,
+        "occupation_lp": 3.0000000000000004,
+        "theorem": 3
+      },
+      {
+        "n": 3,
+        "q": 0.3,
+        "alpha": 2.0082256924362185,
+        "cap": 8,
+        "occupation_lp": 2.999999999999997,
+        "theorem": 3
+      },
+      {
+        "n": 3,
+        "q": 0.5,
+        "alpha": 0.5,
+        "cap": 8,
+        "occupation_lp": 2.750000000000001,
+        "theorem": 2.75
+      },
+      {
+        "n": 3,
+        "q": 0.5,
+        "alpha": 1.0,
+        "cap": 8,
+        "occupation_lp": 3.000000000000001,
+        "theorem": 3
+      },
+      {
+        "n": 3,
+        "q": 0.5,
+        "alpha": 2.0,
+        "cap": 8,
+        "occupation_lp": 3.0,
+        "theorem": 3
+      },
+      {
+        "n": 3,
+        "q": 0.8,
+        "alpha": 0.5244696562835661,
+        "cap": 8,
+        "occupation_lp": 2.75,
+        "theorem": 2.75
+      },
+      {
+        "n": 3,
+        "q": 0.8,
+        "alpha": 1.0489393125671322,
+        "cap": 8,
+        "occupation_lp": 2.9999999999999996,
+        "theorem": 3
+      },
+      {
+        "n": 3,
+        "q": 0.8,
+        "alpha": 2.0978786251342645,
+        "cap": 8,
+        "occupation_lp": 3.0,
+        "theorem": 3
+      }
+    ],
+    "max_absolute_error": 3.1086244689504383e-15,
+    "endogenous_arrivals": {
+      "rational_cases": 1176,
+      "equilibria": {
+        "greedy": 496,
+        "greedy+patient": 246,
+        "none": 50,
+        "patient": 384
+      }
+    }
+  },
+  "178": {
+    "players": [
+      [
+        [
+          2,
+          4
+        ],
+        "A"
+      ],
+      [
+        [
+          3,
+          4
+        ],
+        "A"
+      ],
+      [
+        [
+          8,
+          2
+        ],
+        "B"
+      ],
+      [
+        [
+          3,
+          5
+        ],
+        "ABC"
+      ],
+      [
+        [
+          3,
+          2
+        ],
+        "ABC"
+      ],
+      [
+        [
+          5,
+          3
+        ],
+        "BC"
+      ],
+      [
+        [
+          6,
+          4
+        ],
+        "BC"
+      ],
+      [
+        [
+          6,
+          2
+        ],
+        "BC"
+      ],
+      [
+        [
+          6,
+          1
+        ],
+        "AC"
+      ]
+    ],
+    "feasible_assignments": 144,
+    "exhaustive_optimum": 5,
+    "algorithms": {
+      "minmax": 7,
+      "boundary_first": 5,
+      "exact": 5
+    }
+  },
+  "204": {
+    "instances": 128,
+    "players": 8,
+    "roles": 2,
+    "k": 2,
+    "p": 1,
+    "q": 1,
+    "alpha": 1,
+    "theorem3_bound": 8,
+    "worst_ratio": 2.388888888888889,
+    "instances_returning_exact": 72
+  }
+}

@@ -18,7 +18,7 @@ DIGESTS = [
 ]
 
 
-def evaluate(match_file, players_file):
+def networks(match_file, players_file, graph_size=512):
     for file, digest in zip((match_file, players_file), DIGESTS):
         if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
             raise ValueError("unexpected public YASP sample")
@@ -27,7 +27,7 @@ def evaluate(match_file, players_file):
         players_file, compression="zip", usecols=["match_id", "account_id", "player_slot"]
     ).sort_values(["match_id", "player_slot"])
     freq = rows.loc[rows.account_id > 0, "account_id"].value_counts()
-    top = {p: i for i, p in enumerate(freq.head(512).index)}
+    top = {p: i for i, p in enumerate(freq.head(graph_size).index)}
     accounts = rows.account_id.to_numpy().reshape(-1, 10)
     ids = rows.match_id.to_numpy().reshape(-1, 10)
     slots = rows.player_slot.to_numpy().reshape(-1, 10)
@@ -64,6 +64,11 @@ def evaluate(match_file, players_file):
         for p in ids:
             if p < 0:
                 del ts.ratings[p]
+    return freq, games, accounts, meeting, short, long
+
+
+def evaluate(match_file, players_file):
+    freq, games, accounts, meeting, short, long = networks(match_file, players_file)
     qualified = sum(freq >= 46)
     original_edges = np.triu(meeting[:qualified, :qualified] >= 1, k=1)
     pairs = np.transpose(np.where(np.triu(meeting >= 2, k=1)))

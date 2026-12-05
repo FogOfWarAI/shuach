@@ -1,0 +1,1857 @@
+{
+  "notebook_sha256": "f16f535f52ed72910706c7ba5a6296a2225414791dead73bcf7a8f373169a02d",
+  "glicko2_sha256": "26e1d1f8fc7b23fd792af9993ace1a32e0800c56c163754df529c640bf1b4ed1",
+  "players": 250,
+  "minimum_games": 50,
+  "tau": 0.5,
+  "arms": [
+    {
+      "order": "strong",
+      "update": "Pairwise",
+      "runs": [
+        {
+          "repetition": 1,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 5787,
+          "pearson": 0.9952997376771152,
+          "spearman": 0.9973787740603848,
+          "ndcg": 0.9998672978804527
+        },
+        {
+          "repetition": 2,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 4644,
+          "pearson": 0.9940124726230709,
+          "spearman": 0.9974041184658954,
+          "ndcg": 0.9998955120635481
+        },
+        {
+          "repetition": 3,
+          "minimum_count": 50,
+          "player_appearances": 12753,
+          "dummy_selections": 3321,
+          "pearson": 0.9932127117086821,
+          "spearman": 0.9974348389574231,
+          "ndcg": 0.9998516636694287
+        },
+        {
+          "repetition": 4,
+          "minimum_count": 50,
+          "player_appearances": 12763,
+          "dummy_selections": 5403,
+          "pearson": 0.9929396872986312,
+          "spearman": 0.9972036672586759,
+          "ndcg": 0.9998365578113672
+        },
+        {
+          "repetition": 5,
+          "minimum_count": 50,
+          "player_appearances": 12703,
+          "dummy_selections": 4683,
+          "pearson": 0.99336126211813,
+          "spearman": 0.9973173330773292,
+          "ndcg": 0.9997006908041068
+        },
+        {
+          "repetition": 6,
+          "minimum_count": 50,
+          "player_appearances": 12746,
+          "dummy_selections": 4698,
+          "pearson": 0.9952398293025839,
+          "spearman": 0.9974279268468293,
+          "ndcg": 0.9998405437518413
+        },
+        {
+          "repetition": 7,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 5949,
+          "pearson": 0.9959168378591323,
+          "spearman": 0.9974394470311524,
+          "ndcg": 0.9993811366951281
+        },
+        {
+          "repetition": 8,
+          "minimum_count": 50,
+          "player_appearances": 12750,
+          "dummy_selections": 5025,
+          "pearson": 0.995511808957969,
+          "spearman": 0.9976721547544761,
+          "ndcg": 0.9998921871496025
+        },
+        {
+          "repetition": 9,
+          "minimum_count": 50,
+          "player_appearances": 12674,
+          "dummy_selections": 6039,
+          "pearson": 0.9948984951136618,
+          "spearman": 0.9978349733595736,
+          "ndcg": 0.9998073685537312
+        },
+        {
+          "repetition": 10,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 6804,
+          "pearson": 0.9932978060353413,
+          "spearman": 0.9975231603705659,
+          "ndcg": 0.9998948325304374
+        },
+        {
+          "repetition": 11,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 5565,
+          "pearson": 0.9933311394074258,
+          "spearman": 0.9971883070129122,
+          "ndcg": 0.9998695331274277
+        },
+        {
+          "repetition": 12,
+          "minimum_count": 50,
+          "player_appearances": 12551,
+          "dummy_selections": 6258,
+          "pearson": 0.9945460174689692,
+          "spearman": 0.997410262564201,
+          "ndcg": 0.9998980834891301
+        },
+        {
+          "repetition": 13,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 5571,
+          "pearson": 0.9956150515149539,
+          "spearman": 0.9976905870493927,
+          "ndcg": 0.9999211021313823
+        },
+        {
+          "repetition": 14,
+          "minimum_count": 50,
+          "player_appearances": 12763,
+          "dummy_selections": 6294,
+          "pearson": 0.9947213825806424,
+          "spearman": 0.9975485047760764,
+          "ndcg": 0.9995876250011418
+        },
+        {
+          "repetition": 15,
+          "minimum_count": 50,
+          "player_appearances": 12764,
+          "dummy_selections": 7020,
+          "pearson": 0.991534481995347,
+          "spearman": 0.9977021072337157,
+          "ndcg": 0.9998862514528593
+        },
+        {
+          "repetition": 16,
+          "minimum_count": 50,
+          "player_appearances": 12764,
+          "dummy_selections": 6504,
+          "pearson": 0.9965436237391834,
+          "spearman": 0.9976537224595593,
+          "ndcg": 0.9998846652640032
+        },
+        {
+          "repetition": 17,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 5847,
+          "pearson": 0.995356775850581,
+          "spearman": 0.99764911438583,
+          "ndcg": 0.99990044957651
+        },
+        {
+          "repetition": 18,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 5619,
+          "pearson": 0.9958584472837719,
+          "spearman": 0.9971161138578217,
+          "ndcg": 0.9998721810703064
+        },
+        {
+          "repetition": 19,
+          "minimum_count": 50,
+          "player_appearances": 12765,
+          "dummy_selections": 7200,
+          "pearson": 0.9956546668705415,
+          "spearman": 0.9973703259252148,
+          "ndcg": 0.9998998688750539
+        },
+        {
+          "repetition": 20,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 5004,
+          "pearson": 0.996159084116102,
+          "spearman": 0.9978142370277923,
+          "ndcg": 0.9999073988545253
+        },
+        {
+          "repetition": 21,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 6237,
+          "pearson": 0.996313137532295,
+          "spearman": 0.9975454327269238,
+          "ndcg": 0.9998801844984637
+        },
+        {
+          "repetition": 22,
+          "minimum_count": 50,
+          "player_appearances": 12684,
+          "dummy_selections": 5154,
+          "pearson": 0.9947595995437205,
+          "spearman": 0.9972405318485095,
+          "ndcg": 0.9997716194829152
+        },
+        {
+          "repetition": 23,
+          "minimum_count": 50,
+          "player_appearances": 12753,
+          "dummy_selections": 5676,
+          "pearson": 0.9943462313853504,
+          "spearman": 0.9976852109633753,
+          "ndcg": 0.9999006582772846
+        },
+        {
+          "repetition": 24,
+          "minimum_count": 50,
+          "player_appearances": 12763,
+          "dummy_selections": 6219,
+          "pearson": 0.994906901246173,
+          "spearman": 0.997703643258292,
+          "ndcg": 0.9998387980569956
+        },
+        {
+          "repetition": 25,
+          "minimum_count": 50,
+          "player_appearances": 12750,
+          "dummy_selections": 5232,
+          "pearson": 0.9949067507941174,
+          "spearman": 0.9974985839773435,
+          "ndcg": 0.9998825390851755
+        }
+      ]
+    },
+    {
+      "order": "strong",
+      "update": "Strict",
+      "runs": [
+        {
+          "repetition": 1,
+          "minimum_count": 50,
+          "player_appearances": 12769,
+          "dummy_selections": 7452,
+          "pearson": 0.9967475262296092,
+          "spearman": 0.9985730331685306,
+          "ndcg": 0.999928513345224
+        },
+        {
+          "repetition": 2,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 7653,
+          "pearson": 0.9959231014962268,
+          "spearman": 0.9985891614265826,
+          "ndcg": 0.9998328735098405
+        },
+        {
+          "repetition": 3,
+          "minimum_count": 50,
+          "player_appearances": 12763,
+          "dummy_selections": 8781,
+          "pearson": 0.9963798913969422,
+          "spearman": 0.9987896126338021,
+          "ndcg": 0.9998125694388529
+        },
+        {
+          "repetition": 4,
+          "minimum_count": 50,
+          "player_appearances": 12625,
+          "dummy_selections": 7818,
+          "pearson": 0.9961128701215448,
+          "spearman": 0.9985668890702251,
+          "ndcg": 0.9999244506179598
+        },
+        {
+          "repetition": 5,
+          "minimum_count": 50,
+          "player_appearances": 12764,
+          "dummy_selections": 8070,
+          "pearson": 0.9955018542428983,
+          "spearman": 0.9987204915278642,
+          "ndcg": 0.9998864589218858
+        },
+        {
+          "repetition": 6,
+          "minimum_count": 50,
+          "player_appearances": 12761,
+          "dummy_selections": 6516,
+          "pearson": 0.9920125955559641,
+          "spearman": 0.9983802620841933,
+          "ndcg": 0.9999320460199516
+        },
+        {
+          "repetition": 7,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 6759,
+          "pearson": 0.9892716138494552,
+          "spearman": 0.9985231123697978,
+          "ndcg": 0.9998929500504535
+        },
+        {
+          "repetition": 8,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 7548,
+          "pearson": 0.9939959216991481,
+          "spearman": 0.998500072001152,
+          "ndcg": 0.9999366842048484
+        },
+        {
+          "repetition": 9,
+          "minimum_count": 50,
+          "player_appearances": 12768,
+          "dummy_selections": 6858,
+          "pearson": 0.994832798941702,
+          "spearman": 0.9987550520808332,
+          "ndcg": 0.9999386118363554
+        },
+        {
+          "repetition": 10,
+          "minimum_count": 50,
+          "player_appearances": 12766,
+          "dummy_selections": 7074,
+          "pearson": 0.9940869918180107,
+          "spearman": 0.998606057696923,
+          "ndcg": 0.9999432541887635
+        },
+        {
+          "repetition": 11,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 9456,
+          "pearson": 0.9973668845802274,
+          "spearman": 0.998582249315989,
+          "ndcg": 0.9999088343041408
+        },
+        {
+          "repetition": 12,
+          "minimum_count": 50,
+          "player_appearances": 12765,
+          "dummy_selections": 8295,
+          "pearson": 0.9967558819136025,
+          "spearman": 0.9984969999519991,
+          "ndcg": 0.9999248282550359
+        },
+        {
+          "repetition": 13,
+          "minimum_count": 50,
+          "player_appearances": 12769,
+          "dummy_selections": 7557,
+          "pearson": 0.9948622827125184,
+          "spearman": 0.9984900878414054,
+          "ndcg": 0.9991629722543472
+        },
+        {
+          "repetition": 14,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 8349,
+          "pearson": 0.996222462845258,
+          "spearman": 0.9987204915278642,
+          "ndcg": 0.9994712822759613
+        },
+        {
+          "repetition": 15,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 7791,
+          "pearson": 0.9923112707738165,
+          "spearman": 0.9984923918782701,
+          "ndcg": 0.9998810787739882
+        },
+        {
+          "repetition": 16,
+          "minimum_count": 50,
+          "player_appearances": 12765,
+          "dummy_selections": 7449,
+          "pearson": 0.995892140128814,
+          "spearman": 0.9984355589689434,
+          "ndcg": 0.9999440579698954
+        },
+        {
+          "repetition": 17,
+          "minimum_count": 50,
+          "player_appearances": 12749,
+          "dummy_selections": 7536,
+          "pearson": 0.9957287884699825,
+          "spearman": 0.998761964191427,
+          "ndcg": 0.9999356418261323
+        },
+        {
+          "repetition": 18,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 7905,
+          "pearson": 0.9962411884684157,
+          "spearman": 0.9986628906062497,
+          "ndcg": 0.9999201908014939
+        },
+        {
+          "repetition": 19,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 7722,
+          "pearson": 0.9964540803835471,
+          "spearman": 0.9986559784956559,
+          "ndcg": 0.999925727502539
+        },
+        {
+          "repetition": 20,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 9144,
+          "pearson": 0.9968426847219595,
+          "spearman": 0.9985115921854749,
+          "ndcg": 0.99962999883014
+        },
+        {
+          "repetition": 21,
+          "minimum_count": 50,
+          "player_appearances": 12761,
+          "dummy_selections": 7650,
+          "pearson": 0.996223111465889,
+          "spearman": 0.9987873085969374,
+          "ndcg": 0.999895882838378
+        },
+        {
+          "repetition": 22,
+          "minimum_count": 50,
+          "player_appearances": 12539,
+          "dummy_selections": 8562,
+          "pearson": 0.9948645037445163,
+          "spearman": 0.99858608937743,
+          "ndcg": 0.9999437489166292
+        },
+        {
+          "repetition": 23,
+          "minimum_count": 50,
+          "player_appearances": 12724,
+          "dummy_selections": 7218,
+          "pearson": 0.9963412009626398,
+          "spearman": 0.9988318533096529,
+          "ndcg": 0.9999163316441242
+        },
+        {
+          "repetition": 24,
+          "minimum_count": 50,
+          "player_appearances": 12744,
+          "dummy_selections": 8034,
+          "pearson": 0.9959120602764479,
+          "spearman": 0.9986122017952285,
+          "ndcg": 0.9999228650564326
+        },
+        {
+          "repetition": 25,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 7191,
+          "pearson": 0.9957922033108385,
+          "spearman": 0.9986244899918398,
+          "ndcg": 0.9999298183003633
+        }
+      ]
+    },
+    {
+      "order": "strong",
+      "update": "Gaps",
+      "runs": [
+        {
+          "repetition": 1,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 2847,
+          "pearson": 0.9888630694635828,
+          "spearman": 0.9950670570729131,
+          "ndcg": 0.9998481172379031
+        },
+        {
+          "repetition": 2,
+          "minimum_count": 50,
+          "player_appearances": 12748,
+          "dummy_selections": 2880,
+          "pearson": 0.9911394061312275,
+          "spearman": 0.994492583881342,
+          "ndcg": 0.9997062767973723
+        },
+        {
+          "repetition": 3,
+          "minimum_count": 50,
+          "player_appearances": 12748,
+          "dummy_selections": 2553,
+          "pearson": 0.9902819900952773,
+          "spearman": 0.9956407622521961,
+          "ndcg": 0.9998091361656939
+        },
+        {
+          "repetition": 4,
+          "minimum_count": 50,
+          "player_appearances": 12738,
+          "dummy_selections": 2226,
+          "pearson": 0.9819191458189811,
+          "spearman": 0.9962052512840205,
+          "ndcg": 0.9998449879904143
+        },
+        {
+          "repetition": 5,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 3231,
+          "pearson": 0.9876394298622181,
+          "spearman": 0.9963719099505591,
+          "ndcg": 0.9998177411784356
+        },
+        {
+          "repetition": 6,
+          "minimum_count": 50,
+          "player_appearances": 12667,
+          "dummy_selections": 3009,
+          "pearson": 0.9831623432541234,
+          "spearman": 0.9951346421542744,
+          "ndcg": 0.9998354306882342
+        },
+        {
+          "repetition": 7,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 2622,
+          "pearson": 0.990166036659316,
+          "spearman": 0.9947828925262803,
+          "ndcg": 0.9997814696476474
+        },
+        {
+          "repetition": 8,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 1992,
+          "pearson": 0.9911746110642028,
+          "spearman": 0.9937821725147601,
+          "ndcg": 0.9997693214704139
+        },
+        {
+          "repetition": 9,
+          "minimum_count": 50,
+          "player_appearances": 12753,
+          "dummy_selections": 3459,
+          "pearson": 0.9861675500977504,
+          "spearman": 0.9954472231555703,
+          "ndcg": 0.9997794403360716
+        },
+        {
+          "repetition": 10,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 2400,
+          "pearson": 0.9852004955987415,
+          "spearman": 0.9955217203475254,
+          "ndcg": 0.9994036349244096
+        },
+        {
+          "repetition": 11,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 2595,
+          "pearson": 0.9875069444412733,
+          "spearman": 0.9949733595737531,
+          "ndcg": 0.999734533308645
+        },
+        {
+          "repetition": 12,
+          "minimum_count": 50,
+          "player_appearances": 12748,
+          "dummy_selections": 3135,
+          "pearson": 0.9815430313324487,
+          "spearman": 0.993316757068113,
+          "ndcg": 0.9998171800862233
+        },
+        {
+          "repetition": 13,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 3465,
+          "pearson": 0.9744518146597935,
+          "spearman": 0.9940494407910527,
+          "ndcg": 0.9997701867693276
+        },
+        {
+          "repetition": 14,
+          "minimum_count": 50,
+          "player_appearances": 12752,
+          "dummy_selections": 2265,
+          "pearson": 0.9907962418074355,
+          "spearman": 0.9945893534296549,
+          "ndcg": 0.9998497498681864
+        },
+        {
+          "repetition": 15,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 3141,
+          "pearson": 0.9888915980923986,
+          "spearman": 0.996007872125954,
+          "ndcg": 0.9998315348331166
+        },
+        {
+          "repetition": 16,
+          "minimum_count": 50,
+          "player_appearances": 12742,
+          "dummy_selections": 2268,
+          "pearson": 0.9888562963347473,
+          "spearman": 0.9938850861613785,
+          "ndcg": 0.9997862602302428
+        },
+        {
+          "repetition": 17,
+          "minimum_count": 50,
+          "player_appearances": 12745,
+          "dummy_selections": 2571,
+          "pearson": 0.9917031198959159,
+          "spearman": 0.9949841117457878,
+          "ndcg": 0.9998119100383128
+        },
+        {
+          "repetition": 18,
+          "minimum_count": 50,
+          "player_appearances": 12509,
+          "dummy_selections": 3348,
+          "pearson": 0.9907395406333956,
+          "spearman": 0.994281380502088,
+          "ndcg": 0.9997914775051335
+        },
+        {
+          "repetition": 19,
+          "minimum_count": 50,
+          "player_appearances": 12753,
+          "dummy_selections": 3609,
+          "pearson": 0.9875727476275163,
+          "spearman": 0.993300628810061,
+          "ndcg": 0.9998248231235853
+        },
+        {
+          "repetition": 20,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 2898,
+          "pearson": 0.9901039494461805,
+          "spearman": 0.9963703739259828,
+          "ndcg": 0.9998322822238397
+        },
+        {
+          "repetition": 21,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 2955,
+          "pearson": 0.9846219172305626,
+          "spearman": 0.9948604617673883,
+          "ndcg": 0.9998079712404259
+        },
+        {
+          "repetition": 22,
+          "minimum_count": 50,
+          "player_appearances": 12752,
+          "dummy_selections": 2958,
+          "pearson": 0.9868682473332665,
+          "spearman": 0.9957452119233907,
+          "ndcg": 0.9997144699390285
+        },
+        {
+          "repetition": 23,
+          "minimum_count": 50,
+          "player_appearances": 12730,
+          "dummy_selections": 2766,
+          "pearson": 0.9885826533661767,
+          "spearman": 0.9967735803772859,
+          "ndcg": 0.9994979581565905
+        },
+        {
+          "repetition": 24,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 2760,
+          "pearson": 0.9767776480985544,
+          "spearman": 0.995839677434839,
+          "ndcg": 0.9998557006156754
+        },
+        {
+          "repetition": 25,
+          "minimum_count": 50,
+          "player_appearances": 12745,
+          "dummy_selections": 3057,
+          "pearson": 0.9813832803527891,
+          "spearman": 0.9956553544856717,
+          "ndcg": 0.999784373050171
+        }
+      ]
+    },
+    {
+      "order": "strong",
+      "update": "Casual",
+      "runs": [
+        {
+          "repetition": 1,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 4368,
+          "pearson": 0.9876346982493864,
+          "spearman": 0.9971084337349396,
+          "ndcg": 0.9998986937209825
+        },
+        {
+          "repetition": 2,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 4791,
+          "pearson": 0.9862330574003291,
+          "spearman": 0.9973987423798779,
+          "ndcg": 0.9998816638656629
+        },
+        {
+          "repetition": 3,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 5079,
+          "pearson": 0.9844585738011945,
+          "spearman": 0.9971276340421448,
+          "ndcg": 0.999902711788903
+        },
+        {
+          "repetition": 4,
+          "minimum_count": 50,
+          "player_appearances": 12692,
+          "dummy_selections": 4494,
+          "pearson": 0.9802899899505799,
+          "spearman": 0.9975270004320068,
+          "ndcg": 0.9998795271909465
+        },
+        {
+          "repetition": 5,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 3549,
+          "pearson": 0.9841189139162535,
+          "spearman": 0.9968887822205155,
+          "ndcg": 0.9997489113703405
+        },
+        {
+          "repetition": 6,
+          "minimum_count": 50,
+          "player_appearances": 12761,
+          "dummy_selections": 3573,
+          "pearson": 0.9889079463759932,
+          "spearman": 0.9968665098641576,
+          "ndcg": 0.9997523954360186
+        },
+        {
+          "repetition": 7,
+          "minimum_count": 50,
+          "player_appearances": 12740,
+          "dummy_selections": 4191,
+          "pearson": 0.9754541325151206,
+          "spearman": 0.9970193443095088,
+          "ndcg": 0.9999104614606307
+        },
+        {
+          "repetition": 8,
+          "minimum_count": 50,
+          "player_appearances": 12752,
+          "dummy_selections": 5112,
+          "pearson": 0.979911260720161,
+          "spearman": 0.9972343877502039,
+          "ndcg": 0.9999405464245777
+        },
+        {
+          "repetition": 9,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 3888,
+          "pearson": 0.9908952889370343,
+          "spearman": 0.9966906350501606,
+          "ndcg": 0.9998804154506388
+        },
+        {
+          "repetition": 10,
+          "minimum_count": 50,
+          "player_appearances": 12749,
+          "dummy_selections": 3816,
+          "pearson": 0.9943227629089871,
+          "spearman": 0.9971783228531657,
+          "ndcg": 0.9997958954749475
+        },
+        {
+          "repetition": 11,
+          "minimum_count": 50,
+          "player_appearances": 12764,
+          "dummy_selections": 5268,
+          "pearson": 0.9892100011025808,
+          "spearman": 0.9973764700235204,
+          "ndcg": 0.9998735357621873
+        },
+        {
+          "repetition": 12,
+          "minimum_count": 50,
+          "player_appearances": 12748,
+          "dummy_selections": 3834,
+          "pearson": 0.9921268717211641,
+          "spearman": 0.9967321077137233,
+          "ndcg": 0.9998892317033222
+        },
+        {
+          "repetition": 13,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 4983,
+          "pearson": 0.988306851549774,
+          "spearman": 0.9970270244323907,
+          "ndcg": 0.9998300112273832
+        },
+        {
+          "repetition": 14,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 4344,
+          "pearson": 0.9793896473982883,
+          "spearman": 0.9971130418086688,
+          "ndcg": 0.9998712527903427
+        },
+        {
+          "repetition": 15,
+          "minimum_count": 50,
+          "player_appearances": 12563,
+          "dummy_selections": 4698,
+          "pearson": 0.9879544626502463,
+          "spearman": 0.9964133826141218,
+          "ndcg": 0.9998229118397886
+        },
+        {
+          "repetition": 16,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 4956,
+          "pearson": 0.9938883733627661,
+          "spearman": 0.9975054960879374,
+          "ndcg": 0.9997840732123656
+        },
+        {
+          "repetition": 17,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 4656,
+          "pearson": 0.9865724287086257,
+          "spearman": 0.9973449815197043,
+          "ndcg": 0.9998960263432145
+        },
+        {
+          "repetition": 18,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 4560,
+          "pearson": 0.981169027361007,
+          "spearman": 0.9970992175874813,
+          "ndcg": 0.999887280452904
+        },
+        {
+          "repetition": 19,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 3927,
+          "pearson": 0.9784373097210977,
+          "spearman": 0.9971821629146066,
+          "ndcg": 0.999919425584955
+        },
+        {
+          "repetition": 20,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 4164,
+          "pearson": 0.9819538524938456,
+          "spearman": 0.9975231603705659,
+          "ndcg": 0.9999178967265345
+        },
+        {
+          "repetition": 21,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 4587,
+          "pearson": 0.9887334072785171,
+          "spearman": 0.9972981327701242,
+          "ndcg": 0.9999251453316123
+        },
+        {
+          "repetition": 22,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 4209,
+          "pearson": 0.9913454805689271,
+          "spearman": 0.9970377766044254,
+          "ndcg": 0.9998991375566404
+        },
+        {
+          "repetition": 23,
+          "minimum_count": 50,
+          "player_appearances": 12767,
+          "dummy_selections": 4890,
+          "pearson": 0.980716759476707,
+          "spearman": 0.9973565017040271,
+          "ndcg": 0.9987565234034648
+        },
+        {
+          "repetition": 24,
+          "minimum_count": 50,
+          "player_appearances": 12572,
+          "dummy_selections": 4878,
+          "pearson": 0.9845067204052379,
+          "spearman": 0.9973349973599576,
+          "ndcg": 0.9999231007443846
+        },
+        {
+          "repetition": 25,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 3756,
+          "pearson": 0.9871165981417279,
+          "spearman": 0.9966967791484661,
+          "ndcg": 0.9998828196188652
+        }
+      ]
+    },
+    {
+      "order": "weak",
+      "update": "Pairwise",
+      "runs": [
+        {
+          "repetition": 1,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 6909,
+          "pearson": 0.9537567236876396,
+          "spearman": 0.971578937262996,
+          "ndcg": 0.9993304824147478
+        },
+        {
+          "repetition": 2,
+          "minimum_count": 50,
+          "player_appearances": 12623,
+          "dummy_selections": 7119,
+          "pearson": 0.9116213275483239,
+          "spearman": 0.9586294820717132,
+          "ndcg": 0.9987477632246379
+        },
+        {
+          "repetition": 3,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 4074,
+          "pearson": 0.9523883353522882,
+          "spearman": 0.977925790812653,
+          "ndcg": 0.9994933179422901
+        },
+        {
+          "repetition": 4,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 5469,
+          "pearson": 0.9621625163844154,
+          "spearman": 0.9736794508712139,
+          "ndcg": 0.9994899299838498
+        },
+        {
+          "repetition": 5,
+          "minimum_count": 50,
+          "player_appearances": 12753,
+          "dummy_selections": 5739,
+          "pearson": 0.9480911970065911,
+          "spearman": 0.9584282628522054,
+          "ndcg": 0.9989254158205505
+        },
+        {
+          "repetition": 6,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 4983,
+          "pearson": 0.9620783225836559,
+          "spearman": 0.9755134642154275,
+          "ndcg": 0.9988342148348793
+        },
+        {
+          "repetition": 7,
+          "minimum_count": 50,
+          "player_appearances": 12749,
+          "dummy_selections": 3099,
+          "pearson": 0.9431965863109432,
+          "spearman": 0.9740818893102289,
+          "ndcg": 0.9992676692741561
+        },
+        {
+          "repetition": 8,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 3357,
+          "pearson": 0.9633974635464279,
+          "spearman": 0.9718485095761531,
+          "ndcg": 0.9991172237050238
+        },
+        {
+          "repetition": 9,
+          "minimum_count": 50,
+          "player_appearances": 12736,
+          "dummy_selections": 3072,
+          "pearson": 0.9244887457914788,
+          "spearman": 0.9558001248019967,
+          "ndcg": 0.9989366557269544
+        },
+        {
+          "repetition": 10,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 3171,
+          "pearson": 0.9740163530950695,
+          "spearman": 0.98135957375318,
+          "ndcg": 0.9995133375129036
+        },
+        {
+          "repetition": 11,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 4074,
+          "pearson": 0.9496390442849472,
+          "spearman": 0.956590409446551,
+          "ndcg": 0.9990528055943243
+        },
+        {
+          "repetition": 12,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 3633,
+          "pearson": 0.9182427332187393,
+          "spearman": 0.9571810108961744,
+          "ndcg": 0.9988522359910454
+        },
+        {
+          "repetition": 13,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 2514,
+          "pearson": 0.9592793005997831,
+          "spearman": 0.9719998079969278,
+          "ndcg": 0.9990218189026295
+        },
+        {
+          "repetition": 14,
+          "minimum_count": 50,
+          "player_appearances": 12737,
+          "dummy_selections": 4953,
+          "pearson": 0.9697848532492969,
+          "spearman": 0.9800600969615513,
+          "ndcg": 0.9993891714987824
+        },
+        {
+          "repetition": 15,
+          "minimum_count": 50,
+          "player_appearances": 12745,
+          "dummy_selections": 3615,
+          "pearson": 0.9570265191608407,
+          "spearman": 0.9712947727163632,
+          "ndcg": 0.9991654834919027
+        },
+        {
+          "repetition": 16,
+          "minimum_count": 50,
+          "player_appearances": 12683,
+          "dummy_selections": 4203,
+          "pearson": 0.9483664034024162,
+          "spearman": 0.97300820813133,
+          "ndcg": 0.9992916831612386
+        },
+        {
+          "repetition": 17,
+          "minimum_count": 50,
+          "player_appearances": 12568,
+          "dummy_selections": 5685,
+          "pearson": 0.9468293627799265,
+          "spearman": 0.9680445447127154,
+          "ndcg": 0.9991501219684586
+        },
+        {
+          "repetition": 18,
+          "minimum_count": 50,
+          "player_appearances": 12761,
+          "dummy_selections": 2196,
+          "pearson": 0.9407593796491023,
+          "spearman": 0.9708523976383621,
+          "ndcg": 0.9992620161843462
+        },
+        {
+          "repetition": 19,
+          "minimum_count": 50,
+          "player_appearances": 12729,
+          "dummy_selections": 3942,
+          "pearson": 0.9557513153416893,
+          "spearman": 0.9759727355637688,
+          "ndcg": 0.9993135336939932
+        },
+        {
+          "repetition": 20,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 3273,
+          "pearson": 0.9519686586486167,
+          "spearman": 0.972285508568137,
+          "ndcg": 0.9991560023296014
+        },
+        {
+          "repetition": 21,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 3888,
+          "pearson": 0.9596286640829033,
+          "spearman": 0.9752246915950653,
+          "ndcg": 0.9993749567073424
+        },
+        {
+          "repetition": 22,
+          "minimum_count": 50,
+          "player_appearances": 12741,
+          "dummy_selections": 2853,
+          "pearson": 0.9618631450491979,
+          "spearman": 0.9735719291508664,
+          "ndcg": 0.9993401200098836
+        },
+        {
+          "repetition": 23,
+          "minimum_count": 50,
+          "player_appearances": 12632,
+          "dummy_selections": 4071,
+          "pearson": 0.9281572695181123,
+          "spearman": 0.9630217443479095,
+          "ndcg": 0.9989891859015262
+        },
+        {
+          "repetition": 24,
+          "minimum_count": 50,
+          "player_appearances": 12748,
+          "dummy_selections": 3090,
+          "pearson": 0.956815767391066,
+          "spearman": 0.9671851389622232,
+          "ndcg": 0.9993514897651344
+        },
+        {
+          "repetition": 25,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 7260,
+          "pearson": 0.9576248024692973,
+          "spearman": 0.9823487735803772,
+          "ndcg": 0.9995925076621847
+        }
+      ]
+    },
+    {
+      "order": "weak",
+      "update": "Strict",
+      "runs": [
+        {
+          "repetition": 1,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 6240,
+          "pearson": 0.9708439850545746,
+          "spearman": 0.9882885806172897,
+          "ndcg": 0.9996371492946095
+        },
+        {
+          "repetition": 2,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 5889,
+          "pearson": 0.9913397120352895,
+          "spearman": 0.9965262804204866,
+          "ndcg": 0.9995333177945983
+        },
+        {
+          "repetition": 3,
+          "minimum_count": 50,
+          "player_appearances": 12770,
+          "dummy_selections": 4080,
+          "pearson": 0.9852493450122115,
+          "spearman": 0.9942114913838621,
+          "ndcg": 0.9995396969858162
+        },
+        {
+          "repetition": 4,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 5718,
+          "pearson": 0.977868510666545,
+          "spearman": 0.9917515480247684,
+          "ndcg": 0.9997639205992548
+        },
+        {
+          "repetition": 5,
+          "minimum_count": 50,
+          "player_appearances": 12764,
+          "dummy_selections": 4692,
+          "pearson": 0.9814109374035619,
+          "spearman": 0.9909205587289396,
+          "ndcg": 0.9996663908920665
+        },
+        {
+          "repetition": 6,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 5841,
+          "pearson": 0.9848083202119247,
+          "spearman": 0.9950248163970623,
+          "ndcg": 0.999783302585057
+        },
+        {
+          "repetition": 7,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 6369,
+          "pearson": 0.9816529643025506,
+          "spearman": 0.9894828397254356,
+          "ndcg": 0.9994798146585224
+        },
+        {
+          "repetition": 8,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 7407,
+          "pearson": 0.9893622549446788,
+          "spearman": 0.9919512312196993,
+          "ndcg": 0.9997439195023541
+        },
+        {
+          "repetition": 9,
+          "minimum_count": 50,
+          "player_appearances": 12713,
+          "dummy_selections": 5994,
+          "pearson": 0.9764756888896529,
+          "spearman": 0.9847226995631928,
+          "ndcg": 0.9996005950790104
+        },
+        {
+          "repetition": 10,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 4692,
+          "pearson": 0.9830457088117438,
+          "spearman": 0.9954410790572648,
+          "ndcg": 0.999818122890915
+        },
+        {
+          "repetition": 11,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 5031,
+          "pearson": 0.9864876932032886,
+          "spearman": 0.9950109921758746,
+          "ndcg": 0.9997536399863203
+        },
+        {
+          "repetition": 12,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 6834,
+          "pearson": 0.9698270356298752,
+          "spearman": 0.9895765372245954,
+          "ndcg": 0.9995240563878267
+        },
+        {
+          "repetition": 13,
+          "minimum_count": 50,
+          "player_appearances": 12541,
+          "dummy_selections": 4449,
+          "pearson": 0.9840779753349518,
+          "spearman": 0.9954956079297267,
+          "ndcg": 0.9996352234357528
+        },
+        {
+          "repetition": 14,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 4650,
+          "pearson": 0.9754207156436162,
+          "spearman": 0.9878792300676811,
+          "ndcg": 0.9996422504995829
+        },
+        {
+          "repetition": 15,
+          "minimum_count": 50,
+          "player_appearances": 12765,
+          "dummy_selections": 5547,
+          "pearson": 0.9759255857793991,
+          "spearman": 0.9902554600873613,
+          "ndcg": 0.9996773072477358
+        },
+        {
+          "repetition": 16,
+          "minimum_count": 50,
+          "player_appearances": 12751,
+          "dummy_selections": 5649,
+          "pearson": 0.9803759406307849,
+          "spearman": 0.9915326645226322,
+          "ndcg": 0.9997090041921565
+        },
+        {
+          "repetition": 17,
+          "minimum_count": 50,
+          "player_appearances": 12761,
+          "dummy_selections": 6153,
+          "pearson": 0.9836496024684774,
+          "spearman": 0.9931931070897133,
+          "ndcg": 0.9997294887207271
+        },
+        {
+          "repetition": 18,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 6171,
+          "pearson": 0.9757378063444376,
+          "spearman": 0.9865912734603753,
+          "ndcg": 0.9996384841002712
+        },
+        {
+          "repetition": 19,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 5244,
+          "pearson": 0.9930368920494366,
+          "spearman": 0.9965600729611674,
+          "ndcg": 0.9998160791835438
+        },
+        {
+          "repetition": 20,
+          "minimum_count": 50,
+          "player_appearances": 12568,
+          "dummy_selections": 4716,
+          "pearson": 0.977511344033444,
+          "spearman": 0.9926109537752603,
+          "ndcg": 0.9996782761713232
+        },
+        {
+          "repetition": 21,
+          "minimum_count": 50,
+          "player_appearances": 12638,
+          "dummy_selections": 5544,
+          "pearson": 0.9883154915401324,
+          "spearman": 0.9934818797100753,
+          "ndcg": 0.9998092849170594
+        },
+        {
+          "repetition": 22,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 6153,
+          "pearson": 0.9757765907587417,
+          "spearman": 0.9890082081313301,
+          "ndcg": 0.9992854012615852
+        },
+        {
+          "repetition": 23,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 6267,
+          "pearson": 0.9852997513823473,
+          "spearman": 0.9941800028800458,
+          "ndcg": 0.9996547051624838
+        },
+        {
+          "repetition": 24,
+          "minimum_count": 50,
+          "player_appearances": 12730,
+          "dummy_selections": 5832,
+          "pearson": 0.9729893150039703,
+          "spearman": 0.9939081265300244,
+          "ndcg": 0.9995845642632627
+        },
+        {
+          "repetition": 25,
+          "minimum_count": 50,
+          "player_appearances": 12584,
+          "dummy_selections": 6495,
+          "pearson": 0.9881594497832674,
+          "spearman": 0.9969425430806893,
+          "ndcg": 0.9998345929481959
+        }
+      ]
+    },
+    {
+      "order": "weak",
+      "update": "Gaps",
+      "runs": [
+        {
+          "repetition": 1,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 3468,
+          "pearson": 0.9822612227275141,
+          "spearman": 0.994375078001248,
+          "ndcg": 0.9997938010054588
+        },
+        {
+          "repetition": 2,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 3228,
+          "pearson": 0.9724743559712656,
+          "spearman": 0.9937115153842461,
+          "ndcg": 0.9997251291142654
+        },
+        {
+          "repetition": 3,
+          "minimum_count": 50,
+          "player_appearances": 12693,
+          "dummy_selections": 3234,
+          "pearson": 0.9760734713444892,
+          "spearman": 0.9944157826525223,
+          "ndcg": 0.9998372589827387
+        },
+        {
+          "repetition": 4,
+          "minimum_count": 50,
+          "player_appearances": 12738,
+          "dummy_selections": 3060,
+          "pearson": 0.9760913276186524,
+          "spearman": 0.9943858301732827,
+          "ndcg": 0.999761539405421
+        },
+        {
+          "repetition": 5,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 2637,
+          "pearson": 0.9692815317707402,
+          "spearman": 0.9950493927902845,
+          "ndcg": 0.9996881952217705
+        },
+        {
+          "repetition": 6,
+          "minimum_count": 50,
+          "player_appearances": 12752,
+          "dummy_selections": 3402,
+          "pearson": 0.9852016953544199,
+          "spearman": 0.9935533048528775,
+          "ndcg": 0.9997856344759434
+        },
+        {
+          "repetition": 7,
+          "minimum_count": 50,
+          "player_appearances": 12643,
+          "dummy_selections": 2814,
+          "pearson": 0.9829793744840489,
+          "spearman": 0.9927169394710315,
+          "ndcg": 0.9997670265692516
+        },
+        {
+          "repetition": 8,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 2709,
+          "pearson": 0.989994373703285,
+          "spearman": 0.9940978255652089,
+          "ndcg": 0.999818245747533
+        },
+        {
+          "repetition": 9,
+          "minimum_count": 50,
+          "player_appearances": 12586,
+          "dummy_selections": 2106,
+          "pearson": 0.9757273439534916,
+          "spearman": 0.9935732731723707,
+          "ndcg": 0.9997548426996212
+        },
+        {
+          "repetition": 10,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 3120,
+          "pearson": 0.981524385699131,
+          "spearman": 0.992586377382038,
+          "ndcg": 0.999752966497989
+        },
+        {
+          "repetition": 11,
+          "minimum_count": 50,
+          "player_appearances": 12700,
+          "dummy_selections": 3138,
+          "pearson": 0.9726718136787775,
+          "spearman": 0.9938996783948543,
+          "ndcg": 0.9998407071842179
+        },
+        {
+          "repetition": 12,
+          "minimum_count": 50,
+          "player_appearances": 12761,
+          "dummy_selections": 2997,
+          "pearson": 0.9853102547156363,
+          "spearman": 0.9934526952431239,
+          "ndcg": 0.9998361446173561
+        },
+        {
+          "repetition": 13,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 2250,
+          "pearson": 0.9731438331829142,
+          "spearman": 0.9945156242499879,
+          "ndcg": 0.9998316203240771
+        },
+        {
+          "repetition": 14,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 3063,
+          "pearson": 0.9808703089855727,
+          "spearman": 0.9932245955935295,
+          "ndcg": 0.9997165917005989
+        },
+        {
+          "repetition": 15,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 3210,
+          "pearson": 0.9761936769774596,
+          "spearman": 0.993136274180387,
+          "ndcg": 0.9997464337498393
+        },
+        {
+          "repetition": 16,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 2817,
+          "pearson": 0.9803457886234312,
+          "spearman": 0.9937514520232321,
+          "ndcg": 0.9997527026601416
+        },
+        {
+          "repetition": 17,
+          "minimum_count": 50,
+          "player_appearances": 12696,
+          "dummy_selections": 3066,
+          "pearson": 0.9827029160878581,
+          "spearman": 0.9943919742715883,
+          "ndcg": 0.9997932116870202
+        },
+        {
+          "repetition": 18,
+          "minimum_count": 50,
+          "player_appearances": 12752,
+          "dummy_selections": 3879,
+          "pearson": 0.9848769455697961,
+          "spearman": 0.99547717563481,
+          "ndcg": 0.9998537518207161
+        },
+        {
+          "repetition": 19,
+          "minimum_count": 50,
+          "player_appearances": 12753,
+          "dummy_selections": 3645,
+          "pearson": 0.9869788601618955,
+          "spearman": 0.9940809292948686,
+          "ndcg": 0.9998394546690682
+        },
+        {
+          "repetition": 20,
+          "minimum_count": 50,
+          "player_appearances": 12751,
+          "dummy_selections": 3609,
+          "pearson": 0.9874112751470968,
+          "spearman": 0.9942944367109874,
+          "ndcg": 0.9998210454753887
+        },
+        {
+          "repetition": 21,
+          "minimum_count": 50,
+          "player_appearances": 12751,
+          "dummy_selections": 3000,
+          "pearson": 0.9857618014521499,
+          "spearman": 0.9955224883598137,
+          "ndcg": 0.9998051527545861
+        },
+        {
+          "repetition": 22,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 2328,
+          "pearson": 0.9751619251146231,
+          "spearman": 0.993882782124514,
+          "ndcg": 0.9997799879834041
+        },
+        {
+          "repetition": 23,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 2997,
+          "pearson": 0.9831834139335577,
+          "spearman": 0.9931032496519944,
+          "ndcg": 0.9996872915527174
+        },
+        {
+          "repetition": 24,
+          "minimum_count": 50,
+          "player_appearances": 12751,
+          "dummy_selections": 2190,
+          "pearson": 0.9787193742480396,
+          "spearman": 0.9931339701435221,
+          "ndcg": 0.9996451440835433
+        },
+        {
+          "repetition": 25,
+          "minimum_count": 50,
+          "player_appearances": 12752,
+          "dummy_selections": 3411,
+          "pearson": 0.9770159459221931,
+          "spearman": 0.9942414438631016,
+          "ndcg": 0.9998545377281338
+        }
+      ]
+    },
+    {
+      "order": "weak",
+      "update": "Casual",
+      "runs": [
+        {
+          "repetition": 1,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 4368,
+          "pearson": 0.9876346982493864,
+          "spearman": 0.9971084337349396,
+          "ndcg": 0.9998986937209825
+        },
+        {
+          "repetition": 2,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 4791,
+          "pearson": 0.986233057400329,
+          "spearman": 0.9973987423798779,
+          "ndcg": 0.9998816638656629
+        },
+        {
+          "repetition": 3,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 5079,
+          "pearson": 0.984458573801194,
+          "spearman": 0.9971276340421448,
+          "ndcg": 0.999902711788903
+        },
+        {
+          "repetition": 4,
+          "minimum_count": 50,
+          "player_appearances": 12692,
+          "dummy_selections": 4494,
+          "pearson": 0.9802899899505803,
+          "spearman": 0.9975270004320068,
+          "ndcg": 0.9998795271909465
+        },
+        {
+          "repetition": 5,
+          "minimum_count": 50,
+          "player_appearances": 12756,
+          "dummy_selections": 3549,
+          "pearson": 0.9841189139162532,
+          "spearman": 0.9968887822205155,
+          "ndcg": 0.9997489113703405
+        },
+        {
+          "repetition": 6,
+          "minimum_count": 50,
+          "player_appearances": 12761,
+          "dummy_selections": 3573,
+          "pearson": 0.9889079463759933,
+          "spearman": 0.9968665098641576,
+          "ndcg": 0.9997523954360186
+        },
+        {
+          "repetition": 7,
+          "minimum_count": 50,
+          "player_appearances": 12740,
+          "dummy_selections": 4191,
+          "pearson": 0.9754541325151208,
+          "spearman": 0.9970193443095088,
+          "ndcg": 0.9999104614606307
+        },
+        {
+          "repetition": 8,
+          "minimum_count": 50,
+          "player_appearances": 12752,
+          "dummy_selections": 5112,
+          "pearson": 0.9799112607201587,
+          "spearman": 0.9972343877502039,
+          "ndcg": 0.9999405464245777
+        },
+        {
+          "repetition": 9,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 3888,
+          "pearson": 0.9908952889370362,
+          "spearman": 0.9966906350501606,
+          "ndcg": 0.9998804154506388
+        },
+        {
+          "repetition": 10,
+          "minimum_count": 50,
+          "player_appearances": 12749,
+          "dummy_selections": 3816,
+          "pearson": 0.994322762908987,
+          "spearman": 0.9971783228531657,
+          "ndcg": 0.9997958954749475
+        },
+        {
+          "repetition": 11,
+          "minimum_count": 50,
+          "player_appearances": 12764,
+          "dummy_selections": 5268,
+          "pearson": 0.9892100011025807,
+          "spearman": 0.9973764700235204,
+          "ndcg": 0.9998735357621873
+        },
+        {
+          "repetition": 12,
+          "minimum_count": 50,
+          "player_appearances": 12748,
+          "dummy_selections": 3834,
+          "pearson": 0.9921268717211641,
+          "spearman": 0.9967321077137233,
+          "ndcg": 0.9998892317033222
+        },
+        {
+          "repetition": 13,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 4983,
+          "pearson": 0.9883068515497749,
+          "spearman": 0.9970270244323907,
+          "ndcg": 0.9998300112273832
+        },
+        {
+          "repetition": 14,
+          "minimum_count": 50,
+          "player_appearances": 12754,
+          "dummy_selections": 4344,
+          "pearson": 0.9793896473982883,
+          "spearman": 0.9971130418086688,
+          "ndcg": 0.9998712527903427
+        },
+        {
+          "repetition": 15,
+          "minimum_count": 50,
+          "player_appearances": 12563,
+          "dummy_selections": 4698,
+          "pearson": 0.9879544626502463,
+          "spearman": 0.9964133826141218,
+          "ndcg": 0.9998229118397886
+        },
+        {
+          "repetition": 16,
+          "minimum_count": 50,
+          "player_appearances": 12760,
+          "dummy_selections": 4956,
+          "pearson": 0.9938883733627633,
+          "spearman": 0.9975054960879374,
+          "ndcg": 0.9997840732123656
+        },
+        {
+          "repetition": 17,
+          "minimum_count": 50,
+          "player_appearances": 12757,
+          "dummy_selections": 4656,
+          "pearson": 0.9865724287086257,
+          "spearman": 0.9973449815197043,
+          "ndcg": 0.9998960263432145
+        },
+        {
+          "repetition": 18,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 4560,
+          "pearson": 0.981169027361007,
+          "spearman": 0.9970992175874813,
+          "ndcg": 0.999887280452904
+        },
+        {
+          "repetition": 19,
+          "minimum_count": 50,
+          "player_appearances": 12755,
+          "dummy_selections": 3927,
+          "pearson": 0.9784373097210936,
+          "spearman": 0.9971821629146066,
+          "ndcg": 0.999919425584955
+        },
+        {
+          "repetition": 20,
+          "minimum_count": 50,
+          "player_appearances": 12758,
+          "dummy_selections": 4164,
+          "pearson": 0.9819538524938456,
+          "spearman": 0.9975231603705659,
+          "ndcg": 0.9999178967265345
+        },
+        {
+          "repetition": 21,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 4587,
+          "pearson": 0.9887334072785159,
+          "spearman": 0.9972981327701242,
+          "ndcg": 0.9999251453316123
+        },
+        {
+          "repetition": 22,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 4209,
+          "pearson": 0.9913454805689271,
+          "spearman": 0.9970377766044254,
+          "ndcg": 0.9998991375566404
+        },
+        {
+          "repetition": 23,
+          "minimum_count": 50,
+          "player_appearances": 12767,
+          "dummy_selections": 4890,
+          "pearson": 0.980716759476707,
+          "spearman": 0.9973565017040271,
+          "ndcg": 0.9987565234034648
+        },
+        {
+          "repetition": 24,
+          "minimum_count": 50,
+          "player_appearances": 12572,
+          "dummy_selections": 4878,
+          "pearson": 0.9845067204052377,
+          "spearman": 0.9973349973599576,
+          "ndcg": 0.9999231007443846
+        },
+        {
+          "repetition": 25,
+          "minimum_count": 50,
+          "player_appearances": 12759,
+          "dummy_selections": 3756,
+          "pearson": 0.9871165981417248,
+          "spearman": 0.9966967791484661,
+          "ndcg": 0.9998828196188652
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "record": 83,
+  "source_sha256": "63d437f51455b32c2dc58f730a5e891dbc38a8b834825ff9beb2306174b77f69",
+  "cutoff": "2017-12-29 10:23:53+08:00",
+  "games": 118571,
+  "train_games": 94856,
+  "fit_games": 94856,
+  "test_games": 23715,
+  "eligible_teams": 3259789,
+  "fit_teams": 2637076,
+  "test_teams": 622713,
+  "metrics": {
+    "training_median": {
+      "all": {
+        "mae": 0.26029321551322937,
+        "balanced_accuracy": 0.5
+      },
+      "2": {
+        "mae": 0.25971007347106934,
+        "balanced_accuracy": 0.5
+      },
+      "4": {
+        "mae": 0.26131319999694824,
+        "balanced_accuracy": 0.5
+      }
+    },
+    "xgboost": {
+      "all": {
+        "mae": 0.08687790483236313,
+        "balanced_accuracy": 0.9102730432798398
+      },
+      "2": {
+        "mae": 0.08011404424905777,
+        "balanced_accuracy": 0.9173081769803703
+      },
+      "4": {
+        "mae": 0.09870883077383041,
+        "balanced_accuracy": 0.8955960228745048
+      }
+    },
+    "lightgbm": {
+      "all": {
+        "mae": 0.08605941538302767,
+        "balanced_accuracy": 0.9107939493147619
+      },
+      "2": {
+        "mae": 0.07939171294649765,
+        "balanced_accuracy": 0.9176749229697125
+      },
+      "4": {
+        "mae": 0.09772215454499535,
+        "balanced_accuracy": 0.896734156102452
+      }
+    },
+    "catboost": {
+      "all": {
+        "mae": 0.08464489257878616,
+        "balanced_accuracy": 0.9116386588585041
+      },
+      "2": {
+        "mae": 0.07826287102746433,
+        "balanced_accuracy": 0.918537748710164
+      },
+      "4": {
+        "mae": 0.09580793612904069,
+        "balanced_accuracy": 0.8980484467890895
+      }
+    }
+  },
+  "endpoint": "Single-match normalized placement. Complete squad means include end-of-game observations. No author novice/expert labels."
+}

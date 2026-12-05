@@ -1,0 +1,65 @@
+{
+  "source": "https://github.com/szhan/game-on/tree/fe9c411a296a29c76c580d1a5a138fb30bc82dae/example_data",
+  "files": {
+    "challengers-endpoints-BR1-RANKED_SOLO_5x5-2017_06_23.json": "48b437ed83a9548776c30c57c2b19b5e49a5e3889cf4d4540a41164410e8add5",
+    "challengers-timelines-BR1-RANKED_SOLO_5x5-2017_06_23.csv": "0364be4007304b3f6ae9f7d96e7ec6e40b924072d00feedda720cef3c380c8cf",
+    "challengers-endpoints-EUN1-RANKED_SOLO_5x5-2017_06_22.json": "786dc087e03b4d3b70bc7b80c62cb165ef2bda039f1d2c317ad15cf3d5a612cf",
+    "challengers-timelines-EUN1-RANKED_SOLO_5x5-2017_06_22.csv": "0ff978a5f934507a100e14792f7c1ba9a36af9e5520b26deadf7f8fca803ba4c",
+    "challengers-endpoints-EUW1-RANKED_SOLO_5x5-2017_06_23.json": "2e92e817f17a1565dc2cd2f2b407a3e1075ec9d6da3620f8ce8fbba6da56b7a9",
+    "challengers-timelines-EUW1-RANKED_SOLO_5x5-2017_06_23.csv": "11fdc9ebf78f56f1a9be911f1ce63e7b82eaafe04c2683da4d77c1b461b3082f",
+    "challengers-endpoints-KR-RANKED_SOLO_5x5-2017_06_22.json": "0cc3cdffa00e3ab8eccbf7bffb6f24e87d861c1d606aca4f1e0e854ed1257f65",
+    "challengers-timelines-KR-RANKED_SOLO_5x5-2017_06_22.csv": "1bcbc04527058d066e893c278e7ab451257c6eae491a7797cb0b07d38817c341",
+    "challengers-endpoints-LA1-RANKED_SOLO_5x5-2017_06_23.json": "8e34658eb596365dda8cc3827da8fcf9caa8f9d8942ea65f853257afc7dbc32c",
+    "challengers-timelines-LA1-RANKED_SOLO_5x5-2017_06_23.csv": "6d48cd9c26f77254a0ffa07ba2f6450192ddbb8b37057307487d010f893889ba",
+    "challengers-endpoints-NA1-RANKED_SOLO_5x5-2017_06_23.json": "305aa57b075d7dc919fb4937ee5db2cd21de9695af7276525e383377a0f5afe2",
+    "challengers-timelines-NA1-RANKED_SOLO_5x5-2017_06_23.csv": "a88dd6cdc2325aa0c7eb0692236f85ef54088c0a607b7d4f4ae93f9ad0c1dd1e",
+    "challengers-endpoints-OC1-RANKED_SOLO_5x5-2017_06_23.json": "8212eb77f2848b145f8b0213e43081a9b28b7fe2bb5b4f35714dfe2530e42673",
+    "challengers-timelines-OC1-RANKED_SOLO_5x5-2017_06_23.csv": "6954702e15e028188387ecc66df4ee09588132d6077e49a9cb162147ba6f09f6"
+  },
+  "usable_games": 2064,
+  "regions": [
+    "BR1",
+    "EUN1",
+    "EUW1",
+    "KR",
+    "LA1",
+    "NA1",
+    "OC1"
+  ],
+  "split": "BR1/EUN1/EUW1/KR train; LA1 validation; NA1/OC1 test",
+  "record": 118,
+  "players_by_split": [
+    375,
+    45,
+    148
+  ],
+  "K": 10,
+  "first_game_minutes": 12,
+  "metrics": {
+    "first_observed_elo": {
+      "mae": 41.90582413087577,
+      "rmse": 49.75092196218791
+    },
+    "training_mean": {
+      "mae": 41.512795786764286,
+      "rmse": 49.88104998727443
+    },
+    "mlp": {
+      "mae": 41.9807984891341,
+      "rmse": 50.68246235724906
+    },
+    "gru": {
+      "mae": 40.984027339870366,
+      "rmse": 49.46481796632355
+    },
+    "transformer": {
+      "mae": 41.49883948875999,
+      "rmse": 49.89471290246349
+    },
+    "mmrnet": {
+      "mae": 41.44247729179609,
+      "rmse": 49.987110728152366
+    }
+  },
+  "scope": "First appearance in this Challenger sample, not new accounts. Future label is Shuach mean-team Elo after the tenth observed game, not production MMR. Region-disjoint player samples and one example per participant."
+}

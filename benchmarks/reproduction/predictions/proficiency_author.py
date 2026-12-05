@@ -19,7 +19,7 @@ ARCHIVE_SHA = "8d4ead95b0f3f52baa876d28df8ecef013bf1eb9c91726c8acbdb157ec98f6db"
 OE_SHA = "dd5d01b8fc84ca4e9c788eab942f73bf9a580be542a2ef6041dbf03733e80a7c"
 
 
-def batches(file):
+def batches(file, train_count=512, test_count=128):
     cols = ["gameid", "date", "side", "team", "player", "position", "champion", "patch", "result"]
     data = (
         pd.read_csv(file, usecols=cols, dtype={"patch": str})
@@ -66,7 +66,7 @@ def batches(file):
             history[p].append(entry)
 
     def select(rows, k):
-        idx = np.linspace(0, len(rows) - 1, k, dtype=int)
+        idx = np.arange(len(rows)) if k is None else np.linspace(0, len(rows) - 1, k, dtype=int)
         current, patches, hist, mask, y = zip(*(rows[i] for i in idx))
         past = np.array(hist)
         batch = {
@@ -79,7 +79,7 @@ def batches(file):
             batch["recent_" + name] = torch.tensor(past[:, :, :, i].astype(np.int64))
         return batch
 
-    return select(train, 512), select(test, 128), len(champs), len(patches)
+    return select(train, train_count), select(test, test_count), len(champs), len(patches)
 
 
 def run(zipfile, data):

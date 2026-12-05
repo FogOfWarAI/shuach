@@ -1,0 +1,31 @@
+{
+  "record": 40,
+  "source_sha256": "63d437f51455b32c2dc58f730a5e891dbc38a8b834825ff9beb2306174b77f69",
+  "cutoff": "2017-12-27",
+  "complete_fixtures": 6592,
+  "training": 5198,
+  "heldout": 1394,
+  "teams_per_test_game": [
+    4,
+    50
+  ],
+  "mean_test_teams": 33.687948350071736,
+  "metrics": {
+    "uniform": {
+      "winner_logloss": 3.4781894034612173,
+      "multiclass_brier": 0.9679407942674363,
+      "fractional_top1": 0.032059205732570914
+    },
+    "mean_pool": {
+      "winner_logloss": 3.477891472683081,
+      "multiclass_brier": 0.967921336593725,
+      "fractional_top1": 0.04131120436654489
+    },
+    "monotone_pool": {
+      "winner_logloss": 3.477888134453169,
+      "multiclass_brier": 0.9679211165740408,
+      "fractional_top1": 0.04131120436654489
+    }
+  },
+  "protocol": "Hash-sample 1/16 of shard-zero 2/4-person-party fixtures. Require all recorded game_size teams, unique participants and one winner. Inputs are squad membership and previously observed results. Update together after each day, including during test. Tied best teams share top-1 credit. Adaptation inspired by the PIE abstract."
+}

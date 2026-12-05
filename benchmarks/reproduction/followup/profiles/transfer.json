@@ -1,0 +1,122 @@
+{
+  "data_sha256": {
+    "raw/game_metadata.csv": "e05b8b9a1f3f5b28b271da8937febcfa627ea116fefa9b0ea496e1100c1a8caa",
+    "raw/game_players_stats.csv": "fa33ab1d7ccf2ac9ca0eb9006773c1a5be1bf9193ae3cc6e7a59ace70d66c753",
+    "preprocessing/game_features.csv": "1667277b4fce6bd48c0be2843cba680b61a7c95c486781fe5f60da8b052101b1"
+  },
+  "prediction_time": "after both rosters and champions are fixed, before play; histories from earlier UTC dates only",
+  "outcome_forecast": {
+    "train": 30020,
+    "test": 7368,
+    "test_days": 241,
+    "metrics": {
+      "training_rate": {
+        "log_loss": 0.6936023717594537,
+        "auc": 0.5,
+        "difference_vs_player_history": 0.07011124662115778,
+        "paired_day_bootstrap_95ci": [
+          0.061629034722335496,
+          0.07865499167825085
+        ]
+      },
+      "player_history": {
+        "log_loss": 0.6234911251382959,
+        "auc": 0.7050888564489228,
+        "difference_vs_player_history": 0.0,
+        "paired_day_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "pooled_performance": {
+        "log_loss": 0.6230217283121134,
+        "auc": 0.7058030141347333,
+        "difference_vs_player_history": -0.00046939682618240956,
+        "paired_day_bootstrap_95ci": [
+          -0.0013668747265767225,
+          0.00030586633903686354
+        ]
+      },
+      "role_history": {
+        "log_loss": 0.622865870315132,
+        "auc": 0.7059920233467482,
+        "difference_vs_player_history": -0.0006252548231639485,
+        "paired_day_bootstrap_95ci": [
+          -0.001536709752072542,
+          0.00020263076805944032
+        ]
+      },
+      "champion_popularity": {
+        "log_loss": 0.620740766153184,
+        "auc": 0.7107510224082274,
+        "difference_vs_player_history": -0.0027503589851120007,
+        "paired_day_bootstrap_95ci": [
+          -0.003971655390536954,
+          -0.0015715587659370844
+        ]
+      },
+      "personal_pick_and_pair": {
+        "log_loss": 0.6180644359243344,
+        "auc": 0.714914754891512,
+        "difference_vs_player_history": -0.005426689213961645,
+        "paired_day_bootstrap_95ci": [
+          -0.0072179218732716524,
+          -0.0037803128476902293
+        ]
+      },
+      "team_residual": {
+        "log_loss": 0.6196553990198229,
+        "auc": 0.712418668344389,
+        "difference_vs_player_history": -0.0038357261184730623,
+        "paired_day_bootstrap_95ci": [
+          -0.005008487166216761,
+          -0.002767223751754977
+        ]
+      }
+    }
+  },
+  "partner_recurrence": {
+    "train": 369882,
+    "test": 83588,
+    "test_days": 211,
+    "metrics": {
+      "training_rate": {
+        "log_loss": 0.27154703862690405,
+        "auc": 0.5,
+        "difference_vs_past_pair_frequency": 0.0003191052888780912,
+        "paired_day_bootstrap_95ci": [
+          -0.000371733941060451,
+          0.0009368606551683847
+        ]
+      },
+      "past_pair_frequency": {
+        "log_loss": 0.271227933338026,
+        "auc": 0.5022826788604952,
+        "difference_vs_past_pair_frequency": 0.0,
+        "paired_day_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "frequency_and_skill": {
+        "log_loss": 0.27132548797429507,
+        "auc": 0.5052626764205326,
+        "difference_vs_past_pair_frequency": 9.755463626910523e-05,
+        "paired_day_bootstrap_95ci": [
+          -8.615451627820059e-05,
+          0.0002887876206088159
+        ]
+      },
+      "frequency_skill_and_style": {
+        "log_loss": 0.27111624952335855,
+        "auc": 0.503649124434536,
+        "difference_vs_past_pair_frequency": -0.00011168381466738198,
+        "paired_day_bootstrap_95ci": [
+          -0.00042734839821932056,
+          0.00021165634157019482
+        ]
+      }
+    }
+  },
+  "recurrence_definition": "Same two players appear on the same side in another recorded game within 30 days. A style is a historical performance vector. This endpoint is observed in this league archive; it does not measure personality, enjoyment, invitation acceptance, exercise or causal retention."
+}

@@ -1,0 +1,51 @@
+{
+  "source": "https://www.kaggle.com/datasets/devinanzelmo/dota-2-matches",
+  "archives_sha256": {
+    "chat": "1a82cdb0d017a87887329cc74e0d8f12efa4f4147bc9078f549e84e94732b6ba",
+    "match": "2386b6974a00439b45e5dd858c02f71ffa0ed64525da28fa7d2d78433a86963f"
+  },
+  "start_time_cutoff": 1447721479,
+  "results": {
+    "300": {
+      "train": 39743,
+      "test": 9998,
+      "training_terms": 2399,
+      "test_games_with_chat": 3979,
+      "metrics": {
+        "training_side_rate": {
+          "log_loss": 0.6919109412126714,
+          "auc": 0.5
+        },
+        "activity_counts": {
+          "log_loss": 0.6917891981137326,
+          "auc": 0.5109502650056712
+        },
+        "activity_and_words": {
+          "log_loss": 0.6938868245443373,
+          "auc": 0.5100460649812077
+        }
+      }
+    },
+    "600": {
+      "train": 39710,
+      "test": 9993,
+      "training_terms": 3811,
+      "test_games_with_chat": 5841,
+      "metrics": {
+        "training_side_rate": {
+          "log_loss": 0.6919288683057415,
+          "auc": 0.5
+        },
+        "activity_counts": {
+          "log_loss": 0.6911483054969912,
+          "auc": 0.52134524563355
+        },
+        "activity_and_words": {
+          "log_loss": 0.6933509447131923,
+          "auc": 0.5247950877949562
+        }
+      }
+    }
+  },
+  "limits": "Public all-chat, with timestamps and roster slots. No private team channel or team-skill label. The endpoint is observed match outcome after the first 5 or 10 minutes. Empty chats remain in both arms."
+}

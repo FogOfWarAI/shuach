@@ -1,0 +1,162 @@
+{
+  "checked": "2026-12-06",
+  "results": [
+    {
+      "record": 40,
+      "index": "Crossref",
+      "url": "https://api.crossref.org/works/10.1109/CoG64752.2025.11114238",
+      "http_status": 200,
+      "title": [
+        "PIE: Permutation-Invariant Multi-Entity Evaluation"
+      ],
+      "resource": {
+        "primary": {
+          "URL": "https://ieeexplore.ieee.org/document/11114238/"
+        }
+      },
+      "relations": {},
+      "links": [
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx8/11113832/11113841/11114238.pdf?arnumber=11114238",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ]
+    },
+    {
+      "record": 40,
+      "index": "DataCite",
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22Permutation-Invariant+Multi-Entity+Evaluation%22&page%5Bsize%5D=5",
+      "http_status": 200,
+      "result_count": 0,
+      "sample_dois": []
+    },
+    {
+      "record": 40,
+      "index": "OpenAlex title",
+      "url": "https://api.openalex.org/works?filter=title.search%3APermutation-Invariant+Multi-Entity+Evaluation&per_page=5",
+      "http_status": 429
+    },
+    {
+      "record": 53,
+      "index": "Crossref",
+      "url": "https://api.crossref.org/works/10.1117/12.3034800",
+      "http_status": 200,
+      "title": [
+        "CEMOP: Enhancing MOBA match outcome predictions by understanding teammates and opponents effects"
+      ],
+      "resource": {
+        "primary": {
+          "URL": "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13210/3034800/CEMOP--Enhancing-MOBA-match-outcome-predictions-by-understanding-teammates/10.1117/12.3034800.full"
+        }
+      },
+      "relations": {},
+      "links": []
+    },
+    {
+      "record": 53,
+      "index": "DataCite",
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22Enhancing+MOBA+match+outcome+predictions+by+understanding+teammates+and+opponents+effects%22&page%5Bsize%5D=5",
+      "http_status": 200,
+      "result_count": 0,
+      "sample_dois": []
+    },
+    {
+      "record": 53,
+      "index": "OpenAlex title",
+      "url": "https://api.openalex.org/works?filter=title.search%3AEnhancing+MOBA+match+outcome+predictions+by+understanding+teammates+and+opponents+effects&per_page=5",
+      "http_status": 429
+    },
+    {
+      "record": 118,
+      "index": "Crossref",
+      "url": "https://api.crossref.org/works/10.1145/3511808.3557070",
+      "http_status": 200,
+      "title": [
+        "QuickSkill: Novice Skill Estimation in Online Multiplayer Games"
+      ],
+      "resource": {
+        "primary": {
+          "URL": "https://dl.acm.org/doi/10.1145/3511808.3557070"
+        }
+      },
+      "relations": {},
+      "links": [
+        {
+          "URL": "https://dl.acm.org/doi/10.1145/3511808.3557070",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://dl.acm.org/doi/pdf/10.1145/3511808.3557070",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ]
+    },
+    {
+      "record": 118,
+      "index": "DataCite",
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22QuickSkill+Novice+Skill+Estimation+in+Online+Multiplayer+Games%22&page%5Bsize%5D=5",
+      "http_status": 200,
+      "result_count": 1,
+      "sample_dois": [
+        "10.48550/arxiv.2208.07704"
+      ]
+    },
+    {
+      "record": 118,
+      "index": "OpenAlex title",
+      "url": "https://api.openalex.org/works?filter=title.search%3AQuickSkill+Novice+Skill+Estimation+in+Online+Multiplayer+Games&per_page=5",
+      "http_status": 429
+    },
+    {
+      "record": 140,
+      "index": "Crossref",
+      "url": "https://api.crossref.org/works/10.1145/3472538.3472579",
+      "http_status": 200,
+      "title": [
+        "Using Machine Learning to Predict Game Outcomes Based on Player-Champion Experience in League of Legends"
+      ],
+      "resource": {
+        "primary": {
+          "URL": "https://dl.acm.org/doi/10.1145/3472538.3472579"
+        }
+      },
+      "relations": {},
+      "links": [
+        {
+          "URL": "https://dl.acm.org/doi/10.1145/3472538.3472579",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://dl.acm.org/doi/pdf/10.1145/3472538.3472579",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ]
+    },
+    {
+      "record": 140,
+      "index": "DataCite",
+      "url": "https://api.datacite.org/dois?query=titles.title%3A%22Using+Machine+Learning+to+Predict+Game+Outcomes+Based+on+Player-Champion+Experience+in+League+of+Legends%22&page%5Bsize%5D=5",
+      "http_status": 200,
+      "result_count": 1,
+      "sample_dois": [
+        "10.48550/arxiv.2108.02799"
+      ]
+    },
+    {
+      "record": 140,
+      "index": "OpenAlex title",
+      "url": "https://api.openalex.org/works?filter=title.search%3AUsing+Machine+Learning+to+Predict+Game+Outcomes+Based+on+Player-Champion+Experience+in+League+of+Legends&per_page=5",
+      "http_status": 429
+    }
+  ]
+}

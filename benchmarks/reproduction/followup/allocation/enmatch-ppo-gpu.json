@@ -1,0 +1,41 @@
+{
+  "source_sha256": "57c0863e1a3c8f7ed4b3ad1761edd8c167eea26e9ea03d6f42291d4bcf97c81e",
+  "device": "cuda",
+  "match_steps": 48,
+  "batch_size": 32,
+  "epochs_per_update": 80,
+  "parameter_l2_change": [
+    1.5049927632041649,
+    1.5832804984718485,
+    1.6426474238971414,
+    1.816953780165152
+  ],
+  "mean_rollout_reward_by_update": [
+    6.390062499999999,
+    6.5682734375,
+    6.3791380208333335,
+    6.370510416666666
+  ],
+  "training_logs": {
+    "PPO_SimpleMatch-v0_log_0.csv": [
+      "episode,timestep,reward",
+      "1,6,17.8388",
+      "3,12,19.2418",
+      "5,18,19.6135",
+      "7,24,20.0338",
+      "9,30,19.9218",
+      "11,36,18.7706",
+      "13,42,19.1824",
+      "15,48,18.8667"
+    ]
+  },
+  "gpu_name": "NVIDIA GeForce RTX 5070",
+  "torch_version": "2.7.1+cu128",
+  "update_wall_seconds": [
+    307.92637079999986,
+    335.6202465999995,
+    391.08463609999944,
+    301.2289209999999
+  ],
+  "peak_gpu_bytes": 1061936128
+}

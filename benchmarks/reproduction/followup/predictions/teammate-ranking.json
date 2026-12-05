@@ -1,0 +1,193 @@
+{
+  "record": 165,
+  "sha256": [
+    "2386b6974a00439b45e5dd858c02f71ffa0ed64525da28fa7d2d78433a86963f",
+    "24ea44754ce332e33d4e5b55155252410ab908dfce7cb7bd547f6d99beb3ca6f"
+  ],
+  "matches": 50000,
+  "original_eligible_players": 30,
+  "cohort": "Most active 1024 public accounts; edges require one coappearance. Bilateral holdouts. Original threshold leaves too sparse a graph in this release.",
+  "pairs": 675,
+  "results": [
+    {
+      "seed": 0,
+      "network": "SPN",
+      "metrics": {
+        "training_mean": {
+          "mse": 1.2102752395475895,
+          "mane": 0.319228627123364,
+          "mane_players": 171,
+          "top1_recall": 0.5,
+          "recall_players": 36,
+          "heldout_directions": 270
+        },
+        "rank16_svd": {
+          "mse": 1.221425992889483,
+          "mane": 0.3299661190012067,
+          "mane_players": 171,
+          "top1_recall": 0.3888888888888889,
+          "recall_players": 36,
+          "heldout_directions": 270
+        },
+        "masked_ae": {
+          "mse": 1.713233618613718,
+          "mane": 0.36235728209412416,
+          "mane_players": 171,
+          "top1_recall": 0.4444444444444444,
+          "recall_players": 36,
+          "heldout_directions": 270
+        }
+      }
+    },
+    {
+      "seed": 0,
+      "network": "LPN",
+      "metrics": {
+        "training_mean": {
+          "mse": 1.3156780348917596,
+          "mane": 0.32345214889074536,
+          "mane_players": 171,
+          "top1_recall": 0.5,
+          "recall_players": 36,
+          "heldout_directions": 270
+        },
+        "rank16_svd": {
+          "mse": 1.3249207765656958,
+          "mane": 0.3304209598069247,
+          "mane_players": 171,
+          "top1_recall": 0.5416666666666666,
+          "recall_players": 36,
+          "heldout_directions": 270
+        },
+        "masked_ae": {
+          "mse": 1.8887012555941871,
+          "mane": 0.3662303907917943,
+          "mane_players": 171,
+          "top1_recall": 0.5833333333333334,
+          "recall_players": 36,
+          "heldout_directions": 270
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "network": "SPN",
+      "metrics": {
+        "training_mean": {
+          "mse": 1.242159777587541,
+          "mane": 0.2802920013386881,
+          "mane_players": 166,
+          "top1_recall": 0.5166666666666666,
+          "recall_players": 35,
+          "heldout_directions": 270
+        },
+        "rank16_svd": {
+          "mse": 1.2385506001137159,
+          "mane": 0.2777652275769745,
+          "mane_players": 166,
+          "top1_recall": 0.5714285714285714,
+          "recall_players": 35,
+          "heldout_directions": 270
+        },
+        "masked_ae": {
+          "mse": 1.7855573222172962,
+          "mane": 0.3620816599732262,
+          "mane_players": 166,
+          "top1_recall": 0.5428571428571428,
+          "recall_players": 35,
+          "heldout_directions": 270
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "network": "LPN",
+      "metrics": {
+        "training_mean": {
+          "mse": 1.31486607421552,
+          "mane": 0.28958751673360106,
+          "mane_players": 166,
+          "top1_recall": 0.5166666666666666,
+          "recall_players": 35,
+          "heldout_directions": 270
+        },
+        "rank16_svd": {
+          "mse": 1.3266500998898592,
+          "mane": 0.28347975234270417,
+          "mane_players": 166,
+          "top1_recall": 0.5571428571428572,
+          "recall_players": 35,
+          "heldout_directions": 270
+        },
+        "masked_ae": {
+          "mse": 2.1280184117168397,
+          "mane": 0.3774347389558233,
+          "mane_players": 166,
+          "top1_recall": 0.5428571428571428,
+          "recall_players": 35,
+          "heldout_directions": 270
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "network": "SPN",
+      "metrics": {
+        "training_mean": {
+          "mse": 1.165329248263644,
+          "mane": 0.31553334639754393,
+          "mane_players": 162,
+          "top1_recall": 0.4691176470588235,
+          "recall_players": 34,
+          "heldout_directions": 270
+        },
+        "rank16_svd": {
+          "mse": 1.1984808080249232,
+          "mane": 0.33088134430727023,
+          "mane_players": 162,
+          "top1_recall": 0.3088235294117647,
+          "recall_players": 34,
+          "heldout_directions": 270
+        },
+        "masked_ae": {
+          "mse": 1.7366572252399364,
+          "mane": 0.3323478019465674,
+          "mane_players": 162,
+          "top1_recall": 0.5294117647058824,
+          "recall_players": 34,
+          "heldout_directions": 270
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "network": "LPN",
+      "metrics": {
+        "training_mean": {
+          "mse": 1.2074695647466136,
+          "mane": 0.31086370762296683,
+          "mane_players": 162,
+          "top1_recall": 0.4691176470588235,
+          "recall_players": 34,
+          "heldout_directions": 270
+        },
+        "rank16_svd": {
+          "mse": 1.2539363966782322,
+          "mane": 0.31352799007119997,
+          "mane_players": 162,
+          "top1_recall": 0.4852941176470588,
+          "recall_players": 34,
+          "heldout_directions": 270
+        },
+        "masked_ae": {
+          "mse": 1.792131068457528,
+          "mane": 0.3552371154223006,
+          "mane_players": 162,
+          "top1_recall": 0.5,
+          "recall_players": 34,
+          "heldout_directions": 270
+        }
+      }
+    }
+  ]
+}

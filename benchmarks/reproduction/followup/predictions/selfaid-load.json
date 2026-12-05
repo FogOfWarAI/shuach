@@ -1,0 +1,224 @@
+{
+  "record": 170,
+  "source": "https://www.researchgate.net/publication/327297039",
+  "protocol": "100 hosts, 40 crash-stops uniformly spaced over final half. Uniform 1/5/15 requests per second, triangular peaks at 60%, steps 1\u21925 and 5\u219215 at 60%. Sixteen paired seeds.",
+  "local_choices": "1000 one-second ticks, Poisson request counts, uniform assignment to advertised ring, EWMA target one instance per 2 req/s, preferred/max node capacities 2/4 per second, maintenance every 10 s with at most one admission/removal, zero processing time, healthy excess lookup latency 80 ms and 5 s timeout minus 50 ms ELSN. OTR averaged over all original 100 peers.",
+  "results": {
+    "uniform_low": {
+      "healthy": {
+        "overload_ratio_mean": 0.0007693750000000001,
+        "sr_seconds": 0.10192133381202675,
+        "unanswered": 4.5,
+        "snrf_received_minus_responses": 4.5,
+        "stale_routes": 0.0,
+        "requests": 998.875,
+        "remaining_hosts": 100.0
+      },
+      "crash_stop": {
+        "overload_ratio_mean": 0.00076625,
+        "sr_seconds": 0.12305715556536315,
+        "unanswered": 8.8125,
+        "snrf_received_minus_responses": 4.4375,
+        "stale_routes": 4.375,
+        "requests": 998.875,
+        "remaining_hosts": 60.0
+      },
+      "paired_mean_change": {
+        "overload_ratio_mean": -3.1250000000000014e-06,
+        "sr_seconds": 0.021135821753336392,
+        "unanswered": 4.3125,
+        "snrf_received_minus_responses": -0.0625,
+        "stale_routes": 4.375
+      }
+    },
+    "peak_low": {
+      "healthy": {
+        "overload_ratio_mean": 0.000218125,
+        "sr_seconds": 0.09035185709801204,
+        "unanswered": 1.0625,
+        "snrf_received_minus_responses": 1.0625,
+        "stale_routes": 0.0,
+        "requests": 499.9375,
+        "remaining_hosts": 100.0
+      },
+      "crash_stop": {
+        "overload_ratio_mean": 0.0002175,
+        "sr_seconds": 0.09377889413504908,
+        "unanswered": 1.4375,
+        "snrf_received_minus_responses": 1.0625,
+        "stale_routes": 0.375,
+        "requests": 499.9375,
+        "remaining_hosts": 60.0
+      },
+      "paired_mean_change": {
+        "overload_ratio_mean": -6.249999999999983e-07,
+        "sr_seconds": 0.0034270370370370375,
+        "unanswered": 0.375,
+        "snrf_received_minus_responses": 0.0,
+        "stale_routes": 0.375
+      }
+    },
+    "uniform_medium": {
+      "healthy": {
+        "overload_ratio_mean": 0.007128124999999999,
+        "sr_seconds": 0.2079065524245416,
+        "unanswered": 131.5625,
+        "snrf_received_minus_responses": 131.5625,
+        "stale_routes": 0.0,
+        "requests": 5006.75,
+        "remaining_hosts": 100.0
+      },
+      "crash_stop": {
+        "overload_ratio_mean": 0.007106875,
+        "sr_seconds": 0.2230209595890824,
+        "unanswered": 147.0625,
+        "snrf_received_minus_responses": 131.4375,
+        "stale_routes": 15.625,
+        "requests": 5006.75,
+        "remaining_hosts": 60.0
+      },
+      "paired_mean_change": {
+        "overload_ratio_mean": -2.124999999999984e-05,
+        "sr_seconds": 0.015114407164540813,
+        "unanswered": 15.5,
+        "snrf_received_minus_responses": -0.125,
+        "stale_routes": 15.625
+      }
+    },
+    "peak_medium": {
+      "healthy": {
+        "overload_ratio_mean": 0.003221875,
+        "sr_seconds": 0.17509770328717583,
+        "unanswered": 48.75,
+        "snrf_received_minus_responses": 48.75,
+        "stale_routes": 0.0,
+        "requests": 2497.625,
+        "remaining_hosts": 100.0
+      },
+      "crash_stop": {
+        "overload_ratio_mean": 0.003210625,
+        "sr_seconds": 0.19544871219211404,
+        "unanswered": 59.1875,
+        "snrf_received_minus_responses": 48.375,
+        "stale_routes": 10.8125,
+        "requests": 2497.625,
+        "remaining_hosts": 60.0
+      },
+      "paired_mean_change": {
+        "overload_ratio_mean": -1.1250000000000002e-05,
+        "sr_seconds": 0.02035100890493825,
+        "unanswered": 10.4375,
+        "snrf_received_minus_responses": -0.375,
+        "stale_routes": 10.8125
+      }
+    },
+    "uniform_high": {
+      "healthy": {
+        "overload_ratio_mean": 0.023158750000000002,
+        "sr_seconds": 0.3204671674547652,
+        "unanswered": 740.5,
+        "snrf_received_minus_responses": 740.5,
+        "stale_routes": 0.0,
+        "requests": 14995.9375,
+        "remaining_hosts": 100.0
+      },
+      "crash_stop": {
+        "overload_ratio_mean": 0.023106875000000002,
+        "sr_seconds": 0.3329432959413946,
+        "unanswered": 778.875,
+        "snrf_received_minus_responses": 741.125,
+        "stale_routes": 37.75,
+        "requests": 14995.9375,
+        "remaining_hosts": 60.0
+      },
+      "paired_mean_change": {
+        "overload_ratio_mean": -5.187500000000027e-05,
+        "sr_seconds": 0.01247612848662933,
+        "unanswered": 38.375,
+        "snrf_received_minus_responses": 0.625,
+        "stale_routes": 37.75
+      }
+    },
+    "peak_high": {
+      "healthy": {
+        "overload_ratio_mean": 0.011145625,
+        "sr_seconds": 0.22365192247214427,
+        "unanswered": 221.75,
+        "snrf_received_minus_responses": 221.75,
+        "stale_routes": 0.0,
+        "requests": 7517.875,
+        "remaining_hosts": 100.0
+      },
+      "crash_stop": {
+        "overload_ratio_mean": 0.01111375,
+        "sr_seconds": 0.24076023743099378,
+        "unanswered": 248.125,
+        "snrf_received_minus_responses": 221.625,
+        "stale_routes": 26.5,
+        "requests": 7517.875,
+        "remaining_hosts": 60.0
+      },
+      "paired_mean_change": {
+        "overload_ratio_mean": -3.187500000000011e-05,
+        "sr_seconds": 0.017108314958849492,
+        "unanswered": 26.375,
+        "snrf_received_minus_responses": -0.125,
+        "stale_routes": 26.5
+      }
+    },
+    "step_low_medium": {
+      "healthy": {
+        "overload_ratio_mean": 0.0033143749999999996,
+        "sr_seconds": 0.20039064938230336,
+        "unanswered": 64.3125,
+        "snrf_received_minus_responses": 64.3125,
+        "stale_routes": 0.0,
+        "requests": 2600.0,
+        "remaining_hosts": 100.0
+      },
+      "crash_stop": {
+        "overload_ratio_mean": 0.0032968750000000003,
+        "sr_seconds": 0.2261002331281765,
+        "unanswered": 78.0625,
+        "snrf_received_minus_responses": 64.6875,
+        "stale_routes": 13.375,
+        "requests": 2600.0,
+        "remaining_hosts": 60.0
+      },
+      "paired_mean_change": {
+        "overload_ratio_mean": -1.7499999999999965e-05,
+        "sr_seconds": 0.025709583745873156,
+        "unanswered": 13.75,
+        "snrf_received_minus_responses": 0.375,
+        "stale_routes": 13.375
+      }
+    },
+    "step_medium_high": {
+      "healthy": {
+        "overload_ratio_mean": 0.013808750000000002,
+        "sr_seconds": 0.2741971308629503,
+        "unanswered": 359.8125,
+        "snrf_received_minus_responses": 359.8125,
+        "stale_routes": 0.0,
+        "requests": 9018.875,
+        "remaining_hosts": 100.0
+      },
+      "crash_stop": {
+        "overload_ratio_mean": 0.0137825,
+        "sr_seconds": 0.298057029266778,
+        "unanswered": 403.9375,
+        "snrf_received_minus_responses": 364.5625,
+        "stale_routes": 39.375,
+        "requests": 9018.875,
+        "remaining_hosts": 60.0
+      },
+      "paired_mean_change": {
+        "overload_ratio_mean": -2.6250000000000882e-05,
+        "sr_seconds": 0.0238598984038278,
+        "unanswered": 44.125,
+        "snrf_received_minus_responses": 4.75,
+        "stale_routes": 39.375
+      }
+    }
+  }
+}

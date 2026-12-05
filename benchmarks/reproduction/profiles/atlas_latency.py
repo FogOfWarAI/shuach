@@ -124,7 +124,58 @@ def fetch(directory):
         remaining.difference_update(s["probe"] for s in page["results"])
 
 
-def evaluate(directory):
+def candidate_trials(by_source, baseline, model):
+    rng = np.random.default_rng(418)
+    rows = []
+    for n in (2, 5, 8):
+        for budget in (1, 2):
+            total = feasible = sources = 0
+            success = np.zeros(3)
+            excess = np.zeros(3)
+            for src, observations in sorted(by_source.items()):
+                if len(observations) < n:
+                    continue
+                sources += 1
+                dest = np.array(sorted(observations))
+                actual = np.array([np.median(observations[j]) for j in dest])
+                forecasts = [np.array([m.predict(src, j) for j in dest]) for m in (baseline, model)]
+                for _ in range(100):
+                    sample = rng.choice(len(dest), size=n, replace=False)
+                    best = actual[sample].min()
+                    # Shared candidate set. Probing reveals archived test RTT only for selected destinations.
+                    choices = [sample[:budget]] + [
+                        sample[np.argsort(pred[sample], kind="stable")[:budget]]
+                        for pred in forecasts
+                    ]
+                    chosen = np.array([actual[idx].min() for idx in choices])
+                    total += 1
+                    feasible += int(best < 75)
+                    success += chosen < 75
+                    excess += chosen - best
+            if total:
+                rows.append(
+                    {
+                        "candidates": n,
+                        "probe_budget": budget,
+                        "sources": sources,
+                        "candidate_sets": total,
+                        "sets_with_sub_75ms_option": feasible,
+                        "policies": {
+                            k: {
+                                "fraction_under_75ms": success[i] / total,
+                                "fraction_under_75ms_if_feasible": success[i] / feasible
+                                if feasible
+                                else None,
+                                "mean_regret_ms": excess[i] / total,
+                            }
+                            for i, k in enumerate(("random", "geographic", "htrae"))
+                        },
+                    }
+                )
+    return rows
+
+
+def evaluate(directory, *, selection=False):
     hashes = {}
 
     def read(name):
@@ -197,6 +248,7 @@ def evaluate(directory):
         )
     mean_regret = np.asarray(regrets).mean(0)
     return {
+        **({"candidate_trials": candidate_trials(by_source, baseline, model)} if selection else {}),
         "training_medians": training,
         "distinct_training_edges": len(model.history),
         "destination_selection": {
@@ -214,12 +266,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("data", type=Path)
     p.add_argument("--fetch", action="store_true")
+    p.add_argument("--selection", action="store_true")
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
     if a.fetch:
         fetch(a.data)
     a.output.write_text(
-        json.dumps(evaluate(a.data), indent=2, allow_nan=False) + "\n",
+        json.dumps(evaluate(a.data, selection=a.selection), indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
         newline="\n",
     )

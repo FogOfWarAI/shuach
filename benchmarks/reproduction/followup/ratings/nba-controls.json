@@ -1,0 +1,35 @@
+{
+  "input_sha256": "f2b15f737d8d5cb8015676067ae62dfd42f9d5e79ae2f6645a953d8babbb5b43",
+  "glicko_source_sha256": "26e1d1f8fc7b23fd792af9993ace1a32e0800c56c163754df529c640bf1b4ed1",
+  "train": 7917,
+  "validation": 2262,
+  "test": 1132,
+  "results": {
+    "linear_mov": {
+      "parameters": {
+        "k": 32,
+        "multiplier": 0.05,
+        "cap": 2
+      },
+      "validation_brier": 0.2301821015169707,
+      "test_brier": 0.2364512665112103,
+      "test_accuracy": 0.6192579505300353
+    },
+    "glicko2": {
+      "parameters": {
+        "tau": 1.0
+      },
+      "validation_brier": 0.2306572717437105,
+      "test_brier": 0.23371920337635368,
+      "test_accuracy": 0.6174911660777385
+    },
+    "trueskill": {
+      "parameters": {
+        "beta": 3.125
+      },
+      "validation_brier": 0.23501520371415702,
+      "test_brier": 0.23256329112270216,
+      "test_accuracy": 0.6121908127208481
+    }
+  }
+}

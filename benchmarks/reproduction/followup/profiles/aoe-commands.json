@@ -1,0 +1,94 @@
+{
+  "ocel_games": 1000,
+  "sessions_with_commands": 1957,
+  "unique_players": 1726,
+  "last_event": "2023-12-14 06:42:42",
+  "counted_commands": 1110211,
+  "ocel_sha256": "3bcff928bc1e24adecc04ee492ed7209dad0ab7de9c35b680ace269d24e83f64",
+  "parquet_sha256": {
+    "match-2025-12-01.parquet": "f2dc170eb769aec0f0f13f61dc2103769802bd97d2401bc7f988dfdb7cdc82e5",
+    "match-2025-12-02.parquet": "c70eb33bb05b3310969552e8b63e86999332d03b843ad0543539bfb0928b25d5",
+    "match-2025-12-03.parquet": "3a99545726533fae9e4c24ac945cb4548be73a7910f9fb31cfe69c1db6a74dc3",
+    "match-2025-12-04.parquet": "b82dec6678f58660e3f675218899b48f6b81404f56b036b46e0b46e2c78b9fc8",
+    "match-2025-12-05.parquet": "32ec792d8d99c92b3d41b20f0dc656b0c338ebc8fef46d26ade1af4e05b32ca8",
+    "match-2025-12-06.parquet": "e97229d52817ad2cfb805950b9b257545c7791bbaf85f12e59151679944f0947",
+    "match-2025-12-07.parquet": "4fe4487008c54dcbb73307b849f93d1a47121b73263f050e26dbc9497b3169c4",
+    "match-2025-12-08.parquet": "201f8879eb4376e38dcba3d1f359ccb7c569523d2590d77bcc3bf1d150be1618",
+    "match-2025-12-09.parquet": "f2b7e71af93a281aae4cf612ce672d5d40d65885adb77765c844262fbe1b92d6",
+    "match-2025-12-10.parquet": "c737d00cef5c066b4a50e8de2fc2e48b1a4d221ba751eba4fc1fa9f82f1b4d5f",
+    "match-2025-12-11.parquet": "9b7a2c7578a73af3a77a54d0cb3a0e36f18e1dec329b50a3753866b7cca9b340",
+    "match-2025-12-12.parquet": "2d7520299e18d03b6504d6c54fddce2f441a43e1a19d66fdbce8476b104a89b3",
+    "match-2025-12-13.parquet": "fde55049fccde421dd4aaf0a4ecba1aac6846f9ba1569bb0aa7b6588d44efc5d",
+    "match-2025-12-14.parquet": "0ecaeb1416f98a20aeb63c0df125ad8e47783a13564ab1f496d0849f31ffb793",
+    "match-2025-12-15.parquet": "f0c0f66aa985fd707ab108e90df34681d0aafec9647ab79e6eb88858efc8e956",
+    "match-2025-12-16.parquet": "87df99ec9dc1cab0753f25c14d90ae53ff47ca95970d1c857990d867096b6655",
+    "match-2025-12-17.parquet": "d545b86378cda62ba13d7369261039cc18a3dee9aa03411f20f90a327a19d4c9",
+    "match-2025-12-18.parquet": "7951e18b45ebd8df819b3c46a2aa14c57d598f93c12a8a6b657351535c7959d5",
+    "match-2025-12-19.parquet": "2dc1fe33774eab4e981165ae625a5e03443968152b1637c7ce9831b342ac1a11",
+    "match-2025-12-20.parquet": "5420f061ffe3f2a3614c90037d62d05abf6731873afe0785b9653fdc2e54182f",
+    "match-2025-12-21.parquet": "423c53e33e25955131e9c103fd3a9ac3ce557e2078c2ea2b4c046c89bc14ab03",
+    "match-2025-12-22.parquet": "ca77905f78ecce8ad15a1421a67d0927c45264e3dda83600dd844486f559f0e1",
+    "match-2025-12-23.parquet": "a79bd53e5924d13d528ecd9dd4ef855707d00ca4b1fb9e599e63bdba0c60aa75",
+    "match-2025-12-24.parquet": "3ba19c2bc987099a77010e173a7355af753f229e22af57f57dae7ccf6a88bf59",
+    "match-2025-12-25.parquet": "94aa38a5807b34d0525923a72d4cbd16337b5bbe1821147553d93d50a032d740",
+    "match-2025-12-26.parquet": "4c026fed3b6e103e6574160ab65fbe3c78046c46a79002a8b64cbaa5833c512c",
+    "match-2025-12-27.parquet": "102000594f31ad235ad45dab14b78a6eeedc67577d626079cecbe7a05ac46179",
+    "match-2025-12-28.parquet": "341ded22ab0c6e8935c3cf275f99a04463471ca1d5350fb45c14829250c275a6",
+    "match-2025-12-29.parquet": "fcb00192c46eaebe7d4ae87ea46f0849928985ff8dcfbcc0f595aa0b04555b83",
+    "match-2025-12-30.parquet": "c64a934e9fc5447a9eba63abb15c6f86494eb85623140ca0b7e0dca05ab11f86",
+    "match-2025-12-31.parquet": "7c6bad6887635c2ae2df2dbbe7780ab1af431b4ee3343e284ea32fc9c1036db4",
+    "match-2026-01-01.parquet": "efb057278c4bd7317728d863f226512c4dc8cfc39203261fbbfb364740f17a5c",
+    "match-2026-01-02.parquet": "377d04c9b8580322c18729f69aadddf72ab98774d29949649deac0ea463c6cd8",
+    "match-2026-01-03.parquet": "7bb851eeb1c36aa7e72806400f52dca082d73e5252da0a66e107e40e13d543d9",
+    "match-2026-01-04.parquet": "e3fd482dfe8bc7d21412b7f137e2abdcfa4fe5f163683ba8d85375d0214bc5a0",
+    "match-2026-01-05.parquet": "cae80b85164b0ba8a149e41c52f4c7d5dbac14147073a2b406580aaadc8aa606",
+    "match-2026-01-06.parquet": "4a0fd54f42b9978aea88e394a4b3a51c44c3f881eed7b894b33190d25b11bdaf",
+    "match-2026-01-07.parquet": "63ea2b8a9684d2bb7460418f223f37a73a8a836f35e111aa14908f1558eac7a0",
+    "match-2026-01-08.parquet": "6ee0605c8af8745c1e908e870359855862497435af3e5b8b5248e10355598ced",
+    "match-2026-01-09.parquet": "428d1a66de5308ea9c6b7b324229e26b34fe4cda68c2771ac42038a1edde3f1f",
+    "match-2026-01-10.parquet": "98dae869bb4eea31002c9d6a26266adc1e08e1318ffa6df2f24d82252ac4081d",
+    "match-2026-01-11.parquet": "f89fbb246c8bf506501198d3fe191eef7dc8973528cc5cf38006277672ab7d29",
+    "match-2026-01-12.parquet": "3d880746ccb02fbaaa00b05e95578787c8728d480f88c36311d76f331fbf71cf"
+  },
+  "team_players_linked_to_ocel": 505,
+  "holdout": {
+    "all": {
+      "train_games": 88686,
+      "test_games": 25919,
+      "metrics": {
+        "solo_elo": {
+          "log_loss": 0.688329926685152,
+          "auc": 0.5466457649541033
+        },
+        "elo_and_coverage": {
+          "log_loss": 0.6883465419820983,
+          "auc": 0.5467707461295352
+        },
+        "elo_coverage_command_rate": {
+          "log_loss": 0.6883379893350973,
+          "auc": 0.5468058930775979
+        }
+      }
+    },
+    "has_measured_player": {
+      "train_games": 4948,
+      "test_games": 1452,
+      "metrics": {
+        "solo_elo": {
+          "log_loss": 0.6805369530520098,
+          "auc": 0.5859768701207742
+        },
+        "elo_and_coverage": {
+          "log_loss": 0.6808084552436287,
+          "auc": 0.5848873780252861
+        },
+        "elo_coverage_command_rate": {
+          "log_loss": 0.6806096978401028,
+          "auc": 0.5848807347808014
+        }
+      }
+    }
+  },
+  "source": "https://zenodo.org/records/13365584",
+  "measure": "Player-issued command, gather and gather-point records per minute between first and last logged match event. Missing rates use the earlier OCEL median. This omits unrecorded input classes and does not recreate the author's eAPM filter."
+}

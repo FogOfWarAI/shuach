@@ -1,0 +1,43 @@
+{
+  "source": "https://github.com/CSSLab/maia2/tree/f2a55e6d616907c092aad73cde7db9fbcb863515",
+  "blitz_checkpoint_sha256": "5090d5d0d49dc29787c08d13febbed5b2da81a18c2ddcd8a90070cd3b43c44b2",
+  "archive_sha256": "aa40b3671fa3cf1072eb182892cd90b0e1e003a4a5943492f64b77e7f3fd1635",
+  "games_by_tier": [
+    229,
+    300
+  ],
+  "positions": 2116,
+  "move_prediction": {
+    "uniform_legal": {
+      "top_one_accuracy_in_expectation": 0.03977037764861761,
+      "mean_played_move_nll": 3.5050861748901885
+    },
+    "published_conditioning": {
+      "top_one_accuracy": 0.5279,
+      "mean_played_move_nll": 1.4611268461895475,
+      "rounded_zero_count": 0
+    },
+    "ratings_masked": {
+      "top_one_accuracy": 0.5156,
+      "mean_played_move_nll": 1.5342803546402262,
+      "rounded_zero_count": 0
+    },
+    "low_skill_hypothesis": {
+      "top_one_accuracy": 0.5095,
+      "mean_played_move_nll": 1.575423418118888,
+      "rounded_zero_count": 0
+    },
+    "high_skill_hypothesis": {
+      "top_one_accuracy": 0.5132,
+      "mean_played_move_nll": 1.581540847279153,
+      "rounded_zero_count": 1
+    }
+  },
+  "shuach_rating_measurement": {
+    "balanced_accuracy": 0.7276783114992722,
+    "auc": 0.8028238719068413,
+    "masked_equal_prior_balanced_accuracy": 0.5,
+    "masked_equal_prior_auc": 0.5
+  },
+  "protocol": "Same four observed white plies (11, 17, 23, 29) from 3+0 games; low <=1400, high >=1800, max 300 games per stratum selected by site hash. For inverse inference neither actual Elo enters the model. This is a measurement after four moves, not a pre-match prediction."
+}

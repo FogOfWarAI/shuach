@@ -1,0 +1,21 @@
+{
+  "seed": 69,
+  "instances": 64,
+  "feasible_assignments": 63,
+  "linear_mip_vs_enumeration_checks": 192,
+  "relu_big_m_vs_enumeration_checks": 64,
+  "arms": {
+    "oracle": {
+      "optima": 64,
+      "mean_engagement_regret": 0.0
+    },
+    "quarter_signal": {
+      "optima": 10,
+      "mean_engagement_regret": 4.087375661022346
+    },
+    "noise": {
+      "optima": 1,
+      "mean_engagement_regret": 5.531184152212003
+    }
+  }
+}
