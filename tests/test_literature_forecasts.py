@@ -5,7 +5,7 @@ from scipy.special import expit
 
 from gamematch.evaluation.stacked_calibration import StackedCalibration
 from gamematch.matching.cinder import Cinder
-from gamematch.matching.exergame import compose_pairs, orientation
+from gamematch.matching.exergame import compose_pairs, orientation, score_tipi
 from gamematch.matching.network_coordinates import GeographicLatency
 from gamematch.models.batch_ratings import ThroughTime, hypernode_skills, whole_history
 from gamematch.models.churn import OutcomeChurn
@@ -17,7 +17,7 @@ from gamematch.models.movda import MOVDA
 from gamematch.models.nice import choice_factors
 from gamematch.models.pandaskill import PandaSkillRating
 from gamematch.models.proficiency import ProficiencyCongruency
-from gamematch.models.team_profiles import GhostReconProfiles, TeamPlayerEffect
+from gamematch.models.team_profiles import GhostReconProfiles, TeamPlayerEffect, enjoyment_targets
 from gamematch.models.telemetry_evidence import later_record
 from gamematch.models.yuksel import YukselDuel
 
@@ -33,9 +33,36 @@ def test_whole_history_known_map_and_stationary_draw():
         whole_history([])
 
 
+def test_funnet_simulated_feedback_preserves_missing_and_tied_ranks():
+    players = np.tile([1, 2], 5)
+    increasing = np.repeat(np.arange(10)[:, None], 11, axis=1)
+    latent, replies = enjoyment_targets(players, increasing, seed=13)
+    np.testing.assert_allclose(latent, np.arange(1, 11) / 11)
+    np.testing.assert_equal(replies, [0, 0, 0, np.nan, np.nan, np.nan, np.nan, 1, 1, 1])
+    tied, missing = enjoyment_targets(np.ones(10), np.ones((10, 11)))
+    np.testing.assert_allclose(tied, 0.5)
+    assert np.isnan(missing).all()
+    with pytest.raises(ValueError):
+        enjoyment_targets(players, increasing[:, :10])
+
+
+def test_tipi_reverse_scoring_in_study_feature_order():
+    # A maximum positive answer to extraversion plus minimum answer to its reverse.
+    responses = np.full((2, 10), 4)
+    responses[1, [0, 5]] = [7, 1]
+    np.testing.assert_array_equal(score_tipi(responses), [[4] * 5, [4, 4, 7, 4, 4]])
+    responses[0, 9] = 0
+    with pytest.raises(ValueError):
+        score_tipi(responses)
+
+
 def test_batch_hypernode_and_ttt_orientation():
     ratings = hypernode_skills([([0, 1], [2, 3], 1.0)])
     assert list(ratings.values()) == pytest.approx([0.2, 0.2, -0.2, -0.2])
+    unequal = [([0], [1, 2], -1.0)]
+    with pytest.raises(ValueError):
+        hypernode_skills(unequal)
+    assert list(hypernode_skills(unequal, allow_unequal=True).values()) == pytest.approx([1, 1, 1])
     pytest.importorskip("trueskillthroughtime")
     fit = ThroughTime().fit([(0, "a", "b", 1), (2, "a", "c", 0.5)])
     p = fit.expected_score(3, "a", "b")

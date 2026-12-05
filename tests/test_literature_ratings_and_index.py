@@ -10,7 +10,7 @@ from importlib.util import find_spec
 import numpy as np
 
 from gamematch.matching.active_elo import MaxInElo
-from gamematch.matching.fenwick import FenwickQueue
+from gamematch.matching.fenwick import FenwickQueue, bucket_gap_risk, empirical_bucket_gap_risk
 from gamematch.models.behavioral import BehavioralRating
 from gamematch.models.elo_rcc import EloRCC
 from gamematch.models.ffa_glicko2 import FFAGlicko2, _period
@@ -21,6 +21,24 @@ from gamematch.models.trueskill2 import ModeParameters, TrueSkill2
 
 
 class AdditionalMethodsTests(unittest.TestCase):
+    def test_bucket_gap_probability_boundaries(self):
+        self.assertEqual(bucket_gap_risk(0, 10, 5), 0.25)
+        self.assertEqual(bucket_gap_risk(1, 10, 10), 0.5)
+        self.assertEqual(bucket_gap_risk(2, 10, 5), 1)
+        self.assertEqual(bucket_gap_risk(1, 10, 25), 0)
+        with self.assertRaises(ValueError):
+            bucket_gap_risk(-1, 10, 5)
+        counts = np.array([1, 2, 0, 4, 0, 3, 5])
+        for j in (0, 1, 2):
+            observed = [
+                (abs(r - s), a * b)
+                for r, a in enumerate(counts)
+                for s, b in enumerate(counts)
+                if s // 3 - r // 3 == j
+            ]
+            expected = sum(w for gap, w in observed if gap > 2) / sum(w for _, w in observed)
+            self.assertAlmostEqual(empirical_bucket_gap_risk(j, 3, 2, counts), expected)
+
     def test_ffa_matches_glickman_rating_period(self):
         state = (1500.0, 200.0, 0.06)
         observations = [

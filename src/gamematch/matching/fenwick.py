@@ -3,13 +3,57 @@
 
 """A bounded integer-rating queue index with Fenwick bucket counts (Fekete, 2026)."""
 
+import math
 from numbers import Integral
+
+import numpy as np
 
 
 def _integer(value):
     if not isinstance(value, Integral) or isinstance(value, bool):
         raise ValueError("expected an integer")
     return int(value)
+
+
+def bucket_gap_risk(bucket_distance, width, tolerance):
+    """Chance that two continuous uniform within-bucket ratings differ by more than tolerance."""
+    j, b = _integer(bucket_distance), _integer(width)
+    if j < 0 or b < 1 or not math.isfinite(tolerance) or tolerance < 0:
+        raise ValueError("expected nonnegative distance and tolerance, and positive width")
+    if j == 0:
+        return max(0.0, 1 - tolerance / b) ** 2
+    offset = tolerance / b - j
+    if offset >= 0:
+        return 0.5 * max(0.0, 1 - offset) ** 2
+    return 1 - 0.5 * max(0.0, 1 + offset) ** 2
+
+
+def empirical_bucket_gap_risk(bucket_distance, width, tolerance, histogram):
+    """Conditional gap risk for two independent draws from an integer rating histogram."""
+    j, b = _integer(bucket_distance), _integer(width)
+    counts = np.asarray(histogram, dtype=float)
+    if (
+        j < 0
+        or b < 1
+        or not math.isfinite(tolerance)
+        or tolerance < 0
+        or counts.ndim != 1
+        or not np.isfinite(counts).all()
+        or np.any(counts < 0)
+    ):
+        raise ValueError("invalid histogram or bucket parameters")
+    ratings = np.arange(len(counts))
+    start = np.minimum((ratings // b + j) * b, len(counts))
+    stop = np.minimum(start + b, len(counts))
+    cumulative = np.r_[0.0, np.cumsum(counts)]
+    mass = counts @ (cumulative[stop] - cumulative[start])
+    if mass <= 0:
+        raise ValueError("no observed rating mass at this bucket distance")
+    radius = min(math.floor(tolerance), len(counts))
+    low = np.clip(ratings - radius, start, stop)
+    high = np.clip(ratings + radius + 1, start, stop)
+    within = counts @ (cumulative[high] - cumulative[low])
+    return float(np.clip(1 - within / mass, 0, 1))
 
 
 class FenwickQueue:

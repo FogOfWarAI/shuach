@@ -3,6 +3,18 @@
 import numpy as np
 
 
+def score_tipi(responses):
+    """Score the ten 1–7 TIPI items in orientation() order: O, C, E, A, stability."""
+    items = np.asarray(responses, dtype=float)
+    if items.ndim != 2 or items.shape[1] != 10:
+        raise ValueError("expected one ten-item questionnaire per row")
+    if not np.isfinite(items).all() or not np.isin(items, np.arange(1, 8)).all():
+        raise ValueError("TIPI responses must be integers from 1 to 7")
+    positive = items[:, [4, 2, 0, 6, 8]]
+    reversed_items = 8 - items[:, [9, 7, 5, 1, 3]]
+    return (positive + reversed_items) / 2
+
+
 def orientation(traits):
     """Classify rows scored on openness, conscientiousness, extraversion,
     agreeableness and emotional stability, using the study cohort as reference.

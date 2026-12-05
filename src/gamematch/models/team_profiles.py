@@ -4,7 +4,34 @@ from collections import Counter
 
 import numpy as np
 import torch
+from scipy.stats import rankdata
 from torch import nn
+
+
+def enjoyment_targets(players, telemetry, *, seed=0):
+    """Construct the Ghost Recon study's simulated responses (section IV-E).
+
+    Columns contain the eleven positively oriented postgame telemetry statistics.
+    These are outcome labels and must be kept apart from pregame predictors.
+    """
+    players = np.asarray(players)
+    values = np.asarray(telemetry, dtype=float)
+    if players.ndim != 1 or values.shape != (len(players), 11) or not len(players):
+        raise ValueError("expected a player and eleven telemetry values per appearance")
+    if not np.isfinite(values).all():
+        raise ValueError("telemetry must be finite")
+    _, indices = np.unique(players, return_inverse=True)
+    rng = np.random.default_rng(seed)
+    n = indices.max() + 1
+    chosen = np.argsort(rng.random((n, 11)), axis=1)[:, :4]
+    weights = rng.random((n, 4))
+    weights /= weights.sum(axis=1, keepdims=True)
+    percentiles = rankdata(values, axis=0) / (1 + len(players))
+    selected = np.take_along_axis(percentiles, chosen[indices], axis=1)
+    weighted = selected[:, 0] + ((selected - selected[:, :1]) * weights[indices]).sum(axis=1)
+    latent = rankdata(weighted) / (1 + len(players))
+    replies = np.where(latent > 0.7, 1.0, np.where(latent < 0.3, 0.0, np.nan))
+    return latent, replies
 
 
 class GhostReconProfiles(nn.Module):
