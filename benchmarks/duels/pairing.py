@@ -93,4 +93,4 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(simulate(), indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(simulate(), indent=2) + "\n", encoding="utf-8", newline="\n")
