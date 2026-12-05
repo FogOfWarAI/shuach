@@ -1,0 +1,171 @@
+{
+  "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst",
+  "sha256": "aa40b3671fa3cf1072eb182892cd90b0e1e003a4a5943492f64b77e7f3fd1635",
+  "endpoint": "At least one recorded standard-rated game start by the same account on the next UTC date in this archive",
+  "features": [
+    "log1p_games_today",
+    "active_days_previous_six",
+    "log1p_games_previous_six"
+  ],
+  "standardized_logistic_coefficients": {
+    "log1p_games_today": 0.5249214298356656,
+    "active_days_previous_six": 0.7188167356160327,
+    "log1p_games_previous_six": 0.12008073710454949
+  },
+  "logistic_intercept": 0.7095683903929295,
+  "split_utc_2013_01": {
+    "training_anchors": [
+      7,
+      19
+    ],
+    "latest_training_outcome_day": 20,
+    "embargo_day": 21,
+    "test_anchors": [
+      22,
+      30
+    ],
+    "latest_test_outcome_day": 31
+  },
+  "archive_counts": {
+    "archive_games": 121332,
+    "game_date_outside_january": 135,
+    "january_games": 121197,
+    "unknown_player_slots": 217,
+    "known_accounts_in_january": 4916
+  },
+  "train": {
+    "account_days": 12421,
+    "unique_accounts": 2961,
+    "next_day_positive_rows": 7900,
+    "next_day_positive_fraction": 0.6360196441510345
+  },
+  "test": {
+    "account_days": 9117,
+    "unique_accounts": 2653,
+    "next_day_positive_rows": 5751,
+    "next_day_positive_fraction": 0.6307996051332675,
+    "unique_accounts_seen_as_training_anchors": 1514,
+    "account_days_seen_as_training_accounts": 6928
+  },
+  "scores": {
+    "training_prevalence": {
+      "brier": 0.2329187121043283,
+      "log_loss_nats": 0.6585874797643324,
+      "roc_auc": 0.5
+    },
+    "activity_logistic": {
+      "brier": 0.18483761525945033,
+      "log_loss_nats": 0.5481037490471897,
+      "roc_auc": 0.7699976588328487
+    }
+  },
+  "paired_brier_logistic_minus_constant": {
+    "estimate": -0.048081096844877984,
+    "utc_date_blocks": 9,
+    "percentile_95": [
+      -0.052107937620930446,
+      -0.04367100098938095
+    ]
+  },
+  "sensitivity_training_anchors_01_to_19_left_truncated": {
+    "train": {
+      "account_days": 17889,
+      "unique_accounts": 3605,
+      "next_day_positive_rows": 11330,
+      "next_day_positive_fraction": 0.6333501034155067
+    },
+    "training_prevalence": {
+      "brier": 0.232897968338469,
+      "log_loss_nats": 0.6585427382809014,
+      "roc_auc": 0.5
+    },
+    "activity_logistic": {
+      "brier": 0.18688298271475023,
+      "log_loss_nats": 0.553739303332382,
+      "roc_auc": 0.7672168254496647
+    }
+  },
+  "daily_test": [
+    {
+      "anchor_day": 22,
+      "account_days": 988,
+      "unique_accounts": 988,
+      "next_day_positive_rows": 627,
+      "next_day_positive_fraction": 0.6346153846153846,
+      "constant_brier": 0.23188067016969557,
+      "logistic_brier": 0.18256062654747762
+    },
+    {
+      "anchor_day": 23,
+      "account_days": 975,
+      "unique_accounts": 975,
+      "next_day_positive_rows": 662,
+      "next_day_positive_fraction": 0.678974358974359,
+      "constant_brier": 0.21981328635527042,
+      "logistic_brier": 0.18465724221758817
+    },
+    {
+      "anchor_day": 24,
+      "account_days": 1017,
+      "unique_accounts": 1017,
+      "next_day_positive_rows": 641,
+      "next_day_positive_fraction": 0.6302851524090463,
+      "constant_brier": 0.23305866345729054,
+      "logistic_brier": 0.18298164301402992
+    },
+    {
+      "anchor_day": 25,
+      "account_days": 1015,
+      "unique_accounts": 1015,
+      "next_day_positive_rows": 587,
+      "next_day_positive_fraction": 0.5783251231527093,
+      "constant_brier": 0.24719383283633914,
+      "logistic_brier": 0.2002993144240635
+    },
+    {
+      "anchor_day": 26,
+      "account_days": 956,
+      "unique_accounts": 956,
+      "next_day_positive_rows": 595,
+      "next_day_positive_fraction": 0.6223849372384938,
+      "constant_brier": 0.23520783236972084,
+      "logistic_brier": 0.18158974013312143
+    },
+    {
+      "anchor_day": 27,
+      "account_days": 996,
+      "unique_accounts": 996,
+      "next_day_positive_rows": 603,
+      "next_day_positive_fraction": 0.6054216867469879,
+      "constant_brier": 0.2398225029607198,
+      "logistic_brier": 0.1822007688482048
+    },
+    {
+      "anchor_day": 28,
+      "account_days": 1017,
+      "unique_accounts": 1017,
+      "next_day_positive_rows": 664,
+      "next_day_positive_fraction": 0.6529006882989183,
+      "constant_brier": 0.22690634916923982,
+      "logistic_brier": 0.1874698288608611
+    },
+    {
+      "anchor_day": 29,
+      "account_days": 1064,
+      "unique_accounts": 1064,
+      "next_day_positive_rows": 694,
+      "next_day_positive_fraction": 0.6522556390977443,
+      "constant_brier": 0.22708182789484702,
+      "logistic_brier": 0.17421870224436356
+    },
+    {
+      "anchor_day": 30,
+      "account_days": 1089,
+      "unique_accounts": 1089,
+      "next_day_positive_rows": 678,
+      "next_day_positive_fraction": 0.6225895316804407,
+      "constant_brier": 0.23515217464334298,
+      "logistic_brier": 0.1875669610322174
+    }
+  ]
+}

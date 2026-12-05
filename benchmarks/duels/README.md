@@ -1,6 +1,6 @@
-# Rating, opponent selection and queue release in one-on-one games
+# Rating, opponent selection, queue release and next-day participation
 
-The Lichess experiment evaluates forecasts for recorded games. Two simulations test how opponent selection changes match balance and how queue release trades off waiting time against rating differences. All three experiments use the public Shuach model and matching APIs.
+The Lichess experiments forecast points in recorded games and the next appearance of an active account. Two simulations test how opponent selection changes match balance and how queue release trades off waiting time against rating differences. All four experiments use the public Shuach model and matching APIs.
 
 ## Frozen ratings on Lichess
 
@@ -52,6 +52,19 @@ We generated 64 independent streams of 400 one-time entrants at each arrival rat
 
 Each world contributes equally. Wait P90 is calculated among served entrants within each world, then averaged. This population changes with the policy. All entrants are accounted for as served or expired. At low traffic, widening increased the matched share by 25.82 percentage points (95% paired t interval 25.20 to 26.44), reduced served wait P90 by 3.13 s (2.67 to 3.60), and increased mean rating difference by 39.53 points (38.72 to 40.34). At high traffic the matched share rose 4.31 points (4.08 to 4.54) and the gap rose 13.51 rating points (13.01 to 14.01). The wait P90 change at high traffic was −0.07 s (−0.38 to 0.24). These intervals quantify simulation variation for the stated arrival and patience assumptions. [Queue results](queue-release.json)
 
+## Next-day participation in the game archive
+
+At the end of each UTC day, we predicted whether an active account would appear in at least one recorded standard-rated game starting on the next calendar day. Each known account enters once per active day across all time controls. We used game dates and account names only. Of the 121,332 games in the January file, 121,197 carried January start dates. We dropped 217 unknown player slots and kept known opponents' appearances. Across January we observed 4,916 accounts.
+
+The training anchors were January 7–19, each with six preceding dates in the archive. Training labels stopped on January 20. January 21 supplied no training labels or evaluation anchors. Test anchors were January 22–30; January 31 supplied only the final labels. Past activity through each anchor was available to its forecast. A logistic regression with training-standardized features and L2 regularization (C = 1) used the log of one plus games on the anchor day, the number of active days in the preceding six, and the log of one plus total games in those six days. The constant forecast used training prevalence. There were 7,900 positive account-days among 12,421 training observations (2,961 accounts) and 5,751 among 9,117 test observations (2,653 accounts).
+
+| Forecast | Test Brier score | Test log loss (nats) | Test ROC AUC |
+| --- | ---: | ---: | ---: |
+| Training prevalence | 0.23292 | 0.65859 | 0.500 |
+| Recent-activity logistic regression | 0.18484 | 0.54810 | 0.770 |
+
+The Brier score was lower for the logistic model on each of the nine test dates. The mean paired difference was −0.04808 (95% interval −0.05211 to −0.04367, resampling whole dates 10,000 times). The interval describes date variation conditional on this training period. Accounts recur across dates, including 1,514 test accounts seen during training. Adding January 1–6 to training with unavailable prior dates filled as zero gave a logistic Brier score of 0.18688 versus 0.23290 for the constant. The endpoint covers game starts recorded in this one monthly archive. Activity in other modes, missing games near the month boundary and later play can go unobserved. Both forecasts use the same observed matches. Estimating how a matchmaking intervention affects participation would require a comparison across policies. [Participation results](participation.json)
+
 ## Reproduce
 
 From the checkout root, install Shuach and the PGN decompressor. The rating script verifies the compressed archive against its pinned publisher checksum before reading it.
@@ -63,6 +76,7 @@ python benchmarks/duels/lichess.py lichess_db_standard_rated_2013-01.pgn.zst --c
 python benchmarks/duels/lichess.py lichess_db_standard_rated_2013-01.pgn.zst --clock 180+0 --output runs/duels/lichess-3min.json
 python benchmarks/duels/pairing.py --output runs/duels/pairing.json
 python benchmarks/duels/queue_release.py --output runs/duels/queue-release.json
+python benchmarks/duels/participation.py lichess_db_standard_rated_2013-01.pgn.zst --output runs/duels/participation.json
 ```
 
-The archived run used CPU, Python 3.11.3, NumPy 2.4.6, SciPy 1.17.1 and zstandard 0.19.0. Dates, model defaults and random seeds are fixed in the scripts. The raw Lichess archive is downloaded separately.
+The archived run used CPU, Python 3.11.3, NumPy 2.4.6, SciPy 1.17.1, scikit-learn 1.8.0 and zstandard 0.19.0. Dates, model defaults and random seeds are fixed in the scripts. The raw Lichess archive is downloaded separately.

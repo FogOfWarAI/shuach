@@ -17,7 +17,7 @@ gamematch outcome-benchmark --config examples/uci-smoke.json --dry-run
 gamematch outcome-benchmark --config examples/uci-smoke.json --output runs/uci-new
 ```
 
-The current catalog contains **33 predictive IDs**, comprising 29 base model or baseline entries and four named NeuralAC variants. A model such as MLP has one ID even when it serves multiple tasks. Opponent selection has a [separate policy API](matching-api.md#pair-individual-opponents).
+The outcome and future-rating catalog contains **33 IDs**, comprising 29 base model or baseline entries and four named NeuralAC variants. A model such as MLP has one ID even when it serves multiple tasks. Separate APIs implement opponent selection, queue release and next-day participation. [Matching policies](matching-api.md#pair-individual-opponents) · [Participation model and risk set](model-cards.md#coverage-by-matchmaking-stage)
 
 ## Compatibility and execution are distinct
 

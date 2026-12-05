@@ -8,6 +8,7 @@ With a trained hero predictor, two lists of five **hero IDs** are enough to scor
 | Two completed hero lineups and match outcomes | Train a left-side win predictor | `gamematch.outcomes.run_outcomes` |
 | A trained run and new observations | Predict with the saved vocabulary, preprocessing and calibration | [Choose a predictor](inference-api.md) |
 | Time-ordered player matches with results | Replay an online rating system | [Rating adapters](#rating-adapters) |
+| Dated account appearances in the same game archive | Estimate next-day appearance from an active day and its six-day history | `gamematch.models.participation.NextDayParticipation` · [Benchmark and risk set](../benchmarks/duels/README.md) |
 | A new dataset or a different neural architecture | Inspect record fields, shapes and factory signatures | [Research API reference](research-api.md) |
 
 ## Try a four-player lobby
