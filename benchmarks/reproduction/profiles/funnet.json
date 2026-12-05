@@ -1,0 +1,65 @@
+{
+  "seed": 151,
+  "sampled_games": 9347,
+  "initial_train_games": 2336,
+  "telemetry": [
+    "duration",
+    "total_game_kills",
+    "teammates_kd_relative_to_own",
+    "kills",
+    "assists",
+    "survival",
+    "champion_damage",
+    "gold",
+    "vision",
+    "team_towers",
+    "team_dragons"
+  ],
+  "target_origin": "constructed reference, not observed player satisfaction",
+  "folds": [
+    {
+      "fold": 2,
+      "matches": 1402,
+      "balance_nll": 0.6436317687700908,
+      "balance_lr": 0.01,
+      "balance_match_tau": 0.028609073812163918,
+      "fun_nll": 0.6755840750336632,
+      "fun_lr": 0.04,
+      "fun_match_tau": 0.017182550470878247,
+      "known_replies": 8419
+    },
+    {
+      "fold": 3,
+      "matches": 1402,
+      "balance_nll": 0.662641866746836,
+      "balance_lr": 0.01,
+      "balance_match_tau": 0.03017103128904257,
+      "fun_nll": 0.671747358232531,
+      "fun_lr": 0.04,
+      "fun_match_tau": 0.05856525958124469,
+      "known_replies": 8524
+    },
+    {
+      "fold": 4,
+      "matches": 1402,
+      "balance_nll": 0.637875862166695,
+      "balance_lr": 0.01,
+      "balance_match_tau": 0.02319822502980854,
+      "fun_nll": 0.667583295335967,
+      "fun_lr": 0.01,
+      "fun_match_tau": 0.02089296314737486,
+      "known_replies": 8424
+    },
+    {
+      "fold": 5,
+      "matches": 1402,
+      "balance_nll": 0.6471590137072624,
+      "balance_lr": 0.01,
+      "balance_match_tau": 0.015765180974258247,
+      "fun_nll": 0.6676510072698021,
+      "fun_lr": 0.01,
+      "fun_match_tau": 0.029032655500808975,
+      "known_replies": 8362
+    }
+  ]
+}

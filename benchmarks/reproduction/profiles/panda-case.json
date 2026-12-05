@@ -1,0 +1,33 @@
+{
+  "source_revision": "41dc6423d95fdfc9e7f927018e7fbcf189555b5e",
+  "paper_table": "I",
+  "game": 36348,
+  "held_out_fold": 3,
+  "table_summary": {
+    "performance_score": {
+      "players": 10,
+      "mean_absolute_difference": 0.09320193915078683,
+      "maximum_absolute_difference": 0.33524908057506053
+    },
+    "skill_rating_after": {
+      "players": 10,
+      "mean_absolute_difference": 1.7121621297235052,
+      "maximum_absolute_difference": 3.192022872173581
+    },
+    "update": {
+      "players": 10,
+      "mean_absolute_difference": 0.024890862150596327,
+      "maximum_absolute_difference": 0.12628724549753373
+    }
+  },
+  "shap_figure": {
+    "features": 15,
+    "largest_absolute_feature": "kla",
+    "largest_feature_contribution": 3.0089802742004395,
+    "paper_top_feature": "kla",
+    "paper_top_contribution": 3.21,
+    "reconstructed_log_odds": 4.436253547668457,
+    "paper_log_odds": 4.432,
+    "absolute_probability_reconstruction_error": 3.895479427917792e-08
+  }
+}

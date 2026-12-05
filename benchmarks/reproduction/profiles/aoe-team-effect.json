@@ -1,0 +1,390 @@
+{
+  "solo_reference_games": 779753,
+  "solo_reference_players": 57508,
+  "by_team_size": {
+    "2v2": {
+      "reference_team_games": 21359,
+      "training_team_games": 22704,
+      "test_team_games": 4722,
+      "minimum_reference_team_appearances": 10,
+      "test_fraction_with_known_solo_elo": 0.5093180855569673,
+      "qualifying_tpe_players": 2121,
+      "heldout_scores": {
+        "solo_elo": {
+          "accuracy": 0.5457433290978398,
+          "log_loss": 0.6861998443318811,
+          "spearman_predicted_imbalance_vs_duration": -0.013445056624762995,
+          "lowest_imbalance_quartile_mean_minutes": 24.833037974683545,
+          "highest_imbalance_quartile_mean_minutes": 24.68759165256627,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 3217,
+            "log_loss": 0.6836271570859056
+          }
+        },
+        "task_proficiency": {
+          "accuracy": 0.561414654807285,
+          "log_loss": 0.6801482389303409,
+          "spearman_predicted_imbalance_vs_duration": -0.028894853556084815,
+          "lowest_imbalance_quartile_mean_minutes": 25.251171323736944,
+          "highest_imbalance_quartile_mean_minutes": 24.924992943832912,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 3217,
+            "log_loss": 0.6781096651237479
+          }
+        },
+        "proficiency_and_familiarity": {
+          "accuracy": 0.5671325709445151,
+          "log_loss": 0.6799672195039405,
+          "spearman_predicted_imbalance_vs_duration": -0.03162927486003027,
+          "lowest_imbalance_quartile_mean_minutes": 25.37750493931696,
+          "highest_imbalance_quartile_mean_minutes": 24.752286198137174,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 3217,
+            "log_loss": 0.6780033740384369
+          }
+        },
+        "with_tpe": {
+          "accuracy": 0.5664972469292673,
+          "log_loss": 0.6799087416747344,
+          "spearman_predicted_imbalance_vs_duration": -0.023546714156752278,
+          "lowest_imbalance_quartile_mean_minutes": 24.97307366638442,
+          "highest_imbalance_quartile_mean_minutes": 24.799379057296076,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 3217,
+            "log_loss": 0.6783439194364068
+          }
+        }
+      },
+      "simulated_queue": {
+        "team_arrivals": 2000,
+        "seed": 1581,
+        "force_after_ticks": 20,
+        "policies": {
+          "solo_elo": [
+            {
+              "cutoff_abs_p_minus_half": 0.05,
+              "served_teams": 1998,
+              "unserved_teams": 2,
+              "mean_wait_arrival_ticks": 8.338338338338339,
+              "forced_matches": 53,
+              "mean_predicted_gap_full_model": 0.056501871781915694
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.1,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 4.105,
+              "forced_matches": 14,
+              "mean_predicted_gap_full_model": 0.06511199487885258
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.2,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 0.686,
+              "forced_matches": 0,
+              "mean_predicted_gap_full_model": 0.07920168089455024
+            }
+          ],
+          "with_tpe": [
+            {
+              "cutoff_abs_p_minus_half": 0.05,
+              "served_teams": 1984,
+              "unserved_teams": 16,
+              "mean_wait_arrival_ticks": 9.401209677419354,
+              "forced_matches": 63,
+              "mean_predicted_gap_full_model": 0.01964072253909891
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.1,
+              "served_teams": 1984,
+              "unserved_teams": 16,
+              "mean_wait_arrival_ticks": 5.009072580645161,
+              "forced_matches": 19,
+              "mean_predicted_gap_full_model": 0.03677201876159675
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.2,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 1.083,
+              "forced_matches": 1,
+              "mean_predicted_gap_full_model": 0.07390466153780627
+            }
+          ]
+        }
+      }
+    },
+    "3v3": {
+      "reference_team_games": 9456,
+      "training_team_games": 9734,
+      "test_team_games": 1984,
+      "minimum_reference_team_appearances": 10,
+      "test_fraction_with_known_solo_elo": 0.3803763440860215,
+      "qualifying_tpe_players": 816,
+      "heldout_scores": {
+        "solo_elo": {
+          "accuracy": 0.5342741935483871,
+          "log_loss": 0.6881298556220693,
+          "spearman_predicted_imbalance_vs_duration": -0.058073577873998236,
+          "lowest_imbalance_quartile_mean_minutes": 28.17372311827957,
+          "highest_imbalance_quartile_mean_minutes": 26.450604838709676,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 832,
+            "log_loss": 0.6812367213494519
+          }
+        },
+        "task_proficiency": {
+          "accuracy": 0.5473790322580645,
+          "log_loss": 0.6853340776745374,
+          "spearman_predicted_imbalance_vs_duration": -0.06592615992957412,
+          "lowest_imbalance_quartile_mean_minutes": 28.41679815910585,
+          "highest_imbalance_quartile_mean_minutes": 26.22983870967742,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 832,
+            "log_loss": 0.6794004229799891
+          }
+        },
+        "proficiency_and_familiarity": {
+          "accuracy": 0.5488911290322581,
+          "log_loss": 0.6861540327404678,
+          "spearman_predicted_imbalance_vs_duration": -0.05913304257617694,
+          "lowest_imbalance_quartile_mean_minutes": 28.15809811827957,
+          "highest_imbalance_quartile_mean_minutes": 26.4570564516129,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 832,
+            "log_loss": 0.6816718537750416
+          }
+        },
+        "with_tpe": {
+          "accuracy": 0.5514112903225806,
+          "log_loss": 0.6859823648253427,
+          "spearman_predicted_imbalance_vs_duration": -0.05868139655048581,
+          "lowest_imbalance_quartile_mean_minutes": 28.226108870967742,
+          "highest_imbalance_quartile_mean_minutes": 26.59784946236559,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 832,
+            "log_loss": 0.6815170964041063
+          }
+        }
+      },
+      "simulated_queue": {
+        "team_arrivals": 2000,
+        "seed": 1581,
+        "force_after_ticks": 20,
+        "policies": {
+          "solo_elo": [
+            {
+              "cutoff_abs_p_minus_half": 0.05,
+              "served_teams": 1990,
+              "unserved_teams": 10,
+              "mean_wait_arrival_ticks": 6.973869346733668,
+              "forced_matches": 41,
+              "mean_predicted_gap_full_model": 0.03320926737538485
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.1,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 2.933,
+              "forced_matches": 12,
+              "mean_predicted_gap_full_model": 0.045327951503122285
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.2,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 0.719,
+              "forced_matches": 1,
+              "mean_predicted_gap_full_model": 0.05631415898282474
+            }
+          ],
+          "with_tpe": [
+            {
+              "cutoff_abs_p_minus_half": 0.05,
+              "served_teams": 1992,
+              "unserved_teams": 8,
+              "mean_wait_arrival_ticks": 7.746987951807229,
+              "forced_matches": 45,
+              "mean_predicted_gap_full_model": 0.018505676460354118
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.1,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 4.423,
+              "forced_matches": 17,
+              "mean_predicted_gap_full_model": 0.033278662630752305
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.2,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 0.793,
+              "forced_matches": 1,
+              "mean_predicted_gap_full_model": 0.054548498551605235
+            }
+          ]
+        }
+      }
+    },
+    "4v4": {
+      "reference_team_games": 18606,
+      "training_team_games": 19539,
+      "test_team_games": 4175,
+      "minimum_reference_team_appearances": 10,
+      "test_fraction_with_known_solo_elo": 0.3144311377245509,
+      "qualifying_tpe_players": 4581,
+      "heldout_scores": {
+        "solo_elo": {
+          "accuracy": 0.5504191616766467,
+          "log_loss": 0.6866520102942475,
+          "spearman_predicted_imbalance_vs_duration": -0.08299856800183457,
+          "lowest_imbalance_quartile_mean_minutes": 26.193967205090555,
+          "highest_imbalance_quartile_mean_minutes": 23.76328224776501,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 1037,
+            "log_loss": 0.6773931966448874
+          }
+        },
+        "task_proficiency": {
+          "accuracy": 0.5523353293413173,
+          "log_loss": 0.6848339371111444,
+          "spearman_predicted_imbalance_vs_duration": -0.06924560316911078,
+          "lowest_imbalance_quartile_mean_minutes": 26.193646232439338,
+          "highest_imbalance_quartile_mean_minutes": 24.6992656449553,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 1037,
+            "log_loss": 0.6745664006496672
+          }
+        },
+        "proficiency_and_familiarity": {
+          "accuracy": 0.5511377245508982,
+          "log_loss": 0.6850875172754168,
+          "spearman_predicted_imbalance_vs_duration": -0.06748409635605529,
+          "lowest_imbalance_quartile_mean_minutes": 26.43952745849298,
+          "highest_imbalance_quartile_mean_minutes": 24.658285440613028,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 1037,
+            "log_loss": 0.6750370469547695
+          }
+        },
+        "with_tpe": {
+          "accuracy": 0.5489820359281438,
+          "log_loss": 0.6851110673119405,
+          "spearman_predicted_imbalance_vs_duration": -0.06759839840011565,
+          "lowest_imbalance_quartile_mean_minutes": 26.369683908045978,
+          "highest_imbalance_quartile_mean_minutes": 24.725718390804598,
+          "test_with_at_least_half_known_solo_ratings": {
+            "games": 1037,
+            "log_loss": 0.6750504075408995
+          }
+        }
+      },
+      "simulated_queue": {
+        "team_arrivals": 2000,
+        "seed": 1581,
+        "force_after_ticks": 20,
+        "policies": {
+          "solo_elo": [
+            {
+              "cutoff_abs_p_minus_half": 0.05,
+              "served_teams": 1998,
+              "unserved_teams": 2,
+              "mean_wait_arrival_ticks": 6.893893893893894,
+              "forced_matches": 30,
+              "mean_predicted_gap_full_model": 0.039968472793827724
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.1,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 3.83,
+              "forced_matches": 10,
+              "mean_predicted_gap_full_model": 0.045944602132604685
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.2,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 0.608,
+              "forced_matches": 0,
+              "mean_predicted_gap_full_model": 0.057447117383376295
+            }
+          ],
+          "with_tpe": [
+            {
+              "cutoff_abs_p_minus_half": 0.05,
+              "served_teams": 1988,
+              "unserved_teams": 12,
+              "mean_wait_arrival_ticks": 7.75804828973843,
+              "forced_matches": 34,
+              "mean_predicted_gap_full_model": 0.016011084399259985
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.1,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 3.716,
+              "forced_matches": 8,
+              "mean_predicted_gap_full_model": 0.032288135154099916
+            },
+            {
+              "cutoff_abs_p_minus_half": 0.2,
+              "served_teams": 2000,
+              "unserved_teams": 0,
+              "mean_wait_arrival_ticks": 0.593,
+              "forced_matches": 0,
+              "mean_predicted_gap_full_model": 0.05688320817660955
+            }
+          ]
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "match-2025-12-01.parquet": "f2dc170eb769aec0f0f13f61dc2103769802bd97d2401bc7f988dfdb7cdc82e5",
+    "match-2025-12-02.parquet": "c70eb33bb05b3310969552e8b63e86999332d03b843ad0543539bfb0928b25d5",
+    "match-2025-12-03.parquet": "3a99545726533fae9e4c24ac945cb4548be73a7910f9fb31cfe69c1db6a74dc3",
+    "match-2025-12-04.parquet": "b82dec6678f58660e3f675218899b48f6b81404f56b036b46e0b46e2c78b9fc8",
+    "match-2025-12-05.parquet": "32ec792d8d99c92b3d41b20f0dc656b0c338ebc8fef46d26ade1af4e05b32ca8",
+    "match-2025-12-06.parquet": "e97229d52817ad2cfb805950b9b257545c7791bbaf85f12e59151679944f0947",
+    "match-2025-12-07.parquet": "4fe4487008c54dcbb73307b849f93d1a47121b73263f050e26dbc9497b3169c4",
+    "match-2025-12-08.parquet": "201f8879eb4376e38dcba3d1f359ccb7c569523d2590d77bcc3bf1d150be1618",
+    "match-2025-12-09.parquet": "f2b7e71af93a281aae4cf612ce672d5d40d65885adb77765c844262fbe1b92d6",
+    "match-2025-12-10.parquet": "c737d00cef5c066b4a50e8de2fc2e48b1a4d221ba751eba4fc1fa9f82f1b4d5f",
+    "match-2025-12-11.parquet": "9b7a2c7578a73af3a77a54d0cb3a0e36f18e1dec329b50a3753866b7cca9b340",
+    "match-2025-12-12.parquet": "2d7520299e18d03b6504d6c54fddce2f441a43e1a19d66fdbce8476b104a89b3",
+    "match-2025-12-13.parquet": "fde55049fccde421dd4aaf0a4ecba1aac6846f9ba1569bb0aa7b6588d44efc5d",
+    "match-2025-12-14.parquet": "0ecaeb1416f98a20aeb63c0df125ad8e47783a13564ab1f496d0849f31ffb793",
+    "match-2025-12-15.parquet": "f0c0f66aa985fd707ab108e90df34681d0aafec9647ab79e6eb88858efc8e956",
+    "match-2025-12-16.parquet": "87df99ec9dc1cab0753f25c14d90ae53ff47ca95970d1c857990d867096b6655",
+    "match-2025-12-17.parquet": "d545b86378cda62ba13d7369261039cc18a3dee9aa03411f20f90a327a19d4c9",
+    "match-2025-12-18.parquet": "7951e18b45ebd8df819b3c46a2aa14c57d598f93c12a8a6b657351535c7959d5",
+    "match-2025-12-19.parquet": "2dc1fe33774eab4e981165ae625a5e03443968152b1637c7ce9831b342ac1a11",
+    "match-2025-12-20.parquet": "5420f061ffe3f2a3614c90037d62d05abf6731873afe0785b9653fdc2e54182f",
+    "match-2025-12-21.parquet": "423c53e33e25955131e9c103fd3a9ac3ce557e2078c2ea2b4c046c89bc14ab03",
+    "match-2025-12-22.parquet": "ca77905f78ecce8ad15a1421a67d0927c45264e3dda83600dd844486f559f0e1",
+    "match-2025-12-23.parquet": "a79bd53e5924d13d528ecd9dd4ef855707d00ca4b1fb9e599e63bdba0c60aa75",
+    "match-2025-12-24.parquet": "3ba19c2bc987099a77010e173a7355af753f229e22af57f57dae7ccf6a88bf59",
+    "match-2025-12-25.parquet": "94aa38a5807b34d0525923a72d4cbd16337b5bbe1821147553d93d50a032d740",
+    "match-2025-12-26.parquet": "4c026fed3b6e103e6574160ab65fbe3c78046c46a79002a8b64cbaa5833c512c",
+    "match-2025-12-27.parquet": "102000594f31ad235ad45dab14b78a6eeedc67577d626079cecbe7a05ac46179",
+    "match-2025-12-28.parquet": "341ded22ab0c6e8935c3cf275f99a04463471ca1d5350fb45c14829250c275a6",
+    "match-2025-12-29.parquet": "fcb00192c46eaebe7d4ae87ea46f0849928985ff8dcfbcc0f595aa0b04555b83",
+    "match-2025-12-30.parquet": "c64a934e9fc5447a9eba63abb15c6f86494eb85623140ca0b7e0dca05ab11f86",
+    "match-2025-12-31.parquet": "7c6bad6887635c2ae2df2dbbe7780ab1af431b4ee3343e284ea32fc9c1036db4",
+    "match-2026-01-01.parquet": "efb057278c4bd7317728d863f226512c4dc8cfc39203261fbbfb364740f17a5c",
+    "match-2026-01-02.parquet": "377d04c9b8580322c18729f69aadddf72ab98774d29949649deac0ea463c6cd8",
+    "match-2026-01-03.parquet": "7bb851eeb1c36aa7e72806400f52dca082d73e5252da0a66e107e40e13d543d9",
+    "match-2026-01-04.parquet": "e3fd482dfe8bc7d21412b7f137e2abdcfa4fe5f163683ba8d85375d0214bc5a0",
+    "match-2026-01-05.parquet": "cae80b85164b0ba8a149e41c52f4c7d5dbac14147073a2b406580aaadc8aa606",
+    "match-2026-01-06.parquet": "4a0fd54f42b9978aea88e394a4b3a51c44c3f881eed7b894b33190d25b11bdaf",
+    "match-2026-01-07.parquet": "63ea2b8a9684d2bb7460418f223f37a73a8a836f35e111aa14908f1558eac7a0",
+    "match-2026-01-08.parquet": "6ee0605c8af8745c1e908e870359855862497435af3e5b8b5248e10355598ced",
+    "match-2026-01-09.parquet": "428d1a66de5308ea9c6b7b324229e26b34fe4cda68c2771ac42038a1edde3f1f",
+    "match-2026-01-10.parquet": "98dae869bb4eea31002c9d6a26266adc1e08e1318ffa6df2f24d82252ac4081d",
+    "match-2026-01-11.parquet": "f89fbb246c8bf506501198d3fe191eef7dc8973528cc5cf38006277672ab7d29",
+    "match-2026-01-12.parquet": "3d880746ccb02fbaaa00b05e95578787c8728d480f88c36311d76f331fbf71cf"
+  }
+}

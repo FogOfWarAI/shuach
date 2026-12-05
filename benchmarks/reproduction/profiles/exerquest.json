@@ -1,0 +1,125 @@
+{
+  "study": "ExerQuest foundation study, 20 participants, 10 pairs, 60 days",
+  "counts_by_format_and_type": {
+    "friendly": {
+      "received": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "both_accepted": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "initiated": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "sent": [
+        2,
+        1,
+        0,
+        1
+      ],
+      "started": [
+        2,
+        2,
+        0,
+        2
+      ]
+    },
+    "competitive": {
+      "received": [
+        5,
+        3,
+        5,
+        1
+      ],
+      "both_accepted": [
+        3,
+        3,
+        4,
+        1
+      ],
+      "initiated": [
+        3,
+        6,
+        6,
+        1
+      ],
+      "sent": [
+        3,
+        6,
+        6,
+        0
+      ],
+      "started": [
+        5,
+        8,
+        8,
+        1
+      ]
+    }
+  },
+  "type_order": [
+    "R",
+    "T",
+    "X",
+    "M"
+  ],
+  "counts_by_group": {
+    "received": {
+      "matched": 11,
+      "unmatched": 7
+    },
+    "both_accepted": {
+      "matched": 9,
+      "unmatched": 6
+    },
+    "initiated": {
+      "matched": 12,
+      "unmatched": 8
+    },
+    "sent": {
+      "matched": 12,
+      "unmatched": 7
+    },
+    "started": {
+      "matched": 17,
+      "unmatched": 11
+    }
+  },
+  "source_discrepancy": "Table 5.4 prints 4 in the total X+M both-accepted cell; the two formats and X and M cells sum to 6.",
+  "p_from_reported_z": {
+    "received": 0.13887324666666345,
+    "neither_accepted": 1.0,
+    "one_accepted": 0.31731050786291415,
+    "both_accepted": 0.0989429360672962,
+    "initiated": 0.18024534492890487,
+    "sent": 0.14156175398337104,
+    "started": 0.13887324666666345,
+    "calories": 0.3843004042073923,
+    "active_days": 0.16452887735533783
+  },
+  "active_days_reported_median": {
+    "matched": 2,
+    "unmatched": 1.5
+  },
+  "limitations": "Challenge events recur within pairs. Rank tests start from published rounded Z; individual exercise-day and survey observations were unavailable.",
+  "pilot_2018": {
+    "participants": 10,
+    "bocce_pairs": 5,
+    "scenario_count": 2,
+    "pair_composition": {
+      "conscientiousness_openness": 2,
+      "extraversion_openness": 2,
+      "neuroticism_openness": 1
+    },
+    "status": "Published composition only. No linked TIPI, IMI or within-player scenario response matrix was released to recompute ICC or paired Wilcoxon."
+  }
+}

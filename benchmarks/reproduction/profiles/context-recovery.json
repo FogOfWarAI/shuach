@@ -1,0 +1,55 @@
+{
+  "generative_model": "rank-two probit, 48 agents, two versus two",
+  "train": 2400,
+  "test": 800,
+  "chains": 4,
+  "sweeps": 120,
+  "burn_in": 60,
+  "results": [
+    {
+      "contexts": 2,
+      "estimators": {
+        "context_free": {
+          "test_log_loss": 0.5143372516951876,
+          "probability_rmse": 0.16713299937504347,
+          "mean_between_chain_prediction_sd": 0.010703363443704692
+        },
+        "rank_two": {
+          "test_log_loss": 0.4311879406848879,
+          "probability_rmse": 0.07135903313026246,
+          "mean_between_chain_prediction_sd": 0.017719561413376255
+        }
+      }
+    },
+    {
+      "contexts": 8,
+      "estimators": {
+        "context_free": {
+          "test_log_loss": 0.670496463434854,
+          "probability_rmse": 0.3653560224447559,
+          "mean_between_chain_prediction_sd": 0.00922866710018964
+        },
+        "rank_two": {
+          "test_log_loss": 0.33903966799285695,
+          "probability_rmse": 0.1006689018326796,
+          "mean_between_chain_prediction_sd": 0.021487500006695158
+        }
+      }
+    },
+    {
+      "contexts": 24,
+      "estimators": {
+        "context_free": {
+          "test_log_loss": 0.6914237431357491,
+          "probability_rmse": 0.3885512342027806,
+          "mean_between_chain_prediction_sd": 0.006344497133523384
+        },
+        "rank_two": {
+          "test_log_loss": 0.3193762156553897,
+          "probability_rmse": 0.09258433476180578,
+          "mean_between_chain_prediction_sd": 0.030798331620046648
+        }
+      }
+    }
+  ]
+}

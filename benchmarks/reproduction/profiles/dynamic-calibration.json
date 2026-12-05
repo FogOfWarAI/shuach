@@ -1,0 +1,75 @@
+{
+  "seed": 41,
+  "source_games": 13390,
+  "profile_snapshots": 100000,
+  "train": 50000,
+  "validation": 25000,
+  "test": 25000,
+  "candidates": 50,
+  "queue": 200,
+  "force_at": 20,
+  "oldest_first_capacity_overflows": 13,
+  "noise_sd": 0.006173180241652125,
+  "model_results": {
+    "ridge": {
+      "uniform_action_matches": 517,
+      "truth_on_logging_contexts": 0.17242717321119905,
+      "bias_on_logging_contexts": {
+        "direct": 0.011258803750538976,
+        "is": 0.007894186075984383,
+        "dr": 0.0019965201060384297,
+        "linear": 0.011737047570472864,
+        "rbf": 0.020001686581720246
+      },
+      "own_policy_500_step_value": 0.17606238968591675
+    },
+    "boosting": {
+      "uniform_action_matches": 482,
+      "truth_on_logging_contexts": 0.2830265330701717,
+      "bias_on_logging_contexts": {
+        "direct": -0.015526722907330204,
+        "is": -0.011592012748078695,
+        "dr": -0.0010961225530681795,
+        "linear": 0.0015793332757733092,
+        "rbf": -0.0007191010771833151
+      },
+      "own_policy_500_step_value": 0.2820770392609123
+    },
+    "forest": {
+      "uniform_action_matches": 495,
+      "truth_on_logging_contexts": 0.28410582693124087,
+      "bias_on_logging_contexts": {
+        "direct": -0.0062146808978749135,
+        "is": -0.005229545822766024,
+        "dr": -0.0006535571491417813,
+        "linear": 0.0007404404066095882,
+        "rbf": 0.00042553120243182807
+      },
+      "own_policy_500_step_value": 0.28277694435737555
+    },
+    "knn": {
+      "uniform_action_matches": 510,
+      "truth_on_logging_contexts": 0.2658854419405785,
+      "bias_on_logging_contexts": {
+        "direct": -0.0059796822433053065,
+        "is": 0.0062318725382411455,
+        "dr": 0.0020775970070436856,
+        "linear": 0.006214671519882475,
+        "rbf": 0.0004802576797640068
+      },
+      "own_policy_500_step_value": 0.2654533175526106
+    },
+    "linear_svr": {
+      "uniform_action_matches": 517,
+      "truth_on_logging_contexts": 0.17240235838263118,
+      "bias_on_logging_contexts": {
+        "direct": 0.011275270041723434,
+        "is": 0.007919000904552248,
+        "dr": 0.002021308188423304,
+        "linear": 0.011761332288929865,
+        "rbf": 0.0200312934399256
+      },
+      "own_policy_500_step_value": 0.17063860429104058
+    }
+  }
+}
