@@ -1,0 +1,71 @@
+{
+  "personality": {
+    "reference_quota": 10,
+    "simulated_cohorts": 100,
+    "mean_filled_of_ten": 8.72,
+    "random_mean_filled": 4.54
+  },
+  "latency": {
+    "endpoints": 48,
+    "training_edges_per_world": 700,
+    "heldout_edges_per_world": 428,
+    "worlds": [
+      {
+        "seed": 0,
+        "geography_mae_ms": 19.725646079780635,
+        "adaptation_mae_ms": 7.990227572779957,
+        "geography_top3_excess_ms": 0.14526669709730408,
+        "adaptation_top3_excess_ms": 0.0
+      },
+      {
+        "seed": 1,
+        "geography_mae_ms": 17.30708202614081,
+        "adaptation_mae_ms": 7.04491456027269,
+        "geography_top3_excess_ms": 0.7921917331257712,
+        "adaptation_top3_excess_ms": 0.0
+      },
+      {
+        "seed": 2,
+        "geography_mae_ms": 20.526918542171195,
+        "adaptation_mae_ms": 7.569417008238943,
+        "geography_top3_excess_ms": 0.7205103208877208,
+        "adaptation_top3_excess_ms": 0.0
+      },
+      {
+        "seed": 3,
+        "geography_mae_ms": 20.49792146963648,
+        "adaptation_mae_ms": 7.773867056382158,
+        "geography_top3_excess_ms": 0.23088290108976395,
+        "adaptation_top3_excess_ms": 0.0
+      },
+      {
+        "seed": 4,
+        "geography_mae_ms": 17.896440190310493,
+        "adaptation_mae_ms": 6.366775860329243,
+        "geography_top3_excess_ms": 0.0,
+        "adaptation_top3_excess_ms": 0.0
+      },
+      {
+        "seed": 5,
+        "geography_mae_ms": 17.627515436339063,
+        "adaptation_mae_ms": 6.044973290284801,
+        "geography_top3_excess_ms": 0.0,
+        "adaptation_top3_excess_ms": 0.0
+      },
+      {
+        "seed": 6,
+        "geography_mae_ms": 18.485772185198787,
+        "adaptation_mae_ms": 7.175533247781071,
+        "geography_top3_excess_ms": 0.34113696910595753,
+        "adaptation_top3_excess_ms": 0.0
+      },
+      {
+        "seed": 7,
+        "geography_mae_ms": 18.032109302033312,
+        "adaptation_mae_ms": 6.36673548093501,
+        "geography_top3_excess_ms": 0.22037591243659627,
+        "adaptation_top3_excess_ms": 0.0
+      }
+    ]
+  }
+}

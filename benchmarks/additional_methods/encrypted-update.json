@@ -1,0 +1,10 @@
+{
+  "slots": 16,
+  "opponents": 3,
+  "polynomial_degree": 50,
+  "bootstrap": false,
+  "security_level": "HEStd_128_classic",
+  "ring_dimension": 32768,
+  "max_abs_rating_error": 9.937609161170258e-05,
+  "mean_abs_rating_error": 3.317863500740259e-05
+}

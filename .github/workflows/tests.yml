@@ -45,7 +45,7 @@ jobs:
           gamematch report runs/ci-smoke
       - run: python -c 'import lightgbm, trueskill, openskill; print("Optional benchmark dependencies import successfully")'
       - run: ruff check src tests scripts examples
-      - run: python -m coverage run --source=gamematch -m unittest discover -s tests -v
+      - run: python -m coverage run --source=gamematch -m pytest -q tests
       - run: python -m coverage report --fail-under=85
       - run: python -m coverage json -o coverage.json
       - run: python examples/asymmetric_assignment.py

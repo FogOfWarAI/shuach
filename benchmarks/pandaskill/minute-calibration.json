@@ -1,0 +1,70 @@
+{
+  "train": 21579,
+  "validate": 8460,
+  "test": 7400,
+  "event_file_sha256": "be332f4c0e68c1b37a48d0517ca143220b08ef5bac6bf65e0d5daadbc1059a0f",
+  "clock_seconds": 900,
+  "event_types": [
+    "player_kill",
+    "drake_kill",
+    "rift_herald_kill",
+    "baron_nashor_kill",
+    "tower_kill"
+  ],
+  "seeds": {
+    "0": {
+      "ce": {
+        "log_loss": 0.6512809979122188,
+        "accuracy": 0.66,
+        "ece_10_bins": 0.10632052858939045
+      },
+      "temperature_scaled_ce": {
+        "log_loss": 0.6078912225717915,
+        "accuracy": 0.66,
+        "ece_10_bins": 0.032714164877651684
+      },
+      "temperature": 1.6241353726046621,
+      "du_loss": {
+        "log_loss": 0.6484918676315009,
+        "accuracy": 0.6647297297297298,
+        "ece_10_bins": 0.10204303847776877
+      }
+    },
+    "1": {
+      "ce": {
+        "log_loss": 0.7002922662944405,
+        "accuracy": 0.6502702702702703,
+        "ece_10_bins": 0.12994175053931573
+      },
+      "temperature_scaled_ce": {
+        "log_loss": 0.6218827437851384,
+        "accuracy": 0.6502702702702703,
+        "ece_10_bins": 0.01781892334236751
+      },
+      "temperature": 2.1165839539315607,
+      "du_loss": {
+        "log_loss": 0.7056961878226897,
+        "accuracy": 0.6516216216216216,
+        "ece_10_bins": 0.13059011704212908
+      }
+    },
+    "2": {
+      "ce": {
+        "log_loss": 0.7136220572412311,
+        "accuracy": 0.652027027027027,
+        "ece_10_bins": 0.12543836381789797
+      },
+      "temperature_scaled_ce": {
+        "log_loss": 0.6263741806916298,
+        "accuracy": 0.652027027027027,
+        "ece_10_bins": 0.013802318030961967
+      },
+      "temperature": 2.1688502810689965,
+      "du_loss": {
+        "log_loss": 0.7198450902059119,
+        "accuracy": 0.6477027027027027,
+        "ece_10_bins": 0.13084477091157753
+      }
+    }
+  }
+}

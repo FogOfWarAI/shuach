@@ -1,0 +1,27 @@
+{
+  "train_games": 3000,
+  "test_games": 1500,
+  "seed": 20261205,
+  "metrics": {
+    "constant": {
+      "log_loss": 0.693976714580271,
+      "auc": 0.5
+    },
+    "champion_experience": {
+      "log_loss": 0.662384903059952,
+      "auc": 0.6390530175657716
+    },
+    "nice_calendar_context": {
+      "log_loss": 0.7823375272458188,
+      "auc": 0.5585712531958389
+    },
+    "proficiency_congruency": {
+      "log_loss": 0.6754108243895347,
+      "auc": 0.6347785552762255
+    },
+    "kegc_adaptation": {
+      "log_loss": 0.6551870759232507,
+      "auc": 0.6543512335893563
+    }
+  }
+}

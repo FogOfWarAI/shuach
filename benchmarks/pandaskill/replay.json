@@ -1,0 +1,61 @@
+{
+  "data_sha256": {
+    "raw/game_metadata.csv": "e05b8b9a1f3f5b28b271da8937febcfa627ea116fefa9b0ea496e1100c1a8caa",
+    "raw/game_players_stats.csv": "fa33ab1d7ccf2ac9ca0eb9006773c1a5be1bf9193ae3cc6e7a59ace70d66c753",
+    "preprocessing/game_features.csv": "1667277b4fce6bd48c0be2843cba680b61a7c95c486781fe5f60da8b052101b1"
+  },
+  "trees_per_role": 2000,
+  "games": {
+    "performance_fit": 13390,
+    "ratings_fit": 8188,
+    "calibration": 8442,
+    "test": 7359
+  },
+  "metrics": {
+    "constant": {
+      "accuracy": 0.5129773066992798,
+      "log_loss": 0.6935620965698258,
+      "auc": 0.5
+    },
+    "elo": {
+      "accuracy": 0.5696426144856638,
+      "log_loss": 0.6765118569638743,
+      "auc": 0.6040939126064333
+    },
+    "trueskill": {
+      "accuracy": 0.5561896996874576,
+      "log_loss": 0.6810842842289859,
+      "auc": 0.5950993747043519
+    },
+    "openskill": {
+      "accuracy": 0.5586356841962223,
+      "log_loss": 0.678793782172965,
+      "auc": 0.6020811775662251
+    },
+    "elo_aggregate_min": {
+      "accuracy": 0.5200434841690447,
+      "log_loss": 0.6950292906337624,
+      "auc": 0.5148818516438033
+    },
+    "elo_aggregate_max": {
+      "accuracy": 0.5837749694251937,
+      "log_loss": 0.6682164252861093,
+      "auc": 0.6273847711684011
+    },
+    "elo_aggregate_sum": {
+      "accuracy": 0.5696426144856638,
+      "log_loss": 0.6765118569638744,
+      "auc": 0.6040939126064333
+    },
+    "hypernode_h_zgl": {
+      "accuracy": 0.5548308194048104,
+      "log_loss": 0.6840355979253091,
+      "auc": 0.5813967153500472
+    },
+    "pandaskill": {
+      "accuracy": 0.5582280201114281,
+      "log_loss": 0.6775218544646291,
+      "auc": 0.5914702208491012
+    }
+  }
+}

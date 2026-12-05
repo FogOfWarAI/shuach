@@ -1,5 +1,7 @@
 # Shuach · 耍起
 
+[覆盖情况与待补方法](docs/literature-coverage.md) · [逐篇文献清单](docs/literature-coverage.csv) · [实验结果与复现命令](benchmarks/literature/README.md)
+
 [文档首页](https://fogofwarai.github.io/shuach/) · [查询 Python API](https://fogofwarai.github.io/shuach/reference/)
 
 [English](README.md) · 面向多人游戏的匹配学习与分队实验框架。项目源自 GameMatch，Python 导入名和命令行入口沿用 `gamematch`。
@@ -83,7 +85,7 @@ gamematch benchmark --config examples/uci-smoke.json --output runs/uci-example
 
 有两队各五个英雄 ID，可以用 `signed_hero` 估计单个英雄对胜率的贡献，或用 `set_transformer` 学习同队英雄之间的关系。有稳定的玩家 ID 和每场结果的可用时间，则可以逐场回放 OpenSkill 评级。[新增模型的训练与预测示例](docs/model-additions.md)
 
-`gamematch models` 列出赛果与未来评分预测的 29 个基础模型／基线 ID 和 4 个 NeuralAC 变体。`gamematch check-models` 检查数据字段是否支持所选模型。单挑实验涵盖评分估计、对手选择和队列放行。另有独立的参与度模型，以当天在档案中出现的账号为样本，预测次日能否在同一档案中再次观察到该账号。见[实验与复现命令](benchmarks/duels/README.md)和[赛果模型指南](docs/outcome-models.md)。
+`gamematch models` 列出赛果与未来评分预测的 33 个基础模型／基线 ID 和 4 个 NeuralAC 变体。`gamematch check-models` 检查数据字段是否支持所选模型。单挑实验涵盖评分估计、对手选择和队列放行。另有独立的参与度模型，以当天在档案中出现的账号为样本，预测次日能否在同一档案中再次观察到该账号。另见[逐篇文献覆盖表](docs/literature-coverage.csv)和[新增实验及复现入口](benchmarks/literature/README.md)。见[实验与复现命令](benchmarks/duels/README.md)和[赛果模型指南](docs/outcome-models.md)。
 
 模块 | 当前范围
 --- | ---

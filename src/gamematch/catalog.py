@@ -67,6 +67,8 @@ HERO_MODELS = (
     "mlp",
     "deepsets",
     "set_transformer",
+    "gae",
+    "nrt",
     "neuralac",
     "neuralac_no_cooperation",
     "neuralac_no_competition",
@@ -95,6 +97,8 @@ def _cards():
         ("mlp", "MLP", "neural_model"),
         ("deepsets", "Deep Sets", "neural_model"),
         ("set_transformer", "Roster Set Transformer", "neural_model"),
+        ("gae", "Game Avatar Embedding", "interaction_model"),
+        ("nrt", "Neural Rating Table", "neural_model"),
         ("neuralac", "NeuralAC", "neural_model"),
     ]:
         schemas = ["hero_roster"]

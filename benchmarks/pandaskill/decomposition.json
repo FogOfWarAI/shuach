@@ -1,0 +1,69 @@
+{
+  "source_files": {
+    "raw/game_metadata.csv": "e05b8b9a1f3f5b28b271da8937febcfa627ea116fefa9b0ea496e1100c1a8caa",
+    "raw/game_players_stats.csv": "fa33ab1d7ccf2ac9ca0eb9006773c1a5be1bf9193ae3cc6e7a59ace70d66c753"
+  },
+  "counts": {
+    "train": 21579,
+    "validate": 8460,
+    "test": 7401
+  },
+  "hypotheses": {
+    "H1": {
+      "features": 3822,
+      "C": 0.1,
+      "validation_log_loss": 0.6687785229525364,
+      "test_accuracy": 0.5841102553708958,
+      "test_auc": 0.6219537594203097,
+      "test_log_loss": 0.6723797703776361
+    },
+    "H2": {
+      "features": 162,
+      "C": 0.1,
+      "validation_log_loss": 0.7060042428012988,
+      "test_accuracy": 0.5168220510741791,
+      "test_auc": 0.5189439519064531,
+      "test_log_loss": 0.7003510205796395
+    },
+    "H3": {
+      "features": 50284,
+      "C": 0.1,
+      "validation_log_loss": 0.689481671952864,
+      "test_accuracy": 0.5424942575327658,
+      "test_auc": 0.5581269816028912,
+      "test_log_loss": 0.6875825510291437
+    },
+    "H4": {
+      "features": 3984,
+      "C": 0.1,
+      "validation_log_loss": 0.6807482970668814,
+      "test_accuracy": 0.5793811647074719,
+      "test_auc": 0.6165004554955358,
+      "test_log_loss": 0.6796622507543861
+    },
+    "H5": {
+      "features": 54106,
+      "C": 0.1,
+      "validation_log_loss": 0.6707160792497505,
+      "test_accuracy": 0.5837049047426024,
+      "test_auc": 0.6205133178183744,
+      "test_log_loss": 0.6733353795759514
+    },
+    "H6": {
+      "features": 50446,
+      "C": 0.1,
+      "validation_log_loss": 0.7019625748107956,
+      "test_accuracy": 0.5356032968517768,
+      "test_auc": 0.5524389874947365,
+      "test_log_loss": 0.6941951555359483
+    },
+    "H7": {
+      "features": 54268,
+      "C": 0.1,
+      "validation_log_loss": 0.6827610894936856,
+      "test_accuracy": 0.5768139440616133,
+      "test_auc": 0.6148489644619942,
+      "test_log_loss": 0.6804600562962436
+    }
+  }
+}

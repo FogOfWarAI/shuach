@@ -1,0 +1,104 @@
+[
+  {
+    "seed": 12,
+    "heterogeneous_wait_effects": false,
+    "training_logged_actions": 6144,
+    "heldout_logged_actions": 2048,
+    "cohorts_per_plan": 8,
+    "plans": 256,
+    "heldout_logloss": 0.6169224411903138,
+    "timeout_only_logloss": 0.6460362133694648,
+    "monotonicity_violations": 0,
+    "means": {
+      "predicted_plan": 3.4260984754107513,
+      "constant_two": 3.4260984754107513,
+      "oracle_plan": 3.4260984754107513,
+      "dual_gap": -6.817463260588852e-16
+    }
+  },
+  {
+    "seed": 25,
+    "heterogeneous_wait_effects": false,
+    "training_logged_actions": 6144,
+    "heldout_logged_actions": 2048,
+    "cohorts_per_plan": 8,
+    "plans": 256,
+    "heldout_logloss": 0.5953175368161359,
+    "timeout_only_logloss": 0.6312866138682272,
+    "monotonicity_violations": 0,
+    "means": {
+      "predicted_plan": 3.304992883398701,
+      "constant_two": 3.34908687721761,
+      "oracle_plan": 3.34908687721761,
+      "dual_gap": 0.0036807390813915694
+    }
+  },
+  {
+    "seed": 48,
+    "heterogeneous_wait_effects": false,
+    "training_logged_actions": 6144,
+    "heldout_logged_actions": 2048,
+    "cohorts_per_plan": 8,
+    "plans": 256,
+    "heldout_logloss": 0.6222849644820475,
+    "timeout_only_logloss": 0.6519350138654472,
+    "monotonicity_violations": 0,
+    "means": {
+      "predicted_plan": 3.2696574145750894,
+      "constant_two": 3.3329437273262883,
+      "oracle_plan": 3.3329437273262883,
+      "dual_gap": 0.006883737544557884
+    }
+  },
+  {
+    "seed": 12,
+    "heterogeneous_wait_effects": true,
+    "training_logged_actions": 6144,
+    "heldout_logged_actions": 2048,
+    "cohorts_per_plan": 8,
+    "plans": 256,
+    "heldout_logloss": 0.4976809723569111,
+    "timeout_only_logloss": 0.6263203196312472,
+    "monotonicity_violations": 0,
+    "means": {
+      "predicted_plan": 4.275904255220408,
+      "constant_two": 4.141155750090077,
+      "oracle_plan": 4.295591586454935,
+      "dual_gap": 0.01194513478294501
+    }
+  },
+  {
+    "seed": 25,
+    "heterogeneous_wait_effects": true,
+    "training_logged_actions": 6144,
+    "heldout_logged_actions": 2048,
+    "cohorts_per_plan": 8,
+    "plans": 256,
+    "heldout_logloss": 0.4934660607386068,
+    "timeout_only_logloss": 0.6151333894594397,
+    "monotonicity_violations": 0,
+    "means": {
+      "predicted_plan": 4.197979436741947,
+      "constant_two": 4.034739625764774,
+      "oracle_plan": 4.208292055679101,
+      "dual_gap": 0.015941835146440687
+    }
+  },
+  {
+    "seed": 48,
+    "heterogeneous_wait_effects": true,
+    "training_logged_actions": 6144,
+    "heldout_logged_actions": 2048,
+    "cohorts_per_plan": 8,
+    "plans": 256,
+    "heldout_logloss": 0.5030351890854949,
+    "timeout_only_logloss": 0.6255278423425787,
+    "monotonicity_violations": 0,
+    "means": {
+      "predicted_plan": 4.210382447380523,
+      "constant_two": 4.063250060371454,
+      "oracle_plan": 4.230685876227344,
+      "dual_gap": 0.0174513484438645
+    }
+  }
+]

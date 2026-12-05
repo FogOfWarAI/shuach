@@ -1,0 +1,77 @@
+{
+  "source": "https://github.com/firepd/MassNE/tree/489435bd07036d586d9a85629650a71635124c95/data",
+  "split": "80/10/10 by unordered lineup pair; split seeds 1729 and 1730; lowest validation log loss",
+  "max_epochs": 12,
+  "torch_version": "2.4.1+cpu",
+  "results": {
+    "plain": {
+      "source_rows": 34540,
+      "decisive_rows": 34540,
+      "unique_lineup_pairs": 34522,
+      "n_units": 39,
+      "train": 27631,
+      "validation": 3454,
+      "test": 3455,
+      "training_seed": 42,
+      "selected_epoch": 12,
+      "validation_log_loss": 0.3348463177680969,
+      "massne": {
+        "samples": 3455,
+        "log_loss": 0.3184664734374854,
+        "accuracy": 0.8535455861070912
+      },
+      "linear_count_difference": {
+        "samples": 3455,
+        "log_loss": 0.41277761291540604,
+        "accuracy": 0.8272069464544138
+      },
+      "sha256": "ed55604888d42075afdafab36a14b1373955b62536e514babbece3e7af7f4879"
+    },
+    "corrid": {
+      "source_rows": 33104,
+      "decisive_rows": 33104,
+      "unique_lineup_pairs": 32982,
+      "n_units": 39,
+      "train": 26483,
+      "validation": 3309,
+      "test": 3312,
+      "training_seed": 42,
+      "selected_epoch": 12,
+      "validation_log_loss": 0.33013850450515747,
+      "massne": {
+        "samples": 3312,
+        "log_loss": 0.3301373496593675,
+        "accuracy": 0.8592995169082126
+      },
+      "linear_count_difference": {
+        "samples": 3312,
+        "log_loss": 0.4483679539020949,
+        "accuracy": 0.792572463768116
+      },
+      "sha256": "cead536ebc48365044385ac68acfaf8f3b6f0dc56789cebf3d4659f3d9fd9bdd"
+    },
+    "bush": {
+      "source_rows": 34494,
+      "decisive_rows": 34494,
+      "unique_lineup_pairs": 34494,
+      "n_units": 39,
+      "train": 27595,
+      "validation": 3449,
+      "test": 3450,
+      "training_seed": 42,
+      "selected_epoch": 12,
+      "validation_log_loss": 0.37193188071250916,
+      "massne": {
+        "samples": 3450,
+        "log_loss": 0.35511287176480805,
+        "accuracy": 0.841159420289855
+      },
+      "linear_count_difference": {
+        "samples": 3450,
+        "log_loss": 0.4294382803269719,
+        "accuracy": 0.8046376811594202
+      },
+      "sha256": "f71d0fbf8a003f770ec1c1102e997a1d917913053691cfcc388e2ff095f103f6"
+    }
+  }
+}

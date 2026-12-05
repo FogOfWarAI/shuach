@@ -1,0 +1,307 @@
+{
+  "queue": [
+    {
+      "team_size": 1,
+      "high_probability": 0.1,
+      "imbalance_cost": 0.5,
+      "selected_policy": "greedy",
+      "greedy": {
+        "cost_per_arrival": 0.59078,
+        "stationary_theory": 0.59,
+        "unserved_at_horizon": 0
+      },
+      "patient": {
+        "cost_per_arrival": 1.00726,
+        "stationary_theory": 1,
+        "unserved_at_horizon": 0
+      }
+    },
+    {
+      "team_size": 1,
+      "high_probability": 0.1,
+      "imbalance_cost": 3.0,
+      "selected_policy": "patient",
+      "greedy": {
+        "cost_per_arrival": 1.04468,
+        "stationary_theory": 1.0399999999999998,
+        "unserved_at_horizon": 0
+      },
+      "patient": {
+        "cost_per_arrival": 1.00726,
+        "stationary_theory": 1,
+        "unserved_at_horizon": 0
+      }
+    },
+    {
+      "team_size": 1,
+      "high_probability": 0.5,
+      "imbalance_cost": 0.5,
+      "selected_policy": "greedy",
+      "greedy": {
+        "cost_per_arrival": 0.75127,
+        "stationary_theory": 0.75,
+        "unserved_at_horizon": 0
+      },
+      "patient": {
+        "cost_per_arrival": 1.00214,
+        "stationary_theory": 1,
+        "unserved_at_horizon": 2
+      }
+    },
+    {
+      "team_size": 1,
+      "high_probability": 0.5,
+      "imbalance_cost": 3.0,
+      "selected_policy": "patient",
+      "greedy": {
+        "cost_per_arrival": 2.00762,
+        "stationary_theory": 2.0,
+        "unserved_at_horizon": 0
+      },
+      "patient": {
+        "cost_per_arrival": 1.00214,
+        "stationary_theory": 1,
+        "unserved_at_horizon": 2
+      }
+    },
+    {
+      "team_size": 5,
+      "high_probability": 0.1,
+      "imbalance_cost": 0.5,
+      "selected_policy": "greedy",
+      "greedy": {
+        "cost_per_arrival": 4.7224,
+        "stationary_theory": 4.7231564544,
+        "unserved_at_horizon": 0
+      },
+      "patient": {
+        "cost_per_arrival": 5.0114,
+        "stationary_theory": 5,
+        "unserved_at_horizon": 0
+      }
+    },
+    {
+      "team_size": 5,
+      "high_probability": 0.1,
+      "imbalance_cost": 3.0,
+      "selected_policy": "patient",
+      "greedy": {
+        "cost_per_arrival": 5.8344,
+        "stationary_theory": 5.8389387264,
+        "unserved_at_horizon": 0
+      },
+      "patient": {
+        "cost_per_arrival": 5.0114,
+        "stationary_theory": 5,
+        "unserved_at_horizon": 0
+      }
+    },
+    {
+      "team_size": 5,
+      "high_probability": 0.5,
+      "imbalance_cost": 0.5,
+      "selected_policy": "greedy",
+      "greedy": {
+        "cost_per_arrival": 4.7542,
+        "stationary_theory": 4.75,
+        "unserved_at_horizon": 0
+      },
+      "patient": {
+        "cost_per_arrival": 4.9949,
+        "stationary_theory": 5,
+        "unserved_at_horizon": 0
+      }
+    },
+    {
+      "team_size": 5,
+      "high_probability": 0.5,
+      "imbalance_cost": 3.0,
+      "selected_policy": "patient",
+      "greedy": {
+        "cost_per_arrival": 6.0252,
+        "stationary_theory": 6.0,
+        "unserved_at_horizon": 0
+      },
+      "patient": {
+        "cost_per_arrival": 4.9949,
+        "stationary_theory": 5,
+        "unserved_at_horizon": 0
+      }
+    }
+  ],
+  "active_matching": [
+    {
+      "seed": 0,
+      "rounds": 545,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 1,
+      "rounds": 509,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 2,
+      "rounds": 611,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 3,
+      "rounds": 720,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 4,
+      "rounds": 636,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 5,
+      "rounds": 553,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 6,
+      "rounds": 586,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 7,
+      "rounds": 434,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 8,
+      "rounds": 580,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 9,
+      "rounds": 613,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 10,
+      "rounds": 792,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 11,
+      "rounds": 826,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 12,
+      "rounds": 562,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 13,
+      "rounds": 396,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 14,
+      "rounds": 738,
+      "certified": true,
+      "wide_pairs": 1
+    },
+    {
+      "seed": 15,
+      "rounds": 502,
+      "certified": true,
+      "wide_pairs": 1
+    }
+  ],
+  "unknown_ranks": [
+    {
+      "seed": 0,
+      "ranking_correct": true,
+      "ranking_rounds": 706,
+      "gap_rounds": 1722,
+      "certified": true,
+      "wide_pairs": 0
+    },
+    {
+      "seed": 1,
+      "ranking_correct": true,
+      "ranking_rounds": 634,
+      "gap_rounds": 1452,
+      "certified": true,
+      "wide_pairs": 0
+    },
+    {
+      "seed": 2,
+      "ranking_correct": true,
+      "ranking_rounds": 768,
+      "gap_rounds": 1452,
+      "certified": true,
+      "wide_pairs": 0
+    },
+    {
+      "seed": 3,
+      "ranking_correct": true,
+      "ranking_rounds": 454,
+      "gap_rounds": 1847,
+      "certified": true,
+      "wide_pairs": 0
+    },
+    {
+      "seed": 4,
+      "ranking_correct": true,
+      "ranking_rounds": 635,
+      "gap_rounds": 1291,
+      "certified": true,
+      "wide_pairs": 0
+    },
+    {
+      "seed": 5,
+      "ranking_correct": true,
+      "ranking_rounds": 550,
+      "gap_rounds": 1601,
+      "certified": true,
+      "wide_pairs": 0
+    },
+    {
+      "seed": 6,
+      "ranking_correct": true,
+      "ranking_rounds": 713,
+      "gap_rounds": 2120,
+      "certified": true,
+      "wide_pairs": 0
+    },
+    {
+      "seed": 7,
+      "ranking_correct": true,
+      "ranking_rounds": 479,
+      "gap_rounds": 1561,
+      "certified": true,
+      "wide_pairs": 0
+    }
+  ],
+  "group_learning": {
+    "worlds": 64,
+    "mean_paired_utility_gain": 0.16461525220677103,
+    "standard_error": 0.010706891105830738
+  },
+  "offline_partition": {
+    "pools": 128,
+    "mean_optimum": 27.645176588865322,
+    "mean_interval_policy": 32.00987766811101,
+    "observed_max_approximation_ratio": 1.7898117011880943
+  }
+}

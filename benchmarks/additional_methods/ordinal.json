@@ -1,0 +1,87 @@
+{
+  "players": 15,
+  "cycles": 1,
+  "bases": 2,
+  "width": 32,
+  "epochs": 500,
+  "records": [
+    {
+      "world": "transitive",
+      "seed": 0,
+      "test_pairs": 21,
+      "rmse": {
+        "row_mean_difference": 0.1771580254032709,
+        "ordinal_potential": 0.25739825622019885
+      },
+      "sign_accuracy": {
+        "row_mean_difference": 0.9523809523809523,
+        "ordinal_potential": 0.9047619047619048
+      }
+    },
+    {
+      "world": "transitive",
+      "seed": 1,
+      "test_pairs": 21,
+      "rmse": {
+        "row_mean_difference": 0.10286309321605665,
+        "ordinal_potential": 0.08416966751678139
+      },
+      "sign_accuracy": {
+        "row_mean_difference": 1.0,
+        "ordinal_potential": 1.0
+      }
+    },
+    {
+      "world": "transitive",
+      "seed": 2,
+      "test_pairs": 21,
+      "rmse": {
+        "row_mean_difference": 0.09193025845884868,
+        "ordinal_potential": 0.0981095257432994
+      },
+      "sign_accuracy": {
+        "row_mean_difference": 1.0,
+        "ordinal_potential": 0.9523809523809523
+      }
+    },
+    {
+      "world": "cyclic",
+      "seed": 0,
+      "test_pairs": 21,
+      "rmse": {
+        "row_mean_difference": 0.6164329465828666,
+        "ordinal_potential": 0.5314053597108999
+      },
+      "sign_accuracy": {
+        "row_mean_difference": 0.3333333333333333,
+        "ordinal_potential": 0.19047619047619047
+      }
+    },
+    {
+      "world": "cyclic",
+      "seed": 1,
+      "test_pairs": 21,
+      "rmse": {
+        "row_mean_difference": 0.627268185134917,
+        "ordinal_potential": 0.27166520609236994
+      },
+      "sign_accuracy": {
+        "row_mean_difference": 0.14285714285714285,
+        "ordinal_potential": 1.0
+      }
+    },
+    {
+      "world": "cyclic",
+      "seed": 2,
+      "test_pairs": 21,
+      "rmse": {
+        "row_mean_difference": 0.6448264616449022,
+        "ordinal_potential": 0.21130180215502958
+      },
+      "sign_accuracy": {
+        "row_mean_difference": 0.19047619047619047,
+        "ordinal_potential": 1.0
+      }
+    }
+  ]
+}

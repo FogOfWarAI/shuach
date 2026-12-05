@@ -1,0 +1,62 @@
+{
+  "train_games": 16630,
+  "test_games": 7359,
+  "training_champions": 165,
+  "neural_epochs_per_stage": 8,
+  "metrics": {
+    "gae_seed_0": {
+      "accuracy": 0.5313221905150156,
+      "raw_mse": 0.24854451417922974,
+      "outside_unit_interval": 0,
+      "clipped_log_loss": 0.6902356681993923
+    },
+    "nrt_seed_0": {
+      "accuracy": 0.5196358200842506,
+      "raw_mse": 0.2651803493499756,
+      "outside_unit_interval": 0,
+      "clipped_log_loss": 0.7290767767090635
+    },
+    "nct_seed_0": {
+      "accuracy": 0.5197717081125153,
+      "raw_mse": 0.2636411488056183,
+      "outside_unit_interval": 0,
+      "clipped_log_loss": 0.7248379667345956
+    },
+    "gae_seed_1": {
+      "accuracy": 0.5294197581193096,
+      "raw_mse": 0.24904507398605347,
+      "outside_unit_interval": 0,
+      "clipped_log_loss": 0.6912537167692809
+    },
+    "nrt_seed_1": {
+      "accuracy": 0.5317298545998097,
+      "raw_mse": 0.26166367530822754,
+      "outside_unit_interval": 0,
+      "clipped_log_loss": 0.7211933844136263
+    },
+    "nct_seed_1": {
+      "accuracy": 0.5310504144584862,
+      "raw_mse": 0.261176735162735,
+      "outside_unit_interval": 0,
+      "clipped_log_loss": 0.7195506115803394
+    },
+    "gae_seed_2": {
+      "accuracy": 0.5322734067128686,
+      "raw_mse": 0.24854521453380585,
+      "outside_unit_interval": 0,
+      "clipped_log_loss": 0.6902343059777781
+    },
+    "nrt_seed_2": {
+      "accuracy": 0.5269737736105449,
+      "raw_mse": 0.26489487290382385,
+      "outside_unit_interval": 0,
+      "clipped_log_loss": 0.7287997645874552
+    },
+    "nct_seed_2": {
+      "accuracy": 0.5265661095257508,
+      "raw_mse": 0.2641088664531708,
+      "outside_unit_interval": 0,
+      "clipped_log_loss": 0.727147996584296
+    }
+  }
+}

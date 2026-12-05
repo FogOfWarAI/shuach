@@ -1,0 +1,25 @@
+{
+  "train_player_rows": 215846,
+  "test_games": 15870,
+  "features": [
+    "player_kills",
+    "player_assists",
+    "total_damage_dealt_to_champions",
+    "wards_placed",
+    "player_deaths",
+    "win"
+  ],
+  "weights": [
+    -0.014780136783285776,
+    0.0222640860765369,
+    0.14122419620308818,
+    0.11308208820788472,
+    0.05757655628113957,
+    0.6510729364480647
+  ],
+  "accuracy_half_credit_for_tie": {
+    "weighted": 0.6081915563957152,
+    "equal_weight": 0.5895715185885319,
+    "previous_win_rate": 0.6090107120352867
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "sha256": {
+    "players": "fa33ab1d7ccf2ac9ca0eb9006773c1a5be1bf9193ae3cc6e7a59ace70d66c753",
+    "metadata": "e05b8b9a1f3f5b28b271da8937febcfa627ea116fefa9b0ea496e1100c1a8caa"
+  },
+  "feature_history_games": 13391,
+  "train_games": 16648,
+  "test_games": 7401,
+  "test_with_unseen_player": 6551,
+  "scores": {
+    "basic_only": {
+      "accuracy": 0.5957303067153087,
+      "auc": 0.6063178685059731
+    },
+    "arena_views": {
+      "accuracy": 0.565464126469396,
+      "auc": 0.5953162226419502
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "seed": 779,
+  "latency_128_worlds": {
+    "random": 131.4182340043348,
+    "minmax": 117.25082424276206,
+    "boundary_first": 108.00121316504773,
+    "exact": 81.76874210910078
+  },
+  "preferences": {
+    "worlds": 256,
+    "nested_rounds_served": 250,
+    "no_eligible_round": 6,
+    "mean_nested_fit": 0.7066,
+    "mean_nearest_skill_fit": 0.4768,
+    "mean_role_utility": 0.663542331989539,
+    "mean_prespecified_feasible_roles": 0.5001973742725625,
+    "heldout_correlation_personal_profile": 0.8632972653774268,
+    "heldout_correlation_equal_weight_profile": 0.011676818366457975
+  },
+  "queues": {
+    "fifo": {
+      "served_players": 140048,
+      "pending_tickets": 2,
+      "mean_served_wait": 1.0751382568099945,
+      "variance_served_wait": 2.481778581732577,
+      "stationary_mean": 1.0714285714285714
+    },
+    "lifo": {
+      "served_players": 140048,
+      "pending_tickets": 2,
+      "mean_served_wait": 1.0751382568099945,
+      "variance_served_wait": 2.949701027956496,
+      "stationary_mean": 1.0714285714285714
+    },
+    "separate": {
+      "served_players": 140048,
+      "pending_tickets": 2,
+      "mean_served_wait": 1.7944823901023843,
+      "variance_served_wait": 6.372812902763049,
+      "stationary_mean": 1.7857142857142858
+    },
+    "side_0.0": {
+      "end_censored_mean_wait_periods": 531.9236,
+      "unserved": 1042
+    },
+    "side_0.2": {
+      "end_censored_mean_wait_periods": 3.7434,
+      "unserved": 6
+    },
+    "zone_0.0": {
+      "end_censored_mean_wait_periods": 1.0042,
+      "unserved": 2
+    },
+    "zone_0.2": {
+      "end_censored_mean_wait_periods": 0.8456,
+      "unserved": 0
+    }
+  },
+  "gaussian_filter": [
+    {
+      "eta": 0.0,
+      "simulated_correlation": 0.7192431990205463,
+      "analytic_correlation": 0.7193283904680347
+    },
+    {
+      "eta": 0.5,
+      "simulated_correlation": 0.7192431990205463,
+      "analytic_correlation": 0.7193283904680347
+    },
+    {
+      "eta": 0.9,
+      "simulated_correlation": 0.7192431990205463,
+      "analytic_correlation": 0.7193283904680347
+    }
+  ],
+  "order_align": {
+    "pools": 512,
+    "agreed_with_optimum": 512,
+    "mean_wins": 27.42578125,
+    "mean_index_order_wins": 15.931640625
+  },
+  "streak_plans": [
+    {
+      "low_skill_arrival_fraction": 0.25,
+      "unrestricted": {
+        "total_appearances": 174.08766607880239,
+        "terminal_active_mass": 6.874055673659241
+      },
+      "within_skill": {
+        "total_appearances": 154.04499744065106,
+        "terminal_active_mass": 5.989377545192838
+      }
+    },
+    {
+      "low_skill_arrival_fraction": 0.5,
+      "unrestricted": {
+        "total_appearances": 192.00834480672188,
+        "terminal_active_mass": 7.758559190223899
+      },
+      "within_skill": {
+        "total_appearances": 154.04499744065106,
+        "terminal_active_mass": 5.989377545192838
+      }
+    },
+    {
+      "low_skill_arrival_fraction": 0.75,
+      "unrestricted": {
+        "total_appearances": 187.47219185928893,
+        "terminal_active_mass": 8.245328456749956
+      },
+      "within_skill": {
+        "total_appearances": 154.04499744065106,
+        "terminal_active_mass": 5.989377545192838
+      }
+    }
+  ],
+  "escape_room_table_replay": {
+    "scores": [
+      32.0,
+      29.599999999999998,
+      28.0,
+      27.2,
+      24.0,
+      23.2
+    ],
+    "teams": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "team_totals": [
+      61.599999999999994,
+      55.2,
+      47.2
+    ]
+  }
+}

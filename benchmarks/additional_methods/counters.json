@@ -1,0 +1,86 @@
+{
+  "worlds": [
+    {
+      "seed": 0,
+      "cyclicity": 0,
+      "probability_rmse": {
+        "elo": 0.03757027065162872,
+        "elo_rcc": 0.0330909252657783
+      }
+    },
+    {
+      "seed": 1,
+      "cyclicity": 0,
+      "probability_rmse": {
+        "elo": 0.03061601461704014,
+        "elo_rcc": 0.040474244724652005
+      }
+    },
+    {
+      "seed": 2,
+      "cyclicity": 0,
+      "probability_rmse": {
+        "elo": 0.024650136617532212,
+        "elo_rcc": 0.07420452608102424
+      }
+    },
+    {
+      "seed": 3,
+      "cyclicity": 0,
+      "probability_rmse": {
+        "elo": 0.02388905704196571,
+        "elo_rcc": 0.050279497686791325
+      }
+    },
+    {
+      "seed": 4,
+      "cyclicity": 0,
+      "probability_rmse": {
+        "elo": 0.0275367774568553,
+        "elo_rcc": 0.05925770524062635
+      }
+    },
+    {
+      "seed": 0,
+      "cyclicity": 0.3,
+      "probability_rmse": {
+        "elo": 0.26228695889248,
+        "elo_rcc": 0.04072983618106061
+      }
+    },
+    {
+      "seed": 1,
+      "cyclicity": 0.3,
+      "probability_rmse": {
+        "elo": 0.2614504486563134,
+        "elo_rcc": 0.07116826820925341
+      }
+    },
+    {
+      "seed": 2,
+      "cyclicity": 0.3,
+      "probability_rmse": {
+        "elo": 0.2608439449280662,
+        "elo_rcc": 0.040364581168765686
+      }
+    },
+    {
+      "seed": 3,
+      "cyclicity": 0.3,
+      "probability_rmse": {
+        "elo": 0.26110937668587536,
+        "elo_rcc": 0.057932395138354735
+      }
+    },
+    {
+      "seed": 4,
+      "cyclicity": 0.3,
+      "probability_rmse": {
+        "elo": 0.26140291625900774,
+        "elo_rcc": 0.0741358240148875
+      }
+    }
+  ],
+  "train_per_world": 12000,
+  "evaluation_pairs_per_world": 36
+}

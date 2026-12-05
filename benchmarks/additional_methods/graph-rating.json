@@ -1,0 +1,32 @@
+{
+  "clock": "300+0",
+  "train_decisive_games": 6225,
+  "test_decisive_games": 3272,
+  "players": 1383,
+  "activity_cutoff": 2,
+  "walks_per_player": 16,
+  "walk_length": 100,
+  "dimensions": 300,
+  "window": 5,
+  "seed": 1,
+  "metrics": {
+    "elo": {
+      "mean_squared_score_error": 0.246258006044501,
+      "fractional_cross_entropy_nats": 0.6873552534681713,
+      "decisive_accuracy": 0.5608190709046454
+    },
+    "graph_elo": {
+      "mean_squared_score_error": 0.2757090571185978,
+      "fractional_cross_entropy_nats": 0.7823079740803933,
+      "decisive_accuracy": 0.5568459657701712
+    }
+  },
+  "paired_mse_gelo_minus_elo": {
+    "estimate": 0.029451051074096804,
+    "utc_date_blocks": 10,
+    "percentile_95": [
+      0.02195039700667655,
+      0.037821853650994726
+    ]
+  }
+}

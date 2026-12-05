@@ -1,0 +1,28 @@
+{
+  "source": "My\u015blak and Deja (2015), equation 1 and table 3",
+  "side_rule": "ascending team IDs as the released files omit blue/purple designation",
+  "availability": "previous dates only; last 30 games, minimum 10 per player; tied modal roles count as no favorite",
+  "train": "through 2023; January 1 2024 embargo",
+  "eligible_fixtures_before_history_filter": 37449,
+  "training_games": 18947,
+  "test_games": 5721,
+  "coefficients": [
+    0.012821919089894884,
+    -0.16623509607428535
+  ],
+  "intercept": 0.8938963969428612,
+  "proportions_of_preferred_assignments": [
+    0.9938472295053312,
+    0.9942667365845133
+  ],
+  "test": {
+    "favorite_position_logit": {
+      "log_loss": 0.6925712826081032,
+      "accuracy": 0.5180912427897221
+    },
+    "train_frequency": {
+      "log_loss": 0.6929266387277638,
+      "accuracy": 0.5180912427897221
+    }
+  }
+}

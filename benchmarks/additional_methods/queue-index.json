@@ -1,0 +1,38 @@
+{
+  "archive_sha256": "aa40b3671fa3cf1072eb182892cd90b0e1e003a4a5943492f64b77e7f3fd1635",
+  "named_accounts": 2429,
+  "pools": 40,
+  "queue_size": 256,
+  "queries_per_pool": 40,
+  "half_window": 25,
+  "results": {
+    "1": {
+      "exact_eligible": 62259,
+      "bucket_eligible": 62259,
+      "outside_window": 0,
+      "outside_share": 0.0,
+      "queries_disagreeing_with_oracle": 0
+    },
+    "10": {
+      "exact_eligible": 62259,
+      "bucket_eligible": 66928,
+      "outside_window": 4669,
+      "outside_share": 0.0697615347836481,
+      "queries_disagreeing_with_oracle": 0
+    },
+    "25": {
+      "exact_eligible": 62259,
+      "bucket_eligible": 73830,
+      "outside_window": 11571,
+      "outside_share": 0.15672490857375052,
+      "queries_disagreeing_with_oracle": 0
+    },
+    "100": {
+      "exact_eligible": 62259,
+      "bucket_eligible": 118282,
+      "outside_window": 56023,
+      "outside_share": 0.47363926886593055,
+      "queries_disagreeing_with_oracle": 0
+    }
+  }
+}

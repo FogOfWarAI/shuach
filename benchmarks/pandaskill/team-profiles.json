@@ -1,0 +1,25 @@
+{
+  "yearly_games": [
+    8188,
+    8442,
+    7359
+  ],
+  "metrics": {
+    "proficiency_only": {
+      "log_loss": 0.6732806269735867,
+      "auc": 0.6132632893803217
+    },
+    "with_team_effect": {
+      "log_loss": 0.6699142352041965,
+      "auc": 0.6196595612582781
+    },
+    "calibrated_proficiency_only": {
+      "log_loss": 0.6730868976272869,
+      "auc": 0.6132632893803217
+    },
+    "balance_net": {
+      "log_loss": 0.6933723781323269,
+      "auc": 0.6436321103358561
+    }
+  }
+}

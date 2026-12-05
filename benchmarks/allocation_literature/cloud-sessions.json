@@ -1,0 +1,29 @@
+[
+  {
+    "seed": 17,
+    "worlds": 64,
+    "equal_count_worlds": 40,
+    "mean_sessions_fixed": 2.109375,
+    "mean_sessions_exact": 2.578125,
+    "equal_count_mean_rental_fixed": 22.320664745198055,
+    "equal_count_mean_rental_exact": 21.620397131652187
+  },
+  {
+    "seed": 31,
+    "worlds": 64,
+    "equal_count_worlds": 46,
+    "mean_sessions_fixed": 2.171875,
+    "mean_sessions_exact": 2.5,
+    "equal_count_mean_rental_fixed": 22.654373525444186,
+    "equal_count_mean_rental_exact": 21.707048926341226
+  },
+  {
+    "seed": 83,
+    "worlds": 64,
+    "equal_count_worlds": 45,
+    "mean_sessions_fixed": 2.171875,
+    "mean_sessions_exact": 2.53125,
+    "equal_count_mean_rental_fixed": 21.86597693233004,
+    "equal_count_mean_rental_exact": 21.040069780490875
+  }
+]

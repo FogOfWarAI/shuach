@@ -1,0 +1,92 @@
+{
+  "games": {
+    "LPL": 2111,
+    "LCK": 496,
+    "LCS": 191
+  },
+  "train": "LPL",
+  "validation": "LCK",
+  "test": "LCS",
+  "input_fields": [
+    "player_kills",
+    "total_minions_killed",
+    "gold_earned",
+    "total_damage_dealt_to_champions",
+    "wards_placed",
+    "tower_kills",
+    "inhibitor_kills",
+    "dragon_kills",
+    "baron_kills"
+  ],
+  "models": {
+    "raw": [
+      {
+        "seed": 0,
+        "selected_epoch": 4,
+        "validation_log_loss": 0.679717779187888,
+        "test_log_loss": 0.7008575872982192,
+        "test_accuracy": 0.5130890052356021
+      },
+      {
+        "seed": 1,
+        "selected_epoch": 3,
+        "validation_log_loss": 0.6700601437974235,
+        "test_log_loss": 0.6962633869511119,
+        "test_accuracy": 0.5287958115183246
+      },
+      {
+        "seed": 2,
+        "selected_epoch": 4,
+        "validation_log_loss": 0.6718498124695802,
+        "test_log_loss": 0.6899971319570481,
+        "test_accuracy": 0.5287958115183246
+      }
+    ],
+    "gcn": [
+      {
+        "seed": 0,
+        "selected_epoch": 5,
+        "validation_log_loss": 0.6709044036571614,
+        "test_log_loss": 0.6848479358038202,
+        "test_accuracy": 0.5759162303664922
+      },
+      {
+        "seed": 1,
+        "selected_epoch": 3,
+        "validation_log_loss": 0.6724007419896857,
+        "test_log_loss": 0.6779107699048673,
+        "test_accuracy": 0.5759162303664922
+      },
+      {
+        "seed": 2,
+        "selected_epoch": 6,
+        "validation_log_loss": 0.6730485195778555,
+        "test_log_loss": 0.6784667526198498,
+        "test_accuracy": 0.581151832460733
+      }
+    ],
+    "chebyshev": [
+      {
+        "seed": 0,
+        "selected_epoch": 3,
+        "validation_log_loss": 0.6748647319376085,
+        "test_log_loss": 0.685682046341391,
+        "test_accuracy": 0.5340314136125655
+      },
+      {
+        "seed": 1,
+        "selected_epoch": 3,
+        "validation_log_loss": 0.6842880296124628,
+        "test_log_loss": 0.6931702868866606,
+        "test_accuracy": 0.5287958115183246
+      },
+      {
+        "seed": 2,
+        "selected_epoch": 5,
+        "validation_log_loss": 0.6796357510103822,
+        "test_log_loss": 0.681136577188883,
+        "test_accuracy": 0.5549738219895288
+      }
+    ]
+  }
+}

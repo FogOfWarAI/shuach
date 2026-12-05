@@ -1,0 +1,26 @@
+{
+  "independent": {
+    "180+0": {
+      "games": 2758,
+      "three_way_log_loss": 0.7774975051499383,
+      "expected_points_mse": 0.23011746575870007
+    },
+    "300+0": {
+      "games": 3396,
+      "three_way_log_loss": 0.8108290145580235,
+      "expected_points_mse": 0.23270464221671613
+    }
+  },
+  "shared": {
+    "180+0": {
+      "games": 2758,
+      "three_way_log_loss": 0.7769210808127298,
+      "expected_points_mse": 0.22975173565937337
+    },
+    "300+0": {
+      "games": 3396,
+      "three_way_log_loss": 0.8162194939167199,
+      "expected_points_mse": 0.23454309467525405
+    }
+  }
+}

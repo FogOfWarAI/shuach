@@ -1,0 +1,49 @@
+{
+  "matches": 2500,
+  "players": 256,
+  "minimum_shared_games": 2,
+  "results": [
+    {
+      "network": "short",
+      "seed": 0,
+      "held_out_directed_edges": 186,
+      "mean_baseline_mse": 12.382255996975061,
+      "model_mse": 2.15193224355403
+    },
+    {
+      "network": "short",
+      "seed": 1,
+      "held_out_directed_edges": 186,
+      "mean_baseline_mse": 8.208156039644596,
+      "model_mse": 1.7687405324182173
+    },
+    {
+      "network": "short",
+      "seed": 2,
+      "held_out_directed_edges": 186,
+      "mean_baseline_mse": 10.824078074676152,
+      "model_mse": 4.543028633519459
+    },
+    {
+      "network": "long",
+      "seed": 0,
+      "held_out_directed_edges": 186,
+      "mean_baseline_mse": 12.093695047912485,
+      "model_mse": 2.5392048717000972
+    },
+    {
+      "network": "long",
+      "seed": 1,
+      "held_out_directed_edges": 186,
+      "mean_baseline_mse": 7.782374496141042,
+      "model_mse": 1.7597060113985568
+    },
+    {
+      "network": "long",
+      "seed": 2,
+      "held_out_directed_edges": 186,
+      "mean_baseline_mse": 10.578170465371716,
+      "model_mse": 4.218939552327485
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "training_pools_per_seed": 512,
+  "test_pools_per_seed": 128,
+  "distinct_feasible_schedules_per_pool": 315,
+  "role_assignment": {
+    "pools": 128,
+    "verified_optimal": 128,
+    "mean_utility_gain_over_identity": 0.8834755645189345
+  },
+  "seeds": {
+    "123": {
+      "random": {
+        "mean_absolute_advantage": 0.46748095750808716,
+        "mean_regret": 0.4292399287223816,
+        "optimal_schedules": 0
+      },
+      "tier_order": {
+        "mean_absolute_advantage": 0.43942269682884216,
+        "mean_regret": 0.401181697845459,
+        "optimal_schedules": 1
+      },
+      "mgmatch_surrogate": {
+        "mean_absolute_advantage": 0.3821667432785034,
+        "mean_regret": 0.34392574429512024,
+        "optimal_schedules": 1
+      },
+      "optmatch_tier_planner": {
+        "mean_absolute_advantage": 0.19851452112197876,
+        "mean_regret": 0.16027355194091797,
+        "optimal_schedules": 7
+      },
+      "glomatch_pool_policy": {
+        "mean_absolute_advantage": 0.3097110092639923,
+        "mean_regret": 0.27147001028060913,
+        "optimal_schedules": 2
+      },
+      "enmatch_decoder_only": {
+        "mean_absolute_advantage": 0.3517027497291565,
+        "mean_regret": 0.3134617209434509,
+        "optimal_schedules": 5
+      },
+      "enmatch_with_repair": {
+        "mean_absolute_advantage": 0.21321149170398712,
+        "mean_regret": 0.17497047781944275,
+        "optimal_schedules": 4
+      },
+      "exhaustive_learned_scorer": {
+        "mean_absolute_advantage": 0.08474661409854889,
+        "mean_regret": 0.04650561511516571,
+        "optimal_schedules": 28
+      },
+      "oracle": {
+        "mean_absolute_advantage": 0.038241006433963776,
+        "mean_regret": 0.0,
+        "optimal_schedules": 128
+      }
+    },
+    "456": {
+      "random": {
+        "mean_absolute_advantage": 0.4882102608680725,
+        "mean_regret": 0.4452971816062927,
+        "optimal_schedules": 0
+      },
+      "tier_order": {
+        "mean_absolute_advantage": 0.4860142469406128,
+        "mean_regret": 0.4431011378765106,
+        "optimal_schedules": 0
+      },
+      "mgmatch_surrogate": {
+        "mean_absolute_advantage": 0.4194956123828888,
+        "mean_regret": 0.376582533121109,
+        "optimal_schedules": 1
+      },
+      "optmatch_tier_planner": {
+        "mean_absolute_advantage": 0.22506949305534363,
+        "mean_regret": 0.18215641379356384,
+        "optimal_schedules": 3
+      },
+      "glomatch_pool_policy": {
+        "mean_absolute_advantage": 0.3448542356491089,
+        "mean_regret": 0.3019410967826843,
+        "optimal_schedules": 1
+      },
+      "enmatch_decoder_only": {
+        "mean_absolute_advantage": 0.4118860363960266,
+        "mean_regret": 0.3689729869365692,
+        "optimal_schedules": 0
+      },
+      "enmatch_with_repair": {
+        "mean_absolute_advantage": 0.2578902244567871,
+        "mean_regret": 0.21497714519500732,
+        "optimal_schedules": 1
+      },
+      "exhaustive_learned_scorer": {
+        "mean_absolute_advantage": 0.0759444460272789,
+        "mean_regret": 0.033031366765499115,
+        "optimal_schedules": 41
+      },
+      "oracle": {
+        "mean_absolute_advantage": 0.04291308671236038,
+        "mean_regret": 0.0,
+        "optimal_schedules": 128
+      }
+    },
+    "789": {
+      "random": {
+        "mean_absolute_advantage": 0.4207414984703064,
+        "mean_regret": 0.3783961832523346,
+        "optimal_schedules": 0
+      },
+      "tier_order": {
+        "mean_absolute_advantage": 0.46428048610687256,
+        "mean_regret": 0.42193517088890076,
+        "optimal_schedules": 0
+      },
+      "mgmatch_surrogate": {
+        "mean_absolute_advantage": 0.40349653363227844,
+        "mean_regret": 0.36115124821662903,
+        "optimal_schedules": 0
+      },
+      "optmatch_tier_planner": {
+        "mean_absolute_advantage": 0.2409113198518753,
+        "mean_regret": 0.1985659897327423,
+        "optimal_schedules": 4
+      },
+      "glomatch_pool_policy": {
+        "mean_absolute_advantage": 0.344061017036438,
+        "mean_regret": 0.3017156720161438,
+        "optimal_schedules": 2
+      },
+      "enmatch_decoder_only": {
+        "mean_absolute_advantage": 0.3605695962905884,
+        "mean_regret": 0.31822431087493896,
+        "optimal_schedules": 0
+      },
+      "enmatch_with_repair": {
+        "mean_absolute_advantage": 0.2496837079524994,
+        "mean_regret": 0.207338348031044,
+        "optimal_schedules": 3
+      },
+      "exhaustive_learned_scorer": {
+        "mean_absolute_advantage": 0.08636783063411713,
+        "mean_regret": 0.04402250051498413,
+        "optimal_schedules": 32
+      },
+      "oracle": {
+        "mean_absolute_advantage": 0.0423453226685524,
+        "mean_regret": 0.0,
+        "optimal_schedules": 128
+      }
+    }
+  }
+}

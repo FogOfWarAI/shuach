@@ -1,0 +1,34 @@
+{
+  "seed": 310,
+  "key_distance": "XOR",
+  "two_concurrent_rings": [
+    {
+      "runtime_difference": 0.0,
+      "worlds": 128,
+      "replicas": 12,
+      "replica_agreement": 1.0,
+      "first_ring_wins": 0.4453125
+    },
+    {
+      "runtime_difference": 0.2,
+      "worlds": 128,
+      "replicas": 12,
+      "replica_agreement": 1.0,
+      "first_ring_wins": 0.5
+    },
+    {
+      "runtime_difference": 3.0,
+      "worlds": 128,
+      "replicas": 12,
+      "replica_agreement": 1.0,
+      "first_ring_wins": 1.0
+    }
+  ],
+  "three_member_loads": [
+    4077,
+    3973,
+    3950
+  ],
+  "post_expiry_requester_started_ring": true,
+  "scope": "per-replica publication, expiry, simulated lookup and local launch; no network transport or failure detector"
+}

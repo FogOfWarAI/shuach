@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "training_team_days": 17187,
+  "test_team_days": 7061,
+  "binary_test_team_days": 5888,
+  "feature_clock_seconds": 900,
+  "target": "win fraction of next ten games on later dates within the same year",
+  "features": [
+    "player_kill",
+    "drake_kill",
+    "rift_herald_kill",
+    "baron_nashor_kill",
+    "tower_kill"
+  ],
+  "metrics": {
+    "training_median": {
+      "mae": 0.17708539866874382,
+      "balanced_accuracy_on_unequal_records": 0.5
+    },
+    "deep_network": {
+      "mae": 0.17878132156948523,
+      "balanced_accuracy_on_unequal_records": 0.5349658928074252
+    },
+    "xgboost": {
+      "mae": 0.17778048328005408,
+      "balanced_accuracy_on_unequal_records": 0.542861083795982
+    },
+    "lightgbm": {
+      "mae": 0.17778599149847105,
+      "balanced_accuracy_on_unequal_records": 0.5422604926750514
+    },
+    "catboost": {
+      "mae": 0.17814444334364632,
+      "balanced_accuracy_on_unequal_records": 0.5367621534980922
+    },
+    "random_forest": {
+      "mae": 0.17813568518856254,
+      "balanced_accuracy_on_unequal_records": 0.5414057963832462
+    },
+    "linear_svr": {
+      "mae": 0.17669353590622175,
+      "balanced_accuracy_on_unequal_records": 0.507679094241277
+    }
+  }
+}

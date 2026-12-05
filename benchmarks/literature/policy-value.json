@@ -1,0 +1,28 @@
+{
+  "seed_count": 32,
+  "evaluation_pools_per_seed": 3000,
+  "candidates": 10,
+  "reward": "negative final point gap under an NBA-trained simulator",
+  "value_error": {
+    "direct": {
+      "bias": 1.0082180097910693,
+      "rmse": 1.0148851441542415
+    },
+    "linear": {
+      "bias": 0.4067660537610339,
+      "rmse": 0.4165732984766775
+    },
+    "rbf": {
+      "bias": 0.027139143201759974,
+      "rmse": 0.13955771734208483
+    },
+    "is": {
+      "bias": 0.05540676208767803,
+      "rmse": 0.5560086497411185
+    },
+    "dr": {
+      "bias": -0.022437085097520792,
+      "rmse": 0.17957736534556995
+    }
+  }
+}

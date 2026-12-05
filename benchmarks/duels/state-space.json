@@ -1,0 +1,142 @@
+[
+  {
+    "clock": "180+0",
+    "train": 5242,
+    "test": 2758,
+    "draw_margin": 0.03706756559150258,
+    "training_frequencies": [
+      0.4156810377718428,
+      0.02956886684471576,
+      0.5547500953834414
+    ],
+    "baseline_log_loss": 0.7998311860945665,
+    "drift_sd_per_sqrt_day": 0.03,
+    "smc_particles": 64,
+    "hmm_bins": 33,
+    "hmm_grid_spacing": 0.25,
+    "models": {
+      "discrete_hmm": {
+        "log_loss": 0.7810007670105734,
+        "brier_sum_three_classes": 0.5038656293468802,
+        "mean_squared_score_error": 0.2310337800700561,
+        "paired_log_loss_minus_training_prior": {
+          "estimate": -0.018830419083992876,
+          "utc_date_blocks": 10,
+          "percentile_95": [
+            -0.032523977475941906,
+            -0.005489562130225055
+          ]
+        }
+      },
+      "local_smc_seed_0": {
+        "log_loss": 0.7924433271052808,
+        "brier_sum_three_classes": 0.5138407429660407,
+        "mean_squared_score_error": 0.2360184557834065,
+        "paired_log_loss_minus_training_prior": {
+          "estimate": -0.007387858989285593,
+          "utc_date_blocks": 10,
+          "percentile_95": [
+            -0.02068352562266699,
+            0.005652491565406476
+          ]
+        }
+      },
+      "local_smc_seed_1": {
+        "log_loss": 0.7921083458291068,
+        "brier_sum_three_classes": 0.5120712402276028,
+        "mean_squared_score_error": 0.23513705859895526,
+        "paired_log_loss_minus_training_prior": {
+          "estimate": -0.007722840265459781,
+          "utc_date_blocks": 10,
+          "percentile_95": [
+            -0.020011868639011575,
+            0.004159995038856483
+          ]
+        }
+      },
+      "local_smc_seed_2": {
+        "log_loss": 0.804618817585927,
+        "brier_sum_three_classes": 0.5221914412107033,
+        "mean_squared_score_error": 0.2401798602787898,
+        "paired_log_loss_minus_training_prior": {
+          "estimate": 0.0047876314913604945,
+          "utc_date_blocks": 10,
+          "percentile_95": [
+            -0.015579308973690321,
+            0.023673818061185833
+          ]
+        }
+      }
+    }
+  },
+  {
+    "clock": "300+0",
+    "train": 6463,
+    "test": 3396,
+    "draw_margin": 0.04616969557898154,
+    "training_frequencies": [
+      0.44375676930218166,
+      0.036825003868172675,
+      0.5194182268296457
+    ],
+    "baseline_log_loss": 0.8247872093123386,
+    "drift_sd_per_sqrt_day": 0.03,
+    "smc_particles": 64,
+    "hmm_bins": 33,
+    "hmm_grid_spacing": 0.25,
+    "models": {
+      "discrete_hmm": {
+        "log_loss": 0.813540943864324,
+        "brier_sum_three_classes": 0.521745061477244,
+        "mean_squared_score_error": 0.23439039799603226,
+        "paired_log_loss_minus_training_prior": {
+          "estimate": -0.011246265448014775,
+          "utc_date_blocks": 10,
+          "percentile_95": [
+            -0.0254401477387275,
+            0.002351474649150953
+          ]
+        }
+      },
+      "local_smc_seed_0": {
+        "log_loss": 0.8311863823043355,
+        "brier_sum_three_classes": 0.5319004899852362,
+        "mean_squared_score_error": 0.23947278615732928,
+        "paired_log_loss_minus_training_prior": {
+          "estimate": 0.006399172991996864,
+          "utc_date_blocks": 10,
+          "percentile_95": [
+            -0.006043378582956664,
+            0.017634041505968888
+          ]
+        }
+      },
+      "local_smc_seed_1": {
+        "log_loss": 0.8451702943042114,
+        "brier_sum_three_classes": 0.5435558528398686,
+        "mean_squared_score_error": 0.24527272154131544,
+        "paired_log_loss_minus_training_prior": {
+          "estimate": 0.020383084991872826,
+          "utc_date_blocks": 10,
+          "percentile_95": [
+            0.007162350153056543,
+            0.03382077516918846
+          ]
+        }
+      },
+      "local_smc_seed_2": {
+        "log_loss": 0.8180515400541712,
+        "brier_sum_three_classes": 0.5248113703370462,
+        "mean_squared_score_error": 0.23594964717088177,
+        "paired_log_loss_minus_training_prior": {
+          "estimate": -0.006735669258167584,
+          "utc_date_blocks": 10,
+          "percentile_95": [
+            -0.019427503064523687,
+            0.0049991480074896835
+          ]
+        }
+      }
+    }
+  }
+]

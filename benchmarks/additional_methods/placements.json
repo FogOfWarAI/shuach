@@ -1,0 +1,84 @@
+{
+  "source": "https://github.com/f1db/f1db/releases/download/v2024.9.0/f1db-csv.zip",
+  "sha256": "e3f265904e5455d92678fe848df61e4afeedecedc186766b4367b7611159f6fc",
+  "train_races": 237,
+  "test_races": 44,
+  "test_classified_pairs": 6308,
+  "metrics": {
+    "mmr": {
+      "pairwise_accuracy": 0.6957831325301205,
+      "race_mean_accuracy": 0.6973313204253607,
+      "winner_accuracy_by_rating": 0.7727272727272727
+    },
+    "mmr-fast": {
+      "pairwise_accuracy": 0.6957831325301205,
+      "race_mean_accuracy": 0.6973313204253607,
+      "winner_accuracy_by_rating": 0.7727272727272727
+    },
+    "mmx": {
+      "pairwise_accuracy": 0.689441978440076,
+      "race_mean_accuracy": 0.6920626060815689,
+      "winner_accuracy_by_rating": 0.7727272727272727
+    },
+    "mmr-simple": {
+      "pairwise_accuracy": 0.6957831325301205,
+      "race_mean_accuracy": 0.6973313204253607,
+      "winner_accuracy_by_rating": 0.7727272727272727
+    },
+    "glicko": {
+      "pairwise_accuracy": 0.6888078630310717,
+      "race_mean_accuracy": 0.6918812321579351,
+      "winner_accuracy_by_rating": 0.06818181818181818
+    },
+    "bar": {
+      "pairwise_accuracy": 0.6837349397590361,
+      "race_mean_accuracy": 0.6869902446624583,
+      "winner_accuracy_by_rating": 0.06818181818181818
+    },
+    "trueskill": {
+      "pairwise_accuracy": 0.680564362714014,
+      "race_mean_accuracy": 0.6834429105036691,
+      "winner_accuracy_by_rating": 0.7727272727272727
+    },
+    "cfsys": {
+      "pairwise_accuracy": 0.6867469879518072,
+      "race_mean_accuracy": 0.6881015001080791,
+      "winner_accuracy_by_rating": 0.06818181818181818
+    },
+    "tcsys": {
+      "pairwise_accuracy": 0.6886493341788206,
+      "race_mean_accuracy": 0.6908805730303409,
+      "winner_accuracy_by_rating": 0.7727272727272727
+    },
+    "speed": {
+      "pairwise_accuracy": 0.6456880152187698,
+      "race_mean_accuracy": 0.6473299264804683,
+      "winner_accuracy_by_rating": 0.06818181818181818
+    },
+    "endure": {
+      "pairwise_accuracy": 0.6729549778059607,
+      "race_mean_accuracy": 0.6736167373648022,
+      "winner_accuracy_by_rating": 0.06818181818181818
+    },
+    "strict": {
+      "pairwise_accuracy": 0.683576410906785,
+      "race_mean_accuracy": 0.6862259375901016,
+      "winner_accuracy_by_rating": 0.06818181818181818
+    },
+    "casual": {
+      "pairwise_accuracy": 0.44181991122384273,
+      "race_mean_accuracy": 0.44479080108917574,
+      "winner_accuracy_by_rating": 0.7727272727272727
+    },
+    "pairs": {
+      "pairwise_accuracy": 0.6480659480025365,
+      "race_mean_accuracy": 0.6514549272966456,
+      "winner_accuracy_by_rating": 0.06818181818181818
+    },
+    "gaps": {
+      "pairwise_accuracy": 0.5439124920735574,
+      "race_mean_accuracy": 0.5432561579717152,
+      "winner_accuracy_by_rating": 0.045454545454545456
+    }
+  }
+}

@@ -10,6 +10,7 @@ These are baseline implementations, not copies of third-party paper code.
 import torch
 from torch import nn
 
+from .compositions import GameAvatarEmbedding, NeuralRatingTable
 from .neuralac import NeuralAC
 from .regularization import ActivationDropoutSequential
 
@@ -30,6 +31,8 @@ MODEL_NAMES = (
     "mlp",
     "deepsets",
     "set_transformer",
+    "gae",
+    "nrt",
     *NEURALAC_VARIANTS,
 )
 
@@ -185,6 +188,10 @@ def make_model(
         return Linear(vocab_size)
     if name == "signed_hero":
         return SignedHero(vocab_size)
+    if name == "gae":
+        return GameAvatarEmbedding(vocab_size, embedding_dim)
+    if name == "nrt":
+        return NeuralRatingTable(vocab_size, hidden_dim)
     if name == "set_transformer":
         return RosterSetTransformer(vocab_size, embedding_dim, hidden_dim, dropout or 0.0)
     if name == "fm":

@@ -72,11 +72,11 @@ The model predicts a standardized residual relative to the current observed rati
 
 <!-- bib: glickman1999 yuksel2024 -->
 
-**Next-day participation.** The risk set contains one row per account observed on each index day. At the end of that day the model has three inputs: its game count that day, its number of active days over the previous six calendar days, and its total games over those six days. Both game counts are log-transformed. A training-fitted standardizer and L2 logistic regression estimate the probability of another recorded appearance on the next day. Days with unobserved follow-up cannot supply labels. The participation module has its own API outside the 33 outcome and future-rating catalog entries. [Public implementation](../src/gamematch/models/participation.py) · [Archive experiment and evaluation protocol](../benchmarks/duels/README.md)
+**Next-day participation.** The risk set contains one row per account observed on each index day. At the end of that day the model has three inputs: its game count that day, its number of active days over the previous six calendar days, and its total games over those six days. Both game counts are log-transformed. A training-fitted standardizer and L2 logistic regression estimate the probability of another recorded appearance on the next day. Days with unobserved follow-up cannot supply labels. The participation module has its own API outside the 37 outcome and future-rating catalog entries. [Public implementation](../src/gamematch/models/participation.py) · [Archive experiment and evaluation protocol](../benchmarks/duels/README.md)
 
 ## Conditional and unavailable reproductions
 
-OptMatch requires verified player-character histories and an implementation that can be mapped to the original method. The supplied PTOM anonymous repository previously returned an access error. Teammate autoencoder variants remain candidates for future work.
+The literature experiments include OptMatch components and a directed teammate autoencoder. The paper-level inventory records the inputs, adaptations and evidence for each method. [Allocation protocols](../benchmarks/allocation_literature/README.md) · [Rating and teammate protocols](../benchmarks/additional_methods/README.md) · [Coverage](literature-coverage.csv)
 
 <!-- bib: optmatch ptom -->
 

@@ -1,0 +1,20 @@
+{
+  "seed": 49,
+  "training_games": 4000,
+  "test_games": 2000,
+  "training_leagues": 53,
+  "unseen_test_player_slots": 2788,
+  "unseen_test_league_games": 32,
+  "context_factor_probit": {
+    "log_loss": 0.6715080328436941,
+    "auc": 0.6179892814747923
+  },
+  "shared_context_probit": {
+    "log_loss": 0.6659587092356023,
+    "auc": 0.6262121843970354
+  },
+  "shared_player_logistic": {
+    "log_loss": 0.717051238823284,
+    "auc": 0.6237785651496923
+  }
+}
