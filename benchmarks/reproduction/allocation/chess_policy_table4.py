@@ -157,7 +157,7 @@ def controlled(initial, flow, transition, shadow, kind):
     return {"engagement": float(total), "max_endpoint_balance_residual": float(max_error)}
 
 
-def full_horizon_primal(initial, flow, progress, m, seconds):
+def full_horizon_primal(initial, flow, progress, m, seconds, barrier_only=False):
     """Solve the complete published horizon after eliminating symmetric duplicates."""
     transitions = HORIZON - 1
     equality = sparse.kron(sparse.eye(transitions), flow, format="csr") - sparse.kron(
@@ -174,6 +174,10 @@ def full_horizon_primal(initial, flow, progress, m, seconds):
     caps = (
         sparse.block_diag([progress[mask] for mask in active], format="csr") if len(rows) else None
     )
+    config = {"time_limit": seconds, "ipm_optimality_tolerance": 1e-7}
+    if barrier_only:
+        # The authors stop their Gurobi barrier at 1e-3 without crossover.
+        config.update(run_crossover="off", ipm_optimality_tolerance=1e-3)
     model = linprog(
         -np.tile(survival, transitions),
         A_eq=equality,
@@ -182,7 +186,7 @@ def full_horizon_primal(initial, flow, progress, m, seconds):
         b_ub=np.full(len(cols), 5000) if len(cols) else None,
         bounds=(0, 5000),
         method="highs-ipm",
-        options={"time_limit": seconds, "ipm_optimality_tolerance": 1e-7},
+        options=config,
     )
     out = {
         "solver": "HiGHS IPM",
@@ -192,6 +196,8 @@ def full_horizon_primal(initial, flow, progress, m, seconds):
         "variables": equality.shape[1],
         "balance_rows": equality.shape[0],
         "nonredundant_candidate_cap_rows": len(cols),
+        "barrier_tolerance": config["ipm_optimality_tolerance"],
+        "crossover": not barrier_only,
     }
     if model.success:
         out["optimum"] = float(-model.fun)
@@ -326,7 +332,7 @@ def certify_decimal(initial, result):
 
 
 def run_streak(parameters):
-    limit, base, full_seconds = parameters
+    limit, base, full_seconds, barrier_only = parameters
     m = limit + 1
     initial = base[:, :m].copy()
     initial[:, -1] = base[:, limit:].sum(axis=1)
@@ -351,7 +357,7 @@ def run_streak(parameters):
     certify_decimal(initial, certificate)
     result["full_horizon_dual_certificate"] = certificate
     if full_seconds:
-        primal = full_horizon_primal(initial, flow, progress, m, full_seconds)
+        primal = full_horizon_primal(initial, flow, progress, m, full_seconds, barrier_only)
         attach_primal(result, primal)
     return result
 
@@ -407,7 +413,7 @@ def verify_author_baselines(release, rows):
         }
 
 
-def evaluate(release, workers, full_seconds):
+def released_population(release):
     population = release / "initialstate_losingstreak.csv"
     for path, digest in (
         (population, POPULATION_SHA256),
@@ -415,8 +421,36 @@ def evaluate(release, workers, full_seconds):
     ):
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected release of {path.name}")
-    base = np.loadtxt(population, delimiter=",", skiprows=1, usecols=range(1, 7))
-    parameters = [(limit, base, full_seconds) for limit in range(1, 5)]
+    return np.loadtxt(population, delimiter=",", skiprows=1, usecols=range(1, 7))
+
+
+def verify_saved(release, data):
+    base = released_population(release)
+    rows = data["rows"]
+    if [r["paper_streak_limit"] for r in rows] != [1, 2, 3, 4]:
+        raise ValueError("Expected four ordered loss-streak settings")
+    verify_author_baselines(release, rows)
+    for k, row in enumerate(rows, 1):
+        initial = np.column_stack([base[:, :k], base[:, k:].sum(1)]).ravel()
+        certificate = row["full_horizon_dual_certificate"]
+        checked = dict(certificate)
+        certify_decimal(initial, checked)
+        for field in (
+            "certified_upper_bound_decimal",
+            "minimum_width_scaled_endpoint_slack_decimal",
+        ):
+            if checked[field] != certificate[field]:
+                raise ValueError("Saved full-horizon dual certificate failed recheck")
+        primal = row.get("full_horizon_primal_lp", {})
+        if primal.get("status") == 0 and primal["optimum"] > float(
+            checked["certified_upper_bound_decimal"]
+        ):
+            raise ValueError("Saved optimum exceeds certified upper bound")
+
+
+def evaluate(release, workers, full_seconds, barrier_only=False):
+    base = released_population(release)
+    parameters = [(limit, base, full_seconds, barrier_only) for limit in range(1, 5)]
     if workers == 1:
         rows = [run_streak(p) for p in parameters]
     else:
@@ -453,6 +487,22 @@ if __name__ == "__main__":
         help="HiGHS time limit per complete primal model (zero skips it)",
     )
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--barrier-only",
+        action="store_true",
+        help="Use the author's 1e-3 barrier tolerance and omit crossover.",
+    )
+    parser.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="Recheck the saved decimal certificates and execute both author baselines without fitting any LP.",
+    )
     args = parser.parse_args()
-    result = evaluate(args.release, args.workers, args.full_seconds)
-    args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    if args.verify_only:
+        verify_saved(args.release, json.loads(args.output.read_text(encoding="utf-8")))
+        print("Verified all four full-horizon dual certificates and eight author baselines.")
+    else:
+        result = evaluate(args.release, args.workers, args.full_seconds, args.barrier_only)
+        args.output.write_text(
+            json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        )

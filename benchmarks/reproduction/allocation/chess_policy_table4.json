@@ -2236,6 +2236,26 @@
         "certified_upper_bound_decimal": "3445150.856010134556679",
         "minimum_width_scaled_endpoint_slack_decimal": "2.2241920807125770E-8",
         "verification": "Every original symmetric pair at both ends of every linear price segment has nonnegative exact decimal slack after multiplying by the segment width. Slack is affine between endpoints. Nonnegative terminal prices and weak duality give a bound for the complete original 999 transitions, including the population-capped problem."
+      },
+      "full_horizon_primal_lp": {
+        "solver": "HiGHS IPM",
+        "seconds_limit": 420,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Infeasible)",
+        "variables": 1376622,
+        "balance_rows": 51948,
+        "nonredundant_candidate_cap_rows": 416
+      },
+      "full_horizon_barrier_only_retry": {
+        "solver": "HiGHS IPM",
+        "seconds_limit": 100,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "variables": 1376622,
+        "balance_rows": 51948,
+        "nonredundant_candidate_cap_rows": 416,
+        "barrier_tolerance": 0.001,
+        "crossover": false
       }
     },
     {
@@ -3382,6 +3402,26 @@
         "certified_upper_bound_decimal": "3455708.256620800908627",
         "minimum_width_scaled_endpoint_slack_decimal": "2.273295565443270E-8",
         "verification": "Every original symmetric pair at both ends of every linear price segment has nonnegative exact decimal slack after multiplying by the segment width. Slack is affine between endpoints. Nonnegative terminal prices and weak duality give a bound for the complete original 999 transitions, including the population-capped problem."
+      },
+      "full_horizon_primal_lp": {
+        "solver": "HiGHS IPM",
+        "seconds_limit": 420,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Infeasible)",
+        "variables": 2142855,
+        "balance_rows": 64935,
+        "nonredundant_candidate_cap_rows": 520
+      },
+      "full_horizon_barrier_only_retry": {
+        "solver": "HiGHS IPM",
+        "seconds_limit": 100,
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "variables": 2142855,
+        "balance_rows": 64935,
+        "nonredundant_candidate_cap_rows": 520,
+        "barrier_tolerance": 0.001,
+        "crossover": false
       }
     }
   ]
