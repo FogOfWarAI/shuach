@@ -3,13 +3,43 @@ import unittest
 
 import numpy as np
 
-from gamematch.matching.active_pairs import learn_gaps, learn_ranking
+from gamematch.matching.active_pairs import check_ranking, compare_layer, learn_gaps, learn_ranking
 from gamematch.matching.group_learning import group_learning, mechanic_counts
-from gamematch.matching.team_policies import interval_partition, optimal_release, release_teams
+from gamematch.matching.team_policies import (
+    interval_partition,
+    optimal_release,
+    release_equilibria,
+    release_teams,
+)
 
 
 class TestGroupPolicies(unittest.TestCase):
+    def test_fixed_budget_parallel_majority(self):
+        # eps=.125, delta=.5 gives ceil(128*log(4)) = 178 rounds.
+        calls = []
+        def draws(pairs):
+            calls.append(pairs)
+            return (1, len(calls) <= 89)
+        out = compare_layer([("A","B"),("C","D")], draws, epsilon=.125, delta=.5)
+        self.assertEqual(len(calls), 178)
+        self.assertEqual(out["left_wins"], [178, 89])
+        self.assertEqual(out["winners"], ["A", "D"])
+        self.assertEqual(out["confident"], [True, False])
+        with self.assertRaises(ValueError):
+            compare_layer([("A","B"),("A","C")], draws, epsilon=.1, delta=.05)
+
+    def test_check_ranking_confident_edge_and_endpoints(self):
+        def oracle(pairs):
+            self.assertEqual(sorted(p for pair in pairs for p in pair), [0, 1, 2, 3])
+            return [int(i < j) for i, j in pairs]
+        out = check_ranking([0, 2, 1, 3], oracle, epsilon=.1, delta=.2)
+        self.assertEqual(out["adjacent_certificates"], [True, False, True])
+        self.assertEqual(out["certified"], [True, False, False, True])
+
     def test_censored_wait_and_parity(self):
+        self.assertEqual(release_equilibria(1, .5, .5, 1), ("greedy", "patient"))
+        self.assertEqual(release_equilibria(1, .5, .125, 2), ())
+        self.assertEqual(release_equilibria(1, 1, 0, 2), ("greedy", "patient"))
         self.assertEqual(optimal_release(2, .5, 2), "patient")
         self.assertEqual(optimal_release(2, 1., 100), "greedy")
         out = release_teams([1, 0, 0, 0, 1], 2, "patient")

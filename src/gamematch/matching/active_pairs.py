@@ -1,9 +1,68 @@
 """Active threshold matching for a supplied ranking (Ferchichi et al., 2024)."""
 
-from math import log, pi, sqrt
+from math import ceil, log, pi, sqrt
 from numbers import Integral
 
 import numpy as np
+
+
+def compare_layer(pairs, play_round, *, epsilon, delta):
+    """Apply Ferchichi et al. Appendix F Algorithm 2 to disjoint pairs in parallel.
+
+    Each callback returns one binary left-player win per pair. The paper
+    assigns exact ties to the right player and requires a strict 2ε majority
+    margin to mark a result confident. Delta is the per-comparator parameter.
+    """
+    pairs = tuple(tuple(pair) for pair in pairs)
+    if (not pairs or not np.isfinite(epsilon) or epsilon <= 0 or not 0 < delta < 1
+            or any(len(pair) != 2 for pair in pairs)
+            or len({p for pair in pairs for p in pair}) != 2 * len(pairs)):
+        raise ValueError("expected disjoint pairs, positive finite epsilon and 0 < delta < 1")
+    budget = ceil(2 * log(2 / delta) / epsilon**2)
+    wins = np.zeros(len(pairs), dtype=np.int64)
+    for _ in range(budget):
+        outcomes = np.asarray(list(play_round(pairs)))
+        if outcomes.shape != wins.shape or not np.isin(outcomes, (0, 1)).all():
+            raise ValueError("one binary outcome per pair required")
+        wins += outcomes.astype(np.int64)
+    fraction = wins / budget
+    return {"rounds": budget, "left_wins": wins.tolist(),
+            "winners": [pair[0 if p > .5 else 1] for pair, p in zip(pairs, fraction)],
+            "confident": (np.abs(fraction - .5) > 2 * epsilon).tolist()}
+
+
+def check_ranking(ranking, play_round, *, epsilon, delta):
+    """Appendix Algorithm 4: certify a rank by its actual adjacent comparisons.
+
+    Ranking is strongest first and is assumed epsilon-correct by the paper.
+    Endpoints require just their existing
+    neighbor. Cover the entire even pool in both physical matching layers.
+    The filler pair on the odd layer supplies no evidence to CHECK.
+    """
+    players = tuple(ranking)
+    n = len(players)
+    if n < 2 or n % 2 or len(set(players)) != n or not 0 < delta < 1:
+        raise ValueError("expected an even distinct ranking and 0 < delta < 1")
+    good_edges = [False] * (n - 1)
+    rounds = 0
+    for parity in (0, 1):
+        positions = range(parity, n - 1, 2)
+        pairs = [(players[i], players[i + 1]) for i in positions]
+        if not pairs:
+            continue
+        if parity:
+            pairs.append((players[0], players[-1]))
+        result = compare_layer(pairs, play_round, epsilon=2 * epsilon, delta=delta / (n + 1))
+        rounds += result["rounds"]
+        for i, winner, certain in zip(positions, result["winners"], result["confident"]):
+            good_edges[i] = certain and winner == players[i]
+    return {
+        "rounds": rounds,
+        "adjacent_certificates": good_edges,
+        "certified": [
+            (i == 0 or good_edges[i - 1]) and (i == n - 1 or good_edges[i]) for i in range(n)
+        ],
+    }
 
 
 def _component_choices(start, stop):

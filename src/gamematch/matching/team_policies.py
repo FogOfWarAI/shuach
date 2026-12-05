@@ -12,13 +12,30 @@ def _size(n):
         raise ValueError("team size must be a positive integer")
 
 
-def optimal_release(team_size, high_probability, imbalance_cost):
-    """The stationary optimal policy of Dynamic Matching with Teams, Theorem 3.3."""
+def _release_cost_term(team_size, high_probability, imbalance_cost):
     _size(team_size)
     if not 0 <= high_probability <= 1 or not isfinite(imbalance_cost) or imbalance_cost < 0:
         raise ValueError("invalid probability or imbalance cost")
     parity = 1 - (2 * high_probability - 1)**(2 * team_size)
-    return "greedy" if imbalance_cost * parity <= 1 else "patient"
+    return imbalance_cost * parity
+
+
+def optimal_release(team_size, high_probability, imbalance_cost):
+    """The stationary optimal policy of Dynamic Matching with Teams, Theorem 3.3."""
+    return "greedy" if _release_cost_term(team_size, high_probability, imbalance_cost) <= 1 else "patient"
+
+
+def release_equilibria(team_size, q_greedy, q_patient, imbalance_cost):
+    """Return every pure policy equilibrium with policy-dependent arrival rates (Wu §3).
+
+    At a threshold tie both policies can be optimal. If either type has zero
+    probability under patient play, patient and greedy make identical matches
+    in that market. An empty tuple means neither policy is a best response
+    to the market it induces.
+    """
+    greedy = _release_cost_term(team_size, q_greedy, imbalance_cost) <= 1
+    patient = _release_cost_term(team_size, q_patient, imbalance_cost) >= 1 or q_patient in (0, 1)
+    return tuple(name for name, valid in (("greedy", greedy), ("patient", patient)) if valid)
 
 
 def release_teams(high_types, team_size, policy):
