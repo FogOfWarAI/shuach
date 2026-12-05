@@ -1,0 +1,10 @@
+{
+  "sha256": "db10cdb8276fbbc2d4139476ce9d973e64bbff2b911c100a69b3eb34c5c3deab",
+  "games": 62,
+  "target": "masked published pregame rating inferred after one game",
+  "mae_elo_points": {
+    "initial_1500": 210.13709677419354,
+    "result_only": 201.46885745625994,
+    "dd_elo": 195.01317678290985
+  }
+}

@@ -10,6 +10,8 @@ from functools import partial
 import numpy as np
 from scipy.special import expit, logit, ndtr
 
+from .yuksel import YukselDuel
+
 
 class TeamElo:
     """Mean-team Elo; each member receives K*(result-expectation).
@@ -179,4 +181,9 @@ RATING_MODELS = {
 }
 
 # A one-on-one model cannot be selected by the native six-on-six Overwatch runner.
-REPLAY_MODELS = {**RATING_MODELS, "glicko_duel": GlickoDuel}
+REPLAY_MODELS = {
+    **RATING_MODELS,
+    "glicko_duel": GlickoDuel,
+    "yuksel_incremental": partial(YukselDuel, zero_sum=False),
+    "yuksel_zero_sum": YukselDuel,
+}

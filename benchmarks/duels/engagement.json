@@ -1,0 +1,36 @@
+{
+  "clock": "300+0",
+  "endpoint": "no recorded same-clock game next UTC day",
+  "train_account_days": 3912,
+  "test_account_days": 1869,
+  "test_absences": 1168,
+  "training_risk": 0.6474948875255624,
+  "test_log_loss": 0.6318566051634765,
+  "test_brier": 0.22169792970214341,
+  "constant_brier": 0.23490074908296932,
+  "risk_minus_constant_brier": {
+    "estimate": -0.013202819380825888,
+    "utc_date_blocks": 9,
+    "percentile_95": [
+      -0.017516956005405003,
+      -0.009334906490671346
+    ]
+  },
+  "pools": 114,
+  "pairs_per_policy": 912,
+  "leftover_accounts": 45,
+  "policy_estimates": {
+    "random": {
+      "mean_predicted_absence": 0.605747514255352,
+      "mean_abs_expected_points_gap": 0.16433217179687348
+    },
+    "skill_adjacent": {
+      "mean_predicted_absence": 0.6050478596255345,
+      "mean_abs_expected_points_gap": 0.046676662412549405
+    },
+    "eomm": {
+      "mean_predicted_absence": 0.6005703103633443,
+      "mean_abs_expected_points_gap": 0.14892433837070662
+    }
+  }
+}

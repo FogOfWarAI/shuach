@@ -1,0 +1,62 @@
+{
+  "movda": {
+    "nba_sha256": "d46ed3540ee8d9eca31b3e94cc8c777e0be5156173d814ebf65b8195e8d616bc",
+    "fit_seasons": "1990-2004",
+    "warmup_seasons": "2005-2010",
+    "test_seasons": "2011-2015",
+    "fit_games": 17982,
+    "test_games": 6329,
+    "fitted_alpha_beta_gamma_delta": [
+      21.086092276088817,
+      0.0014984895855718464,
+      -4.111294407031651,
+      7.896350866563943
+    ],
+    "by_lambda": {
+      "0.0": {
+        "brier": 0.21891879342544956,
+        "log_loss": 0.628980279398694
+      },
+      "0.5": {
+        "brier": 0.21919689494247319,
+        "log_loss": 0.6310782150325054
+      },
+      "1.0": {
+        "brier": 0.22061142003845216,
+        "log_loss": 0.6361342139889309
+      },
+      "2.0": {
+        "brier": 0.2245911642627862,
+        "log_loss": 0.649499843488399
+      }
+    }
+  },
+  "cinder": {
+    "seed": 20261205,
+    "queries": 400,
+    "opponents_per_query": 16,
+    "players_per_side": 5,
+    "by_overlap_threshold": {
+      "0.0": {
+        "served_queries": 400,
+        "surviving_candidates": 6400,
+        "mean_served_wasserstein_elo": 85.07448791186114
+      },
+      "0.25": {
+        "served_queries": 382,
+        "surviving_candidates": 2335,
+        "mean_served_wasserstein_elo": 77.52369587362026
+      },
+      "0.5": {
+        "served_queries": 339,
+        "surviving_candidates": 1147,
+        "mean_served_wasserstein_elo": 69.59357057611125
+      },
+      "0.75": {
+        "served_queries": 187,
+        "surviving_candidates": 265,
+        "mean_served_wasserstein_elo": 60.295007079892116
+      }
+    }
+  }
+}

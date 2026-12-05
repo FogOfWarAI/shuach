@@ -162,6 +162,10 @@ def _cards():
         "One game per rating period, no inactivity inflation. The forecast is expected "
         "left-side score with draws worth half a point.",
     )
+    for name, label in (("yuksel_incremental", "Yuksel incremental"),
+                        ("yuksel_zero_sum", "Yuksel zero-sum")):
+        add(name, label, "online_rating", (OUTCOME,), ("duel_replay",),
+            "Elo-link incremental duel rating with adaptive game weights.")
     for name, label in [
         ("current", "Current rating persistence"),
         ("mean_delta", "Mean rating delta"),
@@ -253,7 +257,8 @@ PROFILES = {
         "duel-ratings", OUTCOME, "duel_replay",
         "Expected left-side points (0 for a loss, 0.5 for a draw, 1 for a win)",
         ("two persistent player IDs", "chronologically available individual results"),
-        ("lichess-standard-rated",), (), ("elo", "glicko_duel"), "benchmarks/duels/lichess.py",
+        ("lichess-standard-rated",), (), ("elo", "glicko_duel", "yuksel_incremental",
+                                         "yuksel_zero_sum"), "benchmarks/duels/history_methods.py",
         "The archive driver freezes ratings at the test cutoff and reports expected-score error.",
     ),
     "future-rating": InputProfile(

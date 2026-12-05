@@ -1,0 +1,216 @@
+[
+  {
+    "clock": "180+0",
+    "archive_games": 121332,
+    "train": 5242,
+    "embargo": 238,
+    "test": 2758,
+    "metrics": {
+      "constant": {
+        "mean_squared_score_error": 0.24114417217532286,
+        "fractional_cross_entropy_nats": 0.6897670480092956,
+        "decisive_accuracy": 0.5483389324374767
+      },
+      "elo": {
+        "mean_squared_score_error": 0.2334924557828812,
+        "fractional_cross_entropy_nats": 0.6741834486535444,
+        "decisive_accuracy": 0.5879059350503919
+      },
+      "glicko": {
+        "mean_squared_score_error": 0.23046818660143725,
+        "fractional_cross_entropy_nats": 0.6703304279520893,
+        "decisive_accuracy": 0.6132885405001867
+      },
+      "yuksel_incremental": {
+        "mean_squared_score_error": 0.2659047934987308,
+        "fractional_cross_entropy_nats": 0.7789620147296388,
+        "decisive_accuracy": 0.5826801045166107
+      },
+      "yuksel_zero_sum": {
+        "mean_squared_score_error": 0.2407342352192916,
+        "fractional_cross_entropy_nats": 0.6950953579997536,
+        "decisive_accuracy": 0.5834266517357223
+      },
+      "whole_history": {
+        "mean_squared_score_error": 0.23229363485384036,
+        "fractional_cross_entropy_nats": 0.67647290515923,
+        "decisive_accuracy": 0.6177678238148563
+      },
+      "hypernode_h_zgl": {
+        "mean_squared_score_error": 0.23531048413982306,
+        "fractional_cross_entropy_nats": 0.7118262833725597,
+        "decisive_accuracy": 0.6159014557670772
+      },
+      "trueskill_through_time": {
+        "mean_squared_score_error": 0.22894421348480015,
+        "fractional_cross_entropy_nats": 0.6660401901582966,
+        "decisive_accuracy": 0.6173945502053005
+      }
+    },
+    "paired_mse_minus_elo": {
+      "constant": {
+        "estimate": 0.007651716392441637,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          0.003149344543936131,
+          0.013067948367119293
+        ]
+      },
+      "glicko": {
+        "estimate": -0.0030242691814439185,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          -0.004830468519615994,
+          -0.001153970446766313
+        ]
+      },
+      "yuksel_incremental": {
+        "estimate": 0.03241233771584961,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          0.021816057129112932,
+          0.044111786382422385
+        ]
+      },
+      "yuksel_zero_sum": {
+        "estimate": 0.007241779436410395,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          0.003173577803619312,
+          0.011763569187793678
+        ]
+      },
+      "whole_history": {
+        "estimate": -0.0011988209290408392,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          -0.004081449893322638,
+          0.0017846883788967072
+        ]
+      },
+      "hypernode_h_zgl": {
+        "estimate": 0.0018180283569418493,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          -0.0017821479326638402,
+          0.005444595598033538
+        ]
+      },
+      "trueskill_through_time": {
+        "estimate": -0.00454824229808106,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          -0.006971684782207675,
+          -0.0021693498974013326
+        ]
+      }
+    }
+  },
+  {
+    "clock": "300+0",
+    "archive_games": 121332,
+    "train": 6463,
+    "embargo": 305,
+    "test": 3396,
+    "metrics": {
+      "constant": {
+        "mean_squared_score_error": 0.2409882824150848,
+        "fractional_cross_entropy_nats": 0.6933837083974227,
+        "decisive_accuracy": 0.5180317848410758
+      },
+      "elo": {
+        "mean_squared_score_error": 0.23559999108170834,
+        "fractional_cross_entropy_nats": 0.6829774466905635,
+        "decisive_accuracy": 0.558679706601467
+      },
+      "glicko": {
+        "mean_squared_score_error": 0.23726226487853513,
+        "fractional_cross_entropy_nats": 0.6882264817407305,
+        "decisive_accuracy": 0.5785452322738386
+      },
+      "yuksel_incremental": {
+        "mean_squared_score_error": 0.27428847573041426,
+        "fractional_cross_entropy_nats": 0.825343113749231,
+        "decisive_accuracy": 0.5687652811735942
+      },
+      "yuksel_zero_sum": {
+        "mean_squared_score_error": 0.24878499984325914,
+        "fractional_cross_entropy_nats": 0.7242490585251701,
+        "decisive_accuracy": 0.5696821515892421
+      },
+      "whole_history": {
+        "mean_squared_score_error": 0.2380036595539276,
+        "fractional_cross_entropy_nats": 0.6922533933005021,
+        "decisive_accuracy": 0.5849633251833741
+      },
+      "hypernode_h_zgl": {
+        "mean_squared_score_error": 0.24118405363674422,
+        "fractional_cross_entropy_nats": 0.7736314016227619,
+        "decisive_accuracy": 0.581601466992665
+      },
+      "trueskill_through_time": {
+        "mean_squared_score_error": 0.2330406651521476,
+        "fractional_cross_entropy_nats": 0.6777149568213108,
+        "decisive_accuracy": 0.5828239608801956
+      }
+    },
+    "paired_mse_minus_elo": {
+      "constant": {
+        "estimate": 0.005388291333376349,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          -0.0005447593008352632,
+          0.01183081738953987
+        ]
+      },
+      "glicko": {
+        "estimate": 0.001662273796826777,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          -0.0017440816021122125,
+          0.005499454884226863
+        ]
+      },
+      "yuksel_incremental": {
+        "estimate": 0.0386884846487059,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          0.03364222735940712,
+          0.04395272078107087
+        ]
+      },
+      "yuksel_zero_sum": {
+        "estimate": 0.013185008761550786,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          0.00973008865410492,
+          0.017893937372892167
+        ]
+      },
+      "whole_history": {
+        "estimate": 0.002403668472219265,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          -0.000565288654044499,
+          0.00531123841087851
+        ]
+      },
+      "hypernode_h_zgl": {
+        "estimate": 0.005584062555035856,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          0.0015210684951682588,
+          0.009477157728704971
+        ]
+      },
+      "trueskill_through_time": {
+        "estimate": -0.0025593259295607646,
+        "utc_date_blocks": 10,
+        "percentile_95": [
+          -0.0051287603170293355,
+          -8.304011746419673e-05
+        ]
+      }
+    }
+  }
+]
