@@ -16,13 +16,21 @@ from gamematch.rating_runner import fit_calibration, replay
 
 class TemporalTests(unittest.TestCase):
     def test_rating_ids_select_the_declared_upstream_backend(self):
-        from openskill.models import BradleyTerryFull, PlackettLuce, ThurstoneMostellerFull
+        from openskill.models import (
+            BradleyTerryFull,
+            BradleyTerryPart,
+            PlackettLuce,
+            ThurstoneMostellerFull,
+            ThurstoneMostellerPart,
+        )
 
         self.assertEqual(DEFAULT_RATING_MODELS, ("elo", "trueskill", "openskill"))
         for name, backend in (
             ("openskill", PlackettLuce),
             ("openskill_bt_full", BradleyTerryFull),
+            ("openskill_bt_part", BradleyTerryPart),
             ("openskill_tm_full", ThurstoneMostellerFull),
+            ("openskill_tm_part", ThurstoneMostellerPart),
         ):
             with self.subTest(name=name):
                 self.assertIsInstance(RATING_MODELS[name]().environment, backend)

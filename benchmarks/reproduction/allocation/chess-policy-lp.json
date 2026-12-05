@@ -1,0 +1,575 @@
+{
+  "author_revision": "e25ddb7b6d77446c98baa4d3eaa88f6787487654",
+  "input_sha256_lf": {
+    "Figure2_table.py": "369bc16060a49ef4a242ded0e8f2f647e049087d31d54d855ad190b38cc3c5a9",
+    "botone.csv": "067eafca185dc6b9374af8494f2e216d3f9003e4e03fd2617792c20a942dc005",
+    "bottwo.csv": "ebf5ca0ad982df6411e59775facb8b1bb89f4091fb8e401c5fd54c630b2dd2f0"
+  },
+  "horizon": 1000,
+  "objective": "sum of the four populations in periods 1 to T-1",
+  "solver": "scipy.optimize.linprog / HiGHS",
+  "results": {
+    "botone": {
+      "solves": 650,
+      "checks": [
+        {
+          "fraction": 0.0,
+          "released_optimal_alpha": 0.25,
+          "published": 9.714285983266997,
+          "open_solver_at_released_alpha": 9.71428571428562,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 9.71428571428562,
+          "equivalent_alpha": 0.25,
+          "released_equivalent_alpha": 0.25,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.01,
+          "released_optimal_alpha": 0.24,
+          "published": 10.022093615971277,
+          "open_solver_at_released_alpha": 10.022094287068889,
+          "grid_optimal_alpha": 0.24,
+          "grid_objective": 10.022094287068889,
+          "equivalent_alpha": 0.14,
+          "released_equivalent_alpha": 0.14,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.03,
+          "released_optimal_alpha": 0.22,
+          "published": 10.50619174329884,
+          "open_solver_at_released_alpha": 10.506192800630089,
+          "grid_optimal_alpha": 0.22,
+          "grid_objective": 10.506192800630089,
+          "equivalent_alpha": 0.08,
+          "released_equivalent_alpha": 0.08,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.05,
+          "released_optimal_alpha": 0.22,
+          "published": 10.914225497048768,
+          "open_solver_at_released_alpha": 10.914226606439625,
+          "grid_optimal_alpha": 0.22,
+          "grid_objective": 10.914226606439625,
+          "equivalent_alpha": 0.04,
+          "released_equivalent_alpha": 0.04,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.1,
+          "released_optimal_alpha": 0.21,
+          "published": 11.735924079085862,
+          "open_solver_at_released_alpha": 11.735924433263051,
+          "grid_optimal_alpha": 0.21,
+          "grid_objective": 11.735924433263051,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.15000000000000002,
+          "released_optimal_alpha": 0.21,
+          "published": 12.364496038363113,
+          "open_solver_at_released_alpha": 12.364496362556473,
+          "grid_optimal_alpha": 0.21,
+          "grid_objective": 12.364496362556473,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.2,
+          "released_optimal_alpha": 0.21,
+          "published": 12.852610396634622,
+          "open_solver_at_released_alpha": 12.852610939553557,
+          "grid_optimal_alpha": 0.21,
+          "grid_objective": 12.852610939553557,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.25,
+          "released_optimal_alpha": 0.22,
+          "published": 13.229307222936207,
+          "open_solver_at_released_alpha": 13.229308122583198,
+          "grid_optimal_alpha": 0.22,
+          "grid_objective": 13.229308122583198,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.30000000000000004,
+          "released_optimal_alpha": 0.22,
+          "published": 13.493877944038239,
+          "open_solver_at_released_alpha": 13.493878828752852,
+          "grid_optimal_alpha": 0.22,
+          "grid_objective": 13.493878828752852,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.35000000000000003,
+          "released_optimal_alpha": 0.22,
+          "published": 13.670759364859292,
+          "open_solver_at_released_alpha": 13.670760039253523,
+          "grid_optimal_alpha": 0.22,
+          "grid_objective": 13.670760039253523,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.4,
+          "released_optimal_alpha": 0.22,
+          "published": 13.752511652187701,
+          "open_solver_at_released_alpha": 13.752512436670056,
+          "grid_optimal_alpha": 0.22,
+          "grid_objective": 13.752512436670056,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.45,
+          "released_optimal_alpha": 0.23,
+          "published": 13.759428814203355,
+          "open_solver_at_released_alpha": 13.7594290177571,
+          "grid_optimal_alpha": 0.23,
+          "grid_objective": 13.7594290177571,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.5,
+          "released_optimal_alpha": 0.23,
+          "published": 13.658881648343234,
+          "open_solver_at_released_alpha": 13.658881935510777,
+          "grid_optimal_alpha": 0.23,
+          "grid_objective": 13.658881935510777,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.55,
+          "released_optimal_alpha": 0.24,
+          "published": 13.500037123183374,
+          "open_solver_at_released_alpha": 13.500037551777787,
+          "grid_optimal_alpha": 0.24,
+          "grid_objective": 13.500037551777787,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.6000000000000001,
+          "released_optimal_alpha": 0.25,
+          "published": 13.183673469680446,
+          "open_solver_at_released_alpha": 13.183673692503593,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 13.183673692503593,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.65,
+          "released_optimal_alpha": 0.25,
+          "published": 12.750000000313323,
+          "open_solver_at_released_alpha": 12.750000210361959,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 12.750000210361959,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.7000000000000001,
+          "released_optimal_alpha": 0.25,
+          "published": 12.316326532192521,
+          "open_solver_at_released_alpha": 12.316326728220272,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 12.316326728220272,
+          "equivalent_alpha": 0.0,
+          "released_equivalent_alpha": 0.0,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.75,
+          "released_optimal_alpha": 0.25,
+          "published": 11.882653061487806,
+          "open_solver_at_released_alpha": 11.882653246078622,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 11.882653246078622,
+          "equivalent_alpha": 0.01,
+          "released_equivalent_alpha": 0.01,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.8,
+          "released_optimal_alpha": 0.25,
+          "published": 11.448979592099132,
+          "open_solver_at_released_alpha": 11.448979763936943,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 11.448979763936943,
+          "equivalent_alpha": 0.03,
+          "released_equivalent_alpha": 0.03,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.8500000000000001,
+          "released_optimal_alpha": 0.25,
+          "published": 11.015306122673522,
+          "open_solver_at_released_alpha": 11.01530628179527,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 11.01530628179527,
+          "equivalent_alpha": 0.06,
+          "released_equivalent_alpha": 0.06,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.9,
+          "released_optimal_alpha": 0.25,
+          "published": 10.581632660483717,
+          "open_solver_at_released_alpha": 10.581632799653656,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 10.581632799653656,
+          "equivalent_alpha": 0.09,
+          "released_equivalent_alpha": 0.09,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.9500000000000001,
+          "released_optimal_alpha": 0.25,
+          "published": 10.147959187829748,
+          "open_solver_at_released_alpha": 10.147959317512012,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 10.147959317512012,
+          "equivalent_alpha": 0.14,
+          "released_equivalent_alpha": 0.14,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.97,
+          "released_optimal_alpha": 0.25,
+          "published": 9.974489798328053,
+          "open_solver_at_released_alpha": 9.97448992465534,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 9.97448992465534,
+          "equivalent_alpha": 0.16,
+          "released_equivalent_alpha": 0.16,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 0.99,
+          "released_optimal_alpha": 0.25,
+          "published": 9.80102041126853,
+          "open_solver_at_released_alpha": 9.801020609067262,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 9.801020609067262,
+          "equivalent_alpha": 0.2,
+          "released_equivalent_alpha": 0.2,
+          "same_skill_baseline": 9.714285714285712
+        },
+        {
+          "fraction": 1.0,
+          "released_optimal_alpha": 0.25,
+          "published": 9.714285983266997,
+          "open_solver_at_released_alpha": 9.71428571428556,
+          "grid_optimal_alpha": 0.25,
+          "grid_objective": 9.71428571428556,
+          "equivalent_alpha": 0.25,
+          "released_equivalent_alpha": 0.25,
+          "same_skill_baseline": 9.714285714285712
+        }
+      ],
+      "max_abs_published_gap": 1.1093908565129595e-06
+    },
+    "bottwo": {
+      "solves": 1050,
+      "checks": [
+        {
+          "fraction": 0.0,
+          "released_optimal_alpha": 0.41,
+          "published": 11.381736044536748,
+          "open_solver_at_released_alpha": 11.381735279418699,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 11.381735279418699,
+          "equivalent_alpha": 0.41,
+          "released_equivalent_alpha": 0.41000000000000003,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.01,
+          "released_optimal_alpha": 0.39,
+          "published": 11.663227307520282,
+          "open_solver_at_released_alpha": 11.663227910222355,
+          "grid_optimal_alpha": 0.39,
+          "grid_objective": 11.663227910222355,
+          "equivalent_alpha": 0.29,
+          "released_equivalent_alpha": 0.29,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.03,
+          "released_optimal_alpha": 0.37,
+          "published": 12.159886768614886,
+          "open_solver_at_released_alpha": 12.159886888260967,
+          "grid_optimal_alpha": 0.37,
+          "grid_objective": 12.159886888260967,
+          "equivalent_alpha": 0.22,
+          "released_equivalent_alpha": 0.22,
+          "same_skill_baseline": 11.381735279418846
+        },
+        {
+          "fraction": 0.05,
+          "released_optimal_alpha": 0.36,
+          "published": 12.603955499865924,
+          "open_solver_at_released_alpha": 12.603955719223356,
+          "grid_optimal_alpha": 0.36,
+          "grid_objective": 12.603955719223356,
+          "equivalent_alpha": 0.17,
+          "released_equivalent_alpha": 0.17,
+          "same_skill_baseline": 11.381735279418846
+        },
+        {
+          "fraction": 0.1,
+          "released_optimal_alpha": 0.35,
+          "published": 13.546906977557112,
+          "open_solver_at_released_alpha": 13.546907293036783,
+          "grid_optimal_alpha": 0.35,
+          "grid_objective": 13.546907293036783,
+          "equivalent_alpha": 0.1,
+          "released_equivalent_alpha": 0.1,
+          "same_skill_baseline": 11.381735279418852
+        },
+        {
+          "fraction": 0.15000000000000002,
+          "released_optimal_alpha": 0.35,
+          "published": 14.30565829615766,
+          "open_solver_at_released_alpha": 14.305658705964678,
+          "grid_optimal_alpha": 0.35,
+          "grid_objective": 14.305658705964678,
+          "equivalent_alpha": 0.06,
+          "released_equivalent_alpha": 0.06,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.2,
+          "released_optimal_alpha": 0.35,
+          "published": 14.919389375096062,
+          "open_solver_at_released_alpha": 14.919390087558245,
+          "grid_optimal_alpha": 0.35,
+          "grid_objective": 14.919390087558245,
+          "equivalent_alpha": 0.04,
+          "released_equivalent_alpha": 0.04,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.25,
+          "released_optimal_alpha": 0.35,
+          "published": 15.407414296851465,
+          "open_solver_at_released_alpha": 15.407414974961165,
+          "grid_optimal_alpha": 0.35,
+          "grid_objective": 15.407414974961165,
+          "equivalent_alpha": 0.03,
+          "released_equivalent_alpha": 0.03,
+          "same_skill_baseline": 11.381735279418846
+        },
+        {
+          "fraction": 0.30000000000000004,
+          "released_optimal_alpha": 0.35,
+          "published": 15.781470392645433,
+          "open_solver_at_released_alpha": 15.781471039464012,
+          "grid_optimal_alpha": 0.35,
+          "grid_objective": 15.781471039464012,
+          "equivalent_alpha": 0.02,
+          "released_equivalent_alpha": 0.02,
+          "same_skill_baseline": 11.381735279418846
+        },
+        {
+          "fraction": 0.35000000000000003,
+          "released_optimal_alpha": 0.36,
+          "published": 16.05365937222441,
+          "open_solver_at_released_alpha": 16.05365953238502,
+          "grid_optimal_alpha": 0.36,
+          "grid_objective": 16.05365953238502,
+          "equivalent_alpha": 0.01,
+          "released_equivalent_alpha": 0.01,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.4,
+          "released_optimal_alpha": 0.37,
+          "published": 16.217039173332747,
+          "open_solver_at_released_alpha": 16.217039022015644,
+          "grid_optimal_alpha": 0.37,
+          "grid_objective": 16.217039022015644,
+          "equivalent_alpha": 0.01,
+          "released_equivalent_alpha": 0.01,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.45,
+          "released_optimal_alpha": 0.37,
+          "published": 16.29047829504939,
+          "open_solver_at_released_alpha": 16.29047845281118,
+          "grid_optimal_alpha": 0.37,
+          "grid_objective": 16.29047845281118,
+          "equivalent_alpha": 0.01,
+          "released_equivalent_alpha": 0.01,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.5,
+          "released_optimal_alpha": 0.37,
+          "published": 16.25601540200463,
+          "open_solver_at_released_alpha": 16.256015504798643,
+          "grid_optimal_alpha": 0.37,
+          "grid_objective": 16.256015504798643,
+          "equivalent_alpha": 0.02,
+          "released_equivalent_alpha": 0.02,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.55,
+          "released_optimal_alpha": 0.39,
+          "published": 16.12713118571702,
+          "open_solver_at_released_alpha": 16.1271318439606,
+          "grid_optimal_alpha": 0.39,
+          "grid_objective": 16.1271318439606,
+          "equivalent_alpha": 0.03,
+          "released_equivalent_alpha": 0.03,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.6000000000000001,
+          "released_optimal_alpha": 0.39,
+          "published": 15.877999340607467,
+          "open_solver_at_released_alpha": 15.87799992255113,
+          "grid_optimal_alpha": 0.39,
+          "grid_objective": 15.87799992255113,
+          "equivalent_alpha": 0.05,
+          "released_equivalent_alpha": 0.05,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.65,
+          "released_optimal_alpha": 0.41,
+          "published": 15.461158519622927,
+          "open_solver_at_released_alpha": 15.461158831520967,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 15.461158831520967,
+          "equivalent_alpha": 0.07,
+          "released_equivalent_alpha": 0.07,
+          "same_skill_baseline": 11.381735279418848
+        },
+        {
+          "fraction": 0.7000000000000001,
+          "released_optimal_alpha": 0.41,
+          "published": 14.904876115396295,
+          "open_solver_at_released_alpha": 14.9048764021358,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 14.9048764021358,
+          "equivalent_alpha": 0.09,
+          "released_equivalent_alpha": 0.09,
+          "same_skill_baseline": 11.381735279418846
+        },
+        {
+          "fraction": 0.75,
+          "released_optimal_alpha": 0.41,
+          "published": 14.317685973034505,
+          "open_solver_at_released_alpha": 14.317686242575197,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 14.317686242575197,
+          "equivalent_alpha": 0.12,
+          "released_equivalent_alpha": 0.12,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.8,
+          "released_optimal_alpha": 0.41,
+          "published": 13.730495873265953,
+          "open_solver_at_released_alpha": 13.730496083014733,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 13.730496083014733,
+          "equivalent_alpha": 0.14,
+          "released_equivalent_alpha": 0.14,
+          "same_skill_baseline": 11.381735279418848
+        },
+        {
+          "fraction": 0.8500000000000001,
+          "released_optimal_alpha": 0.41,
+          "published": 13.1433056953459,
+          "open_solver_at_released_alpha": 13.143305923454095,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 13.143305923454095,
+          "equivalent_alpha": 0.18,
+          "released_equivalent_alpha": 0.18,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.9,
+          "released_optimal_alpha": 0.41,
+          "published": 12.556115558570843,
+          "open_solver_at_released_alpha": 12.556115763893676,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 12.556115763893676,
+          "equivalent_alpha": 0.22,
+          "released_equivalent_alpha": 0.22,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.9500000000000001,
+          "released_optimal_alpha": 0.41,
+          "published": 11.968925421035717,
+          "open_solver_at_released_alpha": 11.96892568877529,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 11.96892568877529,
+          "equivalent_alpha": 0.27,
+          "released_equivalent_alpha": 0.27,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 0.97,
+          "released_optimal_alpha": 0.41,
+          "published": 11.7340493668215,
+          "open_solver_at_released_alpha": 11.734049676626526,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 11.734049676626526,
+          "equivalent_alpha": 0.3,
+          "released_equivalent_alpha": 0.3,
+          "same_skill_baseline": 11.381735279418846
+        },
+        {
+          "fraction": 0.99,
+          "released_optimal_alpha": 0.41,
+          "published": 11.499173328023264,
+          "open_solver_at_released_alpha": 11.499173522057289,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 11.499173522057289,
+          "equivalent_alpha": 0.35,
+          "released_equivalent_alpha": 0.35000000000000003,
+          "same_skill_baseline": 11.38173527941885
+        },
+        {
+          "fraction": 1.0,
+          "released_optimal_alpha": 0.41,
+          "published": 11.381736044536748,
+          "open_solver_at_released_alpha": 11.381735279418633,
+          "grid_optimal_alpha": 0.41,
+          "grid_objective": 11.381735279418633,
+          "equivalent_alpha": 0.41,
+          "released_equivalent_alpha": 0.41000000000000003,
+          "same_skill_baseline": 11.38173527941885
+        }
+      ],
+      "max_abs_published_gap": 7.651181146428598e-07
+    }
+  }
+}

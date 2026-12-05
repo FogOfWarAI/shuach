@@ -1,0 +1,21 @@
+{
+  "player": "A95Taha",
+  "input": "https://huggingface.co/datasets/tyzhou-cs/DD-Elo-Data",
+  "sha256": "430701c50a5b1c521ffda420006c77402529b4dad2fad3390d301cc3fcdc318d",
+  "author_ddm_sha256": "718a30e18f19f8988f0cb622c7d438ab89906927637e5faeb7aa17098a42e78f",
+  "games": 56,
+  "plies": 2845,
+  "initial_rating": 1188.0,
+  "results": {
+    "elo": {
+      "mae_to_observed_pregame": 33.71102394221372,
+      "rmse_to_observed_pregame": 38.80540421035986,
+      "final_after_last_game": 1173.786213134185
+    },
+    "dd_elo": {
+      "mae_to_observed_pregame": 35.81211004187666,
+      "rmse_to_observed_pregame": 41.226541287775404,
+      "final_after_last_game": 1166.590234758711
+    }
+  }
+}

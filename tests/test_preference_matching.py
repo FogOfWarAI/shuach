@@ -4,6 +4,7 @@ import unittest
 import numpy as np
 
 from gamematch.matching.engagement_flow import optimize_streak_matching
+from gamematch.matching.latency_markov import latency_walk
 from gamematch.matching.mean_field import optimal_filter
 from gamematch.matching.preferences import latency_groups, nested_round, preference_profile
 from gamematch.matching.queue_rules import flexible_duels, party_queue
@@ -13,6 +14,17 @@ from gamematch.matching.wait_budget import plan_waits
 
 
 class TestPreferenceAllocation(unittest.TestCase):
+    def test_asynchronous_latency_walk_reassigns_only_the_movable_player(self):
+        distances = [[0, 3, 7], [3, 0, 4], [7, 4, 0]]
+        eligible = np.array([[1, 0], [0, 1], [1, 1]], dtype=bool)
+        labels, path = latency_walk(distances, eligible, beta=1, steps=3)
+        np.testing.assert_array_equal(path, [4, 7, 4, 7])
+        np.testing.assert_array_equal(labels, [0, 1, 0])
+        eligible[2, 0] = False
+        labels, path = latency_walk(distances, eligible, beta=0, steps=2)
+        np.testing.assert_array_equal(path, [4, 4, 4])
+        np.testing.assert_array_equal(labels, [0, 1, 1])
+
     def test_strict_wins_with_ties(self):
         a = np.array([1., 1., 3., 5.])
         b = np.array([1., 2., 2., 4.])

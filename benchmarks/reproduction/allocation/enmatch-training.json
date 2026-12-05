@@ -1,0 +1,17 @@
+{
+  "source_sha256": "57c0863e1a3c8f7ed4b3ad1761edd8c167eea26e9ea03d6f42291d4bcf97c81e",
+  "device": "cpu",
+  "match_steps": 12,
+  "batch_size": 32,
+  "epochs_per_update": 80,
+  "parameter_l2_change": [
+    1.3241619870832244
+  ],
+  "training_logs": {
+    "PPO_SimpleMatch-v0_log_0.csv": [
+      "episode,timestep,reward",
+      "1,6,19.5911",
+      "3,12,19.1371"
+    ]
+  }
+}

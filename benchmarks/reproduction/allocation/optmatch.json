@@ -1,0 +1,673 @@
+{
+  "sha256": "b3c3454320278b6907ad0f8c5e813610e7ee76e643b7343c7d6a3d66f5a63f0a",
+  "games": 623263,
+  "malformed_game_ids": [
+    2248709604
+  ],
+  "distinct_champions": 145,
+  "verified_count_pairs": 34,
+  "rows": [
+    {
+      "heroes": [
+        [
+          48,
+          72
+        ]
+      ],
+      "wins": 13,
+      "total": 17,
+      "win_rate": 0.7647058823529411,
+      "published_rate": 0.765,
+      "published_counts": [
+        13,
+        17
+      ]
+    },
+    {
+      "heroes": [
+        [
+          57,
+          83
+        ]
+      ],
+      "wins": 37,
+      "total": 52,
+      "win_rate": 0.7115384615384616,
+      "published_rate": 0.712,
+      "published_counts": [
+        37,
+        52
+      ]
+    },
+    {
+      "heroes": [
+        [
+          127,
+          421
+        ]
+      ],
+      "wins": 41,
+      "total": 60,
+      "win_rate": 0.6833333333333333,
+      "published_rate": 0.683,
+      "published_counts": [
+        41,
+        19
+      ]
+    },
+    {
+      "heroes": [
+        [
+          72,
+          104
+        ]
+      ],
+      "wins": 15,
+      "total": 22,
+      "win_rate": 0.6818181818181818,
+      "published_rate": 0.682,
+      "published_counts": [
+        15,
+        7
+      ]
+    },
+    {
+      "heroes": [
+        [
+          62,
+          77
+        ]
+      ],
+      "wins": 108,
+      "total": 160,
+      "win_rate": 0.675,
+      "published_rate": 0.675,
+      "published_counts": [
+        108,
+        160
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          99
+        ]
+      ],
+      "wins": 12979,
+      "total": 27863,
+      "win_rate": 0.46581487994831855,
+      "published_rate": 0.466,
+      "published_counts": [
+        12979,
+        27863
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          157
+        ]
+      ],
+      "wins": 11014,
+      "total": 24355,
+      "win_rate": 0.4522274686922603,
+      "published_rate": 0.452,
+      "published_counts": [
+        11014,
+        24355
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          222
+        ]
+      ],
+      "wins": 10690,
+      "total": 21848,
+      "win_rate": 0.4892896374954229,
+      "published_rate": 0.489,
+      "published_counts": [
+        10690,
+        21848
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          555
+        ]
+      ],
+      "wins": 9937,
+      "total": 21180,
+      "win_rate": 0.4691690273843248,
+      "published_rate": 0.469,
+      "published_counts": [
+        9937,
+        21180
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          202
+        ]
+      ],
+      "wins": 10005,
+      "total": 21051,
+      "win_rate": 0.4752743337608665,
+      "published_rate": 0.475,
+      "published_counts": [
+        10005,
+        21051
+      ]
+    },
+    {
+      "heroes": [
+        [
+          106,
+          157,
+          497
+        ]
+      ],
+      "wins": 73,
+      "total": 102,
+      "win_rate": 0.7156862745098039,
+      "published_rate": 0.716,
+      "published_counts": [
+        73,
+        102
+      ]
+    },
+    {
+      "heroes": [
+        [
+          22,
+          143,
+          238
+        ]
+      ],
+      "wins": 73,
+      "total": 103,
+      "win_rate": 0.7087378640776699,
+      "published_rate": 0.709,
+      "published_counts": [
+        73,
+        103
+      ]
+    },
+    {
+      "heroes": [
+        [
+          11,
+          18,
+          36
+        ]
+      ],
+      "wins": 75,
+      "total": 107,
+      "win_rate": 0.7009345794392523,
+      "published_rate": 0.701,
+      "published_counts": [
+        75,
+        107
+      ]
+    },
+    {
+      "heroes": [
+        [
+          131,
+          222,
+          238
+        ]
+      ],
+      "wins": 79,
+      "total": 113,
+      "win_rate": 0.6991150442477876,
+      "published_rate": 0.699,
+      "published_counts": [
+        79,
+        113
+      ]
+    },
+    {
+      "heroes": [
+        [
+          19,
+          55,
+          75
+        ]
+      ],
+      "wins": 83,
+      "total": 119,
+      "win_rate": 0.6974789915966386,
+      "published_rate": 0.697,
+      "published_counts": [
+        83,
+        119
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          99,
+          222
+        ]
+      ],
+      "wins": 1333,
+      "total": 2653,
+      "win_rate": 0.5024500565397663,
+      "published_rate": 0.502,
+      "published_counts": [
+        1333,
+        2653
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          497,
+          498
+        ]
+      ],
+      "wins": 1254,
+      "total": 2583,
+      "win_rate": 0.48548199767711964,
+      "published_rate": 0.485,
+      "published_counts": [
+        1254,
+        2583
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          99,
+          202
+        ]
+      ],
+      "wins": 1233,
+      "total": 2553,
+      "win_rate": 0.48296122209165687,
+      "published_rate": 0.483,
+      "published_counts": [
+        1233,
+        2553
+      ]
+    },
+    {
+      "heroes": [
+        [
+          51,
+          80,
+          99
+        ]
+      ],
+      "wins": 1194,
+      "total": 2439,
+      "win_rate": 0.48954489544895446,
+      "published_rate": 0.49,
+      "published_counts": [
+        1194,
+        2439
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          99,
+          157
+        ]
+      ],
+      "wins": 1097,
+      "total": 2356,
+      "win_rate": 0.4656196943972835,
+      "published_rate": 0.466,
+      "published_counts": [
+        1097,
+        2356
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          99
+        ],
+        [
+          157,
+          555
+        ]
+      ],
+      "wins": 164,
+      "total": 395,
+      "win_rate": 0.4151898734177215,
+      "published_rate": 0.415,
+      "published_counts": [
+        164,
+        395
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          99
+        ],
+        [
+          497,
+          498
+        ]
+      ],
+      "wins": 170,
+      "total": 366,
+      "win_rate": 0.4644808743169399,
+      "published_rate": 0.464,
+      "published_counts": [
+        170,
+        366
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          99
+        ],
+        [
+          157,
+          222
+        ]
+      ],
+      "wins": 157,
+      "total": 364,
+      "win_rate": 0.43131868131868134,
+      "published_rate": 0.431,
+      "published_counts": [
+        157,
+        364
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          99
+        ],
+        [
+          157,
+          412
+        ]
+      ],
+      "wins": 185,
+      "total": 362,
+      "win_rate": 0.511049723756906,
+      "published_rate": 0.511,
+      "published_counts": [
+        185,
+        362
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          157
+        ],
+        [
+          86,
+          99
+        ]
+      ],
+      "wins": 146,
+      "total": 350,
+      "win_rate": 0.41714285714285715,
+      "published_rate": 0.417,
+      "published_counts": [
+        146,
+        350
+      ]
+    },
+    {
+      "heroes": [
+        [
+          103,
+          222
+        ],
+        [
+          80,
+          157
+        ]
+      ],
+      "wins": 87,
+      "total": 117,
+      "win_rate": 0.7435897435897436,
+      "published_rate": 0.744,
+      "published_counts": [
+        87,
+        117
+      ]
+    },
+    {
+      "heroes": [
+        [
+          24,
+          67
+        ],
+        [
+          80,
+          81
+        ]
+      ],
+      "wins": 76,
+      "total": 103,
+      "win_rate": 0.7378640776699029,
+      "published_rate": 0.738,
+      "published_counts": [
+        76,
+        103
+      ]
+    },
+    {
+      "heroes": [
+        [
+          497,
+          498
+        ],
+        [
+          80,
+          107
+        ]
+      ],
+      "wins": 87,
+      "total": 120,
+      "win_rate": 0.725,
+      "published_rate": 0.725,
+      "published_counts": [
+        87,
+        120
+      ]
+    },
+    {
+      "heroes": [
+        [
+          11,
+          45
+        ],
+        [
+          80,
+          157
+        ]
+      ],
+      "wins": 76,
+      "total": 105,
+      "win_rate": 0.7238095238095238,
+      "published_rate": 0.724,
+      "published_counts": [
+        76,
+        105
+      ]
+    },
+    {
+      "heroes": [
+        [
+          45,
+          555
+        ],
+        [
+          80,
+          99
+        ]
+      ],
+      "wins": 96,
+      "total": 133,
+      "win_rate": 0.7218045112781954,
+      "published_rate": 0.722,
+      "published_counts": [
+        96,
+        133
+      ]
+    },
+    {
+      "heroes": [
+        [
+          59,
+          86,
+          99
+        ],
+        [
+          80,
+          238,
+          412
+        ]
+      ],
+      "wins": 8,
+      "total": 10,
+      "win_rate": 0.8,
+      "published_rate": 0.8,
+      "published_counts": [
+        8,
+        10
+      ]
+    },
+    {
+      "heroes": [
+        [
+          59,
+          86,
+          99
+        ],
+        [
+          80,
+          497,
+          498
+        ]
+      ],
+      "wins": 4,
+      "total": 10,
+      "win_rate": 0.4,
+      "published_rate": 0.4,
+      "published_counts": [
+        4,
+        10
+      ]
+    },
+    {
+      "heroes": [
+        [
+          59,
+          86,
+          99
+        ],
+        [
+          80,
+          145,
+          555
+        ]
+      ],
+      "wins": 6,
+      "total": 9,
+      "win_rate": 0.6666666666666666,
+      "published_rate": 0.667,
+      "published_counts": [
+        6,
+        9
+      ]
+    },
+    {
+      "heroes": [
+        [
+          80,
+          84,
+          412
+        ],
+        [
+          86,
+          99,
+          517
+        ]
+      ],
+      "wins": 4,
+      "total": 9,
+      "win_rate": 0.4444444444444444,
+      "published_rate": 0.444,
+      "published_counts": [
+        4,
+        9
+      ]
+    },
+    {
+      "heroes": [
+        [
+          25,
+          157,
+          222
+        ],
+        [
+          64,
+          84,
+          99
+        ]
+      ],
+      "wins": 5,
+      "total": 9,
+      "win_rate": 0.5555555555555556,
+      "published_rate": 0.555,
+      "published_counts": [
+        5,
+        9
+      ]
+    },
+    {
+      "heroes": [
+        [
+          19,
+          55,
+          497
+        ],
+        [
+          59,
+          238,
+          266
+        ]
+      ],
+      "wins": 1,
+      "total": 1,
+      "win_rate": 1.0,
+      "published_rate": 1.0,
+      "published_counts": [
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -67,22 +67,24 @@ def whole_history(fixtures, *, variance_per_day=14.0, prior=1.0):
     raise RuntimeError("whole-history fit did not converge")
 
 
-def hypernode_skills(fixtures, *, regularization=1.0):
-    """Hard-label H-ZGL with unit player contributions on equal-size rosters.
+def hypernode_skills(fixtures, *, regularization=1.0, allow_unequal=False):
+    """Hard-label H-ZGL with unit player contributions.
 
     Each fixture contains (left roster, right roster, signed margin). Equal roster
     sizes make the origin arbitrary. Centering at zero reduces problem (6) of
     Ricatte et al. to sparse ridge least squares, with regularization = mu/n.
-    Use zero (training mean) for an unseen player.
+    With unequal sides the overall mean is identifiable through roster size.
+    Pass allow_unequal=True to fit that unpenalized mean. For unseen players use
+    the mean of the returned ratings, as specified in Algorithm 1.
     """
     if not np.isfinite(regularization) or regularization <= 0:
         raise ValueError("regularization must be positive")
     index, rows, cols, values, margins = {}, [], [], [], []
     for i, (left, right, margin) in enumerate(fixtures):
         players = (*left, *right)
-        if (not len(left) or len(left) != len(right) or len(set(players)) != len(players)
+        if (not len(left) or not len(right) or (not allow_unequal and len(left) != len(right)) or len(set(players)) != len(players)
                 or not np.isfinite(margin)):
-            raise ValueError("expected disjoint equal-sized teams and a finite margin")
+            raise ValueError("invalid rosters or nonfinite margin")
         for team, sign in ((left, 1.), (right, -1.)):
             for player in team:
                 rows.append(i)
@@ -92,6 +94,24 @@ def hypernode_skills(fixtures, *, regularization=1.0):
     if not margins:
         raise ValueError("at least one training fixture required")
     design = coo_matrix((values, (rows, cols)), shape=(len(margins), len(index))).tocsr()
+    if allow_unequal:
+        from scipy.sparse import eye, hstack, vstack
+
+        size_gap = np.asarray(design.sum(axis=1))
+        if np.any(size_gap):
+            # s = centered skills + common mean. Game labels observe the common
+            # mean through team-size differences; only the centered part is shrunk.
+            games = hstack([design, size_gap])
+            penalty = hstack([sqrt(regularization) * eye(len(index)), np.zeros((len(index), 1))])
+            fit = lsqr(
+                vstack([games, penalty]),
+                np.r_[margins, np.zeros(len(index))],
+                atol=1e-10,
+                btol=1e-10,
+            )
+            if fit[1] not in (0, 1, 2, 4, 5):
+                raise RuntimeError("H-ZGL fit did not converge")
+            return {player: float(fit[0][i] + fit[0][-1]) for player, i in index.items()}
     fit = lsqr(design, margins, damp=sqrt(regularization), atol=1e-10, btol=1e-10)
     if fit[1] not in (0, 1, 2, 4, 5):
         raise RuntimeError("H-ZGL fit did not converge")

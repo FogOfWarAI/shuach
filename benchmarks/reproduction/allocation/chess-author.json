@@ -1,0 +1,25 @@
+{
+  "upstream_script_sha256": "0e3e7c64cef71525e2eb7adc527170c5ad4cdefcbadb7775e31b5c1af69b192f",
+  "R": "4.3.2",
+  "RSQLite": "2.3.9",
+  "train_rows": 3706973,
+  "test_rows": 1588703,
+  "seed": 12345678,
+  "out_of_sample_negative_log_likelihood": {
+    "null": 143202.927830342,
+    "streak1": 138585.318918524,
+    "streak2": 138200.82504381,
+    "streak3": 138048.494696486,
+    "streak4": 137930.554956655,
+    "streak5": 137883.320626485,
+    "winrate2": 138272.098327668,
+    "winrate3": 138155.095762936,
+    "winrate4": 138010.845559206
+  },
+  "matches_released_initial_states": {
+    "initialstate_losingstreak.csv": true,
+    "initialstate_winrate_1.csv": true,
+    "initialstate_winrate_2.csv": true,
+    "initialstate_winrate_3.csv": true
+  }
+}

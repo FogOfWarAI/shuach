@@ -1,0 +1,54 @@
+{
+  "source": "https://github.com/dotnet/infer/blob/main/src/Tutorials/ChessAnalysis.cs",
+  "sha256": "ca5448bfba0306b4cc48a7f42cda458fd406e7e158935e97463ba3b5bb3e98eb",
+  "infernet_nuget": "0.4.2504.701",
+  "seed": 1,
+  "players": 10,
+  "years": 10,
+  "games": 1000,
+  "infer_parameters": false,
+  "diagnostics": [
+    {
+      "parameter": "white advantage",
+      "posterior_mean": 219.2,
+      "posterior_variance": 1073.0,
+      "generated_truth": 248.02341397065186
+    },
+    {
+      "parameter": "skill[1][1]",
+      "posterior_mean": 1056.0,
+      "posterior_variance": 7681.0,
+      "generated_truth": 955.2
+    },
+    {
+      "parameter": "drawMargin[1][1]",
+      "posterior_mean": 1474.0,
+      "posterior_variance": 9188.0,
+      "generated_truth": 1549.0
+    },
+    {
+      "parameter": "skill[1][8]",
+      "posterior_mean": 1075.0,
+      "posterior_variance": 8328.0,
+      "generated_truth": 933.5
+    },
+    {
+      "parameter": "drawMargin[1][8]",
+      "posterior_mean": 1508.0,
+      "posterior_variance": 10110.0,
+      "generated_truth": 1558.0
+    },
+    {
+      "parameter": "skill[2][0]",
+      "posterior_mean": 1633.0,
+      "posterior_variance": 5564.0,
+      "generated_truth": 1571.0
+    },
+    {
+      "parameter": "drawMargin[2][0]",
+      "posterior_mean": 1192.0,
+      "posterior_variance": 15080.0,
+      "generated_truth": 1056.0
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "decisive_games": 5214609,
+  "focal_players": 60334,
+  "source_sha256": {
+    "matchtable_part1.Rda": "63dc473e19efa82362a8037381e7d44bd66c6b22f997da0e07e156965d7b13a4",
+    "matchtable_part2.Rda": "b28ce06ad1b93e88142930c03d27ce903bf97c31cc433cf7d33848a1b4a06a49"
+  },
+  "table1": {
+    "engagement": {
+      "mean": 170.6370205854079,
+      "median": 21.0,
+      "min": 5.0,
+      "max": 18764.0
+    },
+    "skill": {
+      "mean": 1524.6812410912587,
+      "median": 1517.6666666666667,
+      "min": 764.0,
+      "max": 2663.3333333333335
+    }
+  },
+  "initial_states": {
+    "losingstreak": {
+      "cells": 78,
+      "mismatches": 0,
+      "max_absolute_count_difference": 0
+    },
+    "winrate_1": {
+      "cells": 52,
+      "mismatches": 0,
+      "max_absolute_count_difference": 0
+    },
+    "winrate_2": {
+      "cells": 104,
+      "mismatches": 0,
+      "max_absolute_count_difference": 0
+    },
+    "winrate_3": {
+      "cells": 208,
+      "mismatches": 0,
+      "max_absolute_count_difference": 0
+    }
+  },
+  "cells": [
+    {
+      "gap": 1,
+      "games": 1886708,
+      "win_probability": 0.5962263370908482,
+      "author_reference": 0.5962263
+    },
+    {
+      "gap": 2,
+      "games": 1127966,
+      "win_probability": 0.6900234581538806,
+      "author_reference": 0.6900235
+    },
+    {
+      "gap": 3,
+      "games": 542269,
+      "win_probability": 0.7757441417451486,
+      "author_reference": 0.7757441
+    },
+    {
+      "gap": 4,
+      "games": 229651,
+      "win_probability": 0.8436018131860954,
+      "author_reference": 0.8436018
+    },
+    {
+      "gap": 5,
+      "games": 92266,
+      "win_probability": 0.8934602128628097,
+      "author_reference": 0.8934602
+    },
+    {
+      "gap": 6,
+      "games": 36052,
+      "win_probability": 0.9239709308776212,
+      "author_reference": 0.9239709
+    },
+    {
+      "gap": 7,
+      "games": 14203,
+      "win_probability": 0.9358586214180102,
+      "author_reference": 0.9358586
+    },
+    {
+      "gap": 8,
+      "games": 5373,
+      "win_probability": 0.9478875860785408,
+      "author_reference": 0.9478876
+    }
+  ],
+  "max_absolute_difference": 4.184611945845518e-08
+}

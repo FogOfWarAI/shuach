@@ -190,7 +190,9 @@ def run_ratings(config_path: Path, workspace: Path, output: Path):
                 },
                 "openskill": "PlackettLuce library defaults",
                 "openskill_bt_full": "BradleyTerryFull library defaults",
+                "openskill_bt_part": "BradleyTerryPart library defaults",
                 "openskill_tm_full": "ThurstoneMostellerFull library defaults",
+                "openskill_tm_part": "ThurstoneMostellerPart library defaults",
             },
             "evidence_type": "observed_prequential_prediction_under_timestamp_assumption",
         }

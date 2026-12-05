@@ -1,0 +1,104 @@
+{
+  "48": [
+    {
+      "figure": 1,
+      "epsilon": 0.2,
+      "eta": 0.02,
+      "delta_gap": 0.1,
+      "all_perfect_matching_costs": {
+        "0": 15,
+        "1": 90
+      },
+      "known_rank_run": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "rounds": 112905,
+        "certified": true
+      }
+    },
+    {
+      "figure": 2,
+      "epsilon": 0.2,
+      "eta": 0.02,
+      "delta_gap": 0.1,
+      "all_perfect_matching_costs": {
+        "0": 1,
+        "2": 1,
+        "1": 1
+      },
+      "known_rank_run": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "rounds": 1182,
+        "certified": true
+      }
+    }
+  ],
+  "101": {
+    "configurations": 72,
+    "policies_per_configuration": 2,
+    "max_error_against_theorem_3_3": 2.220446049250313e-15
+  },
+  "204": [
+    {
+      "p": 1,
+      "q": 1,
+      "alpha": 0.5,
+      "multisets": 165,
+      "partitions_per_multiset": 315,
+      "largest_ratio": 1.75,
+      "theorem_5_bound": 6.0
+    },
+    {
+      "p": 1,
+      "q": 2,
+      "alpha": 1,
+      "multisets": 165,
+      "partitions_per_multiset": 315,
+      "largest_ratio": 2.026585998068889,
+      "theorem_5_bound": 5.656854249492381
+    },
+    {
+      "p": 2,
+      "q": 2,
+      "alpha": 1,
+      "multisets": 165,
+      "partitions_per_multiset": 315,
+      "largest_ratio": 2.2722832252067433,
+      "theorem_5_bound": 5.656854249492381
+    },
+    {
+      "p": 2,
+      "q": 3,
+      "alpha": 2,
+      "multisets": 165,
+      "partitions_per_multiset": 315,
+      "largest_ratio": 3.175954807579796,
+      "theorem_5_bound": 7.559526299369239
+    }
+  ]
+}

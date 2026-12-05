@@ -1,0 +1,82 @@
+{
+  "record": 62,
+  "source": "https://www.sciencedirect.com/science/article/pii/S0306457324003698",
+  "fixture_archive": "https://github.com/Fire-Phoenixs/kpl-bp-dataset/tree/afc9ac64d38ef46125eea9866896de202fc44c8e",
+  "fixture_sha256": "a392a9b9000083e01b3b44c2937dd1f8b1761904ef0cf2e8aee7d154b57d197b",
+  "player_sha256": "9636eb95d2db972c4a503b17fae8bd7c75fe3d8523a8f2d965ec78c4df237d2b",
+  "all_source_fixtures": 11141,
+  "usable_chronological_splits": [
+    6412,
+    1550,
+    1467
+  ],
+  "hero_ids": 133,
+  "developer_partner_edges": 234,
+  "developer_counter_edges": 463,
+  "guide_pages_available": 117,
+  "guide_pages_missing": 23,
+  "graph_snapshot": "2026-12-06",
+  "train_validation_test": [
+    3000,
+    512,
+    1000
+  ],
+  "seed": 114,
+  "balance_definition": "Final absolute gold difference divided by the richer team's gold at most 0.10; gold is a label only.",
+  "timeline": "All player histories use only earlier dates. Through 2024 for training, 2025 for validation, 2026 held out. The developer guide is a retrospective 2026-12-06 snapshot, not a time-varying historical graph.",
+  "limits": "The publisher preview describes joint prediction, variational player strength and two graphs. The article's original two game extracts, developer edge types/weights, sequence similarity and thresholds, contrastive sampling/temperature, conditional prior, original balance label and objective coefficients are unavailable. The experiment measures these stated mechanisms using local choices.",
+  "comparisons": {
+    "both_views_joint": {
+      "epoch": 2,
+      "validation_outcome_logloss": 0.6906217718083782,
+      "outcome": {
+        "log_loss": 0.6857834140856823,
+        "accuracy": 0.562,
+        "auc": 0.5849286369517583
+      },
+      "economy_balance": {
+        "log_loss": 0.6523825973885273,
+        "accuracy": 0.698,
+        "auc": 0.5072558302814095
+      }
+    },
+    "no_developer_edges": {
+      "epoch": 2,
+      "validation_outcome_logloss": 0.690538987262211,
+      "outcome": {
+        "log_loss": 0.6842185116836315,
+        "accuracy": 0.573,
+        "auc": 0.5940498079226402
+      },
+      "economy_balance": {
+        "log_loss": 0.6541047284388825,
+        "accuracy": 0.698,
+        "auc": 0.4993002713523975
+      }
+    },
+    "no_player_history": {
+      "epoch": 1,
+      "validation_outcome_logloss": 0.693604137923283,
+      "outcome": {
+        "log_loss": 0.6935730079276873,
+        "accuracy": 0.479,
+        "auc": 0.47647402849714987
+      },
+      "economy_balance": {
+        "log_loss": 0.672697810512609,
+        "accuracy": 0.698,
+        "auc": 0.4893736124025123
+      }
+    },
+    "outcome_only": {
+      "epoch": 2,
+      "validation_outcome_logloss": 0.6902476145075815,
+      "outcome": {
+        "log_loss": 0.6810274676524241,
+        "accuracy": 0.572,
+        "auc": 0.5963491281410357
+      },
+      "economy_balance": null
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "record": 60,
+  "paper": "https://openreview.net/forum?id=2D36otXvBE",
+  "generator": "100,000 uniform independent matchups, three RPS symbols; draws 0.5",
+  "split_seed": 104,
+  "test_size_each_fold": 20000,
+  "network": "NRT then NCT with 81 codebook entries; 100 epochs each; linear learning rate from 0.00025. Mini-batch 4000; 9 distinct pair losses weighted by actual minibatch frequencies. Architecture uses the local Shuach implementation.",
+  "paper_table_5_rps_pairwin_tabular_test": 1.0,
+  "paper_table_1_fraction": {
+    "nrt": 0.511,
+    "nct": 1.0
+  },
+  "folds": [
+    {
+      "pairwin_table": 1.0,
+      "nrt": 0.5584,
+      "nct": 1.0
+    },
+    {
+      "pairwin_table": 1.0,
+      "nrt": 0.77935,
+      "nct": 1.0
+    },
+    {
+      "pairwin_table": 1.0,
+      "nrt": 0.77835,
+      "nct": 1.0
+    },
+    {
+      "pairwin_table": 1.0,
+      "nrt": 0.5465,
+      "nct": 1.0
+    },
+    {
+      "pairwin_table": 1.0,
+      "nrt": 0.33635,
+      "nct": 1.0
+    }
+  ],
+  "mean": {
+    "pairwin_table": 1.0,
+    "nrt": 0.5997899999999999,
+    "nct": 1.0
+  }
+}

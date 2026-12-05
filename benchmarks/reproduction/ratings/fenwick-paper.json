@@ -1,0 +1,81 @@
+{
+  "source_revision": "c3ffbcdc71c4a09a3af685dd042b638019390030",
+  "bootstrap_replicates": 4000,
+  "block_hours": 6,
+  "margin_pp": 1,
+  "equivalence_tests": {
+    "true": {
+      "grid_true": {
+        "contrasts": 84,
+        "equivalent": 84,
+        "max_excess_bad_pp": 0.1242352649080942
+      },
+      "true_delta0": {
+        "contrasts": 24,
+        "equivalent": 24,
+        "max_excess_bad_pp": 0.05073685559363972
+      },
+      "true_growth": {
+        "contrasts": 12,
+        "equivalent": 12,
+        "max_excess_bad_pp": 0.023695027016403473
+      },
+      "true_k": {
+        "contrasts": 12,
+        "equivalent": 12,
+        "max_excess_bad_pp": 0.046716550407809344
+      }
+    },
+    "bucket": {
+      "grid_bucket": {
+        "contrasts": 84,
+        "equivalent": 10,
+        "max_excess_bad_pp": 65.90942014743354
+      },
+      "bucket_delta0": {
+        "contrasts": 24,
+        "equivalent": 5,
+        "max_excess_bad_pp": 29.9608168167326
+      },
+      "bucket_growth": {
+        "contrasts": 12,
+        "equivalent": 3,
+        "max_excess_bad_pp": 35.15206593911523
+      },
+      "bucket_k": {
+        "contrasts": 12,
+        "equivalent": 0,
+        "max_excess_bad_pp": 25.773886866876932
+      }
+    }
+  },
+  "uniform_geometry": {
+    "comparisons": 102,
+    "mean_absolute_error_pp": 0.3353967682115939,
+    "max_absolute_error_pp": 0.5636598191143011
+  },
+  "empirical_geometry": {
+    "mean_absolute_error_pp": 0.06750636141321002,
+    "max_absolute_error_pp": 0.3365652452824135
+  },
+  "author_host_medians_ns": {
+    "Churn": 373.20000000000005,
+    "Nearest8": 46.205,
+    "RangeCount": 60.22,
+    "Rank": 26.22
+  },
+  "local_go": "go version go1.24.7 windows/amd64",
+  "local_test_packages_passed": 3,
+  "local_author_implementation_ns_per_op": {
+    "BenchmarkRank": [
+      12.2,
+      12.39,
+      12.04
+    ],
+    "BenchmarkRangeCount": [
+      27.08,
+      27.3,
+      27.79
+    ]
+  }
+}

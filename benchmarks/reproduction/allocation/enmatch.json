@@ -1,0 +1,49 @@
+{
+  "commit": "347a27d2f02fd12835a514269330e2e548c623b1",
+  "results": {
+    "simplematch_18_3_100_100000_linear_opt.csv": {
+      "sha256": "3e1586535fb0297da0fb66d1f75a36187e8722364893a682059136a501ec511d",
+      "instances": 1000,
+      "comparison": {
+        "input_order": 17463.427,
+        "author_division": 1510.317,
+        "published_assignment": 22.333
+      },
+      "assignment_cost_equals_published_label": 1000,
+      "verified_global_optima": null
+    },
+    "simplematch_20_10_1000_100000_linear_opt.csv": {
+      "sha256": "29ad8778ca60d86dec159d3a5770c6afe6cdff4e334598a6220ecd9656595921",
+      "instances": 1000,
+      "comparison": {
+        "input_order": 1026192.42,
+        "author_division": 158423.23,
+        "published_assignment": 19.638
+      },
+      "assignment_cost_equals_published_label": 1000,
+      "verified_global_optima": null
+    },
+    "simplematch_60_10_1000_100000_linear_opt.csv": {
+      "sha256": "7d9c360681b824b73baa0c5856b3cdeef410f586b38d09d10d0ac2672b53fbf5",
+      "instances": 1000,
+      "comparison": {
+        "input_order": 3168169.243,
+        "author_division": 154251.965,
+        "published_assignment": 185.603
+      },
+      "assignment_cost_equals_published_label": 1000,
+      "verified_global_optima": null
+    },
+    "simplematch_6_3_100_100000_linear_opt.csv": {
+      "sha256": "a987e711c16120a376c3dbefb45a262961a0444d38718fc5ca36d165e1d81b48",
+      "instances": 1000,
+      "comparison": {
+        "input_order": 5667.558,
+        "author_division": 1622.128,
+        "published_assignment": 1245.806
+      },
+      "assignment_cost_equals_published_label": 1000,
+      "verified_global_optima": 1000
+    }
+  }
+}

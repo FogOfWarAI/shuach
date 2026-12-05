@@ -131,16 +131,25 @@ class TrueSkillRating:
 class OpenSkillRating:
     """Use an OpenSkill team model with a common delayed-feedback replay interface.
 
-    algorithm selects PlackettLuce (default), BradleyTerryFull or ThurstoneMostellerFull.
+    Supports all five Weng–Lin OpenSkill models, with PlackettLuce as the default.
     features returns the left side's win score on the log-odds scale. The rating
     runner fits a separate validation calibrator to obtain loss/draw/win probabilities.
     """
 
     def __init__(self, algorithm="PlackettLuce"):
-        from openskill.models import BradleyTerryFull, PlackettLuce, ThurstoneMostellerFull
+        from openskill.models import (
+            BradleyTerryFull,
+            BradleyTerryPart,
+            PlackettLuce,
+            ThurstoneMostellerFull,
+            ThurstoneMostellerPart,
+        )
 
         algorithms = {
-            cls.__name__: cls for cls in (PlackettLuce, BradleyTerryFull, ThurstoneMostellerFull)
+            cls.__name__: cls for cls in (
+                PlackettLuce, BradleyTerryFull, BradleyTerryPart,
+                ThurstoneMostellerFull, ThurstoneMostellerPart,
+            )
         }
         if algorithm not in algorithms:
             raise ValueError(f"Unknown OpenSkill team model: {algorithm}")
@@ -177,7 +186,9 @@ RATING_MODELS = {
     "trueskill": TrueSkillRating,
     "openskill": OpenSkillRating,
     "openskill_bt_full": partial(OpenSkillRating, "BradleyTerryFull"),
+    "openskill_bt_part": partial(OpenSkillRating, "BradleyTerryPart"),
     "openskill_tm_full": partial(OpenSkillRating, "ThurstoneMostellerFull"),
+    "openskill_tm_part": partial(OpenSkillRating, "ThurstoneMostellerPart"),
 }
 
 # A one-on-one model cannot be selected by the native six-on-six Overwatch runner.

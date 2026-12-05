@@ -1,0 +1,90 @@
+[
+  {
+    "opponents": 4,
+    "replications": 500,
+    "theta_draws": 10000,
+    "opponent_draws": 50,
+    "posterior_sample": 500,
+    "rng_seed": 20261210,
+    "mean_coverage": [
+      0.49754000000000004,
+      0.9478200000000008
+    ],
+    "central_95_intervals": [
+      [
+        0.45295,
+        0.538
+      ],
+      [
+        0.926,
+        0.966
+      ]
+    ]
+  },
+  {
+    "opponents": 10,
+    "replications": 500,
+    "theta_draws": 10000,
+    "opponent_draws": 50,
+    "posterior_sample": 500,
+    "rng_seed": 20261216,
+    "mean_coverage": [
+      0.4940199999999997,
+      0.9463039999999997
+    ],
+    "central_95_intervals": [
+      [
+        0.452,
+        0.536
+      ],
+      [
+        0.926,
+        0.968
+      ]
+    ]
+  },
+  {
+    "opponents": 20,
+    "replications": 500,
+    "theta_draws": 10000,
+    "opponent_draws": 50,
+    "posterior_sample": 500,
+    "rng_seed": 20261226,
+    "mean_coverage": [
+      0.49002400000000007,
+      0.943960000000001
+    ],
+    "central_95_intervals": [
+      [
+        0.448,
+        0.534
+      ],
+      [
+        0.922,
+        0.964
+      ]
+    ]
+  },
+  {
+    "opponents": 50,
+    "replications": 500,
+    "theta_draws": 10000,
+    "opponent_draws": 50,
+    "posterior_sample": 500,
+    "rng_seed": 20261256,
+    "mean_coverage": [
+      0.4809599999999998,
+      0.9387320000000008
+    ],
+    "central_95_intervals": [
+      [
+        0.43,
+        0.532
+      ],
+      [
+        0.91295,
+        0.962
+      ]
+    ]
+  }
+]

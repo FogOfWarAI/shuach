@@ -1,0 +1,46 @@
+{
+  "paper_record": 105,
+  "author_revision": "df9e4bde9b0d9f42f85bc8c4c8e0af024c64c0c5",
+  "data_sha256": "dd5d01b8fc84ca4e9c788eab942f73bf9a580be542a2ef6041dbf03733e80a7c",
+  "data_source": "https://github.com/ktsb3/league-of-legends-data-analysis-and-prediction-model/tree/0472260782170f3ea0fd9566224f7d4f6665d313",
+  "method": "Author train_lol.py unchanged learning and graph logic; TensorFlow v1 compatibility, SciPy import and numpy dtype updates",
+  "environment": "TensorFlow 2.12 compat.v1, numpy 1.26.4, pandas 1.5.3, scipy 1.13.1",
+  "difference": "October 16 archive in place of author's October 5 filename; train_lol.py defaults hidden=16, dropout=0.5, seed=123; article Table IV selected from wider grid. The author loader imputes and scales across whole league graphs. These are transductive node labels, not prospective match forecasts.",
+  "paper_table_iv": {
+    "gcn_delta": 0.551,
+    "gcn_cheby_delta": 0.619,
+    "gcn_cheby_default": 0.541
+  },
+  "runs": {
+    "gcn_delta": {
+      "epochs": 97,
+      "loss": 0.69379,
+      "accuracy": 0.53475,
+      "labeled_nodes_train_validation_test": [
+        1435,
+        934,
+        518
+      ]
+    },
+    "gcn_cheby_delta": {
+      "epochs": 126,
+      "loss": 0.68582,
+      "accuracy": 0.68726,
+      "labeled_nodes_train_validation_test": [
+        1435,
+        934,
+        518
+      ]
+    },
+    "gcn_cheby_default": {
+      "epochs": 120,
+      "loss": 0.7225,
+      "accuracy": 0.5251,
+      "labeled_nodes_train_validation_test": [
+        1435,
+        934,
+        518
+      ]
+    }
+  }
+}

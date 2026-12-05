@@ -1,6 +1,6 @@
 # Shuach · 耍起
 
-[覆盖情况与待补方法](docs/literature-coverage.md) · [逐篇文献清单](docs/literature-coverage.csv) · [实验结果与复现命令](benchmarks/literature/README.md)
+[覆盖情况与待补方法](docs/literature-coverage.md) · [逐篇文献清单](docs/literature-coverage.csv) · [实验结果与复现命令](benchmarks/literature/README.md) · [70 条方法与实验复核](docs/literature-reproduction.csv)
 
 [文档首页](https://fogofwarai.github.io/shuach/) · [查询 Python API](https://fogofwarai.github.io/shuach/reference/)
 

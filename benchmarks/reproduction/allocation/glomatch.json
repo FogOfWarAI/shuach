@@ -1,0 +1,18 @@
+{
+  "commit": "2f18cc50ce507c3ca2a2b7da40dd8f09ddc6d3b8",
+  "profile_rows": 1000,
+  "sha256": {
+    "ball-win-LRModel-20.pt": "b1cc012be2cf2cf93968a1ddfe60802df0de2070e154072d2d6e806d6cef1afc",
+    "profile-demo.csv": "32962939033097e47ab23127010a33906c1f39dada0374942d20e39472e1251e"
+  },
+  "results": {
+    "author_random": {
+      "games": 2000,
+      "mean_absolute_predicted_margin": 0.24259992653131485
+    },
+    "adjacent_sorted": {
+      "games": 2000,
+      "mean_absolute_predicted_margin": 0.16226439499855042
+    }
+  }
+}

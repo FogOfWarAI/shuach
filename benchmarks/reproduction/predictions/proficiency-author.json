@@ -1,0 +1,26 @@
+{
+  "record": 12,
+  "author_zip_sha256": "8d4ead95b0f3f52baa876d28df8ecef013bf1eb9c91726c8acbdb157ec98f6db",
+  "dataset_sha256": "dd5d01b8fc84ca4e9c788eab942f73bf9a580be542a2ef6041dbf03733e80a7c",
+  "full_width_forward_backward": {
+    "width": 384,
+    "matches": 2,
+    "parameters": 13297153,
+    "loss": 0.6806545257568359
+  },
+  "trained": {
+    "width": 32,
+    "heads": 8,
+    "history_layers": 3,
+    "lineup_layers": 4,
+    "history_length": 32,
+    "train_games": 512,
+    "test_games": 128,
+    "seed": 1339,
+    "cutoff": "2020-07-01",
+    "epochs": 3,
+    "test_log_loss": 0.6855534236296938,
+    "constant_log_loss": 0.6929335534771953
+  },
+  "difference": "Professional Oracle's Elixir history with observed patches and sides substitutes for restricted 321M game corpus. Original supplementary model.py executed unmodified; reduced width and CPU training budget used for held-out metrics."
+}

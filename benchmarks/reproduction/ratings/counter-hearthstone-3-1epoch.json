@@ -1,0 +1,97 @@
+{
+  "source": "https://zenodo.org/records/13383407",
+  "M": 3,
+  "epochs": 1,
+  "folds": [
+    {
+      "fold": 1,
+      "train_size": 8123943,
+      "test_size": 2030986,
+      "decks": 91,
+      "train": {
+        "elo_small_k": 0.8081624895694123,
+        "elo_rcc": 0.8239671302469749
+      },
+      "test": {
+        "elo_small_k": 0.8068524352211192,
+        "elo_rcc": 0.8213803541728008
+      },
+      "split_sha256": [
+        "35902b79137c13fe40a2c9af9d6447b97a9420dfa13fc2b79b099270fca06d34",
+        "dc48db32f8cb222d8ed203eea4238e88dbf764f338c63568ec6c92dcd28ae504"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_size": 8123943,
+      "test_size": 2030986,
+      "decks": 91,
+      "train": {
+        "elo_small_k": 0.8133980014384641,
+        "elo_rcc": 0.8160208657298555
+      },
+      "test": {
+        "elo_small_k": 0.8012054243603846,
+        "elo_rcc": 0.8053659651026644
+      },
+      "split_sha256": [
+        "8ef9a35721d01b7076314a7362d61e474737fad9cfcb34acd71e2e15e21616a6",
+        "ea930abb884d12b15c1d82228ec707a4e5fcf1e4ac81d93c01e27fc404c4710b"
+      ]
+    },
+    {
+      "fold": 3,
+      "train_size": 8123943,
+      "test_size": 2030986,
+      "decks": 91,
+      "train": {
+        "elo_small_k": 0.8094753988303462,
+        "elo_rcc": 0.8068500726802244
+      },
+      "test": {
+        "elo_small_k": 0.8032167626955578,
+        "elo_rcc": 0.8042280941375273
+      },
+      "split_sha256": [
+        "f3a6f913faabd810feec63162dba0182018cf7a85ee3246654abd41d3c42adf7",
+        "c53587cade9734cc63b627135c8b861e755164317e97ba680acd4cca96dbd6b9"
+      ]
+    },
+    {
+      "fold": 4,
+      "train_size": 8123943,
+      "test_size": 2030986,
+      "decks": 91,
+      "train": {
+        "elo_small_k": 0.8069021409923728,
+        "elo_rcc": 0.8175957167597064
+      },
+      "test": {
+        "elo_small_k": 0.8128623240140503,
+        "elo_rcc": 0.8196427744947528
+      },
+      "split_sha256": [
+        "dad94ae96c55493460c7d25ebd00f353621773e2946f771fd7ddf021c8ef2e17",
+        "69fc2ec5c266386db2892ce9e3ad36ab441f88eb5e7bb946ee17cf1770ab2fc0"
+      ]
+    },
+    {
+      "fold": 5,
+      "train_size": 8123944,
+      "test_size": 2030985,
+      "decks": 91,
+      "train": {
+        "elo_small_k": 0.8178147215194984,
+        "elo_rcc": 0.8094701292869572
+      },
+      "test": {
+        "elo_small_k": 0.8190799045783204,
+        "elo_rcc": 0.8069527839939734
+      },
+      "split_sha256": [
+        "0331602c83cc81b2f80f4b9ce38759821404144534b97b466e4c4f9c234d4988",
+        "96c315a8129958bbe8fa1f6b77c68b92462f06ede36f40ec67c340c1fb1ba79f"
+      ]
+    }
+  ]
+}

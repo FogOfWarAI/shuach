@@ -1,0 +1,83 @@
+{
+  "train_years": [
+    2003,
+    2004
+  ],
+  "test_years": [
+    2005,
+    2006
+  ],
+  "train": 6491,
+  "test": 6514,
+  "sha256_seasons": [
+    "3de52554b02c22637b753636025a6c5482e00ef8a7380211bf4a44a46e488651",
+    "16db55f8858217c4be80e6d2cd99723d42956e64147935cb36f9ffe356436ce2",
+    "d6a28569145fa4685e70610a92dda6f3eea4054429703b0e5649ffbd276b641f",
+    "12ea9156e0a663ca7bb4fed52149c99def9d6a7fd2cf7022b9dad1ad3545e10c"
+  ],
+  "published": {
+    "elo": 0.3422,
+    "gelo": 0.3388
+  },
+  "mean_error": {
+    "elo": 0.34249309180227205,
+    "gelo": 0.3401289530242554
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "elo": {
+        "prediction_error": 0.34249309180227205,
+        "equal_predictions": 11
+      },
+      "gelo": {
+        "prediction_error": 0.3409579367516119,
+        "equal_predictions": 11
+      }
+    },
+    {
+      "seed": 1,
+      "elo": {
+        "prediction_error": 0.34249309180227205,
+        "equal_predictions": 11
+      },
+      "gelo": {
+        "prediction_error": 0.33926926619588577,
+        "equal_predictions": 11
+      }
+    },
+    {
+      "seed": 2,
+      "elo": {
+        "prediction_error": 0.34249309180227205,
+        "equal_predictions": 11
+      },
+      "gelo": {
+        "prediction_error": 0.33896223518575375,
+        "equal_predictions": 11
+      }
+    },
+    {
+      "seed": 3,
+      "elo": {
+        "prediction_error": 0.34249309180227205,
+        "equal_predictions": 11
+      },
+      "gelo": {
+        "prediction_error": 0.3412649677617439,
+        "equal_predictions": 11
+      }
+    },
+    {
+      "seed": 4,
+      "elo": {
+        "prediction_error": 0.34249309180227205,
+        "equal_predictions": 11
+      },
+      "gelo": {
+        "prediction_error": 0.3401903592262819,
+        "equal_predictions": 11
+      }
+    }
+  ]
+}

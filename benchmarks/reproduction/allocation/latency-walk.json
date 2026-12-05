@@ -1,0 +1,93 @@
+{
+  "coordinates": [
+    0,
+    2,
+    7,
+    3,
+    5,
+    9
+  ],
+  "events": 30000,
+  "burn_in": 1000,
+  "seed": 178,
+  "stationary_cases": [
+    {
+      "groups": 2,
+      "states": 16,
+      "beta": 0.0,
+      "optimal_diameter": 7,
+      "minmax": 7,
+      "boundary_first": 7,
+      "eq9_expected_diameter": 8.0,
+      "eq11_stationary_expected_diameter": 8.0,
+      "algorithm3_stationary_diameter": 8.0,
+      "algorithm3_sample_diameter": 8.001379310344827,
+      "eq9_balance_residual_on_eq11": 0.0
+    },
+    {
+      "groups": 2,
+      "states": 16,
+      "beta": 0.25,
+      "optimal_diameter": 7,
+      "minmax": 7,
+      "boundary_first": 7,
+      "eq9_expected_diameter": 7.755081337596291,
+      "eq11_stationary_expected_diameter": 7.5378828427399895,
+      "algorithm3_stationary_diameter": 8.0,
+      "algorithm3_sample_diameter": 8.001379310344827,
+      "eq9_balance_residual_on_eq11": 0.030614832800463662
+    },
+    {
+      "groups": 2,
+      "states": 16,
+      "beta": 1.0,
+      "optimal_diameter": 7,
+      "minmax": 7,
+      "boundary_first": 7,
+      "eq9_expected_diameter": 7.238405844044234,
+      "eq11_stationary_expected_diameter": 7.0359724199241835,
+      "algorithm3_stationary_diameter": 8.0,
+      "algorithm3_sample_diameter": 8.001379310344827,
+      "eq9_balance_residual_on_eq11": 0.0951992694944706
+    },
+    {
+      "groups": 3,
+      "states": 27,
+      "beta": 0.0,
+      "optimal_diameter": 3,
+      "minmax": 3,
+      "boundary_first": 4,
+      "eq9_expected_diameter": 6.888888888888889,
+      "eq11_stationary_expected_diameter": 6.88888888888889,
+      "algorithm3_stationary_diameter": 6.88888888888889,
+      "algorithm3_sample_diameter": 6.858586206896551,
+      "eq9_balance_residual_on_eq11": 0.0
+    },
+    {
+      "groups": 3,
+      "states": 27,
+      "beta": 0.25,
+      "optimal_diameter": 3,
+      "minmax": 3,
+      "boundary_first": 4,
+      "eq9_expected_diameter": 5.91371789436142,
+      "eq11_stationary_expected_diameter": 4.949827238499354,
+      "algorithm3_stationary_diameter": 6.461396793014157,
+      "algorithm3_sample_diameter": 6.451275862068965,
+      "eq9_balance_residual_on_eq11": 0.2217194657706819
+    },
+    {
+      "groups": 3,
+      "states": 27,
+      "beta": 1.0,
+      "optimal_diameter": 3,
+      "minmax": 3,
+      "boundary_first": 4,
+      "eq9_expected_diameter": 3.7533485846058516,
+      "eq11_stationary_expected_diameter": 3.163365381585026,
+      "algorithm3_stationary_diameter": 5.7539225364396644,
+      "algorithm3_sample_diameter": 5.749965517241379,
+      "eq9_balance_residual_on_eq11": 1.324045177725548
+    }
+  ]
+}

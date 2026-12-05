@@ -1,0 +1,16 @@
+{
+  "initial_rating": 1000,
+  "max_hand_points": 80,
+  "maximum_rating_change": 50.0,
+  "published_maximum_rating_change": 50,
+  "alpha": -0.0032041199826559246,
+  "beta_tuned_in_paper": -0.01269,
+  "equal_hand_rating_gap": 500,
+  "predicted_score_ratio": 0.025,
+  "paper_ratio": 0.025,
+  "changes_when_observation_equals_benchmark": {
+    "strong": 0.0,
+    "weak": 0.0
+  },
+  "observation": "The paper requires a positive hand coefficient in its sign discussion but reports a negative selected beta."
+}

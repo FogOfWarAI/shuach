@@ -1,0 +1,117 @@
+{
+  "as_of": "2026-12-06",
+  "probes": [
+    {
+      "record": 40,
+      "semantic_scholar": [
+        "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/CoG64752.2025.11114238?fields=title,openAccessPdf,externalIds",
+        200,
+        "CLOSED; empty URL"
+      ],
+      "openalex": [
+        "https://api.openalex.org/works/doi:10.1109/CoG64752.2025.11114238",
+        200,
+        "closed; no repository holds full text, publisher DOI and KCL metadata only"
+      ],
+      "publisher_pdf": [
+        "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11114238",
+        418,
+        "HTML access challenge"
+      ],
+      "publisher_api": [
+        "https://ieeexploreapi.ieee.org/api/v1/search/articles?article_number=11114238",
+        403,
+        "Developer Inactive; no active API credential"
+      ],
+      "author_and_conference": [
+        "https://yanxue7.github.io/",
+        "https://github.com/yanxue7?tab=repositories",
+        "https://cog2025.inesc-id.pt/program/",
+        "https://kclpure.kcl.ac.uk/portal/en/publications/2ffc8ba3-2935-40bc-9d46-b3586311d024"
+      ],
+      "local_catalog": "metadata only; no PIE author file for this DOI in the survey tree",
+      "remaining": "Player interactions, monotone team readout and online update likelihood.",
+      "github_repository_search": {
+        "endpoint": "https://api.github.com/search/repositories",
+        "public_repository_results": {
+          "Permutation-Invariant Multi-Entity Evaluation": 0,
+          "PIE user:yanxue7": 0
+        },
+        "scope": "These public repository searches only; code-only or privately shared implementations are not covered."
+      }
+    },
+    {
+      "record": 53,
+      "semantic_scholar": [
+        "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1117/12.3034800?fields=title,openAccessPdf,externalIds",
+        200,
+        "CLOSED; empty URL"
+      ],
+      "openalex": [
+        "https://api.openalex.org/works/doi:10.1117/12.3034800",
+        200,
+        "closed; publisher DOI only"
+      ],
+      "publisher_doi": [
+        "https://doi.org/10.1117/12.3034800",
+        200,
+        "HTML browser challenge, no paper"
+      ],
+      "conference_contents": "https://www.proceedings.com/content/075/075644webtoc.pdf",
+      "local_catalog": "metadata only; no CEMOP full text in the survey tree",
+      "remaining": "Teammate and opponent effects, combination into outcome predictions and training inputs.",
+      "github_repository_search": {
+        "endpoint": "https://api.github.com/search/repositories",
+        "public_repository_results": {
+          "CEMOP MOBA": 0,
+          "CEMOP Jiangfeng": 0,
+          "3034800 CEMOP": 0
+        },
+        "scope": "These public repository searches only; code-only or privately shared implementations are not covered."
+      }
+    },
+    {
+      "record": 12,
+      "paper": "https://doi.org/10.21203/rs.3.rs-10625437/v1",
+      "deposit": [
+        "https://zenodo.org/api/records/21873669",
+        200,
+        "metadata.access_right=restricted; files=null"
+      ],
+      "file_listing": [
+        "https://zenodo.org/api/records/21873669/files",
+        403,
+        "no public file inventory"
+      ],
+      "reported_split": [
+        310000000,
+        11146032
+      ],
+      "remaining": "The paper links a public code archive at Research Square. Its 321,146,032 fixture Zenodo deposit does not expose data files to this unauthenticated session.",
+      "supplement": [
+        "https://assets-eu.researchsquare.com/files/rs-10625437/v1/5b325ed51961856276b6277f.zip",
+        200,
+        "Public supplementary code, SHA-256 8d4ead95b0f3f52baa876d28df8ecef013bf1eb9c91726c8acbdb157ec98f6db"
+      ]
+    },
+    {
+      "record": 62,
+      "publisher_full_record": [
+        "https://api.elsevier.com/content/article/pii/S0306457324003698?view=FULL",
+        401,
+        "AUTHENTICATION_ERROR; no API key."
+      ],
+      "paper": "https://doi.org/10.1016/j.ipm.2024.104010",
+      "remaining": "Original game knowledge graph, verified training targets and player histories unavailable in reviewed materials."
+    },
+    {
+      "record": 140,
+      "author_page": [
+        "https://zyrcant.github.io/publication/do-using-2021/",
+        200,
+        "Publication page provides its PDF, without data/code links."
+      ],
+      "remaining": "5,000 sampled 2020 ranked game identifiers and collection-time champion mastery/season statistics."
+    }
+  ]
+}

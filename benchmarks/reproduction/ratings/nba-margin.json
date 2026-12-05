@@ -1,0 +1,47 @@
+{
+  "source": "https://api.kaggle.com/v1/datasets/download/wyattowalsh/basketball/csv%2Fgame.csv?datasetVersionNumber=227",
+  "snapshot_sha256": "f2b15f737d8d5cb8015676067ae62dfd42f9d5e79ae2f6645a953d8babbb5b43",
+  "games": 11311,
+  "first_last_dates": [
+    "2013-01-01 00:00:00",
+    "2023-03-12 00:00:00"
+  ],
+  "train": 7917,
+  "validation": 2262,
+  "test": 1132,
+  "published_games": 13619,
+  "published_brier": {
+    "elo": 0.2274,
+    "movda": 0.2258
+  },
+  "evaluated": {
+    "elo": {
+      "k": 32,
+      "lambda": 0,
+      "validation_brier": 0.23034953795505692,
+      "holdout_brier": 0.23601889583397576,
+      "holdout_accuracy": 0.6148409893992933,
+      "holdout_margin_mae": 10.15773752787232,
+      "fitted_parameters": [
+        23.94606160844542,
+        0.001344672411713546,
+        -5.3630225722325144e-14,
+        2.75349780483351
+      ]
+    },
+    "movda": {
+      "k": 8,
+      "lambda": 1,
+      "validation_brier": 0.22856715508936704,
+      "holdout_brier": 0.23606937866314887,
+      "holdout_accuracy": 0.6174911660777385,
+      "holdout_margin_mae": 10.203818811503787,
+      "fitted_parameters": [
+        18.514050629271843,
+        0.0022682142913979736,
+        7.195033361948752e-13,
+        2.724831506556926
+      ]
+    }
+  }
+}

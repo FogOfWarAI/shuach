@@ -99,8 +99,8 @@ def metrics(y, p):
     return {"log_loss": log_loss(y, p), "accuracy": accuracy_score(y, pred), "ece_10_bins": ece}
 
 
-def evaluate(root):
-    (x, y), (xv, yv), (xt, yt) = design(root)
+def evaluate_design(splits, hidden=64):
+    (x, y), (xv, yv), (xt, yt) = splits
     report = {}
     torch.set_num_threads(2)
     for seed in (0, 1, 2):
@@ -108,14 +108,14 @@ def evaluate(root):
         for uncertain in (False, True):
             torch.manual_seed(seed)
             model = (
-                UncertainClassifier(x.shape[1], hidden=64)
+                UncertainClassifier(x.shape[1], hidden=hidden)
                 if uncertain
                 else nn.Sequential(
-                    nn.Linear(x.shape[1], 64),
+                    nn.Linear(x.shape[1], hidden),
                     nn.ReLU(),
-                    nn.Linear(64, 64),
+                    nn.Linear(hidden, hidden),
                     nn.ReLU(),
-                    nn.Linear(64, 2),
+                    nn.Linear(hidden, 2),
                 )
             )
             opt = torch.optim.Adam(model.parameters(), lr=0.0001)
@@ -148,10 +148,16 @@ def evaluate(root):
         "train": len(y),
         "validate": len(yv),
         "test": len(yt),
+        "seeds": report,
+    }
+
+
+def evaluate(root):
+    return {
+        **evaluate_design(design(root)),
         "event_file_sha256": EVENT_SHA,
         "clock_seconds": 900,
         "event_types": TYPES,
-        "seeds": report,
     }
 
 

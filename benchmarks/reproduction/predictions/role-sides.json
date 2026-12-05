@@ -1,0 +1,34 @@
+{
+  "record": 209,
+  "fixture_source": "Oracle's Elixir snapshot 2020-10-16; professional mixed leagues",
+  "roster_key": "published player name",
+  "input_games": 5759,
+  "training_games": 951,
+  "test_games": 1595,
+  "cutoff": "2020-07-01",
+  "modes": "Previous days only; last 30 role observations, at least 10 per player. Tied favorite does not count.",
+  "fitted": [
+    3.5602278958124662,
+    -0.1022501068906218,
+    -0.5852731109490584
+  ],
+  "published": [
+    0.0721,
+    0.1144,
+    -0.1076
+  ],
+  "metrics": {
+    "fitted_role_logit": {
+      "log_loss": 0.6934624983717403,
+      "accuracy": 0.5335423197492163
+    },
+    "published_table3": {
+      "log_loss": 0.6909737259396753,
+      "accuracy": 0.5297805642633229
+    },
+    "training_blue_frequency": {
+      "log_loss": 0.6908956684979469,
+      "accuracy": 0.5335423197492163
+    }
+  }
+}

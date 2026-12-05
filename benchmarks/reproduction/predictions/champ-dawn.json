@@ -1,0 +1,204 @@
+{
+  "record": 7,
+  "paper": "https://arxiv.org/html/2609.04870v1",
+  "input_sha256": "dd5d01b8fc84ca4e9c788eab942f73bf9a580be542a2ef6041dbf03733e80a7c",
+  "domains": [
+    "regular season",
+    "playoffs",
+    "interregional tournament"
+  ],
+  "rows_read": 5759,
+  "usable_older_until": "2020-07-25",
+  "test_start": "2020-08-01",
+  "games": [
+    512,
+    64,
+    512
+  ],
+  "negative_positive_class_weights": 4,
+  "seed": 74,
+  "protocol": "Equations 3\u201311: interleaved pre-day short-term history, per-domain/global historical statistics, DAKE, three ordered-slot OmniNets, single logit and literal signed NED. Current-game gold appears only in the training loss. Validation RMSE selects among three epochs. One supervised example per observed match.",
+  "limits": "Professional tournament stages proxy the three industrial queue modes. Shorter histories and smaller PyTorch widths, no original A/B assignments. Published signed NED can weight a blue win negatively when blue earned less gold. The BCE variant measures this choice without silently changing the formula.",
+  "comparisons": {
+    "dawn_ned": {
+      "selected_epoch": 2,
+      "validation_rmse": 0.6337341070175171,
+      "test": {
+        "count": 512,
+        "accuracy": 0.48828125,
+        "rmse": 0.6070931553840637,
+        "mean_probability": 0.16726607084274292
+      },
+      "by_domain": {
+        "regular season": {
+          "count": 256,
+          "accuracy": 0.48046875,
+          "rmse": 0.6108527779579163,
+          "mean_probability": 0.16807237267494202
+        },
+        "playoffs": {
+          "count": 164,
+          "accuracy": 0.5121951103210449,
+          "rmse": 0.5946776270866394,
+          "mean_probability": 0.16573850810527802
+        },
+        "interregional tournament": {
+          "count": 92,
+          "accuracy": 0.46739131212234497,
+          "rmse": 0.6183992028236389,
+          "mean_probability": 0.16774557530879974
+        }
+      }
+    },
+    "dawn_bce": {
+      "selected_epoch": 3,
+      "validation_rmse": 0.48932015895843506,
+      "test": {
+        "count": 512,
+        "accuracy": 0.54296875,
+        "rmse": 0.4957990348339081,
+        "mean_probability": 0.5133752822875977
+      },
+      "by_domain": {
+        "regular season": {
+          "count": 256,
+          "accuracy": 0.55859375,
+          "rmse": 0.4939461946487427,
+          "mean_probability": 0.527863621711731
+        },
+        "playoffs": {
+          "count": 164,
+          "accuracy": 0.5121951103210449,
+          "rmse": 0.4992917478084564,
+          "mean_probability": 0.48935484886169434
+        },
+        "interregional tournament": {
+          "count": 92,
+          "accuracy": 0.554347813129425,
+          "rmse": 0.4946957528591156,
+          "mean_probability": 0.5158789753913879
+        }
+      }
+    },
+    "without_dake": {
+      "selected_epoch": 2,
+      "validation_rmse": 0.6447722315788269,
+      "test": {
+        "count": 512,
+        "accuracy": 0.48828125,
+        "rmse": 0.617246687412262,
+        "mean_probability": 0.14902396500110626
+      },
+      "by_domain": {
+        "regular season": {
+          "count": 256,
+          "accuracy": 0.48046875,
+          "rmse": 0.6212594509124756,
+          "mean_probability": 0.14964614808559418
+        },
+        "playoffs": {
+          "count": 164,
+          "accuracy": 0.5121951103210449,
+          "rmse": 0.6040825843811035,
+          "mean_probability": 0.1483364999294281
+        },
+        "interregional tournament": {
+          "count": 92,
+          "accuracy": 0.46739131212234497,
+          "rmse": 0.6291458010673523,
+          "mean_probability": 0.14851811528205872
+        }
+      }
+    },
+    "without_datoe": {
+      "selected_epoch": 2,
+      "validation_rmse": 0.635309636592865,
+      "test": {
+        "count": 512,
+        "accuracy": 0.48828125,
+        "rmse": 0.6087380051612854,
+        "mean_probability": 0.16429837048053741
+      },
+      "by_domain": {
+        "regular season": {
+          "count": 256,
+          "accuracy": 0.48046875,
+          "rmse": 0.612324059009552,
+          "mean_probability": 0.16550730168819427
+        },
+        "playoffs": {
+          "count": 164,
+          "accuracy": 0.5121951103210449,
+          "rmse": 0.5964090824127197,
+          "mean_probability": 0.16255395114421844
+        },
+        "interregional tournament": {
+          "count": 92,
+          "accuracy": 0.46739131212234497,
+          "rmse": 0.6203739643096924,
+          "mean_probability": 0.16404400765895844
+        }
+      }
+    },
+    "without_dasoe": {
+      "selected_epoch": 2,
+      "validation_rmse": 0.6337618231773376,
+      "test": {
+        "count": 512,
+        "accuracy": 0.48828125,
+        "rmse": 0.6071478128433228,
+        "mean_probability": 0.1671704798936844
+      },
+      "by_domain": {
+        "regular season": {
+          "count": 256,
+          "accuracy": 0.48046875,
+          "rmse": 0.610924482345581,
+          "mean_probability": 0.16791868209838867
+        },
+        "playoffs": {
+          "count": 164,
+          "accuracy": 0.5121951103210449,
+          "rmse": 0.5945667624473572,
+          "mean_probability": 0.16594769060611725
+        },
+        "interregional tournament": {
+          "count": 92,
+          "accuracy": 0.46739131212234497,
+          "rmse": 0.6186912655830383,
+          "mean_probability": 0.16726835072040558
+        }
+      }
+    },
+    "without_dapoe": {
+      "selected_epoch": 2,
+      "validation_rmse": 0.6391404271125793,
+      "test": {
+        "count": 512,
+        "accuracy": 0.48828125,
+        "rmse": 0.6117820143699646,
+        "mean_probability": 0.15907250344753265
+      },
+      "by_domain": {
+        "regular season": {
+          "count": 256,
+          "accuracy": 0.48046875,
+          "rmse": 0.6158409118652344,
+          "mean_probability": 0.15947753190994263
+        },
+        "playoffs": {
+          "count": 164,
+          "accuracy": 0.5121951103210449,
+          "rmse": 0.5987464189529419,
+          "mean_probability": 0.15824280679225922
+        },
+        "interregional tournament": {
+          "count": 92,
+          "accuracy": 0.46739131212234497,
+          "rmse": 0.6233313679695129,
+          "mean_probability": 0.1594245582818985
+        }
+      }
+    }
+  }
+}

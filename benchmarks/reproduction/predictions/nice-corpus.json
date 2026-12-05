@@ -1,0 +1,35 @@
+{
+  "record": 151,
+  "source": "https://doi.org/10.7910/DVN/B0GRWX",
+  "file_id": 3036290,
+  "sha256": "991bb626c4fa584f291715755991fdc3f717b1f2de6ccab5a1aaa7cfec310eca",
+  "calendar_source": "https://www.justsad42.com/lolpatch/patches/",
+  "classes_source": "https://ddragon.leagueoflegends.com/cdn/6.22.1/data/en_US/champion.json",
+  "input_mode": "complete original release",
+  "raw_players": 1187312,
+  "players_with_15_rows": 18658,
+  "sampled_players": 512,
+  "train_rows": 17531,
+  "test_rows": 4359,
+  "patches": 63,
+  "types": [
+    "Assassin",
+    "Fighter",
+    "Mage",
+    "Marksman",
+    "Support",
+    "Tank"
+  ],
+  "seed": 71,
+  "comparison": "Retrospective winner prediction; raw features include match duration and completed player statistics. Context inferred from release dates, primary Riot tags replace the original seven classes. Up to 512 players drawn from qualifying players; original training IDs, regional version and holdout unavailable.",
+  "metrics": {
+    "raw_network": {
+      "selected_epoch": 36,
+      "test_auc": 0.9365027442185933
+    },
+    "nice_rank6": {
+      "selected_epoch": 60,
+      "test_auc": 0.9366587136317268
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "record": 83,
+  "source": "https://api.kaggle.com/v1/datasets/download/skihikingkevin/pubg-match-deaths/aggregate%2Fagg_match_stats_0.csv",
+  "sha256_first_four_mib": "d84a9ffd3a320e85dfa546d2a2e95a0a80b9aab2e06ef8b880f8f26906159a5b",
+  "source_rows": 110998,
+  "cutoff": "2017-12-29T19:08:03+0000",
+  "train_team_matches": 26937,
+  "test_team_matches": 6100,
+  "train_games": 958,
+  "test_games": 240,
+  "endpoint": "single-game finishing percentile, using completed squad mean combat and movement. This is not a validated latent-skill or expertise label.",
+  "features": [
+    "player_assists",
+    "player_dbno",
+    "player_dist_ride",
+    "player_dist_walk",
+    "player_dmg",
+    "player_kills"
+  ],
+  "metrics": {
+    "training_median": {
+      "mae": 0.26139783838189096,
+      "median_split_balanced_accuracy": 0.5
+    },
+    "deep_network": {
+      "mae": 0.08883024611463108,
+      "median_split_balanced_accuracy": 0.9113077679132252
+    },
+    "xgboost": {
+      "mae": 0.08762009231816024,
+      "median_split_balanced_accuracy": 0.9118547813445899
+    },
+    "lightgbm": {
+      "mae": 0.08661948170531343,
+      "median_split_balanced_accuracy": 0.9131592930847118
+    },
+    "catboost": {
+      "mae": 0.08619834415698983,
+      "median_split_balanced_accuracy": 0.9128425982691865
+    },
+    "random_forest": {
+      "mae": 0.08700331932950314,
+      "median_split_balanced_accuracy": 0.9123430998101444
+    },
+    "linear_svr": {
+      "mae": 0.11402853286772742,
+      "median_split_balanced_accuracy": 0.8828279170027383
+    }
+  }
+}

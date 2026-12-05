@@ -1,0 +1,5621 @@
+{
+  "author_revision": "c3ffbcdc71c4a09a3af685dd042b638019390030",
+  "go_version": "go version go1.24.7 windows/amd64",
+  "cohort": {
+    "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-09.pgn.zst",
+    "etag": "\"6ac08d73-6cdeaccb7\"",
+    "compressed_month_bytes": 29224520887,
+    "inclusive_utc_start": "2026-09-01T00:00:00Z",
+    "exclusive_utc_end": "2026-09-04T00:00:00Z",
+    "games": 8954768,
+    "blitz_games": 4127086,
+    "blitz_arrivals": 8254172,
+    "uncompressed_csv_sha256": "f2fe8d01093dfe5e719f49ad6f966ae6453818cfe856fcb79027897033c6b19e",
+    "skipped_games": 0,
+    "source_games_examined": 8954769
+  },
+  "published_distribution_check": {
+    "descriptive_fields": 394,
+    "absolute_float_tolerance": 1e-11,
+    "discrepancies": [],
+    "identical_arrays": {
+      "blitz_per_min.npy": true,
+      "blitz_ratings_hist.npy": true
+    },
+    "identical_million_rating_sample": true,
+    "counts_by_speed": {
+      "blitz": 4127086,
+      "bullet": 3189610,
+      "rapid": 1496320,
+      "ultrabullet": 81601,
+      "classical": 51357,
+      "correspondence": 8794
+    },
+    "first_utc_unix": 1788220800,
+    "last_utc_unix": 1788479999
+  },
+  "independent_simulations": 278,
+  "all_fields_agree": 278,
+  "hourly_blocks_compared": 20294,
+  "comparison_fields": [
+    "abandon_rate",
+    "abandoned",
+    "arrivals",
+    "bad_by_j",
+    "bad_share",
+    "blocks",
+    "buckets",
+    "elo_tol",
+    "matches",
+    "matches_by_j",
+    "mean_gap",
+    "mean_wait",
+    "nearest_calls",
+    "params",
+    "wait_p50",
+    "wait_p95",
+    "wait_p99"
+  ],
+  "results": [
+    {
+      "params": {
+        "B": 1,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127081,
+      "bad_share": 0.015479948176447227,
+      "mean_gap": 13.596050089639627,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127079,
+      "bad_share": 0.014838339658630233,
+      "mean_gap": 13.506907912351569,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127079,
+      "bad_share": 0.019783968273929333,
+      "mean_gap": 14.504321094895445,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127081,
+      "bad_share": 0.02681798588396981,
+      "mean_gap": 14.200683485494954,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127080,
+      "bad_share": 0.041175601151419404,
+      "mean_gap": 14.300807350475397,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127080,
+      "bad_share": 0.04220901945200965,
+      "mean_gap": 15.886176424978435,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127079,
+      "bad_share": 0.12771211794104256,
+      "mean_gap": 19.225192200100846,
+      "wait_p95": 2,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127079,
+      "bad_share": 0.10387879660166427,
+      "mean_gap": 15.777483542234108,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127078,
+      "bad_share": 0.06498035656219728,
+      "mean_gap": 14.678082168546366,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127081,
+      "bad_share": 0.05203144789259043,
+      "mean_gap": 14.831542923436686,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127080,
+      "bad_share": 0.10670328658518856,
+      "mean_gap": 17.235586177151884,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127078,
+      "bad_share": 0.2928200048557357,
+      "mean_gap": 25.16869877429019,
+      "wait_p95": 2,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127080,
+      "bad_share": 0.4280198106167072,
+      "mean_gap": 33.35835675586613,
+      "wait_p95": 2,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127077,
+      "bad_share": 0.5890738166503799,
+      "mean_gap": 49.693127605809146,
+      "wait_p95": 1,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127078,
+      "bad_share": 0.677653535988416,
+      "mean_gap": 65.59181290007119,
+      "wait_p95": 1,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127081,
+      "bad_share": 0.015479948176447227,
+      "mean_gap": 13.596050089639627,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127079,
+      "bad_share": 0.014838339658630233,
+      "mean_gap": 13.506907912351569,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127079,
+      "bad_share": 0.019783968273929333,
+      "mean_gap": 14.504321094895445,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127081,
+      "bad_share": 0.02681798588396981,
+      "mean_gap": 14.200683485494954,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127080,
+      "bad_share": 0.041175601151419404,
+      "mean_gap": 14.300807350475397,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127080,
+      "bad_share": 0.04220901945200965,
+      "mean_gap": 15.886176424978435,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127079,
+      "bad_share": 0.12771211794104256,
+      "mean_gap": 19.225192200100846,
+      "wait_p95": 2,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127079,
+      "bad_share": 0.10387879660166427,
+      "mean_gap": 15.777483542234108,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127078,
+      "bad_share": 0.06498035656219728,
+      "mean_gap": 14.678082168546366,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127081,
+      "bad_share": 0.05203144789259043,
+      "mean_gap": 14.831542923436686,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127080,
+      "bad_share": 0.10670328658518856,
+      "mean_gap": 17.235586177151884,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127078,
+      "bad_share": 0.2928200048557357,
+      "mean_gap": 25.16869877429019,
+      "wait_p95": 2,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127080,
+      "bad_share": 0.4280198106167072,
+      "mean_gap": 33.35835675586613,
+      "wait_p95": 2,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127077,
+      "bad_share": 0.5890738166503799,
+      "mean_gap": 49.693127605809146,
+      "wait_p95": 1,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 4127078,
+      "bad_share": 0.677653535988416,
+      "mean_gap": 65.59181290007119,
+      "wait_p95": 1,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412212,
+      "bad_share": 0.17060153513240758,
+      "mean_gap": 21.860341280700222,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412211,
+      "bad_share": 0.17010463088078678,
+      "mean_gap": 21.86290273670523,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412214,
+      "bad_share": 0.18328344015487102,
+      "mean_gap": 22.52802670457578,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412215,
+      "bad_share": 0.1887437380978373,
+      "mean_gap": 22.616129932195577,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412215,
+      "bad_share": 0.19938624261611052,
+      "mean_gap": 22.847628058173527,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412214,
+      "bad_share": 0.20691436972058203,
+      "mean_gap": 23.33196834653845,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412213,
+      "bad_share": 0.22844985480807253,
+      "mean_gap": 24.391062387649104,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412215,
+      "bad_share": 0.2584330992321968,
+      "mean_gap": 24.873920163021722,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412216,
+      "bad_share": 0.2771459623110214,
+      "mean_gap": 25.492334116094476,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412215,
+      "bad_share": 0.2748759749160026,
+      "mean_gap": 25.806152129349975,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412219,
+      "bad_share": 0.2631077170144996,
+      "mean_gap": 25.984639233029046,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412212,
+      "bad_share": 0.3324260332062143,
+      "mean_gap": 28.83370935343949,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412225,
+      "bad_share": 0.4413536296925223,
+      "mean_gap": 35.20378676693553,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412221,
+      "bad_share": 0.5917020239143567,
+      "mean_gap": 50.45315013063381,
+      "wait_p95": 9,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412224,
+      "bad_share": 0.6806566332867567,
+      "mean_gap": 66.19181076308027,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412212,
+      "bad_share": 0.17060153513240758,
+      "mean_gap": 21.860341280700222,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412211,
+      "bad_share": 0.17010463088078678,
+      "mean_gap": 21.86290273670523,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412214,
+      "bad_share": 0.18328344015487102,
+      "mean_gap": 22.52802670457578,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412215,
+      "bad_share": 0.1887437380978373,
+      "mean_gap": 22.616129932195577,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412215,
+      "bad_share": 0.19938624261611052,
+      "mean_gap": 22.847628058173527,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412214,
+      "bad_share": 0.20691436972058203,
+      "mean_gap": 23.33196834653845,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412213,
+      "bad_share": 0.22844985480807253,
+      "mean_gap": 24.391062387649104,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412215,
+      "bad_share": 0.2584330992321968,
+      "mean_gap": 24.873920163021722,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412216,
+      "bad_share": 0.2771459623110214,
+      "mean_gap": 25.492334116094476,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412215,
+      "bad_share": 0.2748759749160026,
+      "mean_gap": 25.806152129349975,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412219,
+      "bad_share": 0.2631077170144996,
+      "mean_gap": 25.984639233029046,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412212,
+      "bad_share": 0.3324260332062143,
+      "mean_gap": 28.83370935343949,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412225,
+      "bad_share": 0.4413536296925223,
+      "mean_gap": 35.20378676693553,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412221,
+      "bad_share": 0.5917020239143567,
+      "mean_gap": 50.45315013063381,
+      "wait_p95": 9,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412224,
+      "bad_share": 0.6806566332867567,
+      "mean_gap": 66.19181076308027,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41139,
+      "bad_share": 0.5361335958579451,
+      "mean_gap": 53.70174287172756,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41142,
+      "bad_share": 0.5354382382966312,
+      "mean_gap": 53.550386466384715,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41141,
+      "bad_share": 0.5428404754381274,
+      "mean_gap": 54.100580929000266,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41133,
+      "bad_share": 0.5451583886417232,
+      "mean_gap": 53.991879999027546,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41135,
+      "bad_share": 0.5464446335237633,
+      "mean_gap": 54.03541995867266,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41136,
+      "bad_share": 0.55061260210035,
+      "mean_gap": 54.430231427460136,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41136,
+      "bad_share": 0.5516336056009334,
+      "mean_gap": 54.81444476857254,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41139,
+      "bad_share": 0.5564549454289117,
+      "mean_gap": 54.78305257784584,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41136,
+      "bad_share": 0.5660005834305718,
+      "mean_gap": 55.38890509529366,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41137,
+      "bad_share": 0.5732795293774461,
+      "mean_gap": 55.905170527748744,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41131,
+      "bad_share": 0.5788334832608009,
+      "mean_gap": 57.085628844423915,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41129,
+      "bad_share": 0.592477327433198,
+      "mean_gap": 59.74463274088843,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41136,
+      "bad_share": 0.604336833916764,
+      "mean_gap": 62.177970633994555,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41131,
+      "bad_share": 0.651965670662031,
+      "mean_gap": 67.12148987381781,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41145,
+      "bad_share": 0.7013002794993316,
+      "mean_gap": 76.23405030987969,
+      "wait_p95": 54,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41139,
+      "bad_share": 0.5361335958579451,
+      "mean_gap": 53.70174287172756,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41142,
+      "bad_share": 0.5354382382966312,
+      "mean_gap": 53.550386466384715,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41141,
+      "bad_share": 0.5428404754381274,
+      "mean_gap": 54.100580929000266,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41133,
+      "bad_share": 0.5451583886417232,
+      "mean_gap": 53.991879999027546,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41135,
+      "bad_share": 0.5464446335237633,
+      "mean_gap": 54.03541995867266,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41136,
+      "bad_share": 0.55061260210035,
+      "mean_gap": 54.430231427460136,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41136,
+      "bad_share": 0.5516336056009334,
+      "mean_gap": 54.81444476857254,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41139,
+      "bad_share": 0.5564549454289117,
+      "mean_gap": 54.78305257784584,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41136,
+      "bad_share": 0.5660005834305718,
+      "mean_gap": 55.38890509529366,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41137,
+      "bad_share": 0.5732795293774461,
+      "mean_gap": 55.905170527748744,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41131,
+      "bad_share": 0.5788334832608009,
+      "mean_gap": 57.085628844423915,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41129,
+      "bad_share": 0.592477327433198,
+      "mean_gap": 59.74463274088843,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41136,
+      "bad_share": 0.604336833916764,
+      "mean_gap": 62.177970633994555,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41131,
+      "bad_share": 0.651965670662031,
+      "mean_gap": 67.12148987381781,
+      "wait_p95": 55,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 41145,
+      "bad_share": 0.7013002794993316,
+      "mean_gap": 76.23405030987969,
+      "wait_p95": 54,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127081,
+      "bad_share": 0.015479948176447227,
+      "mean_gap": 13.596050089639627,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127079,
+      "bad_share": 0.015468082874110237,
+      "mean_gap": 13.596770742697196,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127079,
+      "bad_share": 0.015470990499576093,
+      "mean_gap": 13.613246317795225,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127079,
+      "bad_share": 0.015526719987671668,
+      "mean_gap": 13.655967331858683,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127081,
+      "bad_share": 0.015582926528459218,
+      "mean_gap": 13.745435333108315,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015606433604388575,
+      "mean_gap": 13.756057793888173,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015589230157884024,
+      "mean_gap": 13.755768000620293,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015616367988989794,
+      "mean_gap": 13.780704032875544,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127079,
+      "bad_share": 0.015590687747920502,
+      "mean_gap": 13.804778876294833,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127078,
+      "bad_share": 0.015612983326217725,
+      "mean_gap": 13.822371905740575,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127079,
+      "bad_share": 0.015572030484514592,
+      "mean_gap": 13.842645367340921,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127078,
+      "bad_share": 0.015617344765473296,
+      "mean_gap": 13.86817477159385,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127078,
+      "bad_share": 0.015614437139302917,
+      "mean_gap": 13.884529199593514,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127078,
+      "bad_share": 0.015622190809090596,
+      "mean_gap": 13.896936040462526,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127078,
+      "bad_share": 0.015658778438401213,
+      "mean_gap": 13.903825660673242,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127081,
+      "bad_share": 0.015479948176447227,
+      "mean_gap": 13.596050089639627,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015478740416953391,
+      "mean_gap": 13.595911152679376,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127079,
+      "bad_share": 0.015491828482081395,
+      "mean_gap": 13.597337002756671,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127079,
+      "bad_share": 0.015447971797971399,
+      "mean_gap": 13.595066631872083,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015471229052986615,
+      "mean_gap": 13.594317774310166,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127079,
+      "bad_share": 0.015474382729286258,
+      "mean_gap": 13.594575243168352,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015477771208699613,
+      "mean_gap": 13.595552061021351,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015438275972358181,
+      "mean_gap": 13.594103579286081,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015487705593300833,
+      "mean_gap": 13.595776675034164,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015467836824098394,
+      "mean_gap": 13.596182046386307,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015473409771557615,
+      "mean_gap": 13.597892214350097,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015473894375684503,
+      "mean_gap": 13.596213303352492,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127079,
+      "bad_share": 0.01546929438472101,
+      "mean_gap": 13.594370740177254,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127080,
+      "bad_share": 0.015473894375684503,
+      "mean_gap": 13.596395272202138,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 4127079,
+      "bad_share": 0.01547292891655333,
+      "mean_gap": 13.595665118113804,
+      "wait_p95": 3,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17060153513240758,
+      "mean_gap": 21.860341280700222,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412213,
+      "bad_share": 0.17082673278135332,
+      "mean_gap": 21.8709186755391,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17102122208960438,
+      "mean_gap": 21.87924660126343,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.17073655916587016,
+      "mean_gap": 21.881930259525394,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.17107376265726054,
+      "mean_gap": 21.91750644082928,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.17101311454729826,
+      "mean_gap": 21.913954887509885,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412215,
+      "bad_share": 0.1711145882609803,
+      "mean_gap": 21.922166830416167,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412216,
+      "bad_share": 0.17123061695809963,
+      "mean_gap": 21.931492227375937,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412216,
+      "bad_share": 0.17141013449259612,
+      "mean_gap": 21.93070623168436,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412215,
+      "bad_share": 0.1714736242009631,
+      "mean_gap": 21.936768433948302,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412215,
+      "bad_share": 0.171381439297454,
+      "mean_gap": 21.949252210618244,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412215,
+      "bad_share": 0.1714711982824497,
+      "mean_gap": 21.953842048445594,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412216,
+      "bad_share": 0.17125002425912628,
+      "mean_gap": 21.960059774487164,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.17141096614865095,
+      "mean_gap": 21.942236314147507,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 0.1,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.1717554474132368,
+      "mean_gap": 21.97213825828332,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17060153513240758,
+      "mean_gap": 21.860341280700222,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.1706985725791583,
+      "mean_gap": 21.86833716631248,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.1706621835366268,
+      "mean_gap": 21.857995400425025,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412211,
+      "bad_share": 0.1708372653810791,
+      "mean_gap": 21.865542161659928,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412211,
+      "bad_share": 0.1707450795830291,
+      "mean_gap": 21.86635970413211,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412211,
+      "bad_share": 0.17075478335124486,
+      "mean_gap": 21.86523164107702,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17059668326007005,
+      "mean_gap": 21.86646434359019,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17079318408974023,
+      "mean_gap": 21.86637215801578,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17103092583427945,
+      "mean_gap": 21.879942844943862,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412213,
+      "bad_share": 0.17067875103405278,
+      "mean_gap": 21.86667087161249,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17083199906844052,
+      "mean_gap": 21.862243214656537,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412211,
+      "bad_share": 0.17106772987620417,
+      "mean_gap": 21.871514830996748,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17094116619603505,
+      "mean_gap": 21.86993100637536,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.1708028878344153,
+      "mean_gap": 21.860372817870417,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17084412874928434,
+      "mean_gap": 21.866592918207136,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5361335958579451,
+      "mean_gap": 53.70174287172756,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5363280585332653,
+      "mean_gap": 53.71029922944165,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5355015921631542,
+      "mean_gap": 53.66941345195556,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41137,
+      "bad_share": 0.5351629919537156,
+      "mean_gap": 53.578360113766195,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5355258999975692,
+      "mean_gap": 53.6275796689273,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41136,
+      "bad_share": 0.5351030727343447,
+      "mean_gap": 53.5662679891093,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41137,
+      "bad_share": 0.5346768116294334,
+      "mean_gap": 53.588496973527484,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5357932861761345,
+      "mean_gap": 53.58200247939911,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5358175940105496,
+      "mean_gap": 53.58611050341525,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5360606723546999,
+      "mean_gap": 53.704003500328156,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41138,
+      "bad_share": 0.5356604599154067,
+      "mean_gap": 53.66203996305119,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5355745156663992,
+      "mean_gap": 53.65932570067333,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41137,
+      "bad_share": 0.5358193353914967,
+      "mean_gap": 53.699856576804336,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41138,
+      "bad_share": 0.5363167873985123,
+      "mean_gap": 53.63731829452088,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 0.01,
+        "Policy": "first",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41140,
+      "bad_share": 0.5368740884783666,
+      "mean_gap": 53.851312591152166,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5361335958579451,
+      "mean_gap": 53.70174287172756,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 2,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5362794428644352,
+      "mean_gap": 53.70981307275335,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.53615790369236,
+      "mean_gap": 53.70534043122098,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5361335958579451,
+      "mean_gap": 53.708354602688445,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 15,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.536084980189115,
+      "mean_gap": 53.70402780816257,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 20,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5362308271956051,
+      "mean_gap": 53.714334329954546,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5362065193611901,
+      "mean_gap": 53.709667225746855,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 30,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5363037506988503,
+      "mean_gap": 53.71370232625976,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5362308271956051,
+      "mean_gap": 53.72415469505822,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 40,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.536182211526775,
+      "mean_gap": 53.701548409052236,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5360606723546999,
+      "mean_gap": 53.70397919249374,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 75,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5361335958579451,
+      "mean_gap": 53.715598337344126,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.53610928802353,
+      "mean_gap": 53.70592381924694,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 150,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5362794428644352,
+      "mean_gap": 53.72157806461022,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 200,
+        "Shard": 0.01,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 41139,
+      "bad_share": 0.5362065193611901,
+      "mean_gap": 53.7184666618051,
+      "wait_p95": 56,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412208,
+      "bad_share": 0.12509703838838646,
+      "mean_gap": 18.11426512828475,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412209,
+      "bad_share": 0.12871625801474496,
+      "mean_gap": 18.59655417518783,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412211,
+      "bad_share": 0.13231815744849118,
+      "mean_gap": 18.81843521885636,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412214,
+      "bad_share": 0.17183550291838706,
+      "mean_gap": 20.527505130830104,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412212,
+      "bad_share": 0.18675584408023055,
+      "mean_gap": 21.37847515356176,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412212,
+      "bad_share": 0.20162925873094428,
+      "mean_gap": 22.87325939079891,
+      "wait_p95": 18,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412224,
+      "bad_share": 0.43762857087408785,
+      "mean_gap": 34.82054902189101,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412214,
+      "bad_share": 0.38903579208857536,
+      "mean_gap": 30.6504194423285,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412214,
+      "bad_share": 0.40503476349663037,
+      "mean_gap": 31.432522912855944,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412218,
+      "bad_share": 0.41052307274306316,
+      "mean_gap": 31.702276465365415,
+      "wait_p95": 10,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412219,
+      "bad_share": 0.44009858837171506,
+      "mean_gap": 33.37171018317933,
+      "wait_p95": 10,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412219,
+      "bad_share": 0.4037683852515289,
+      "mean_gap": 32.2448795421851,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412224,
+      "bad_share": 0.5279605263157895,
+      "mean_gap": 39.37387682425089,
+      "wait_p95": 10,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412219,
+      "bad_share": 0.45020971862044207,
+      "mean_gap": 36.485309992989166,
+      "wait_p95": 12,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412223,
+      "bad_share": 0.6477464867316962,
+      "mean_gap": 51.23958634040313,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412221,
+      "bad_share": 0.6531569231067801,
+      "mean_gap": 52.10547254991861,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412226,
+      "bad_share": 0.6562031506988885,
+      "mean_gap": 52.54207643380088,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412221,
+      "bad_share": 0.6684545425875926,
+      "mean_gap": 54.58603516075115,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412225,
+      "bad_share": 0.6444417490448178,
+      "mean_gap": 52.524133664867485,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412228,
+      "bad_share": 0.697761918161794,
+      "mean_gap": 60.37319638646574,
+      "wait_p95": 6,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412224,
+      "bad_share": 0.7537479622729389,
+      "mean_gap": 75.68880268979972,
+      "wait_p95": 5,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412155,
+      "bad_share": 0.07037643604954447,
+      "mean_gap": 17.02586648227002,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412152,
+      "bad_share": 0.07228158543449989,
+      "mean_gap": 17.17789068110794,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412158,
+      "bad_share": 0.07826610183473329,
+      "mean_gap": 17.03914760844142,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412159,
+      "bad_share": 0.15217428225514912,
+      "mean_gap": 20.476061422897473,
+      "wait_p95": 18,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412147,
+      "bad_share": 0.16553317141699442,
+      "mean_gap": 19.544878405035096,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412162,
+      "bad_share": 0.14964746871375817,
+      "mean_gap": 19.619955260310267,
+      "wait_p95": 21,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412157,
+      "bad_share": 0.4309668403059999,
+      "mean_gap": 33.7876343238135,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412235,
+      "bad_share": 0.27600276541293195,
+      "mean_gap": 27.877984644680826,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412233,
+      "bad_share": 0.289312112324826,
+      "mean_gap": 28.46722605904913,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412235,
+      "bad_share": 0.2783897534173469,
+      "mean_gap": 27.916899341395077,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412241,
+      "bad_share": 0.31191220669462766,
+      "mean_gap": 29.752511273745213,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412235,
+      "bad_share": 0.3523694009484881,
+      "mean_gap": 30.810105886205683,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412237,
+      "bad_share": 0.3514992589214457,
+      "mean_gap": 31.945807872655777,
+      "wait_p95": 12,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412249,
+      "bad_share": 0.46078462288568317,
+      "mean_gap": 38.226659130768056,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412212,
+      "bad_share": 0.17060153513240758,
+      "mean_gap": 21.860341280700222,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412214,
+      "bad_share": 0.18327858830607402,
+      "mean_gap": 22.52575603933879,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412215,
+      "bad_share": 0.1887437380978373,
+      "mean_gap": 22.616129932195577,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412213,
+      "bad_share": 0.22844985480807253,
+      "mean_gap": 24.391062387649104,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412216,
+      "bad_share": 0.27714838822364973,
+      "mean_gap": 25.490936790420555,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412219,
+      "bad_share": 0.2631077170144996,
+      "mean_gap": 25.984639233029046,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412225,
+      "bad_share": 0.4413536296925223,
+      "mean_gap": 35.20378676693553,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412212,
+      "bad_share": 0.17060153513240758,
+      "mean_gap": 21.860341280700222,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412214,
+      "bad_share": 0.18328344015487102,
+      "mean_gap": 22.52802670457578,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412215,
+      "bad_share": 0.1887437380978373,
+      "mean_gap": 22.616129932195577,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412213,
+      "bad_share": 0.22844985480807253,
+      "mean_gap": 24.391062387649104,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412216,
+      "bad_share": 0.2771459623110214,
+      "mean_gap": 25.492334116094476,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412219,
+      "bad_share": 0.2631077170144996,
+      "mean_gap": 25.984639233029046,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "bucket"
+      },
+      "matches": 412225,
+      "bad_share": 0.4413536296925223,
+      "mean_gap": 35.20378676693553,
+      "wait_p95": 15,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412208,
+      "bad_share": 0.12509703838838646,
+      "mean_gap": 18.11426512828475,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412208,
+      "bad_share": 0.12512857586461204,
+      "mean_gap": 18.1113151612778,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412210,
+      "bad_share": 0.12530021105747072,
+      "mean_gap": 18.122949467504426,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412210,
+      "bad_share": 0.1254142306106111,
+      "mean_gap": 18.12926663593799,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412208,
+      "bad_share": 0.12512857586461204,
+      "mean_gap": 18.11467511547568,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412210,
+      "bad_share": 0.12554523179932559,
+      "mean_gap": 18.13522961597244,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 10,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412209,
+      "bad_share": 0.12529808907617251,
+      "mean_gap": 18.12244274142486,
+      "wait_p95": 17,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.38903579208857536,
+      "mean_gap": 30.6504194423285,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.3890188106177859,
+      "mean_gap": 30.649395702232336,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.388822310741508,
+      "mean_gap": 30.646489444802942,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.3891449586865075,
+      "mean_gap": 30.65645029038315,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.3890212365421844,
+      "mean_gap": 30.653388773792255,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.3892444215868457,
+      "mean_gap": 30.65809021527653,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 50,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412214,
+      "bad_share": 0.38924199566244716,
+      "mean_gap": 30.668759430781098,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412223,
+      "bad_share": 0.6477464867316962,
+      "mean_gap": 51.23958634040313,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412223,
+      "bad_share": 0.6476785623315535,
+      "mean_gap": 51.238999279516186,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412223,
+      "bad_share": 0.6476203414171455,
+      "mean_gap": 51.23393405996269,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412223,
+      "bad_share": 0.6479211494749201,
+      "mean_gap": 51.26595556288708,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412223,
+      "bad_share": 0.6477877265460685,
+      "mean_gap": 51.23603001288138,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412223,
+      "bad_share": 0.6475693981170386,
+      "mean_gap": 51.233681769333586,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 100,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412223,
+      "bad_share": 0.6475475652741356,
+      "mean_gap": 51.23207099070164,
+      "wait_p95": 7,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412155,
+      "bad_share": 0.07037643604954447,
+      "mean_gap": 17.02586648227002,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412155,
+      "bad_share": 0.07045650301464255,
+      "mean_gap": 17.029389428734337,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412156,
+      "bad_share": 0.07050728364988014,
+      "mean_gap": 17.029493686856433,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412156,
+      "bad_share": 0.07044662700530867,
+      "mean_gap": 17.03442871145877,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412155,
+      "bad_share": 0.07056325896810665,
+      "mean_gap": 17.03662214458153,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412155,
+      "bad_share": 0.07042496148293724,
+      "mean_gap": 17.02721548931834,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 2,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412155,
+      "bad_share": 0.07042010893959796,
+      "mean_gap": 17.026730234984413,
+      "wait_p95": 19,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412235,
+      "bad_share": 0.27600276541293195,
+      "mean_gap": 27.877984644680826,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412235,
+      "bad_share": 0.27599791381129696,
+      "mean_gap": 27.883466954528362,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412235,
+      "bad_share": 0.2759008817785972,
+      "mean_gap": 27.87028030128446,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412235,
+      "bad_share": 0.2758717721687872,
+      "mean_gap": 27.87056169417929,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412236,
+      "bad_share": 0.2760748697348121,
+      "mean_gap": 27.87264091442766,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412236,
+      "bad_share": 0.2759487283982961,
+      "mean_gap": 27.872888345510823,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 16,
+        "Delta0": 25,
+        "Growth": 10,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412236,
+      "bad_share": 0.2761233856334721,
+      "mean_gap": 27.879891615482393,
+      "wait_p95": 11,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17060153513240758,
+      "mean_gap": 21.860341280700222,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.1706621835366268,
+      "mean_gap": 21.857995400425025,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412211,
+      "bad_share": 0.1708372653810791,
+      "mean_gap": 21.865542161659928,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17059668326007005,
+      "mean_gap": 21.86646434359019,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17103092583427945,
+      "mean_gap": 21.879942844943862,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17083199906844052,
+      "mean_gap": 21.862243214656537,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 4,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412211,
+      "bad_share": 0.17100708132485548,
+      "mean_gap": 21.87048380562382,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 1,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17060153513240758,
+      "mean_gap": 21.860341280700222,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 5,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.1706621835366268,
+      "mean_gap": 21.857995400425025,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 10,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412211,
+      "bad_share": 0.1708372653810791,
+      "mean_gap": 21.865542161659928,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 25,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17059668326007005,
+      "mean_gap": 21.86646434359019,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 35,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17103092583427945,
+      "mean_gap": 21.879942844943862,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 50,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17083199906844052,
+      "mean_gap": 21.862243214656537,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    },
+    {
+      "params": {
+        "B": 100,
+        "Shard": 0.1,
+        "Policy": "best",
+        "K": 64,
+        "Delta0": 25,
+        "Growth": 5,
+        "DeltaMax": 400,
+        "Abandon": 300,
+        "Seed": 1,
+        "Accept": "true"
+      },
+      "matches": 412212,
+      "bad_share": 0.17094116619603505,
+      "mean_gap": 21.86993100637536,
+      "wait_p95": 14,
+      "hourly_blocks": 73,
+      "different_fields": []
+    }
+  ]
+}

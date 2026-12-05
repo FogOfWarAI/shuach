@@ -17,8 +17,9 @@ def _network(input_size, hidden, outputs):
 
 
 class _DiskNetwork(nn.Module):
-    def __init__(self, n, cycles, bases, hidden):
+    def __init__(self, n, cycles, bases, hidden, cyclic_only):
         super().__init__()
+        self.cyclic_only = cyclic_only
         self.disk = _network(n, hidden, 2 + 2 * cycles)
         self.basis = _network(1, hidden, bases)
 
@@ -30,8 +31,10 @@ class _DiskNetwork(nn.Module):
             return torch.outer(a, b) - torch.outer(b, a)
 
         transitive = disk(u, v)
+        if self.cyclic_only:
+            transitive = torch.zeros_like(transitive)
         cyclic = torch.zeros_like(transitive)
-        orthogonal = [nn.functional.normalize(v, dim=0)]
+        orthogonal = [] if self.cyclic_only else [nn.functional.normalize(v, dim=0)]
         for c in range(2, len(outputs), 2):
             pair = []
             for vector in outputs[c : c + 2]:
@@ -46,7 +49,13 @@ class _DiskNetwork(nn.Module):
         values = torch.sign(latent).unsqueeze(-1) * torch.tanh(
             (self.basis(magnitude) - self.basis(torch.zeros_like(magnitude))).abs()
         )
-        return u / v, transitive, cyclic, latent, values
+        return (
+            torch.zeros_like(u) if self.cyclic_only else u / v,
+            transitive,
+            cyclic,
+            latent,
+            values,
+        )
 
 
 class OrdinalPotential:
@@ -58,11 +67,22 @@ class OrdinalPotential:
     nearest training magnitude and averages basis assignments tied at that point.
     """
 
-    def __init__(self, cycles=1, bases=2, hidden=200, epochs=500, seed=0):
+    def __init__(
+        self,
+        cycles=1,
+        bases=2,
+        hidden=200,
+        epochs=500,
+        seed=0,
+        *,
+        cyclic_only=False,
+        paper_schedule=False,
+    ):
         if cycles < 0 or min(bases, hidden, epochs) < 1:
             raise ValueError("invalid network dimensions or training budget")
         self.cycles, self.bases = cycles, bases
         self.hidden, self.epochs, self.seed = hidden, epochs, seed
+        self.cyclic_only, self.paper_schedule = cyclic_only, paper_schedule
 
     def fit(self, payoffs):
         p = torch.tensor(np.asarray(payoffs), dtype=torch.float32)
@@ -82,9 +102,18 @@ class OrdinalPotential:
         target = p[observed]
         with torch.random.fork_rng(devices=[]):
             torch.manual_seed(self.seed)
-            model = _DiskNetwork(len(p), self.cycles, self.bases, self.hidden)
-            optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
-            for _ in range(self.epochs):
+            model = _DiskNetwork(len(p), self.cycles, self.bases, self.hidden, self.cyclic_only)
+            if self.paper_schedule:
+                for layer in model.modules():
+                    if isinstance(layer, nn.Linear):
+                        nn.init.xavier_uniform_(layer.weight)
+                        nn.init.zeros_(layer.bias)
+            optimizer = torch.optim.Adam(
+                model.parameters(), lr=1e-4 if self.paper_schedule else 0.001
+            )
+            for epoch in range(self.epochs):
+                if self.paper_schedule and epoch == 2000:
+                    optimizer.param_groups[0]["lr"] = 5e-6
                 _, t, c, d, candidates = model(inputs)
                 basis = candidates[observed]
                 errors = (basis - target[:, None]).square()

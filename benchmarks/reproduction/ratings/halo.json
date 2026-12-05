@@ -1,0 +1,130 @@
+{
+  "HeadToHead": {
+    "games": 6028,
+    "players": 1653,
+    "models": {
+      "BT-full": {
+        "correct": 3854,
+        "evaluated_pairs": 5715,
+        "error": 0.325634
+      },
+      "BT-partial": {
+        "correct": 3854,
+        "evaluated_pairs": 5715,
+        "error": 0.325634
+      },
+      "PL": {
+        "correct": 3854,
+        "evaluated_pairs": 5715,
+        "error": 0.325634
+      },
+      "TM-full": {
+        "correct": 3855,
+        "evaluated_pairs": 5715,
+        "error": 0.325459
+      },
+      "TM-partial": {
+        "correct": 3836,
+        "evaluated_pairs": 5715,
+        "error": 0.328784
+      }
+    },
+    "sha256": "7f36ec1008a33c5c8145070484e58ae9f5e8e55ee6e99488bc2641cb2273c739"
+  },
+  "SmallTeam": {
+    "games": 25557,
+    "players": 4960,
+    "models": {
+      "BT-full": {
+        "correct": 14060,
+        "evaluated_pairs": 21249,
+        "error": 0.338322
+      },
+      "BT-partial": {
+        "correct": 14060,
+        "evaluated_pairs": 21249,
+        "error": 0.338322
+      },
+      "PL": {
+        "correct": 14060,
+        "evaluated_pairs": 21249,
+        "error": 0.338322
+      },
+      "TM-full": {
+        "correct": 13772,
+        "evaluated_pairs": 21249,
+        "error": 0.351875
+      },
+      "TM-partial": {
+        "correct": 13996,
+        "evaluated_pairs": 21249,
+        "error": 0.341334
+      }
+    },
+    "sha256": "ce619d1a0505bf15e1e8e6c34c36e43f404af44c9d3395fef80b6229700b4521"
+  },
+  "LargeTeam": {
+    "games": 972,
+    "players": 2486,
+    "models": {
+      "BT-full": {
+        "correct": 516,
+        "evaluated_pairs": 823,
+        "error": 0.373026
+      },
+      "BT-partial": {
+        "correct": 516,
+        "evaluated_pairs": 823,
+        "error": 0.373026
+      },
+      "PL": {
+        "correct": 516,
+        "evaluated_pairs": 823,
+        "error": 0.373026
+      },
+      "TM-full": {
+        "correct": 506,
+        "evaluated_pairs": 823,
+        "error": 0.385176
+      },
+      "TM-partial": {
+        "correct": 513,
+        "evaluated_pairs": 823,
+        "error": 0.376671
+      }
+    },
+    "sha256": "5a7826c2e8759925bf554904d1a8dc81dfb6b2c02a085d0b2f8e852e3dfc3444"
+  },
+  "FreeForAll": {
+    "games": 57772,
+    "players": 5933,
+    "models": {
+      "BT-full": {
+        "correct": 413351,
+        "evaluated_pairs": 595500,
+        "error": 0.305876
+      },
+      "BT-partial": {
+        "correct": 402640,
+        "evaluated_pairs": 595500,
+        "error": 0.323862
+      },
+      "PL": {
+        "correct": 406323,
+        "evaluated_pairs": 595500,
+        "error": 0.317678
+      },
+      "TM-full": {
+        "correct": 332044,
+        "evaluated_pairs": 595500,
+        "error": 0.442411
+      },
+      "TM-partial": {
+        "correct": 399234,
+        "evaluated_pairs": 595500,
+        "error": 0.329582
+      }
+    },
+    "sha256": "8bcb93d3eb8bc34ea7f9497e1cc9b24bd709eb111e8ffa6750bfedca62d22d01"
+  }
+}

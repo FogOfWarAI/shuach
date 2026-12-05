@@ -1,0 +1,98 @@
+{
+  "game": "combination",
+  "M": 9,
+  "epochs": 100,
+  "training_source": "https://zenodo.org/records/13383407",
+  "folds": [
+    {
+      "fold": 1,
+      "train_size": 80000,
+      "test_size": 20000,
+      "entities": 1140,
+      "train": {
+        "elo_small_k": 0.57765,
+        "elo_rcc": 0.57765
+      },
+      "test": {
+        "elo_small_k": 0.5652,
+        "elo_rcc": 0.5652
+      },
+      "split_sha256": [
+        "f0a1add3c3701357f4f555bf8b6bd46e3ef0e1d70b2be67d667b4f1f6ad2ecd0",
+        "100e3b7ecb54da7de8b9ecb61a5c6f97874c5462a2a040737214e739be6a40f7"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_size": 80000,
+      "test_size": 20000,
+      "entities": 1140,
+      "train": {
+        "elo_small_k": 0.577875,
+        "elo_rcc": 0.577875
+      },
+      "test": {
+        "elo_small_k": 0.5591,
+        "elo_rcc": 0.5591
+      },
+      "split_sha256": [
+        "34889d2648997d4dedfd585b5ba5f81da89687d460ce3f124b74c21b7ed9d2ec",
+        "beff3f550a1709a2f5d382ef43a750d7802619b51151ed18b464bf1b8424146e"
+      ]
+    },
+    {
+      "fold": 3,
+      "train_size": 80000,
+      "test_size": 20000,
+      "entities": 1140,
+      "train": {
+        "elo_small_k": 0.577125,
+        "elo_rcc": 0.577125
+      },
+      "test": {
+        "elo_small_k": 0.56425,
+        "elo_rcc": 0.56425
+      },
+      "split_sha256": [
+        "cf86a4b32735a48d9ee204bdcf0cfca39c99ec36115514a1b0af7ac741611d84",
+        "8527494e85c84b36f681ea6f148b8b276bf619634c83427c2889278761aa0d47"
+      ]
+    },
+    {
+      "fold": 4,
+      "train_size": 80000,
+      "test_size": 20000,
+      "entities": 1140,
+      "train": {
+        "elo_small_k": 0.575575,
+        "elo_rcc": 0.5763625
+      },
+      "test": {
+        "elo_small_k": 0.566,
+        "elo_rcc": 0.56595
+      },
+      "split_sha256": [
+        "a51f8f065a559df430d19722a94e80ba4b4051ea159db65ab1940a71790cee13",
+        "5487c5eb6b112470fec3489303b62eaf18b8fcaa0768ba505003931facee61e4"
+      ]
+    },
+    {
+      "fold": 5,
+      "train_size": 80000,
+      "test_size": 20000,
+      "entities": 1140,
+      "train": {
+        "elo_small_k": 0.5776125,
+        "elo_rcc": 0.5776125
+      },
+      "test": {
+        "elo_small_k": 0.5645,
+        "elo_rcc": 0.5645
+      },
+      "split_sha256": [
+        "e4ebfdbb0191f8dd5669fa9c91f5e65262a7cd772eb2acdc806ef1eba355e063",
+        "b1d2fbf7d152d2e56909713adb0b6a7d3b416585cefec96b1c57de1845e99441"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "file": "shuach-nice-slice-0.csv",
+    "start": 0,
+    "size": 1048576,
+    "sha256": "1beccb63525ea5d7bc04d2a2c5a7b89db6c01ad83c4c3070c070a6927da9e157"
+  },
+  {
+    "file": "shuach-nice-slice-1.csv",
+    "start": 102700114,
+    "size": 1048576,
+    "sha256": "80ad290295f441595988a50f6e022db4d73b6942d3d9df22d15c488fab8d9fa4"
+  },
+  {
+    "file": "shuach-nice-slice-2.csv",
+    "start": 205400229,
+    "size": 1048576,
+    "sha256": "110abbf1e5cbd76b5c2679f7652b61b8e3e9c3cf9bb465481e8f13a388f7ebd0"
+  },
+  {
+    "file": "shuach-nice-slice-3.csv",
+    "start": 308100344,
+    "size": 1048576,
+    "sha256": "2d66f76df8b663095a63ea1f986c7aa0edd92e53675666bc54cfea5c9dce1eba"
+  },
+  {
+    "file": "shuach-nice-slice-4.csv",
+    "start": 410800459,
+    "size": 1048576,
+    "sha256": "d13afb71fc0bed72760eaba9dfea275698f7b40ee0dbc7b768a968453164260e"
+  },
+  {
+    "file": "shuach-nice-slice-5.csv",
+    "start": 513500574,
+    "size": 1048576,
+    "sha256": "5cfd38ac489c7b7d7110184d20aa81c958bf4604ea027eeb4559d1aa8c26a3a4"
+  },
+  {
+    "file": "shuach-nice-slice-6.csv",
+    "start": 616200689,
+    "size": 1048576,
+    "sha256": "74533bf642a3ce8639961e008b62e3143b859fad3f0192decd808878d8c32509"
+  },
+  {
+    "file": "shuach-nice-slice-7.csv",
+    "start": 718900803,
+    "size": 1048576,
+    "sha256": "0110fa858483632181ba76088db9339444610108f04bb22dab913398977697b3"
+  },
+  {
+    "file": "shuach-nice-slice-8.csv",
+    "start": 821600918,
+    "size": 1048576,
+    "sha256": "523e00925e496d36ce401f2cccf1f70cd7672d12c75e8e2287eed8ebe57ada41"
+  },
+  {
+    "file": "shuach-nice-slice-9.csv",
+    "start": 924301033,
+    "size": 1048576,
+    "sha256": "286dd2c7a4aa30c27d6b257b9f906852116a03fdf41683acf2a76de733743be1"
+  },
+  {
+    "file": "shuach-nice-slice-10.csv",
+    "start": 1027001148,
+    "size": 1048576,
+    "sha256": "c9b98f1408a5716e0968bbac37d11c4cae3546bb9c6f0499e19da9a9ad66995c"
+  },
+  {
+    "file": "shuach-nice-slice-11.csv",
+    "start": 1129701263,
+    "size": 1048576,
+    "sha256": "6f1dc8e3ea5eedfc7a9014a8955882d5a1a3bf7149e8648d9426a11e980b6fbb"
+  },
+  {
+    "file": "shuach-nice-slice-12.csv",
+    "start": 1232401378,
+    "size": 1048576,
+    "sha256": "a9b54dd0baff2af9b8030fdaa5c90847a02a0719288edb356e8d1cf007f6ee9c"
+  },
+  {
+    "file": "shuach-nice-slice-13.csv",
+    "start": 1335101493,
+    "size": 1048576,
+    "sha256": "f4bb8e126019a65f114025b1ecdf96c1a5284328338822977f3aaefbe38af8f0"
+  }
+]

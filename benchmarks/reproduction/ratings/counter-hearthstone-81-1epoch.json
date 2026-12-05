@@ -1,0 +1,25 @@
+{
+  "source": "https://zenodo.org/records/13383407",
+  "M": 81,
+  "epochs": 1,
+  "folds": [
+    {
+      "fold": 1,
+      "train_size": 8123943,
+      "test_size": 2030986,
+      "decks": 91,
+      "train": {
+        "elo_small_k": 0.8081624895694123,
+        "elo_rcc": 0.9333312653719997
+      },
+      "test": {
+        "elo_small_k": 0.8068524352211192,
+        "elo_rcc": 0.9261220904526176
+      },
+      "split_sha256": [
+        "35902b79137c13fe40a2c9af9d6447b97a9420dfa13fc2b79b099270fca06d34",
+        "dc48db32f8cb222d8ed203eea4238e88dbf764f338c63568ec6c92dcd28ae504"
+      ]
+    }
+  ]
+}

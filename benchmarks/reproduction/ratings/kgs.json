@@ -1,0 +1,22 @@
+{
+  "data": "https://dl.u-go.net/gamerecords/KGS-2007-19-11644-.zip",
+  "sha256": "b0fac62c9e9408042b22d13ff3bf0f5993b7f97459f60b1abab6535cc7902f3c",
+  "train": 5629,
+  "test": 1176,
+  "training_players": 891,
+  "dates": "January\u2013October train, November\u2013December test",
+  "reference": {
+    "nll": 0.6642373943568332,
+    "brier": 0.23543569143019244
+  },
+  "shuach": {
+    "nll": 0.665029244007403,
+    "brier": 0.23570410297211486
+  },
+  "neutral": {
+    "nll": 0.6931471805599453,
+    "brier": 0.25
+  },
+  "mean_abs_final_difference_elo": 2.960115594856364,
+  "max_abs_final_difference_elo": 12.80397898518362
+}

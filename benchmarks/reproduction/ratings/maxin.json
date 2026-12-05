@@ -1,0 +1,142 @@
+{
+  "source": "https://github.com/yanxue7/MaxIn-Elo",
+  "rounds": 2000,
+  "alpha": 1,
+  "eta": 0.1,
+  "delta": 1,
+  "C": 0.7,
+  "runs": [
+    {
+      "game": "Elo game",
+      "players": 100,
+      "sha256": "908274f4926ebde3a948859dcbda44b94513b8a2e1b8b6c1fe55ea0d60ff7a45",
+      "method": "maxin",
+      "results": [
+        {
+          "seed": 1,
+          "final_reciprocal_rank": 0.25,
+          "final_regret": 1713.3105240415614
+        },
+        {
+          "seed": 2,
+          "final_reciprocal_rank": 1.0,
+          "final_regret": 1405.2598435730301
+        },
+        {
+          "seed": 3,
+          "final_reciprocal_rank": 1.0,
+          "final_regret": 1735.1739591265164
+        },
+        {
+          "seed": 4,
+          "final_reciprocal_rank": 1.0,
+          "final_regret": 1103.5627731646896
+        },
+        {
+          "seed": 5,
+          "final_reciprocal_rank": 0.027777777777777776,
+          "final_regret": 1953.9153616581555
+        }
+      ]
+    },
+    {
+      "game": "Elo game",
+      "players": 100,
+      "sha256": "908274f4926ebde3a948859dcbda44b94513b8a2e1b8b6c1fe55ea0d60ff7a45",
+      "method": "random",
+      "results": [
+        {
+          "seed": 1,
+          "final_reciprocal_rank": 0.5,
+          "final_regret": 11382.462927083263
+        },
+        {
+          "seed": 2,
+          "final_reciprocal_rank": 1.0,
+          "final_regret": 11852.115902644358
+        },
+        {
+          "seed": 3,
+          "final_reciprocal_rank": 0.5,
+          "final_regret": 11501.203320466837
+        },
+        {
+          "seed": 4,
+          "final_reciprocal_rank": 1.0,
+          "final_regret": 11626.971141325224
+        },
+        {
+          "seed": 5,
+          "final_reciprocal_rank": 0.1111111111111111,
+          "final_regret": 11554.452742761288
+        }
+      ]
+    },
+    {
+      "game": "Elo game + noise=0.1",
+      "players": 100,
+      "sha256": "622a885ef3f1e1c823b87c5770665ec2571c199429995cf59ef1eb55b88c5b99",
+      "method": "maxin",
+      "results": [
+        {
+          "seed": 1,
+          "final_reciprocal_rank": 0.013888888888888888,
+          "final_regret": 601.2142972383828
+        },
+        {
+          "seed": 2,
+          "final_reciprocal_rank": 0.021739130434782608,
+          "final_regret": 1609.8723045073953
+        },
+        {
+          "seed": 3,
+          "final_reciprocal_rank": 0.3333333333333333,
+          "final_regret": 674.4846632091977
+        },
+        {
+          "seed": 4,
+          "final_reciprocal_rank": 0.07692307692307693,
+          "final_regret": 647.2688870307032
+        },
+        {
+          "seed": 5,
+          "final_reciprocal_rank": 0.14285714285714285,
+          "final_regret": 3130.6165552472653
+        }
+      ]
+    },
+    {
+      "game": "Elo game + noise=0.1",
+      "players": 100,
+      "sha256": "622a885ef3f1e1c823b87c5770665ec2571c199429995cf59ef1eb55b88c5b99",
+      "method": "random",
+      "results": [
+        {
+          "seed": 1,
+          "final_reciprocal_rank": 0.125,
+          "final_regret": 3416.874085734785
+        },
+        {
+          "seed": 2,
+          "final_reciprocal_rank": 0.07692307692307693,
+          "final_regret": 3377.0456587723806
+        },
+        {
+          "seed": 3,
+          "final_reciprocal_rank": 0.14285714285714285,
+          "final_regret": 3399.222072825161
+        },
+        {
+          "seed": 4,
+          "final_reciprocal_rank": 0.3333333333333333,
+          "final_regret": 3415.181904428922
+        },
+        {
+          "seed": 5,
+          "final_reciprocal_rank": 0.5,
+          "final_regret": 3427.3562432882886
+        }
+      ]
+    }
+  ]
+}

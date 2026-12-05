@@ -1,0 +1,255 @@
+{
+  "record": 170,
+  "paper": "https://link.springer.com/article/10.1007/s12083-019-00725-3",
+  "rounds": 1000,
+  "repetitions": 16,
+  "seed_start": 101,
+  "scope": "One in-flight crash, full initial ring, one monitor request/ACK per live node per round, one-round repair, constant ring target and atomic broadcasts. Source does not provide original traffic timers, startup schedule or random seeds.",
+  "rows": [
+    {
+      "ring_size": 10,
+      "churn": 0,
+      "published_messages": 19756,
+      "simulated_mean": 20000.0,
+      "simulated_sd": 0.0
+    },
+    {
+      "ring_size": 20,
+      "churn": 0,
+      "published_messages": 38858,
+      "simulated_mean": 40000.0,
+      "simulated_sd": 0.0
+    },
+    {
+      "ring_size": 50,
+      "churn": 0,
+      "published_messages": 91480,
+      "simulated_mean": 100000.0,
+      "simulated_sd": 0.0
+    },
+    {
+      "ring_size": 70,
+      "churn": 0,
+      "published_messages": 123598,
+      "simulated_mean": 140000.0,
+      "simulated_sd": 0.0
+    },
+    {
+      "ring_size": 100,
+      "churn": 0,
+      "published_messages": 166522,
+      "simulated_mean": 200000.0,
+      "simulated_sd": 0.0
+    },
+    {
+      "ring_size": 10,
+      "churn": 2,
+      "published_messages": 19809,
+      "simulated_mean": 20049.6875,
+      "simulated_sd": 0.47871355387816905
+    },
+    {
+      "ring_size": 20,
+      "churn": 2,
+      "published_messages": 38937,
+      "simulated_mean": 40109.875,
+      "simulated_sd": 0.3415650255319866
+    },
+    {
+      "ring_size": 50,
+      "churn": 2,
+      "published_messages": 91868,
+      "simulated_mean": 100290.0,
+      "simulated_sd": 0.0
+    },
+    {
+      "ring_size": 70,
+      "churn": 2,
+      "published_messages": 123908,
+      "simulated_mean": 140410.0,
+      "simulated_sd": 0.0
+    },
+    {
+      "ring_size": 100,
+      "churn": 2,
+      "published_messages": 166843,
+      "simulated_mean": 200590.0,
+      "simulated_sd": 0.0
+    },
+    {
+      "ring_size": 10,
+      "churn": 4,
+      "published_messages": 19856,
+      "simulated_mean": 20099.25,
+      "simulated_sd": 0.8563488385776752
+    },
+    {
+      "ring_size": 20,
+      "churn": 4,
+      "published_messages": 39098,
+      "simulated_mean": 40219.75,
+      "simulated_sd": 0.4472135954999579
+    },
+    {
+      "ring_size": 50,
+      "churn": 4,
+      "published_messages": 92692,
+      "simulated_mean": 100579.875,
+      "simulated_sd": 0.3415650255319866
+    },
+    {
+      "ring_size": 70,
+      "churn": 4,
+      "published_messages": 124683,
+      "simulated_mean": 140819.9375,
+      "simulated_sd": 0.25
+    },
+    {
+      "ring_size": 100,
+      "churn": 4,
+      "published_messages": 166422,
+      "simulated_mean": 201179.9375,
+      "simulated_sd": 0.25
+    },
+    {
+      "ring_size": 10,
+      "churn": 8,
+      "published_messages": 19921,
+      "simulated_mean": 20197.9375,
+      "simulated_sd": 1.2365947867699696
+    },
+    {
+      "ring_size": 20,
+      "churn": 8,
+      "published_messages": 39357,
+      "simulated_mean": 40438.9375,
+      "simulated_sd": 0.9979144919948469
+    },
+    {
+      "ring_size": 50,
+      "churn": 8,
+      "published_messages": 92334,
+      "simulated_mean": 101159.625,
+      "simulated_sd": 0.7187952884282609
+    },
+    {
+      "ring_size": 70,
+      "churn": 8,
+      "published_messages": 124494,
+      "simulated_mean": 141639.6875,
+      "simulated_sd": 0.704154339142587
+    },
+    {
+      "ring_size": 100,
+      "churn": 8,
+      "published_messages": 168383,
+      "simulated_mean": 202359.75,
+      "simulated_sd": 0.6831300510639732
+    },
+    {
+      "ring_size": 10,
+      "churn": 16,
+      "published_messages": 20129,
+      "simulated_mean": 20396.75,
+      "simulated_sd": 1.7320508075688772
+    },
+    {
+      "ring_size": 20,
+      "churn": 16,
+      "published_messages": 39647,
+      "simulated_mean": 40878.3125,
+      "simulated_sd": 1.0781929326423914
+    },
+    {
+      "ring_size": 50,
+      "churn": 16,
+      "published_messages": 95049,
+      "simulated_mean": 102319.375,
+      "simulated_sd": 0.8850612031567836
+    },
+    {
+      "ring_size": 70,
+      "churn": 16,
+      "published_messages": 126116,
+      "simulated_mean": 143279.5625,
+      "simulated_sd": 0.8920949127381756
+    },
+    {
+      "ring_size": 100,
+      "churn": 16,
+      "published_messages": 169007,
+      "simulated_mean": 204719.75,
+      "simulated_sd": 0.6831300510639732
+    },
+    {
+      "ring_size": 10,
+      "churn": 32,
+      "published_messages": 20274,
+      "simulated_mean": 20793.4375,
+      "simulated_sd": 2.220172665957913
+    },
+    {
+      "ring_size": 20,
+      "churn": 32,
+      "published_messages": 39738,
+      "simulated_mean": 41756.375,
+      "simulated_sd": 1.9621416870348585
+    },
+    {
+      "ring_size": 50,
+      "churn": 32,
+      "published_messages": 95381,
+      "simulated_mean": 104638.5,
+      "simulated_sd": 1.2110601416389966
+    },
+    {
+      "ring_size": 70,
+      "churn": 32,
+      "published_messages": 127137,
+      "simulated_mean": 146558.875,
+      "simulated_sd": 1.2041594578792296
+    },
+    {
+      "ring_size": 100,
+      "churn": 32,
+      "published_messages": 164598,
+      "simulated_mean": 209439.25,
+      "simulated_sd": 1.0
+    },
+    {
+      "ring_size": 10,
+      "churn": 64,
+      "published_messages": 20574,
+      "simulated_mean": 21587.1875,
+      "simulated_sd": 3.5255023282741806
+    },
+    {
+      "ring_size": 20,
+      "churn": 64,
+      "published_messages": 40969,
+      "simulated_mean": 43513.375,
+      "simulated_sd": 2.9860788111948193
+    },
+    {
+      "ring_size": 50,
+      "churn": 64,
+      "published_messages": 96643,
+      "simulated_mean": 109276.875,
+      "simulated_sd": 2.0615528128088303
+    },
+    {
+      "ring_size": 70,
+      "churn": 64,
+      "published_messages": 129659,
+      "simulated_mean": 153117.875,
+      "simulated_sd": 1.5864005379054391
+    },
+    {
+      "ring_size": 100,
+      "churn": 64,
+      "published_messages": 167740,
+      "simulated_mean": 218878.75,
+      "simulated_sd": 1.0
+    }
+  ]
+}

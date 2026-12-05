@@ -1,0 +1,44 @@
+{
+  "data": "https://api.kaggle.com/v1/datasets/download/skihikingkevin/pubg-match-deaths/aggregate%2Fagg_match_stats_0.csv",
+  "bytes": 4194304,
+  "sha256": "d84a9ffd3a320e85dfa546d2a2e95a0a80b9aab2e06ef8b880f8f26906159a5b",
+  "solo": {
+    "matches": 294,
+    "prior_profile_rows": 482,
+    "ndcg": {
+      "experience": 0.8363402438261004,
+      "kill_to_death": 0.8373895254192598,
+      "kills_to_damage": 0.8374306716441982,
+      "survival": 0.8369180440934607,
+      "walking": 0.837272154702551,
+      "riding": 0.8367308038049109,
+      "walking_velocity": 0.8371567228729863,
+      "riding_velocity": 0.8367918758408043,
+      "rank_ratio": 0.8373171494517196
+    }
+  },
+  "duo": {
+    "matches": 487,
+    "trained_weight_matches": 340,
+    "future_matches": 147,
+    "behavior_ndcg": {
+      "equal": 0.8265602578591202,
+      "binary_weighted": 0.8274741282855513,
+      "experience": 0.8255894089861878,
+      "kills": 0.8260676605825196,
+      "damage": 0.8270490179244372,
+      "dbno": 0.8267227778702984,
+      "assists": 0.8267577868836203,
+      "survival": 0.8259202993392264,
+      "walking": 0.8258434672602887,
+      "riding": 0.8271045285859935,
+      "rank_ratio": 0.8261226263356264,
+      "win_rate": 0.8252246567362327
+    },
+    "elo_aggregation_ndcg_all": {
+      "sum": 0.8276217599714424,
+      "max": 0.8271674300151013,
+      "min": 0.8268043240555285
+    }
+  }
+}

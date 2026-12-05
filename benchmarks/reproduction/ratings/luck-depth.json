@@ -1,0 +1,98 @@
+[
+  {
+    "network": "dogs",
+    "matches": 1143,
+    "self_comparisons": 0,
+    "entities": 27,
+    "posterior_depth_median": 8.403965002719918,
+    "posterior_depth_mean": 8.752489068941083,
+    "posterior_depth_95_percentiles": [
+      5.501586375347661,
+      14.11710223444582
+    ],
+    "published_depth": 8.74,
+    "posterior_luck_mean": 0.1061058497758788,
+    "acceptance_fraction": 0.7565,
+    "sha256": "ec98d486c135c3b987ad256d2ebf2628163551d0cfa8270768477b1fe7df9525"
+  },
+  {
+    "network": "monkeys",
+    "matches": 2979,
+    "self_comparisons": 1,
+    "entities": 41,
+    "posterior_depth_median": 6.130476720056566,
+    "posterior_depth_mean": 6.369368765448733,
+    "posterior_depth_95_percentiles": [
+      4.2551003656751565,
+      10.264141838770724
+    ],
+    "published_depth": 6.01,
+    "posterior_luck_mean": 0.07467423291267489,
+    "acceptance_fraction": 0.781,
+    "sha256": "bfce300151cdba597f844ca12a9f191e39179fe7d0e319427507d373cca8fe7c"
+  },
+  {
+    "network": "sparrows",
+    "matches": 1238,
+    "self_comparisons": 0,
+    "entities": 26,
+    "posterior_depth_median": 11.157838649237153,
+    "posterior_depth_mean": 12.010429380377067,
+    "posterior_depth_95_percentiles": [
+      6.965865344305232,
+      18.615833460242357
+    ],
+    "published_depth": 22.92,
+    "posterior_luck_mean": 0.012398048817845517,
+    "acceptance_fraction": 0.645,
+    "sha256": "9830de78af70231e189506a2ae1ec31b24aa4097875cff64fc07d991c03bc3cd"
+  },
+  {
+    "network": "mice",
+    "matches": 1230,
+    "self_comparisons": 0,
+    "entities": 30,
+    "posterior_depth_median": 7.996246944064335,
+    "posterior_depth_mean": 9.21950976552803,
+    "posterior_depth_95_percentiles": [
+      3.99247636309138,
+      18.138955424782058
+    ],
+    "published_depth": 26.48,
+    "posterior_luck_mean": 0.22794745397442276,
+    "acceptance_fraction": 0.6475,
+    "sha256": "d4977ef210e546e95ccb8adb85cc0afaeb1ae5e919491490c142b762dce2393f"
+  },
+  {
+    "network": "hyenas",
+    "matches": 1913,
+    "self_comparisons": 0,
+    "entities": 29,
+    "posterior_depth_median": 54.92444173690979,
+    "posterior_depth_mean": 54.457620266826126,
+    "posterior_depth_95_percentiles": [
+      25.932362624432614,
+      83.62099891236961
+    ],
+    "published_depth": 100.58,
+    "posterior_luck_mean": 0.020075683421877984,
+    "acceptance_fraction": 0.6125,
+    "sha256": "5fa11d9748d7ba56cd970c9825b1d97bee03bb3d2ebe83c2a8da1ac74bf2e4eb"
+  },
+  {
+    "network": "baboons",
+    "matches": 4464,
+    "self_comparisons": 0,
+    "entities": 53,
+    "posterior_depth_median": 13.60270935249039,
+    "posterior_depth_mean": 13.59732369970189,
+    "posterior_depth_95_percentiles": [
+      10.143444009720055,
+      17.366212268017243
+    ],
+    "published_depth": 13.19,
+    "posterior_luck_mean": 0.021251795221131395,
+    "acceptance_fraction": 0.769,
+    "sha256": "8a81829a4e8c87db442c150a3f0154feaa15f6a78fa98b7896ca0229761aa113"
+  }
+]

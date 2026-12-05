@@ -1,0 +1,34 @@
+{
+  "data_url": "https://raw.githubusercontent.com/huffyhenry/forecasting-candidates/master/data/games.csv",
+  "sha256": "290fa2fb9df62f4ed778d17c7e5858bc85b70853f05f74e688696a824d4d406b",
+  "abile_revision": "a10fb8c328fdb088fdbafd3f82bb537d89d67bb6",
+  "train": 1994,
+  "test": 1714,
+  "filters": [
+    {
+      "Model": "Elo",
+      "Train NLL": 0.8015689253807068,
+      "Test NLL": 1.001036286354065
+    },
+    {
+      "Model": "ExKF",
+      "Train NLL": 0.8006967306137085,
+      "Test NLL": 0.9717026352882385
+    },
+    {
+      "Model": "Trueskill",
+      "Train NLL": 0.8020612001419067,
+      "Test NLL": 0.9778320789337158
+    },
+    {
+      "Model": "LSMC",
+      "Train NLL": 0.8019770979881287,
+      "Test NLL": 0.9758077263832092
+    },
+    {
+      "Model": "Discrete",
+      "Train NLL": 0.800876796245575,
+      "Test NLL": 0.9761913418769836
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "paper": "Tables 1 and 2",
+  "metric": "held-out strength relation accuracy",
+  "cells": [
+    {
+      "game": "aoe",
+      "categories": 3,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-aoe-3.json"
+      ],
+      "rcc_accuracy": 0.6691992384182631,
+      "rcc_fold_sd": 0.020748512465894216,
+      "small_k_elo_accuracy": 0.6461291937451724
+    },
+    {
+      "game": "aoe",
+      "categories": 9,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-aoe-9.json"
+      ],
+      "rcc_accuracy": 0.6901524255506002,
+      "rcc_fold_sd": 0.01834969238660922,
+      "small_k_elo_accuracy": 0.6461291937451724
+    },
+    {
+      "game": "aoe",
+      "categories": 27,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-aoe-27.json"
+      ],
+      "rcc_accuracy": 0.7249668515204966,
+      "rcc_fold_sd": 0.015176188429783419,
+      "small_k_elo_accuracy": 0.6461291937451724
+    },
+    {
+      "game": "aoe",
+      "categories": 81,
+      "epochs": 1,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-aoe-81-1epoch.json"
+      ],
+      "rcc_accuracy": 0.6970779134030993,
+      "rcc_fold_sd": 0.02206594304135665,
+      "small_k_elo_accuracy": 0.6399315402275223
+    },
+    {
+      "game": "combination",
+      "categories": 3,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-combination-3.json"
+      ],
+      "rcc_accuracy": 0.56306,
+      "rcc_fold_sd": 0.0032753625753494933,
+      "small_k_elo_accuracy": 0.5638099999999999
+    },
+    {
+      "game": "combination",
+      "categories": 9,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-combination-9.json"
+      ],
+      "rcc_accuracy": 0.5638,
+      "rcc_fold_sd": 0.0027094741187174837,
+      "small_k_elo_accuracy": 0.5638099999999999
+    },
+    {
+      "game": "combination",
+      "categories": 27,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-combination-27.json"
+      ],
+      "rcc_accuracy": 0.5638099999999999,
+      "rcc_fold_sd": 0.0027194668595149083,
+      "small_k_elo_accuracy": 0.5638099999999999
+    },
+    {
+      "game": "combination",
+      "categories": 81,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-combination-81.json"
+      ],
+      "rcc_accuracy": 0.65155,
+      "rcc_fold_sd": 0.010979811018410083,
+      "small_k_elo_accuracy": 0.5638099999999999
+    },
+    {
+      "game": "hearthstone",
+      "categories": 3,
+      "epochs": 1,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-hearthstone-3-1epoch.json"
+      ],
+      "rcc_accuracy": 0.8115139943803438,
+      "rcc_fold_sd": 0.008293210600226418,
+      "small_k_elo_accuracy": 0.8086433701738864
+    },
+    {
+      "game": "hearthstone",
+      "categories": 3,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-hearthstone-3-fold1.json",
+        "counter-hearthstone-3-fold2.json",
+        "counter-hearthstone-3-fold3.json",
+        "counter-hearthstone-3-fold4.json",
+        "counter-hearthstone-3-fold5.json"
+      ],
+      "rcc_accuracy": 0.8173689842432342,
+      "rcc_fold_sd": 0.004032840447363953,
+      "small_k_elo_accuracy": 0.8078309561807842
+    },
+    {
+      "game": "hearthstone",
+      "categories": 9,
+      "epochs": 1,
+      "folds": [
+        1
+      ],
+      "source_results": [
+        "counter-hearthstone-9-1epoch.json"
+      ],
+      "rcc_accuracy": 0.8523052349942343,
+      "rcc_fold_sd": null,
+      "small_k_elo_accuracy": 0.8068524352211192
+    },
+    {
+      "game": "hearthstone",
+      "categories": 27,
+      "epochs": 1,
+      "folds": [
+        1
+      ],
+      "source_results": [
+        "counter-hearthstone-27-1epoch.json"
+      ],
+      "rcc_accuracy": 0.9098240952916465,
+      "rcc_fold_sd": null,
+      "small_k_elo_accuracy": 0.8068524352211192
+    },
+    {
+      "game": "hearthstone",
+      "categories": 81,
+      "epochs": 1,
+      "folds": [
+        1
+      ],
+      "source_results": [
+        "counter-hearthstone-81-1epoch.json"
+      ],
+      "rcc_accuracy": 0.9261220904526176,
+      "rcc_fold_sd": null,
+      "small_k_elo_accuracy": 0.8068524352211192
+    },
+    {
+      "game": "rps",
+      "categories": 3,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "elo-rcc.json"
+      ],
+      "rcc_accuracy": 1.0,
+      "rcc_fold_sd": 0.0,
+      "small_k_elo_accuracy": 0.64293
+    },
+    {
+      "game": "rps",
+      "categories": 9,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-rps-9.json"
+      ],
+      "rcc_accuracy": 1.0,
+      "rcc_fold_sd": 0.0,
+      "small_k_elo_accuracy": 0.64293
+    },
+    {
+      "game": "rps",
+      "categories": 27,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-rps-27.json"
+      ],
+      "rcc_accuracy": 1.0,
+      "rcc_fold_sd": 0.0,
+      "small_k_elo_accuracy": 0.64293
+    },
+    {
+      "game": "rps",
+      "categories": 81,
+      "epochs": 100,
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_results": [
+        "counter-rps-81.json"
+      ],
+      "rcc_accuracy": 1.0,
+      "rcc_fold_sd": 0.0,
+      "small_k_elo_accuracy": 0.64293
+    }
+  ]
+}

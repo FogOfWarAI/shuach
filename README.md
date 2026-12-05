@@ -4,7 +4,7 @@
 
 Machine learning for balanced multiplayer matchmaking.
 
-[Literature coverage and open gaps](docs/literature-coverage.md) · [Paper-by-paper inventory](docs/literature-coverage.csv) · [Experiments and reproduction commands](benchmarks/literature/README.md)
+[Literature coverage and open gaps](docs/literature-coverage.md) · [Paper-by-paper inventory](docs/literature-coverage.csv) · [Experiments and reproduction commands](benchmarks/literature/README.md) · [70-paper reproduction audit](docs/literature-reproduction.csv)
 
 [Documentation](https://fogofwarai.github.io/shuach/) · [Search the Python API](https://fogofwarai.github.io/shuach/reference/)
 

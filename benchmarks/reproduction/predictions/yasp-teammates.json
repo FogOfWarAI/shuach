@@ -1,0 +1,65 @@
+{
+  "record": 165,
+  "source": "https://www.kaggle.com/datasets/devinanzelmo/dota-2-matches",
+  "original_release": "https://blog.opendota.com/2015/12/20/datadump/",
+  "source_sha256": [
+    "2386b6974a00439b45e5dd858c02f71ffa0ed64525da28fa7d2d78433a86963f",
+    "24ea44754ce332e33d4e5b55155252410ab908dfce7cb7bd547f6d99beb3ca6f"
+  ],
+  "games": 50000,
+  "known_accounts": 158360,
+  "unknown_player_slots": 181169,
+  "from_utc": "2015-11-05 19:01:52",
+  "to_utc": "2015-11-18 06:46:55",
+  "original_46_match_filter": {
+    "players": 30,
+    "unordered_edges": 2,
+    "paired_edges_seen_twice": 0
+  },
+  "sensitivity": "Top 512 observed players; require two shared matches. Anonymous slots receive fresh, independent priors on every occurrence. Three seeds mask both directions of co-play edges.",
+  "sensitivity_eligible_pairs": 75,
+  "results": [
+    {
+      "network": "short",
+      "seed": 0,
+      "holdout_pairs": 15,
+      "training_mean_mse": 0.09436668870207351,
+      "autoencoder_mse": 0.1211327946940882
+    },
+    {
+      "network": "short",
+      "seed": 1,
+      "holdout_pairs": 15,
+      "training_mean_mse": 0.23381609033810102,
+      "autoencoder_mse": 0.24276880253330763
+    },
+    {
+      "network": "short",
+      "seed": 2,
+      "holdout_pairs": 15,
+      "training_mean_mse": 0.11940791950307303,
+      "autoencoder_mse": 0.12167054908645131
+    },
+    {
+      "network": "long",
+      "seed": 0,
+      "holdout_pairs": 15,
+      "training_mean_mse": 0.07914260400648175,
+      "autoencoder_mse": 0.15579933629617576
+    },
+    {
+      "network": "long",
+      "seed": 1,
+      "holdout_pairs": 15,
+      "training_mean_mse": 0.21694663197351485,
+      "autoencoder_mse": 0.24071128728754332
+    },
+    {
+      "network": "long",
+      "seed": 2,
+      "holdout_pairs": 15,
+      "training_mean_mse": 0.12676019964695448,
+      "autoencoder_mse": 0.13855825927786627
+    }
+  ]
+}

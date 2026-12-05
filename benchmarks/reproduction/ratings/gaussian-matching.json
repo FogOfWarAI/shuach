@@ -1,0 +1,86 @@
+{
+  "source": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5603240",
+  "reference_model": "https://arxiv.org/abs/2512.22038",
+  "simulated_players": 100000,
+  "seed": 20261206,
+  "runs": [
+    {
+      "r": 0.4,
+      "matched_rating_correlation": 0,
+      "noise_sd": 0.7,
+      "persistence": 0.98,
+      "optimal_gain": 0.3870967741935484,
+      "predicted_next_r": 0.6826044998575723,
+      "empirical_next_r": {
+        "no_update": 0.3928967748744196,
+        "optimal": 0.6832586915890452,
+        "double_gain": 0.6577757053279158
+      }
+    },
+    {
+      "r": 0.4,
+      "matched_rating_correlation": 0.5,
+      "noise_sd": 0.7,
+      "persistence": 0.98,
+      "optimal_gain": 0.3870967741935484,
+      "predicted_next_r": 0.6826044998575723,
+      "empirical_next_r": {
+        "no_update": 0.3928967748744196,
+        "optimal": 0.6832586915890452,
+        "double_gain": 0.6577757053279158
+      }
+    },
+    {
+      "r": 0.4,
+      "matched_rating_correlation": 0.95,
+      "noise_sd": 0.7,
+      "persistence": 0.98,
+      "optimal_gain": 0.3870967741935484,
+      "predicted_next_r": 0.6826044998575723,
+      "empirical_next_r": {
+        "no_update": 0.3928967748744196,
+        "optimal": 0.6832586915890451,
+        "double_gain": 0.6577757053279158
+      }
+    },
+    {
+      "r": 0.8,
+      "matched_rating_correlation": 0,
+      "noise_sd": 0.7,
+      "persistence": 0.98,
+      "optimal_gain": 0.29752066115702475,
+      "predicted_next_r": 0.8470666936381541,
+      "empirical_next_r": {
+        "no_update": 0.7846457499380793,
+        "optimal": 0.8476060550720724,
+        "double_gain": 0.8107237180850182
+      }
+    },
+    {
+      "r": 0.8,
+      "matched_rating_correlation": 0.5,
+      "noise_sd": 0.7,
+      "persistence": 0.98,
+      "optimal_gain": 0.29752066115702475,
+      "predicted_next_r": 0.8470666936381541,
+      "empirical_next_r": {
+        "no_update": 0.7846457499380793,
+        "optimal": 0.8476060550720724,
+        "double_gain": 0.8107237180850184
+      }
+    },
+    {
+      "r": 0.8,
+      "matched_rating_correlation": 0.95,
+      "noise_sd": 0.7,
+      "persistence": 0.98,
+      "optimal_gain": 0.29752066115702475,
+      "predicted_next_r": 0.8470666936381541,
+      "empirical_next_r": {
+        "no_update": 0.7846457499380793,
+        "optimal": 0.8476060550720724,
+        "double_gain": 0.8107237180850184
+      }
+    }
+  ]
+}

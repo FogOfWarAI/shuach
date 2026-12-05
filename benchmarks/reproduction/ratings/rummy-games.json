@@ -1,0 +1,440 @@
+{
+  "source": "https://github.com/purushottam-saha/Rummy",
+  "gym_sha256": "cb376d9ce7d48dd502b814aa239226dcdcfa95b5668ce7168be400519c510146",
+  "cycles": 10,
+  "games": 300,
+  "published_games_per_ordered_pair": 4500,
+  "benchmark_games_per_ordered_pair": 10,
+  "gym_configuration": {
+    "decks": 1,
+    "printed_jokers": 1,
+    "wildcard": true,
+    "hand": 13,
+    "maxround": 50
+  },
+  "summary": {
+    "DefeatHeur": {
+      "mean_score": 0.01,
+      "elo": 579.9703355682357,
+      "hand_rating": 624.3280055119868
+    },
+    "RandomAgent": {
+      "mean_score": 0.42,
+      "elo": 915.0289447681575,
+      "hand_rating": 950.2860984450648
+    },
+    "MinscoreAgent": {
+      "mean_score": 0.52,
+      "elo": 982.6739131841998,
+      "hand_rating": 1079.5043814681349
+    },
+    "MindistAgent": {
+      "mean_score": 0.71,
+      "elo": 1262.7414895319012,
+      "hand_rating": 1178.9308038469642
+    },
+    "MindistscoreAgent": {
+      "mean_score": 0.595,
+      "elo": 1071.9629853710999,
+      "hand_rating": 1026.1900213275335
+    },
+    "MindistOpp2Agent": {
+      "mean_score": 0.745,
+      "elo": 1187.6223315764053,
+      "hand_rating": 1140.760689400316
+    }
+  },
+  "first_cycle": [
+    {
+      "a": "MindistOpp2Agent",
+      "b": "MinscoreAgent",
+      "seed": 20261233,
+      "initial_min_scores": [
+        74,
+        80
+      ],
+      "final_scores": [
+        20,
+        80
+      ]
+    },
+    {
+      "a": "MinscoreAgent",
+      "b": "DefeatHeur",
+      "seed": 20261216,
+      "initial_min_scores": [
+        25,
+        80
+      ],
+      "final_scores": [
+        0,
+        80
+      ]
+    },
+    {
+      "a": "MindistscoreAgent",
+      "b": "MindistOpp2Agent",
+      "seed": 20261230,
+      "initial_min_scores": [
+        80,
+        80
+      ],
+      "final_scores": [
+        80,
+        20
+      ]
+    },
+    {
+      "a": "MindistscoreAgent",
+      "b": "RandomAgent",
+      "seed": 20261227,
+      "initial_min_scores": [
+        71,
+        80
+      ],
+      "final_scores": [
+        20,
+        80
+      ]
+    },
+    {
+      "a": "MindistOpp2Agent",
+      "b": "MindistscoreAgent",
+      "seed": 20261235,
+      "initial_min_scores": [
+        80,
+        23
+      ],
+      "final_scores": [
+        20,
+        23
+      ]
+    },
+    {
+      "a": "RandomAgent",
+      "b": "MindistOpp2Agent",
+      "seed": 20261215,
+      "initial_min_scores": [
+        80,
+        80
+      ],
+      "final_scores": [
+        80,
+        20
+      ]
+    },
+    {
+      "a": "RandomAgent",
+      "b": "MindistscoreAgent",
+      "seed": 20261214,
+      "initial_min_scores": [
+        80,
+        75
+      ],
+      "final_scores": [
+        74,
+        20
+      ]
+    },
+    {
+      "a": "DefeatHeur",
+      "b": "RandomAgent",
+      "seed": 20261206,
+      "initial_min_scores": [
+        80,
+        80
+      ],
+      "final_scores": [
+        80,
+        40
+      ]
+    },
+    {
+      "a": "MinscoreAgent",
+      "b": "MindistscoreAgent",
+      "seed": 20261219,
+      "initial_min_scores": [
+        41,
+        80
+      ],
+      "final_scores": [
+        37,
+        20
+      ]
+    },
+    {
+      "a": "MindistOpp2Agent",
+      "b": "RandomAgent",
+      "seed": 20261232,
+      "initial_min_scores": [
+        40,
+        19
+      ],
+      "final_scores": [
+        20,
+        19
+      ]
+    },
+    {
+      "a": "MindistscoreAgent",
+      "b": "MinscoreAgent",
+      "seed": 20261228,
+      "initial_min_scores": [
+        80,
+        80
+      ],
+      "final_scores": [
+        80,
+        20
+      ]
+    },
+    {
+      "a": "MindistAgent",
+      "b": "MindistscoreAgent",
+      "seed": 20261224,
+      "initial_min_scores": [
+        80,
+        80
+      ],
+      "final_scores": [
+        20,
+        80
+      ]
+    },
+    {
+      "a": "MinscoreAgent",
+      "b": "MindistAgent",
+      "seed": 20261218,
+      "initial_min_scores": [
+        80,
+        39
+      ],
+      "final_scores": [
+        20,
+        39
+      ]
+    },
+    {
+      "a": "RandomAgent",
+      "b": "MinscoreAgent",
+      "seed": 20261212,
+      "initial_min_scores": [
+        80,
+        80
+      ],
+      "final_scores": [
+        80,
+        20
+      ]
+    },
+    {
+      "a": "MindistOpp2Agent",
+      "b": "MindistAgent",
+      "seed": 20261234,
+      "initial_min_scores": [
+        80,
+        80
+      ],
+      "final_scores": [
+        20,
+        80
+      ]
+    },
+    {
+      "a": "DefeatHeur",
+      "b": "MinscoreAgent",
+      "seed": 20261207,
+      "initial_min_scores": [
+        80,
+        22
+      ],
+      "final_scores": [
+        80,
+        0
+      ]
+    },
+    {
+      "a": "MindistscoreAgent",
+      "b": "MindistAgent",
+      "seed": 20261229,
+      "initial_min_scores": [
+        80,
+        59
+      ],
+      "final_scores": [
+        80,
+        20
+      ]
+    },
+    {
+      "a": "RandomAgent",
+      "b": "DefeatHeur",
+      "seed": 20261211,
+      "initial_min_scores": [
+        80,
+        64
+      ],
+      "final_scores": [
+        20,
+        64
+      ]
+    },
+    {
+      "a": "MindistAgent",
+      "b": "RandomAgent",
+      "seed": 20261222,
+      "initial_min_scores": [
+        80,
+        70
+      ],
+      "final_scores": [
+        20,
+        70
+      ]
+    },
+    {
+      "a": "DefeatHeur",
+      "b": "MindistOpp2Agent",
+      "seed": 20261210,
+      "initial_min_scores": [
+        64,
+        66
+      ],
+      "final_scores": [
+        65,
+        20
+      ]
+    },
+    {
+      "a": "MinscoreAgent",
+      "b": "MindistOpp2Agent",
+      "seed": 20261220,
+      "initial_min_scores": [
+        64,
+        69
+      ],
+      "final_scores": [
+        58,
+        20
+      ]
+    },
+    {
+      "a": "MindistAgent",
+      "b": "MindistOpp2Agent",
+      "seed": 20261225,
+      "initial_min_scores": [
+        41,
+        75
+      ],
+      "final_scores": [
+        20,
+        75
+      ]
+    },
+    {
+      "a": "RandomAgent",
+      "b": "MindistAgent",
+      "seed": 20261213,
+      "initial_min_scores": [
+        80,
+        46
+      ],
+      "final_scores": [
+        80,
+        0
+      ]
+    },
+    {
+      "a": "MindistAgent",
+      "b": "MinscoreAgent",
+      "seed": 20261223,
+      "initial_min_scores": [
+        80,
+        80
+      ],
+      "final_scores": [
+        20,
+        80
+      ]
+    },
+    {
+      "a": "MinscoreAgent",
+      "b": "RandomAgent",
+      "seed": 20261217,
+      "initial_min_scores": [
+        21,
+        80
+      ],
+      "final_scores": [
+        12,
+        20
+      ]
+    },
+    {
+      "a": "MindistscoreAgent",
+      "b": "DefeatHeur",
+      "seed": 20261226,
+      "initial_min_scores": [
+        80,
+        69
+      ],
+      "final_scores": [
+        0,
+        80
+      ]
+    },
+    {
+      "a": "DefeatHeur",
+      "b": "MindistscoreAgent",
+      "seed": 20261209,
+      "initial_min_scores": [
+        80,
+        80
+      ],
+      "final_scores": [
+        80,
+        20
+      ]
+    },
+    {
+      "a": "DefeatHeur",
+      "b": "MindistAgent",
+      "seed": 20261208,
+      "initial_min_scores": [
+        35,
+        80
+      ],
+      "final_scores": [
+        35,
+        20
+      ]
+    },
+    {
+      "a": "MindistAgent",
+      "b": "DefeatHeur",
+      "seed": 20261221,
+      "initial_min_scores": [
+        80,
+        25
+      ],
+      "final_scores": [
+        20,
+        25
+      ]
+    },
+    {
+      "a": "MindistOpp2Agent",
+      "b": "DefeatHeur",
+      "seed": 20261231,
+      "initial_min_scores": [
+        80,
+        80
+      ],
+      "final_scores": [
+        0,
+        80
+      ]
+    }
+  ],
+  "fixture_sha256": "b38f34717ceb6850933b14b8233fdeb55f230392133f2e11ed9b787994c56cd6"
+}

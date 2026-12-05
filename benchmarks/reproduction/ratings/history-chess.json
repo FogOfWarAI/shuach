@@ -1,0 +1,25 @@
+{
+  "input": "https://www.pgnmentor.com/players/Morphy.zip",
+  "sha256": "0fbc42563014f6467a0ce7356d23cfb50ddc6a35b72a4f84b3030240caaaf93e",
+  "games": 197,
+  "first_last_years": [
+    1850,
+    1866
+  ],
+  "draws": 18,
+  "baseline_log_evidence": -210.1793562544093,
+  "models": [
+    {
+      "annual_gamma": 0,
+      "forward_log_evidence": -138.25513467906111,
+      "smoothed_event_log_evidence": -135.42057291464482,
+      "per_game_smoothed_log_evidence": -0.6874140757088569
+    },
+    {
+      "annual_gamma": 60,
+      "forward_log_evidence": -138.0106483616377,
+      "smoothed_event_log_evidence": -135.5505711619392,
+      "per_game_smoothed_log_evidence": -0.6880739652890314
+    }
+  ]
+}
