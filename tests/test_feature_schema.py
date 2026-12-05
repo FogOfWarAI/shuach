@@ -38,7 +38,7 @@ def sample_batch(schema, batch=3, seed=0):
 
 class CatalogWiringTests(unittest.TestCase):
     def test_every_profile_has_an_executable_schema(self):
-        self.assertEqual(len(PROFILES), 6)
+        self.assertEqual(len(PROFILES), 7)
         for name, profile in PROFILES.items():
             schema = feature_schema_for(name)
             self.assertEqual(schema.name, profile.feature_schema, name)

@@ -153,9 +153,15 @@ def _cards():
             label,
             "online_rating",
             (OUTCOME,),
-            ("event_replay",),
+            ("event_replay", "duel_replay") if name == "elo" else ("event_replay",),
             "Online state updates plus declared validation-fitted outcome calibration.",
         )
+    add(
+        "glicko_duel", "Glicko-1 (duel)", "online_rating", (OUTCOME,),
+        ("duel_replay",),
+        "One game per rating period, no inactivity inflation. The forecast is expected "
+        "left-side score with draws worth half a point.",
+    )
     for name, label in [
         ("current", "Current rating persistence"),
         ("mean_delta", "Mean rating delta"),
@@ -243,6 +249,13 @@ PROFILES = {
         RATING_MODELS,
         limitation="Online rating state is not the same input as the neural history tensors.",
     ),
+    "duel-ratings": InputProfile(
+        "duel-ratings", OUTCOME, "duel_replay",
+        "Expected left-side points (0 for a loss, 0.5 for a draw, 1 for a win)",
+        ("two persistent player IDs", "chronologically available individual results"),
+        ("lichess-standard-rated",), (), ("elo", "glicko_duel"), "benchmarks/duels/lichess.py",
+        "The archive driver freezes ratings at the test cutoff and reports expected-score error.",
+    ),
     "future-rating": InputProfile(
         "future-rating",
         RATING,
@@ -265,6 +278,7 @@ PROFILE_SCHEMA_KEYS = {
     "league-history": "league_history",
     "asymmetric-context": "dbd_predator",
     "overwatch-ratings": "overwatch_rating",
+    "duel-ratings": "duel_rating",
     "future-rating": "dota_future_rating",
 }
 PROFILES = {

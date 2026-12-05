@@ -10,6 +10,8 @@ Machine learning for balanced multiplayer matchmaking.
 
 Given a lobby, which teams should play each other? Shuach lets you score possible lineups, keep parties together, fill role slots, and compare feasible assignments. You can train outcome predictors on historical games, replay player ratings in time order, and measure the quality of assignment decisions on synthetic lobbies with a known outcome mechanism.
 
+For one-on-one games, compare Elo and Glicko-1 on recorded chess games, select opponents from a pool, or simulate ticket arrivals, service and expiry under a fixed or widening rating gap. [Duel experiments](benchmarks/duels/README.md) · [Opponent and queue APIs](docs/matching-api.md#pair-individual-opponents)
+
 ## Framework
 
 ```mermaid

@@ -54,6 +54,24 @@ The model predicts a standardized residual relative to the current observed rati
 
 <!-- bib: quickskill -->
 
+## Coverage by matchmaking stage
+
+| Stage | Callable examples | Evidence and limits |
+| --- | --- | --- |
+| Estimate skill from completed play | Elo, Glicko-1 for duels, TrueSkill and three OpenSkill team updates, MMR-Net for future observed rating | Individual results support paired ratings. MMR-Net needs richer performance snapshots and an observed rating target. Glicko-2 volatility and TrueSkill 2 telemetry updates are outside these adapters. |
+| Predict an outcome for proposed teams | NeuralAC for hero rosters, OwO and DAWN for player histories | The history adapters use the fields available in the public games. |
+| Choose teams or opponents from a pool | Exact or local team search, role/party-constrained splits, `pair_duels` for individual opponents | The team solvers score feasible assignments. The duel selector uses ratings and recent completed binary outcomes. |
+| Release or expire waiting tickets | `simulate_duel_queue` with fixed or age-dependent skill gaps | Returns a service time or expiry for every ticket in one synthetic queue. Real queue logs, acceptance, cross-region routing and retention need separate evidence. |
+| Measure player feedback and engagement | The fixed-pool simulator records four-result streaks | This observable sequence is a proxy. Satisfaction, return and churn require linked player responses or sessions. The package provides no engagement-optimised or experimentally validated retention policy. |
+
+**Glicko-1.** `GlickoDuel` starts each player at 1500 with rating deviation 350. Each completed duel is one rating period. The single-opponent posterior uses the opponent's pre-update deviation and a draw contributes half a point. We set inactivity diffusion to zero. The forecast combines both players’ deviations in quadrature. Swapping the players changes the expected score from p to 1 − p. The output supports squared point error and fractional log loss. A three-class win/draw/loss forecast would need a separate draw model. [Glickman’s algorithm](https://www.glicko.net/glicko/glicko.pdf) · [Implementation and fixed-clock comparison](../benchmarks/duels/README.md)
+
+**Recent-result opponent selection.** `pair_duels` uses Yuksel’s target win probability and adjacent pairing of desired opponent ratings. It inverts an Elo curve and pairs deterministically. The study also describes a separate player-rating update and randomized local reordering. The simulator compares the adapted policy with rating-adjacent and random pairing under the same player population. [Yuksel, sections 4.1–4.2](https://doi.org/10.1145/3651303) · [Policy API](matching-api.md#pair-individual-opponents)
+
+**Queue release.** The queue baseline widens the acceptable rating difference after the older ticket reaches a specified age. It offers service in arrival order, preferring a closer opponent, and records expiration at a common deadline. FlexMatch documents expansion of skill limits and configurable ticket-age clocks. The simulator isolates those decisions for individual opponents. It has no region, team role, acceptance or server backfill inputs. [AWS rule expansion](https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/match-rulesets-components-expansion.html) · [AWS ticket-age options](https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/match-rulesets-components-algorithm.html) · [Queue API](matching-api.md#serve-an-arrival-queue)
+
+<!-- bib: glickman1999 yuksel2024 -->
+
 ## Conditional and unavailable reproductions
 
 OptMatch requires verified player-character histories and an implementation that can be mapped to the original method. The supplied PTOM anonymous repository previously returned an access error. Teammate autoencoder variants remain candidates for future work.

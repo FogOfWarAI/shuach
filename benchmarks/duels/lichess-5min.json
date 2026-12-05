@@ -1,0 +1,89 @@
+{
+  "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst",
+  "sha256": "aa40b3671fa3cf1072eb182892cd90b0e1e003a4a5943492f64b77e7f3fd1635",
+  "clock": "300+0",
+  "split_utc": {
+    "train": "2013-01-01/20",
+    "embargo": "2013-01-21",
+    "test": "2013-01-22/31"
+  },
+  "counts": {
+    "archive_games": 121332,
+    "clock_matches": 10187,
+    "outside_month": 8,
+    "unknown_or_repeated_identity": 15,
+    "train": 6463,
+    "embargo": 305,
+    "test": 3396
+  },
+  "test_outcomes": {
+    "white_wins": 1695,
+    "draws": 124,
+    "black_wins": 1577
+  },
+  "test_games_with_unseen_player": 1294,
+  "train_white_mean_points": 0.5378307287637321,
+  "metrics": {
+    "train_white_mean": {
+      "mean_squared_score_error": 0.2409882824150848,
+      "fractional_cross_entropy_nats": 0.6933837083974227,
+      "decisive_accuracy": 0.5180317848410758
+    },
+    "elo": {
+      "mean_squared_score_error": 0.23559999108170834,
+      "fractional_cross_entropy_nats": 0.6829774466905635,
+      "decisive_accuracy": 0.558679706601467
+    },
+    "glicko_1": {
+      "mean_squared_score_error": 0.23726226487853513,
+      "fractional_cross_entropy_nats": 0.6882264817407305,
+      "decisive_accuracy": 0.5785452322738386
+    }
+  },
+  "subgroups": {
+    "elo": {
+      "both_seen_in_train": {
+        "mean_squared_score_error": 0.23006699277556142,
+        "fractional_cross_entropy_nats": 0.6719770390236279,
+        "decisive_accuracy": 0.5801186943620178
+      },
+      "any_unseen_in_train": {
+        "mean_squared_score_error": 0.24458790641364103,
+        "fractional_cross_entropy_nats": 0.7008467333334525,
+        "decisive_accuracy": 0.524
+      }
+    },
+    "glicko_1": {
+      "both_seen_in_train": {
+        "mean_squared_score_error": 0.2313655536222649,
+        "fractional_cross_entropy_nats": 0.6768555540668704,
+        "decisive_accuracy": 0.6033630069238378
+      },
+      "any_unseen_in_train": {
+        "mean_squared_score_error": 0.24684100294706687,
+        "fractional_cross_entropy_nats": 0.706697648642163,
+        "decisive_accuracy": 0.5384
+      }
+    }
+  },
+  "no_color_correction": {
+    "elo": {
+      "mean_squared_score_error": 0.23467285834794954,
+      "fractional_cross_entropy_nats": 0.6808023133155443,
+      "decisive_accuracy": 0.5672371638141809
+    },
+    "glicko_1": {
+      "mean_squared_score_error": 0.23628936686371516,
+      "fractional_cross_entropy_nats": 0.6859414412389909,
+      "decisive_accuracy": 0.5721271393643031
+    }
+  },
+  "glicko_minus_elo_squared_score_error": {
+    "estimate": 0.001662273796826777,
+    "utc_date_blocks": 10,
+    "percentile_95": [
+      -0.0017440816021122125,
+      0.005499454884226863
+    ]
+  }
+}

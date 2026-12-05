@@ -1135,6 +1135,16 @@ SCHEMAS: dict[str, FeatureSchema] = {
                      vocab_size=114, reduce="sum", group="roster",
                      description="signed -1/0/1 indicators and hero_counts are reductions of this")],
     ),
+    "duel_rating": _schema(
+        "duel_rating", 2, 1,
+        OutputSpec("left_points", "binary", labels=("loss", "win"), link="sigmoid"),
+        [
+            FeatureSpec("rating", Modality.DENSE, Scope.PLAYER, 1, group="rating",
+                        description="Player rating before forecast; draws give a soft target of 0.5"),
+            FeatureSpec("rating_deviation", Modality.DENSE, Scope.PLAYER, 1, mask=True,
+                        group="rating", description="Glicko uncertainty; masked for Elo"),
+        ],
+    ),
     # row 2: Overwatch ratings, 6v6 WDL
     "overwatch_rating": _schema(
         "overwatch_rating", 2, 6,

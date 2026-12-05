@@ -20,7 +20,9 @@ The signed-hero baseline uses one weight per hero across both sides. The Dota 2 
 
 The team Elo adapter aggregates player ratings. The TrueSkill and OpenSkill adapters use their respective libraries. Cite the **OpenSkill software paper** for the library and **Weng & Lin** for the approximate online ranking methods behind its update rules.
 
-<!-- bib: elo trueskill openskill weng2011 -->
+Glickman's paired-comparison model supplies the duel rating update. Yuksel's two-player study supplies the recent-result target and opponent selection rule.
+
+<!-- bib: elo trueskill openskill weng2011 glickman1999 yuksel2024 -->
 
 ## Prediction baselines and calibration
 

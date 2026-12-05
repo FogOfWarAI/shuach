@@ -1,0 +1,83 @@
+{
+  "design": {
+    "seeds": [
+      7000,
+      7063
+    ],
+    "independent_worlds": 64,
+    "players": 96,
+    "active_per_round": 48,
+    "common_random_warmup_rounds": 12,
+    "scored_rounds": 60,
+    "matches_per_world_and_policy": 1440,
+    "true_ability_sd": 200,
+    "logistic_scale": 400,
+    "target_history_games": 4
+  },
+  "scenarios": {
+    "0": {
+      "policy_means": {
+        "random": {
+          "mean_abs_true_win_probability_minus_half": 0.24595196865602426,
+          "four_result_streak_rate": 0.2494383596835262
+        },
+        "rating_adjacent": {
+          "mean_abs_true_win_probability_minus_half": 0.027977882414898656,
+          "four_result_streak_rate": 0.12967956429800898
+        },
+        "recent_target": {
+          "mean_abs_true_win_probability_minus_half": 0.1380949045152937,
+          "four_result_streak_rate": 0.0772982638722379
+        }
+      },
+      "recent_minus_adjacent_paired_worlds": {
+        "mean_abs_true_win_probability_minus_half": {
+          "estimate": 0.11011702210039506,
+          "paired_t_95": [
+            0.10907040537652661,
+            0.11116363882426351
+          ]
+        },
+        "four_result_streak_rate": {
+          "estimate": -0.05238130042577105,
+          "paired_t_95": [
+            -0.055550336293803675,
+            -0.049212264557738424
+          ]
+        }
+      }
+    },
+    "150": {
+      "policy_means": {
+        "random": {
+          "mean_abs_true_win_probability_minus_half": 0.24595196865602426,
+          "four_result_streak_rate": 0.2494383596835262
+        },
+        "rating_adjacent": {
+          "mean_abs_true_win_probability_minus_half": 0.17320455538284787,
+          "four_result_streak_rate": 0.20148460660009485
+        },
+        "recent_target": {
+          "mean_abs_true_win_probability_minus_half": 0.16706560880804747,
+          "four_result_streak_rate": 0.10483267516712848
+        }
+      },
+      "recent_minus_adjacent_paired_worlds": {
+        "mean_abs_true_win_probability_minus_half": {
+          "estimate": -0.006138946574800406,
+          "paired_t_95": [
+            -0.008038953263414635,
+            -0.004238939886186177
+          ]
+        },
+        "four_result_streak_rate": {
+          "estimate": -0.09665193143296635,
+          "paired_t_95": [
+            -0.1012316245671651,
+            -0.09207223829876761
+          ]
+        }
+      }
+    }
+  }
+}

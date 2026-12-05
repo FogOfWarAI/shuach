@@ -36,7 +36,7 @@ from gamematch.outcomes import plan_outcomes, run_outcomes
 class CatalogTests(unittest.TestCase):
     def test_counts_and_actual_hero_registry_agree(self):
         catalog = model_catalog()
-        self.assertEqual((catalog["base_count"], catalog["variant_count"]), (28, 4))
+        self.assertEqual((catalog["base_count"], catalog["variant_count"]), (29, 4))
         self.assertEqual(set(HERO_MODELS), set(MODEL_NAMES))
         self.assertEqual(len(MODELS), len({card["name"] for card in catalog["models"]}))
         outcome = {row["name"] for row in model_catalog(OUTCOME)["models"]}

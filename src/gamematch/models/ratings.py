@@ -35,6 +35,63 @@ class TeamElo:
                 self.ratings[player] += (1 if side == 0 else -1) * self.k * error
 
 
+class GlickoDuel:
+    """Glicko-1 for two individual players, with one game per rating period.
+
+    Each player starts at 1500 with deviation 350. Time between games adds no
+    variance (c=0). Outcomes encode left loss/draw/win as 0/1/2. A forecast
+    integrates uncertainty in both contestants; each update conditions on the
+    pregame state of the opponent. IDs must be distinct and hashable.
+    """
+
+    q = math.log(10.0) / 400.0
+
+    def __init__(self):
+        self.ratings = {}
+
+    @classmethod
+    def _weight(cls, rd):
+        return 1.0 / math.hypot(1.0, math.sqrt(3.0) * cls.q * rd / math.pi)
+
+    def _players(self, teams):
+        if len(teams) != 2 or len(teams[0]) != 1 or len(teams[1]) != 1:
+            raise ValueError("GlickoDuel requires one player on each of two sides")
+        left, right = teams[0][0], teams[1][0]
+        if left == right:
+            raise ValueError("GlickoDuel requires distinct player IDs")
+        return left, right
+
+    def state(self, player):
+        """Read (rating, deviation) without registering a previously unseen player."""
+        return self.ratings.get(player, (1500.0, 350.0))
+
+    def features(self, teams):
+        """Return a side-antisymmetric logit of expected score (draw counts half)."""
+        left, right = self._players(teams)
+        r_a, rd_a = self.state(left)
+        r_b, rd_b = self.state(right)
+        return self.q * self._weight(math.hypot(rd_a, rd_b)) * (r_a - r_b)
+
+    def _posterior(self, state, opponent, score):
+        rating, rd = state
+        gradient = self.q * self._weight(opponent[1])
+        expected = expit(gradient * (rating - opponent[0]))
+        variance = 1.0 / (1.0 / rd**2 + gradient**2 * expected * (1.0 - expected))
+        return float(rating + variance * gradient * (score - expected)), math.sqrt(variance)
+
+    def update(self, teams, outcome):
+        """Update both players simultaneously after their result becomes available."""
+        left, right = self._players(teams)
+        if outcome not in (0, 1, 2):
+            raise ValueError("Expected a left loss (0), draw (1), or win (2)")
+        left_state, right_state = self.state(left), self.state(right)
+        score = outcome / 2.0
+        self.ratings[left], self.ratings[right] = (
+            self._posterior(left_state, right_state, score),
+            self._posterior(right_state, left_state, 1.0 - score),
+        )
+
+
 class TrueSkillRating:
     """Track each player's mean and uncertainty with the TrueSkill library.
 
@@ -120,3 +177,6 @@ RATING_MODELS = {
     "openskill_bt_full": partial(OpenSkillRating, "BradleyTerryFull"),
     "openskill_tm_full": partial(OpenSkillRating, "ThurstoneMostellerFull"),
 }
+
+# A one-on-one model cannot be selected by the native six-on-six Overwatch runner.
+REPLAY_MODELS = {**RATING_MODELS, "glicko_duel": GlickoDuel}

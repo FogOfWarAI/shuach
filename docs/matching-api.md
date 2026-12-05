@@ -115,3 +115,33 @@ The result contains `teams`, `predicted_win`, `predicted_imbalance`
 `status`. Ties select the first partition. The optimum refers to predicted
 imbalance. Measuring the effect of deploying the selected teams requires a
 separate evaluation.
+
+## Pair individual opponents
+
+`pair_duels` takes a rating per queued player and an oldest-first sequence of completed binary outcomes per player. A recent win raises the desired opponent rating. With `window=0`, adjacent ratings pair directly. Ties preserve input order. For an odd pool, the player whose target sorts last remains available for a later batch. [Yuksel’s two-player matchmaking study](https://doi.org/10.1145/3651303)
+
+```python
+from gamematch.matching.duels import pair_duels
+
+ratings = {"Ava": 1000, "Bo": 1100, "Cy": 1200, "Di": 1300}
+history = {"Ava": [1], "Di": [0]}
+assert pair_duels(ratings, history, window=0) == [("Ava", "Bo"), ("Cy", "Di")]
+assert pair_duels(ratings, history, window=1) == [("Bo", "Di"), ("Ava", "Cy")]
+```
+
+## Serve an arrival queue
+
+Each ticket supplies a unique ID, arrival time and rating. Service and expiry use the same time unit as arrival. When the oldest member of a prospective pair reaches `widen_after`, its rating-gap limit becomes `widened_gap`. Equal limits give a fixed-gap comparator. At a shared timestamp, all arrivals enter before matching, and unmatched tickets then expire. Oldest tickets choose first, choosing the nearest eligible rating and breaking ties by arrival then input order.
+
+```python
+from gamematch.matching.queue import simulate_duel_queue
+
+entrants = [("Ava", 0, 1200), ("Bo", 2, 1240), ("Cy", 6, 1500)]
+matches, expired = simulate_duel_queue(
+    entrants, base_gap=10, widened_gap=50, widen_after=4, max_wait=8
+)
+assert matches == [("Ava", "Bo", 4)]
+assert expired == [("Cy", 14)]
+```
+
+These fixed-pool and arrival-queue examples can be run independently. The [benchmark drivers](../benchmarks/duels/README.md) compare policies under shared arrivals or latent skill populations.

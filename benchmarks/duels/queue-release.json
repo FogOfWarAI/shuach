@@ -1,0 +1,101 @@
+{
+  "design": {
+    "world_seeds_inclusive": [
+      8100,
+      8163
+    ],
+    "independent_worlds_per_condition": 64,
+    "entrants_per_world": 400,
+    "total_entrants_per_policy_per_condition": 25600,
+    "arrivals": "Poisson; arrival times floored to seconds",
+    "rating_distribution": "Normal(1500, 200^2)",
+    "base_gap_points": 50,
+    "widened_gap_points": 150,
+    "widen_after_seconds": 12,
+    "expire_after_seconds": 30
+  },
+  "worlds_by_arrivals_per_second": {
+    "0.15": {
+      "policy_means_across_worlds": {
+        "fixed": {
+          "entrant_match_fraction": 0.595546875,
+          "served_wait_p90_seconds": 22.4953125,
+          "served_mean_rating_gap": 24.688892082426214
+        },
+        "widening": {
+          "entrant_match_fraction": 0.8537500000000001,
+          "served_wait_p90_seconds": 19.360937500000002,
+          "served_mean_rating_gap": 64.21890741978163
+        }
+      },
+      "matched_entrants_across_worlds": {
+        "fixed": 15246,
+        "widening": 21856
+      },
+      "widening_minus_fixed_paired_worlds": {
+        "entrant_match_fraction": {
+          "estimate": 0.25820312500000003,
+          "paired_t_95": [
+            0.25197074466357805,
+            0.264435505336422
+          ]
+        },
+        "served_wait_p90_seconds": {
+          "estimate": -3.134375000000001,
+          "paired_t_95": [
+            -3.603032021596577,
+            -2.6657179784034244
+          ]
+        },
+        "served_mean_rating_gap": {
+          "estimate": 39.53001533735542,
+          "paired_t_95": [
+            38.718567287792474,
+            40.34146338691837
+          ]
+        }
+      }
+    },
+    "1.0": {
+      "policy_means_across_worlds": {
+        "fixed": {
+          "entrant_match_fraction": 0.9429687499999998,
+          "served_wait_p90_seconds": 12.053125000000005,
+          "served_mean_rating_gap": 23.694774361285884
+        },
+        "widening": {
+          "entrant_match_fraction": 0.9860937499999999,
+          "served_wait_p90_seconds": 11.982812500000001,
+          "served_mean_rating_gap": 37.20361607687117
+        }
+      },
+      "matched_entrants_across_worlds": {
+        "fixed": 24140,
+        "widening": 25244
+      },
+      "widening_minus_fixed_paired_worlds": {
+        "entrant_match_fraction": {
+          "estimate": 0.043125000000000004,
+          "paired_t_95": [
+            0.04080702307136555,
+            0.04544297692863446
+          ]
+        },
+        "served_wait_p90_seconds": {
+          "estimate": -0.07031250000000266,
+          "paired_t_95": [
+            -0.378106311323133,
+            0.23748131132312766
+          ]
+        },
+        "served_mean_rating_gap": {
+          "estimate": 13.508841715585303,
+          "paired_t_95": [
+            13.011581442397343,
+            14.006101988773263
+          ]
+        }
+      }
+    }
+  }
+}

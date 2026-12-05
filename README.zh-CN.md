@@ -83,7 +83,7 @@ gamematch benchmark --config examples/uci-smoke.json --output runs/uci-example
 
 有两队各五个英雄 ID，可以用 `signed_hero` 估计单个英雄对胜率的贡献，或用 `set_transformer` 学习同队英雄之间的关系。有稳定的玩家 ID 和每场结果的可用时间，则可以逐场回放 OpenSkill 评级。[新增模型的训练与预测示例](docs/model-additions.md)
 
-`gamematch models` 列出 28 个基础模型／基线 ID 和 4 个 NeuralAC 变体。`gamematch check-models` 检查手头的字段能否支持所选模型。原始对局、固定划分、验证集选模和检查点怎样关联，可参阅[赛果模型指南](docs/outcome-models.md)与[复现指南](docs/reproduction.md)。
+`gamematch models` 列出 29 个基础模型／基线 ID 和 4 个 NeuralAC 变体。`gamematch check-models` 检查手头的字段能否支持所选模型。单挑赛果可按 Elo 和 Glicko-1 估计，每局排对可比较按评分相邻、按近期胜负调整对手与随机配对。见[单挑实验](benchmarks/duels/README.md)、[赛果模型指南](docs/outcome-models.md)与[复现指南](docs/reproduction.md)。
 
 模块 | 当前范围
 --- | ---

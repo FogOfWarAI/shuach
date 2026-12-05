@@ -24,7 +24,7 @@ from .configuration import runtime_identity
 from .data.events import load_overwatch, temporal_boundaries
 from .evaluation.binary import binary_metrics
 from .evaluation.multiclass import multiclass_metrics
-from .models.ratings import DEFAULT_RATING_MODELS, RATING_MODELS
+from .models.ratings import DEFAULT_RATING_MODELS, RATING_MODELS, REPLAY_MODELS
 from .runner import code_hash, write_json
 
 
@@ -42,7 +42,7 @@ def replay(events, model_name, separate_domains=False):
     def model_for(event):
         domain = event.domain if separate_domains else 0
         if domain not in models:
-            models[domain] = RATING_MODELS[model_name]()
+            models[domain] = REPLAY_MODELS[model_name]()
         return models[domain]
 
     def update(event):

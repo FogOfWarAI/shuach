@@ -12,11 +12,12 @@ gamematch models --task outcome_prediction
 gamematch input-profiles
 gamematch check-models --profile overwatch-history --models history_deepsets owo dawn
 gamematch check-models --profile league-history --models owo dawn
+gamematch check-models --profile duel-ratings --models elo glicko_duel
 gamematch outcome-benchmark --config examples/uci-smoke.json --dry-run
 gamematch outcome-benchmark --config examples/uci-smoke.json --output runs/uci-new
 ```
 
-The current catalog contains **32 IDs**: 28 base model or baseline entries and four named NeuralAC variants. A model such as MLP has one ID even when it serves multiple tasks. For the four entries added in dev3, see the [roster and rating examples](model-additions.md).
+The current catalog contains **33 predictive IDs**, comprising 29 base model or baseline entries and four named NeuralAC variants. A model such as MLP has one ID even when it serves multiple tasks. Opponent selection has a [separate policy API](matching-api.md#pair-individual-opponents).
 
 ## Compatibility and execution are distinct
 
@@ -28,6 +29,7 @@ LoL player history | Binary loss/win | History Deep Sets, OwO; aggregated Logist
 LoL player history | Binary loss/win | Static Deep Sets, OwO Transformer, DAWN | General model API; full dataset driver and results not yet integrated
 DBD context | Ordered 0–4 eliminations | Prior, History Frequency, Logistic, LightGBM, MLP, Ordinal MLP | Unified native runner
 Overwatch event replay | Loss/draw/win | Elo, TrueSkill, OpenSkill Plackett–Luce, Bradley–Terry full and Thurstone–Mosteller full | Unified native runner with delayed state updates
+Individual duel replay | Expected left-side points (loss 0, draw ½, win 1) | Elo, Glicko-1 | [Lichess fixed-clock experiment](../benchmarks/duels/README.md) and the event replay API
 
 The future-rating models belong to regression and remain under `skill-benchmark`.
 Their observed-rating target must not become a match-outcome label or ACC score.

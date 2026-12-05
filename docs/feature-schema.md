@@ -156,7 +156,7 @@ it for `FeatureBatch.from_natural(schema, ...)` once your loader is ready.
   **existing benchmark runners still consume their native tensors**; they have
   not been switched to `SchemaModel`. Migrate one track at a time with a
   regression comparison before treating results as equivalent.
-- `SCHEMAS` covers all six catalog profiles plus `synthetic_world` and
+- `SCHEMAS` covers all seven catalog profiles plus `synthetic_world` and
   `decision_assignment`. Widths mirror the current adapters (5/13 history
   channels, 114 heroes); changing an adapter requires updating its spec.
 - All nine (modality × scope) cells are exercised by tests, including
