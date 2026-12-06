@@ -35,7 +35,10 @@ def test_reproduction_audit_covers_original_cohort_and_links_real_evidence():
         assert original["title"] == row["title"]
         assert row["previous_assessment"] == original["assessment"]
         assert row["outcome"] == original["reproduction_status"]
-        assert row["outcome"] in {"original_protocol", "partial", "blocked"}
+        assert row["outcome"] in {"original_protocol", "partial", "blocked", "citation_only"}
+        if row["outcome"] == "citation_only":
+            assert row["record"] == "53" and not original["implementation"]
+            assert not original["experiment"] and row["evidence"] == "docs/papers.md"
         assert row["source"].startswith("https://")
         assert row["what_was_run"].strip() and row["remaining"].strip()
         for path in row["evidence"].split("|"):

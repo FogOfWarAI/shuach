@@ -59,6 +59,10 @@ def test_adjacent_and_blocked_transfers_have_a_distinct_endpoint_or_an_explicit_
         if row["transfer_status"] == "tested_transfer":
             assert row["shuach_task"] and row["comparator"]
             check_evidence(row["evidence"])
+        elif row["transfer_status"] == "citation_only":
+            assert row["record"] == "53" and not any(
+                row[field] for field in ("shuach_task", "comparator", "evidence")
+            )
         else:
             assert row["transfer_status"] == "needs_distinct_inputs"
             assert not row["evidence"]

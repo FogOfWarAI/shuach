@@ -25,6 +25,7 @@ GROUPS = {
 
 # Keys refer to individual publications in the downloadable bibliography.
 SYMBOL_PAPERS = {
+    "models.pie.PIERating": "yan2025pie",
     "models.heroes.SignedHero": "draftai",
     "models.heroes.FactorizationMachine": "fm",
     "models.heroes.DeepSets": "deepsets",
@@ -106,6 +107,7 @@ def on_files(files, config):
         if module in {
             "gamematch.matching.active_pairs", "gamematch.matching.team_policies",
             "gamematch.models.hypernode_svr", "gamematch.models.survey_team_effects",
+            "gamematch.models.pie",
         }:
             detail.append("[Input contracts and runnable examples (中文)](../survey-api.md)")
         entries = []

@@ -1,6 +1,6 @@
 # 文献复现实验索引
 
-本目录汇总 70 条核心方法的复现脚本与结果。[70 条逐篇结果（CSV）](../../docs/literature-reproduction.csv)按原始综述编号排序，可通过 `previous_assessment` 查看原先的 21 条组件、47 条适配以及 PIE、CEMOP 两条待核文献；每行记录原始来源、已执行实验、指标文件与剩余缺口。[224 条总目录（CSV）](../../docs/literature-coverage.csv)保留完整的原始覆盖分类。
+本目录汇总 70 条核心文献，其中 69 条纳入复现实验、1 条仅作相关工作引述。[70 条逐篇结果（CSV）](../../docs/literature-reproduction.csv)按原始综述编号排序，可通过 `previous_assessment` 查看原先的 21 条组件、47 条适配以及 PIE、CEMOP 两条待核文献；每行记录原始来源、已执行实验、指标文件与剩余缺口。[224 条总目录（CSV）](../../docs/literature-coverage.csv)保留完整的原始覆盖分类。
 
 第二轮复核针对首轮的 49 条部分复现和 9 条受阻记录逐项保留前后对比，同时为相邻研究标明原任务、迁移输入、基线、指标和缺口：[58 条本轮复核（CSV）](../../docs/literature-followup.csv) · [64 条迁移核查（CSV）](../../docs/literature-transfers.csv)。
 
@@ -28,7 +28,8 @@
 
 - **`original_protocol`**：已按原论文协议重跑该行列出的表、图或实验；可通过 `evidence` 路径直接核对样本量、参数与指标。
 - **`partial`**：逐行标明替代数据、方法差异或尚未覆盖的实验环节。
-- **`blocked`**：说明恢复原实验所需的缺失材料。PIE 与 CEMOP 的出版方、作者及代码检索记录见 [原文与代码检索记录](predictions/access.json)。
+- **`blocked`**：说明恢复原实验所需的缺失材料。原始检索过程见 [来源记录](predictions/access.json)。
+- **`citation_only`**：#53 仅引述。PIE 的正文实现和离线复跑见 [PIE 实验](followup/predictions/README.md#paper-pie)。
 
 各子目录的 README 均列出所需的外部输入、作者代码版本、运行命令及对应语言环境（Python、Go、R、C++ 或 .NET）。原始对局、训练缓存和逐人问卷保存在本地数据目录，仓库仅存放脚本、测试与汇总指标。
 

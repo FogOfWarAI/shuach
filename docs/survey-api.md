@@ -1,6 +1,6 @@
 # 文献实验的 Python API
 
-本页涵盖四个可从 `gamematch` 直接导入的文献方法模块，所需依赖均已包含在基础安装中。
+本页涵盖四个基础安装自带的文献方法模块，以及使用 PyTorch 的 PIE 论文实现。运行 PIE 需安装 `gamematch-research[neural]`。
 
 - **在自有数据上对比方法**：直接复制下方各节的可运行示例。
 - **核对论文复现数值**：请从源码仓库的实验目录运行对应脚本。逐篇表中的 `what_was_run`、`evidence` 和 `remaining` 三列分别记录运行范围、实测指标和未覆盖缺口。
@@ -34,9 +34,28 @@ assert after[1] > before[1] and np.isclose(after.sum(), 1)
 | `probabilities(teams, offsets=None)` | 返回与队伍顺序一致的一维 NumPy 胜率数组，元素之和为 1。可选参数 `offsets` 须为每队提供一个有限数值，直接加在对应队伍的 logit 上。 |
 | `gradients(teams, winner, offsets=None)` | 返回已乘以学习率的玩家技能增量 `Counter`（不直接修改内部状态）。请使用与预测时相同的阵容与偏置，且在赛果可用后仅累加一次。当前接口仅支持单一胜者。 |
 | `matchup_terms(teams)` | 为每支队伍返回一个 `Counter`：键为排序后的对手 ID 二元组，值为带方向的系数。与自定义配对权重做点积后即可得到每队的 `offsets`。 |
-| `draft_effects(teams, partners=True, opponents=True)` | 为两队阵容生成稀疏特征字典：`hero:` 为单英雄项，`ally:` 和 `opp:` 分别控制同队协同项与对手对抗项。交换两队顺序会翻转全部特征符号；启用配对项时，ID 须支持相互排序。 |
 
-> **说明**：上述聚合、更新和阵容特征是 Shuach 对 PIE 与 CEMOP 方法的适配。相同留出样本上的基线与差异记录在 [预测实验说明](../benchmarks/reproduction/followup/predictions/README.md)。
+> **说明**：上述接口提供 Shuach 的单调聚合、评级更新和跨队对阵项。相同留出样本上的基线与差异记录在 [预测实验说明](../benchmarks/reproduction/followup/predictions/README.md)。
+
+## 按论文计算 PIE 评级
+
+从 `gamematch.models.pie` 导入 `PIERating`。先给玩家分配从零开始的整数 ID。单人赛在所有对手之间计算自注意力；团队赛分别在各队内部计算队员评分和 sigmoid 权重。两队可以有不同人数，用 `-1` 填充空位。训练时使用 logits 计算交叉熵，预测胜率时沿最后一维做 softmax。下例用三位玩家组成两队，第二队获胜后更新参数。
+
+```pycon
+>>> import torch
+>>> from gamematch.models.pie import PIERating
+>>> model = PIERating(num_players=3, dimension=8)
+>>> teams = torch.tensor([[0, 1], [2, -1]])
+>>> logits = model(teams, teams=True)
+>>> logits.softmax(-1).shape
+torch.Size([2])
+>>> optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+>>> optimizer.zero_grad()
+>>> torch.nn.functional.cross_entropy(logits, torch.tensor(1)).backward()
+>>> optimizer.step()
+```
+
+`player_logits(ids)` 的输入形状为 `(..., 参赛人数)`；`team_logits(ids)` 接受 `(..., 队数, 队内槽位数)`。`team_components(ids)` 返回同形状的队员评分和权重，填充位置均为零。原文的单调性指固定权重时，队员评分提高会使队分增加。修改玩家向量可能同时改变队内其他评分和权重。[论文与复跑入口](../benchmarks/reproduction/followup/predictions/README.md#paper-pie)
 
 ## 根据主动比较安排对手
 

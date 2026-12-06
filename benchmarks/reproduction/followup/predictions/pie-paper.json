@@ -1,0 +1,1030 @@
+{
+  "record": 40,
+  "doi": "10.1109/CoG64752.2025.11114238",
+  "go": {
+    "entities": [
+      "alpha_value",
+      "alpha_policy",
+      "Zen"
+    ],
+    "empirical": [
+      [
+        0.5,
+        0.7,
+        0.4
+      ],
+      [
+        0.3,
+        0.5,
+        1.0
+      ],
+      [
+        0.6,
+        0.0,
+        0.5
+      ]
+    ],
+    "diagonal": "0.5 placeholder excluded from error by construction",
+    "protocol": "Table II. Uniform unordered pairs, 900 independent Bernoulli games per seed, single pass SGD, d=8, lr=0.05 fixed locally.",
+    "runs": [
+      {
+        "seed": 0,
+        "wins": [
+          [
+            0,
+            212,
+            118
+          ],
+          [
+            75,
+            0,
+            327
+          ],
+          [
+            168,
+            0,
+            0
+          ]
+        ],
+        "predicted": [
+          [
+            0.5,
+            0.8175406455993652,
+            0.45930731296539307
+          ],
+          [
+            0.18245938420295715,
+            0.5,
+            0.9982287287712097
+          ],
+          [
+            0.5406927466392517,
+            0.0017713196575641632,
+            0.5
+          ]
+        ],
+        "pie_frobenius": 0.18620575280406862,
+        "count_frobenius": 0.057519956491943525,
+        "cycle_recovered": true
+      },
+      {
+        "seed": 1,
+        "wins": [
+          [
+            0,
+            200,
+            117
+          ],
+          [
+            93,
+            0,
+            297
+          ],
+          [
+            193,
+            0,
+            0
+          ]
+        ],
+        "predicted": [
+          [
+            0.5,
+            0.6642266511917114,
+            0.40950891375541687
+          ],
+          [
+            0.3357733488082886,
+            0.5,
+            0.99599289894104
+          ],
+          [
+            0.5904911160469055,
+            0.004007123410701752,
+            0.5
+          ]
+        ],
+        "pie_frobenius": 0.052653748030749396,
+        "count_frobenius": 0.040320202430957394,
+        "cycle_recovered": true
+      },
+      {
+        "seed": 2,
+        "wins": [
+          [
+            0,
+            216,
+            108
+          ],
+          [
+            83,
+            0,
+            303
+          ],
+          [
+            190,
+            0,
+            0
+          ]
+        ],
+        "predicted": [
+          [
+            0.5,
+            0.616370677947998,
+            0.36106786131858826
+          ],
+          [
+            0.38362929224967957,
+            0.5,
+            0.99406498670578
+          ],
+          [
+            0.6389321684837341,
+            0.005935045890510082,
+            0.5
+          ]
+        ],
+        "pie_frobenius": 0.13072718289146806,
+        "count_frobenius": 0.06188163939927587,
+        "cycle_recovered": true
+      },
+      {
+        "seed": 3,
+        "wins": [
+          [
+            0,
+            202,
+            119
+          ],
+          [
+            95,
+            0,
+            287
+          ],
+          [
+            197,
+            0,
+            0
+          ]
+        ],
+        "predicted": [
+          [
+            0.5,
+            0.5061498284339905,
+            0.42023608088493347
+          ],
+          [
+            0.4938502013683319,
+            0.5,
+            0.9969645142555237
+          ],
+          [
+            0.5797638893127441,
+            0.0030355111230164766,
+            0.5
+          ]
+        ],
+        "pie_frobenius": 0.27566867292734853,
+        "count_frobenius": 0.04342857617956901,
+        "cycle_recovered": true
+      },
+      {
+        "seed": 4,
+        "wins": [
+          [
+            0,
+            198,
+            113
+          ],
+          [
+            101,
+            0,
+            328
+          ],
+          [
+            160,
+            0,
+            0
+          ]
+        ],
+        "predicted": [
+          [
+            0.5,
+            0.6507448554039001,
+            0.44464507699012756
+          ],
+          [
+            0.34925514459609985,
+            0.5,
+            0.9983287453651428
+          ],
+          [
+            0.5553549528121948,
+            0.0016712482320144773,
+            0.5
+          ]
+        ],
+        "pie_frobenius": 0.09404301057988687,
+        "count_frobenius": 0.05695671837136451,
+        "cycle_recovered": true
+      }
+    ]
+  },
+  "large_team": {
+    "sha256": "5a7826c2e8759925bf554904d1a8dc81dfb6b2c02a085d0b2f8e852e3dfc3444",
+    "games": 972,
+    "players": 2486,
+    "draws_sum_max": [
+      149,
+      281
+    ],
+    "train_validation_test": [
+      777,
+      97,
+      98
+    ],
+    "split_sha256": [
+      "5f7198bb173343a4f46f5380f4c55c8570cf3e80f10685a34008b825352ecf76",
+      "75e566315efeb0eaa84b4e2040832146a3b4317b4428931a7496d3f751909688",
+      "5ccd4d836f6f4c04e9aa542b18708f989d28eafbd3b2277ccc395aa02f1b7f73",
+      "f31e5f384a3283e430dc55f585a0c23ba546723c36f257d7c20a9748aec35f20",
+      "85a614af17183175a6654fca212a39fc5cf0e0935de55a334e73282dd880b301"
+    ],
+    "protocol": "Fig. 3 LargeTeam 80% training point, random 80/10/10, frozen holdout. Draw target [.5,.5]. Train one SGD step per fixture. Select by validation cross entropy. Local seeds, encoder widths, grid and tie convention.",
+    "per_seed": {
+      "sum": [
+        {
+          "seed": 0,
+          "test_draws": 14,
+          "selected": {
+            "dimension": 16,
+            "lr": 0.01
+          },
+          "candidates": [
+            {
+              "dimension": 2,
+              "lr": 0.01,
+              "validation_nll": 0.6941162347793579
+            },
+            {
+              "dimension": 2,
+              "lr": 0.05,
+              "validation_nll": 0.6928534507751465
+            },
+            {
+              "dimension": 4,
+              "lr": 0.01,
+              "validation_nll": 0.6898370981216431
+            },
+            {
+              "dimension": 4,
+              "lr": 0.05,
+              "validation_nll": 0.7026588916778564
+            },
+            {
+              "dimension": 8,
+              "lr": 0.01,
+              "validation_nll": 0.6936737298965454
+            },
+            {
+              "dimension": 8,
+              "lr": 0.05,
+              "validation_nll": 0.695986807346344
+            },
+            {
+              "dimension": 16,
+              "lr": 0.01,
+              "validation_nll": 0.6700364947319031
+            },
+            {
+              "dimension": 16,
+              "lr": 0.05,
+              "validation_nll": 0.691555917263031
+            }
+          ],
+          "paper_pie": {
+            "nll_including_draws": 0.695195881115481,
+            "accuracy_decisive": 0.5357142857142857,
+            "auc_decisive": 0.5490640952921156,
+            "ndcg_at_1": 0.6020408163265306,
+            "mean_defined_match_tau_b": 0.07142857142857142,
+            "defined_tau_matches": 84,
+            "exp_mean_information_gain": 0.9970487135019294
+          },
+          "shuach_log_mean_exp": {
+            "nll_including_draws": 0.6876117275764155,
+            "accuracy_decisive": 0.6785714285714286,
+            "auc_decisive": 0.7759500850822462,
+            "ndcg_at_1": 0.7244897959183674,
+            "mean_defined_match_tau_b": 0.35714285714285715,
+            "defined_tau_matches": 84,
+            "exp_mean_information_gain": 1.0080179434862941
+          },
+          "uniform": {
+            "nll_including_draws": 0.6931471805599453,
+            "accuracy_decisive": 0.0,
+            "auc_decisive": 0.5,
+            "ndcg_at_1": 0.5714285714285714,
+            "mean_defined_match_tau_b": null,
+            "defined_tau_matches": 0,
+            "exp_mean_information_gain": 1.0
+          }
+        },
+        {
+          "seed": 1,
+          "test_draws": 14,
+          "selected": {
+            "dimension": 2,
+            "lr": 0.05
+          },
+          "candidates": [
+            {
+              "dimension": 2,
+              "lr": 0.01,
+              "validation_nll": 0.6893062591552734
+            },
+            {
+              "dimension": 2,
+              "lr": 0.05,
+              "validation_nll": 0.6739315390586853
+            },
+            {
+              "dimension": 4,
+              "lr": 0.01,
+              "validation_nll": 0.7266730666160583
+            },
+            {
+              "dimension": 4,
+              "lr": 0.05,
+              "validation_nll": 0.720179557800293
+            },
+            {
+              "dimension": 8,
+              "lr": 0.01,
+              "validation_nll": 0.6829956769943237
+            },
+            {
+              "dimension": 8,
+              "lr": 0.05,
+              "validation_nll": 0.6890935897827148
+            },
+            {
+              "dimension": 16,
+              "lr": 0.01,
+              "validation_nll": 0.73175048828125
+            },
+            {
+              "dimension": 16,
+              "lr": 0.05,
+              "validation_nll": 0.6953035593032837
+            }
+          ],
+          "paper_pie": {
+            "nll_including_draws": 0.6850605098770806,
+            "accuracy_decisive": 0.38095238095238093,
+            "auc_decisive": 0.526091888825865,
+            "ndcg_at_1": 0.5714285714285714,
+            "mean_defined_match_tau_b": 0.0,
+            "defined_tau_matches": 64,
+            "exp_mean_information_gain": 1.0117349198953007
+          },
+          "shuach_log_mean_exp": {
+            "nll_including_draws": 0.6895416546328947,
+            "accuracy_decisive": 0.7142857142857143,
+            "auc_decisive": 0.7351106069200227,
+            "ndcg_at_1": 0.7551020408163265,
+            "mean_defined_match_tau_b": 0.42857142857142855,
+            "defined_tau_matches": 84,
+            "exp_mean_information_gain": 1.0052152265707504
+          },
+          "uniform": {
+            "nll_including_draws": 0.6931471805599453,
+            "accuracy_decisive": 0.0,
+            "auc_decisive": 0.5,
+            "ndcg_at_1": 0.5714285714285714,
+            "mean_defined_match_tau_b": null,
+            "defined_tau_matches": 0,
+            "exp_mean_information_gain": 1.0
+          }
+        },
+        {
+          "seed": 2,
+          "test_draws": 10,
+          "selected": {
+            "dimension": 2,
+            "lr": 0.05
+          },
+          "candidates": [
+            {
+              "dimension": 2,
+              "lr": 0.01,
+              "validation_nll": 0.6909048557281494
+            },
+            {
+              "dimension": 2,
+              "lr": 0.05,
+              "validation_nll": 0.6771823763847351
+            },
+            {
+              "dimension": 4,
+              "lr": 0.01,
+              "validation_nll": 0.717243492603302
+            },
+            {
+              "dimension": 4,
+              "lr": 0.05,
+              "validation_nll": 0.7488919496536255
+            },
+            {
+              "dimension": 8,
+              "lr": 0.01,
+              "validation_nll": 0.7194494009017944
+            },
+            {
+              "dimension": 8,
+              "lr": 0.05,
+              "validation_nll": 0.6970972418785095
+            },
+            {
+              "dimension": 16,
+              "lr": 0.01,
+              "validation_nll": 0.7304064035415649
+            },
+            {
+              "dimension": 16,
+              "lr": 0.05,
+              "validation_nll": 0.6860358715057373
+            }
+          ],
+          "paper_pie": {
+            "nll_including_draws": 0.6837034226701761,
+            "accuracy_decisive": 0.45454545454545453,
+            "auc_decisive": 0.5297157622739018,
+            "ndcg_at_1": 0.5510204081632653,
+            "mean_defined_match_tau_b": 0.0,
+            "defined_tau_matches": 80,
+            "exp_mean_information_gain": 1.0137176986151923
+          },
+          "shuach_log_mean_exp": {
+            "nll_including_draws": 0.6896447991525668,
+            "accuracy_decisive": 0.5227272727272727,
+            "auc_decisive": 0.6149870801033591,
+            "ndcg_at_1": 0.5714285714285714,
+            "mean_defined_match_tau_b": 0.045454545454545456,
+            "defined_tau_matches": 88,
+            "exp_mean_information_gain": 1.0050656555550805
+          },
+          "uniform": {
+            "nll_including_draws": 0.6931471805599453,
+            "accuracy_decisive": 0.0,
+            "auc_decisive": 0.5,
+            "ndcg_at_1": 0.5510204081632653,
+            "mean_defined_match_tau_b": null,
+            "defined_tau_matches": 0,
+            "exp_mean_information_gain": 1.0
+          }
+        },
+        {
+          "seed": 3,
+          "test_draws": 20,
+          "selected": {
+            "dimension": 8,
+            "lr": 0.05
+          },
+          "candidates": [
+            {
+              "dimension": 2,
+              "lr": 0.01,
+              "validation_nll": 0.6925765872001648
+            },
+            {
+              "dimension": 2,
+              "lr": 0.05,
+              "validation_nll": 0.7084245681762695
+            },
+            {
+              "dimension": 4,
+              "lr": 0.01,
+              "validation_nll": 0.6948625445365906
+            },
+            {
+              "dimension": 4,
+              "lr": 0.05,
+              "validation_nll": 0.6945589184761047
+            },
+            {
+              "dimension": 8,
+              "lr": 0.01,
+              "validation_nll": 0.7129209637641907
+            },
+            {
+              "dimension": 8,
+              "lr": 0.05,
+              "validation_nll": 0.6914053559303284
+            },
+            {
+              "dimension": 16,
+              "lr": 0.01,
+              "validation_nll": 0.6983308792114258
+            },
+            {
+              "dimension": 16,
+              "lr": 0.05,
+              "validation_nll": 0.6915150880813599
+            }
+          ],
+          "paper_pie": {
+            "nll_including_draws": 0.6875626275204624,
+            "accuracy_decisive": 0.5897435897435898,
+            "auc_decisive": 0.6044973544973545,
+            "ndcg_at_1": 0.673469387755102,
+            "mean_defined_match_tau_b": 0.1794871794871795,
+            "defined_tau_matches": 78,
+            "exp_mean_information_gain": 1.0080893503849093
+          },
+          "shuach_log_mean_exp": {
+            "nll_including_draws": 0.6909302015738878,
+            "accuracy_decisive": 0.5512820512820513,
+            "auc_decisive": 0.6190476190476191,
+            "ndcg_at_1": 0.6428571428571429,
+            "mean_defined_match_tau_b": 0.10256410256410256,
+            "defined_tau_matches": 78,
+            "exp_mean_information_gain": 1.0032035450065002
+          },
+          "uniform": {
+            "nll_including_draws": 0.6931471805599453,
+            "accuracy_decisive": 0.0,
+            "auc_decisive": 0.5,
+            "ndcg_at_1": 0.6020408163265306,
+            "mean_defined_match_tau_b": null,
+            "defined_tau_matches": 0,
+            "exp_mean_information_gain": 1.0
+          }
+        },
+        {
+          "seed": 4,
+          "test_draws": 13,
+          "selected": {
+            "dimension": 2,
+            "lr": 0.05
+          },
+          "candidates": [
+            {
+              "dimension": 2,
+              "lr": 0.01,
+              "validation_nll": 0.6904999017715454
+            },
+            {
+              "dimension": 2,
+              "lr": 0.05,
+              "validation_nll": 0.6793129444122314
+            },
+            {
+              "dimension": 4,
+              "lr": 0.01,
+              "validation_nll": 0.7024213671684265
+            },
+            {
+              "dimension": 4,
+              "lr": 0.05,
+              "validation_nll": 0.6926973462104797
+            },
+            {
+              "dimension": 8,
+              "lr": 0.01,
+              "validation_nll": 0.6988685131072998
+            },
+            {
+              "dimension": 8,
+              "lr": 0.05,
+              "validation_nll": 0.7111132740974426
+            },
+            {
+              "dimension": 16,
+              "lr": 0.01,
+              "validation_nll": 0.6833003163337708
+            },
+            {
+              "dimension": 16,
+              "lr": 0.05,
+              "validation_nll": 0.6943598389625549
+            }
+          ],
+          "paper_pie": {
+            "nll_including_draws": 0.66730880076007,
+            "accuracy_decisive": 0.5647058823529412,
+            "auc_decisive": 0.6569767441860465,
+            "ndcg_at_1": 0.6428571428571429,
+            "mean_defined_match_tau_b": 0.18518518518518517,
+            "defined_tau_matches": 81,
+            "exp_mean_information_gain": 1.0379804003142445
+          },
+          "shuach_log_mean_exp": {
+            "nll_including_draws": 0.6915715248921216,
+            "accuracy_decisive": 0.49411764705882355,
+            "auc_decisive": 0.530454042081949,
+            "ndcg_at_1": 0.5612244897959183,
+            "mean_defined_match_tau_b": -0.011764705882352941,
+            "defined_tau_matches": 85,
+            "exp_mean_information_gain": 1.0022757762747698
+          },
+          "uniform": {
+            "nll_including_draws": 0.6931471805599453,
+            "accuracy_decisive": 0.0,
+            "auc_decisive": 0.5,
+            "ndcg_at_1": 0.5663265306122449,
+            "mean_defined_match_tau_b": null,
+            "defined_tau_matches": 0,
+            "exp_mean_information_gain": 1.0
+          }
+        }
+      ],
+      "max": [
+        {
+          "seed": 0,
+          "test_draws": 28,
+          "selected": {
+            "dimension": 16,
+            "lr": 0.01
+          },
+          "candidates": [
+            {
+              "dimension": 2,
+              "lr": 0.01,
+              "validation_nll": 0.7013005018234253
+            },
+            {
+              "dimension": 2,
+              "lr": 0.05,
+              "validation_nll": 0.7086917757987976
+            },
+            {
+              "dimension": 4,
+              "lr": 0.01,
+              "validation_nll": 0.6944813132286072
+            },
+            {
+              "dimension": 4,
+              "lr": 0.05,
+              "validation_nll": 0.6996613144874573
+            },
+            {
+              "dimension": 8,
+              "lr": 0.01,
+              "validation_nll": 0.6948498487472534
+            },
+            {
+              "dimension": 8,
+              "lr": 0.05,
+              "validation_nll": 0.6935515999794006
+            },
+            {
+              "dimension": 16,
+              "lr": 0.01,
+              "validation_nll": 0.6849480867385864
+            },
+            {
+              "dimension": 16,
+              "lr": 0.05,
+              "validation_nll": 0.6958298087120056
+            }
+          ],
+          "paper_pie": {
+            "nll_including_draws": 0.6861833527346362,
+            "accuracy_decisive": 0.5857142857142857,
+            "auc_decisive": 0.593469387755102,
+            "ndcg_at_1": 0.7040816326530612,
+            "mean_defined_match_tau_b": 0.17142857142857143,
+            "defined_tau_matches": 70,
+            "exp_mean_information_gain": 1.0100973171943028
+          },
+          "shuach_log_mean_exp": {
+            "nll_including_draws": 0.6889192629904212,
+            "accuracy_decisive": 0.6142857142857143,
+            "auc_decisive": 0.6889795918367347,
+            "ndcg_at_1": 0.7244897959183674,
+            "mean_defined_match_tau_b": 0.22857142857142856,
+            "defined_tau_matches": 70,
+            "exp_mean_information_gain": 1.006118236125149
+          },
+          "uniform": {
+            "nll_including_draws": 0.6931471805599453,
+            "accuracy_decisive": 0.0,
+            "auc_decisive": 0.5,
+            "ndcg_at_1": 0.6428571428571429,
+            "mean_defined_match_tau_b": null,
+            "defined_tau_matches": 0,
+            "exp_mean_information_gain": 1.0
+          }
+        },
+        {
+          "seed": 1,
+          "test_draws": 28,
+          "selected": {
+            "dimension": 2,
+            "lr": 0.05
+          },
+          "candidates": [
+            {
+              "dimension": 2,
+              "lr": 0.01,
+              "validation_nll": 0.7019709944725037
+            },
+            {
+              "dimension": 2,
+              "lr": 0.05,
+              "validation_nll": 0.6839638948440552
+            },
+            {
+              "dimension": 4,
+              "lr": 0.01,
+              "validation_nll": 0.7082493305206299
+            },
+            {
+              "dimension": 4,
+              "lr": 0.05,
+              "validation_nll": 0.7088839411735535
+            },
+            {
+              "dimension": 8,
+              "lr": 0.01,
+              "validation_nll": 0.6970762014389038
+            },
+            {
+              "dimension": 8,
+              "lr": 0.05,
+              "validation_nll": 0.6968720555305481
+            },
+            {
+              "dimension": 16,
+              "lr": 0.01,
+              "validation_nll": 0.7193011045455933
+            },
+            {
+              "dimension": 16,
+              "lr": 0.05,
+              "validation_nll": 0.6850851774215698
+            }
+          ],
+          "paper_pie": {
+            "nll_including_draws": 0.7042038564192887,
+            "accuracy_decisive": 0.4142857142857143,
+            "auc_decisive": 0.4575273338940286,
+            "ndcg_at_1": 0.5969387755102041,
+            "mean_defined_match_tau_b": -0.13432835820895522,
+            "defined_tau_matches": 67,
+            "exp_mean_information_gain": 0.9841751385551956
+          },
+          "shuach_log_mean_exp": {
+            "nll_including_draws": 0.6889792223349727,
+            "accuracy_decisive": 0.7142857142857143,
+            "auc_decisive": 0.8183347350714887,
+            "ndcg_at_1": 0.7959183673469388,
+            "mean_defined_match_tau_b": 0.42857142857142855,
+            "defined_tau_matches": 70,
+            "exp_mean_information_gain": 1.006031207594201
+          },
+          "uniform": {
+            "nll_including_draws": 0.6931471805599453,
+            "accuracy_decisive": 0.0,
+            "auc_decisive": 0.5,
+            "ndcg_at_1": 0.6428571428571429,
+            "mean_defined_match_tau_b": null,
+            "defined_tau_matches": 0,
+            "exp_mean_information_gain": 1.0
+          }
+        },
+        {
+          "seed": 2,
+          "test_draws": 26,
+          "selected": {
+            "dimension": 2,
+            "lr": 0.05
+          },
+          "candidates": [
+            {
+              "dimension": 2,
+              "lr": 0.01,
+              "validation_nll": 0.6940976977348328
+            },
+            {
+              "dimension": 2,
+              "lr": 0.05,
+              "validation_nll": 0.6864653825759888
+            },
+            {
+              "dimension": 4,
+              "lr": 0.01,
+              "validation_nll": 0.6958802342414856
+            },
+            {
+              "dimension": 4,
+              "lr": 0.05,
+              "validation_nll": 0.6999211311340332
+            },
+            {
+              "dimension": 8,
+              "lr": 0.01,
+              "validation_nll": 0.6968253254890442
+            },
+            {
+              "dimension": 8,
+              "lr": 0.05,
+              "validation_nll": 0.6865251660346985
+            },
+            {
+              "dimension": 16,
+              "lr": 0.01,
+              "validation_nll": 0.7406654953956604
+            },
+            {
+              "dimension": 16,
+              "lr": 0.05,
+              "validation_nll": 0.6945874691009521
+            }
+          ],
+          "paper_pie": {
+            "nll_including_draws": 0.6785670249193478,
+            "accuracy_decisive": 0.6388888888888888,
+            "auc_decisive": 0.6993034055727554,
+            "ndcg_at_1": 0.75,
+            "mean_defined_match_tau_b": 0.3333333333333333,
+            "defined_tau_matches": 69,
+            "exp_mean_information_gain": 1.0212575072833243
+          },
+          "shuach_log_mean_exp": {
+            "nll_including_draws": 0.6901832894979393,
+            "accuracy_decisive": 0.5694444444444444,
+            "auc_decisive": 0.5959752321981424,
+            "ndcg_at_1": 0.6836734693877551,
+            "mean_defined_match_tau_b": 0.1388888888888889,
+            "defined_tau_matches": 72,
+            "exp_mean_information_gain": 1.0042851460305187
+          },
+          "uniform": {
+            "nll_including_draws": 0.6931471805599453,
+            "accuracy_decisive": 0.0,
+            "auc_decisive": 0.5,
+            "ndcg_at_1": 0.6326530612244898,
+            "mean_defined_match_tau_b": null,
+            "defined_tau_matches": 0,
+            "exp_mean_information_gain": 1.0
+          }
+        },
+        {
+          "seed": 3,
+          "test_draws": 29,
+          "selected": {
+            "dimension": 16,
+            "lr": 0.05
+          },
+          "candidates": [
+            {
+              "dimension": 2,
+              "lr": 0.01,
+              "validation_nll": 0.6933547854423523
+            },
+            {
+              "dimension": 2,
+              "lr": 0.05,
+              "validation_nll": 0.6894299387931824
+            },
+            {
+              "dimension": 4,
+              "lr": 0.01,
+              "validation_nll": 0.6922630071640015
+            },
+            {
+              "dimension": 4,
+              "lr": 0.05,
+              "validation_nll": 0.6934393048286438
+            },
+            {
+              "dimension": 8,
+              "lr": 0.01,
+              "validation_nll": 0.7318595051765442
+            },
+            {
+              "dimension": 8,
+              "lr": 0.05,
+              "validation_nll": 0.7117718458175659
+            },
+            {
+              "dimension": 16,
+              "lr": 0.01,
+              "validation_nll": 0.6924963593482971
+            },
+            {
+              "dimension": 16,
+              "lr": 0.05,
+              "validation_nll": 0.6878327131271362
+            }
+          ],
+          "paper_pie": {
+            "nll_including_draws": 0.6931896670853025,
+            "accuracy_decisive": 0.5652173913043478,
+            "auc_decisive": 0.5430743243243243,
+            "ndcg_at_1": 0.6938775510204082,
+            "mean_defined_match_tau_b": 0.13043478260869565,
+            "defined_tau_matches": 69,
+            "exp_mean_information_gain": 0.9999387067790688
+          },
+          "shuach_log_mean_exp": {
+            "nll_including_draws": 0.6912449817603422,
+            "accuracy_decisive": 0.5507246376811594,
+            "auc_decisive": 0.6216216216216216,
+            "ndcg_at_1": 0.6836734693877551,
+            "mean_defined_match_tau_b": 0.10144927536231885,
+            "defined_tau_matches": 69,
+            "exp_mean_information_gain": 1.0027480617933644
+          },
+          "uniform": {
+            "nll_including_draws": 0.6931471805599453,
+            "accuracy_decisive": 0.0,
+            "auc_decisive": 0.5,
+            "ndcg_at_1": 0.6479591836734694,
+            "mean_defined_match_tau_b": null,
+            "defined_tau_matches": 0,
+            "exp_mean_information_gain": 1.0
+          }
+        },
+        {
+          "seed": 4,
+          "test_draws": 24,
+          "selected": {
+            "dimension": 2,
+            "lr": 0.05
+          },
+          "candidates": [
+            {
+              "dimension": 2,
+              "lr": 0.01,
+              "validation_nll": 0.6930681467056274
+            },
+            {
+              "dimension": 2,
+              "lr": 0.05,
+              "validation_nll": 0.6856408715248108
+            },
+            {
+              "dimension": 4,
+              "lr": 0.01,
+              "validation_nll": 0.6934438347816467
+            },
+            {
+              "dimension": 4,
+              "lr": 0.05,
+              "validation_nll": 0.6943352222442627
+            },
+            {
+              "dimension": 8,
+              "lr": 0.01,
+              "validation_nll": 0.6900455355644226
+            },
+            {
+              "dimension": 8,
+              "lr": 0.05,
+              "validation_nll": 0.693824827671051
+            },
+            {
+              "dimension": 16,
+              "lr": 0.01,
+              "validation_nll": 0.7026435732841492
+            },
+            {
+              "dimension": 16,
+              "lr": 0.05,
+              "validation_nll": 0.693789005279541
+            }
+          ],
+          "paper_pie": {
+            "nll_including_draws": 0.6785833645272301,
+            "accuracy_decisive": 0.5405405405405406,
+            "auc_decisive": 0.6030701754385965,
+            "ndcg_at_1": 0.6632653061224489,
+            "mean_defined_match_tau_b": 0.1111111111111111,
+            "defined_tau_matches": 72,
+            "exp_mean_information_gain": 1.0212334333910773
+          },
+          "shuach_log_mean_exp": {
+            "nll_including_draws": 0.6905391360721619,
+            "accuracy_decisive": 0.6216216216216216,
+            "auc_decisive": 0.6103801169590644,
+            "ndcg_at_1": 0.7142857142857143,
+            "mean_defined_match_tau_b": 0.24324324324324326,
+            "defined_tau_matches": 74,
+            "exp_mean_information_gain": 1.003769700363071
+          },
+          "uniform": {
+            "nll_including_draws": 0.6931471805599453,
+            "accuracy_decisive": 0.0,
+            "auc_decisive": 0.5,
+            "ndcg_at_1": 0.6224489795918368,
+            "mean_defined_match_tau_b": null,
+            "defined_tau_matches": 0,
+            "exp_mean_information_gain": 1.0
+          }
+        }
+      ]
+    }
+  }
+}

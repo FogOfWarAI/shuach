@@ -1,9 +1,7 @@
-from collections import Counter
-
 import numpy as np
 import pytest
 
-from gamematch.models.survey_team_effects import MonotoneTeamRating, draft_effects, matchup_terms
+from gamematch.models.survey_team_effects import MonotoneTeamRating, matchup_terms
 
 
 def test_three_team_rating_is_equivariant_and_monotone():
@@ -18,20 +16,6 @@ def test_three_team_rating_is_equivariant_and_monotone():
     after = model.probabilities(teams)
     assert after[0] > before[0] and np.all(after[1:] < before[1:])
     assert sum(after) == pytest.approx(1)
-
-
-def test_pair_effects_change_sign_under_side_swap_and_keep_roster_order_invariant():
-    teams = [["a", "b", "c"], ["f", "d", "e"]]
-    for partner, opponent in ((False, False), (True, False), (False, True), (True, True)):
-        first = draft_effects(teams, partner, opponent)
-        assert first == draft_effects([t[::-1] for t in teams], partner, opponent)
-        assert first == {
-            feature: -value
-            for feature, value in draft_effects(teams[::-1], partner, opponent).items()
-        }
-        assert Counter(k.split(":")[0] for k in first) == Counter(
-            hero=6, ally=6 * partner, opp=9 * opponent
-        )
 
 
 def test_context_offsets_express_a_cycle_and_preserve_monotone_skill():

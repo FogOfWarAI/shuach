@@ -1,4 +1,4 @@
-"""Shuach adaptations of team monotonicity and separate ally/opponent effects."""
+"""Shuach monotone-team adaptation and antisymmetric matchup offsets."""
 
 from collections import Counter
 from itertools import combinations
@@ -65,27 +65,3 @@ def matchup_terms(teams):
                     terms[i][edge] += sign
                     terms[j][edge] -= sign
     return terms
-
-
-def draft_effects(teams, partners=True, opponents=True):
-    """Signed sparse outcome features for a two-team draft.
-
-    Both sides share coefficients. A pair of opponents contributes in opposite
-    directions under a side swap. This parameterization is a Shuach choice.
-    """
-    if len(teams) != 2:
-        raise ValueError("two teams required")
-    result = Counter()
-    for sign, team in zip((1, -1), teams):
-        for p in team:
-            result[f"hero:{p}"] += sign
-        if partners:
-            for a, b in combinations(sorted(team), 2):
-                result[f"ally:{a}|{b}"] += sign
-    if opponents:
-        for a in teams[0]:
-            for b in teams[1]:
-                if a != b:
-                    low, high = sorted((a, b))
-                    result[f"opp:{low}|{high}"] += 1 if a == low else -1
-    return dict(result)

@@ -20,10 +20,11 @@
 
 ## Player rating systems
 
+- **PIE** evaluates competing players with set attention and scores a team as the sum of its members’ weighted ratings. [Reproduction and offline comparisons](../benchmarks/reproduction/followup/predictions/README.md#paper-pie)
 - Team ratings include mean-team **Elo**, **TrueSkill**, and **OpenSkill** (cite both the OpenSkill software paper and **Weng & Lin** for its approximate online update rules).
 - Individual duel ratings and recent-result opponent selection draw from **Glickman** (Glicko-1) and **Yuksel** (target win probability and adjacent pairing).
 
-<!-- bib: elo trueskill openskill weng2011 glickman1999 yuksel2024 -->
+<!-- bib: yan2025pie elo trueskill openskill weng2011 glickman1999 yuksel2024 -->
 
 ## Prediction baselines and calibration
 
@@ -36,4 +37,6 @@ Methodological references for logistic regression, ridge regression, LightGBM, b
 - **OptMatch**, **PTOM**, and **Guan & Tung (2026)** are discussed for comparison; see [Model implementation cards](model-cards.md) and [Compare added models](model-additions.md) for the extra inputs those methods require.
 - ***Skill Issues*** accompanies the [Executed Skillbench interface probe](related-software.md#executed-skillbench-interface-probe).
 
-<!-- bib: optmatch ptom guantung skillissues -->
+- Zhao’s **CEMOP** studies how teammates and opponents affect MOBA match outcome prediction. Shuach cites this work as background.
+
+<!-- bib: optmatch ptom guantung skillissues zhao2024cemop -->

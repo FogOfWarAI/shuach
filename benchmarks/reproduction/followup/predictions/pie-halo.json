@@ -1,0 +1,498 @@
+{
+  "record": 40,
+  "sha256": {
+    "small_team": "ce619d1a0505bf15e1e8e6c34c36e43f404af44c9d3395fef80b6229700b4521",
+    "free_for_all": "8bcb93d3eb8bc34ea7f9497e1cc9b24bd709eb111e8ffa6750bfedca62d22d01"
+  },
+  "protocol": "Fig. 2 and 3 at 80% training, five random 80/10/10 splits, one SGD step per training fixture. d=8, lr=.01 fixed locally. Tied winners share target mass. Score-supervised player training averages CE over all unordered pairs in the fixture, with half targets for ties; evaluate full match logits. Kendall tau-b excludes matches with undefined correlation.",
+  "per_seed": {
+    "sum": [
+      {
+        "seed": 0,
+        "split_sha256": "27b93c83a37f872729ea6e22f7f77dee4ede693885fe4bdda4919d67c006edb2",
+        "train_validation_test": [
+          20445,
+          2556,
+          2556
+        ],
+        "players": 4960,
+        "validation": {
+          "nll_including_draws": 0.6816464486001224,
+          "accuracy_decisive": 0.5525328330206379,
+          "auc_decisive": 0.5854410977224588,
+          "ndcg_at_1": 0.6267605633802817,
+          "mean_defined_match_tau_b": 0.1050656660412758,
+          "defined_tau_matches": 2132,
+          "exp_mean_information_gain": 1.016730461465495
+        },
+        "test": {
+          "nll_including_draws": 0.675755935584627,
+          "accuracy_decisive": 0.5663675011809164,
+          "auc_decisive": 0.6070672159381837,
+          "ndcg_at_1": 0.6408450704225352,
+          "mean_defined_match_tau_b": 0.13273500236183278,
+          "defined_tau_matches": 2117,
+          "exp_mean_information_gain": 1.025407672597857
+        }
+      },
+      {
+        "seed": 1,
+        "split_sha256": "3834a850993b4dc86b06a163f751dd745ded380bff17b43847f42a1dd37d4b87",
+        "train_validation_test": [
+          20445,
+          2556,
+          2556
+        ],
+        "players": 4960,
+        "validation": {
+          "nll_including_draws": 0.6805345794773556,
+          "accuracy_decisive": 0.5619047619047619,
+          "auc_decisive": 0.6047892784604931,
+          "ndcg_at_1": 0.6400625978090767,
+          "mean_defined_match_tau_b": 0.12380952380952381,
+          "defined_tau_matches": 2100,
+          "exp_mean_information_gain": 1.0183626954421956
+        },
+        "test": {
+          "nll_including_draws": 0.678133768215995,
+          "accuracy_decisive": 0.5688679245283019,
+          "auc_decisive": 0.6018205453483414,
+          "ndcg_at_1": 0.6424100156494522,
+          "mean_defined_match_tau_b": 0.13773584905660377,
+          "defined_tau_matches": 2120,
+          "exp_mean_information_gain": 1.021896051283238
+        }
+      },
+      {
+        "seed": 2,
+        "split_sha256": "b119f380681aa3dacf2609e7f26aa1875697a758a1794e1da4557af79210a00b",
+        "train_validation_test": [
+          20445,
+          2556,
+          2556
+        ],
+        "players": 4960,
+        "validation": {
+          "nll_including_draws": 0.6828068925958375,
+          "accuracy_decisive": 0.5591144606688648,
+          "auc_decisive": 0.5954341589918026,
+          "ndcg_at_1": 0.6338028169014085,
+          "mean_defined_match_tau_b": 0.11822892133772962,
+          "defined_tau_matches": 2123,
+          "exp_mean_information_gain": 1.0150297091533194
+        },
+        "test": {
+          "nll_including_draws": 0.6834953108458973,
+          "accuracy_decisive": 0.5461393596986818,
+          "auc_decisive": 0.5858955938697318,
+          "ndcg_at_1": 0.622848200312989,
+          "mean_defined_match_tau_b": 0.09227871939736347,
+          "defined_tau_matches": 2124,
+          "exp_mean_information_gain": 1.014022104835346
+        }
+      },
+      {
+        "seed": 3,
+        "split_sha256": "27cdd9c633f0f94c171f55076dab17468cebb5fd5c9cbf814f6932b0623e01ee",
+        "train_validation_test": [
+          20445,
+          2556,
+          2556
+        ],
+        "players": 4960,
+        "validation": {
+          "nll_including_draws": 0.6755431467646086,
+          "accuracy_decisive": 0.5719679093912223,
+          "auc_decisive": 0.6145932882124723,
+          "ndcg_at_1": 0.6451486697965572,
+          "mean_defined_match_tau_b": 0.14393581878244455,
+          "defined_tau_matches": 2119,
+          "exp_mean_information_gain": 1.0257225101822194
+        },
+        "test": {
+          "nll_including_draws": 0.6762379092168678,
+          "accuracy_decisive": 0.5632558139534883,
+          "auc_decisive": 0.6080139055494695,
+          "ndcg_at_1": 0.6326291079812206,
+          "mean_defined_match_tau_b": 0.12651162790697673,
+          "defined_tau_matches": 2150,
+          "exp_mean_information_gain": 1.024694912467476
+        }
+      },
+      {
+        "seed": 4,
+        "split_sha256": "7a96e0f3cfa9064c96cd647589b6a36fd9d79485776b890922d0512a982bb0e0",
+        "train_validation_test": [
+          20445,
+          2556,
+          2556
+        ],
+        "players": 4960,
+        "validation": {
+          "nll_including_draws": 0.6807327711831284,
+          "accuracy_decisive": 0.5414338919925512,
+          "auc_decisive": 0.5808634467244739,
+          "ndcg_at_1": 0.6146322378716745,
+          "mean_defined_match_tau_b": 0.08286778398510242,
+          "defined_tau_matches": 2148,
+          "exp_mean_information_gain": 1.0180715564268163
+        },
+        "test": {
+          "nll_including_draws": 0.6828530369478837,
+          "accuracy_decisive": 0.5392249527410208,
+          "auc_decisive": 0.5838554734144608,
+          "ndcg_at_1": 0.6185446009389671,
+          "mean_defined_match_tau_b": 0.07844990548204159,
+          "defined_tau_matches": 2116,
+          "exp_mean_information_gain": 1.0149621386134204
+        }
+      }
+    ],
+    "max": [
+      {
+        "seed": 0,
+        "split_sha256": "27b93c83a37f872729ea6e22f7f77dee4ede693885fe4bdda4919d67c006edb2",
+        "train_validation_test": [
+          20445,
+          2556,
+          2556
+        ],
+        "players": 4960,
+        "validation": {
+          "nll_including_draws": 0.6885026809245542,
+          "accuracy_decisive": 0.5439417576703068,
+          "auc_decisive": 0.5658378455709263,
+          "ndcg_at_1": 0.656885758998435,
+          "mean_defined_match_tau_b": 0.08788351534061363,
+          "defined_tau_matches": 1923,
+          "exp_mean_information_gain": 1.0067230958133935
+        },
+        "test": {
+          "nll_including_draws": 0.6868642025323793,
+          "accuracy_decisive": 0.5385021097046413,
+          "auc_decisive": 0.5674139074878324,
+          "ndcg_at_1": 0.6576682316118936,
+          "mean_defined_match_tau_b": 0.0770042194092827,
+          "defined_tau_matches": 1896,
+          "exp_mean_information_gain": 1.009105627518191
+        }
+      },
+      {
+        "seed": 1,
+        "split_sha256": "3834a850993b4dc86b06a163f751dd745ded380bff17b43847f42a1dd37d4b87",
+        "train_validation_test": [
+          20445,
+          2556,
+          2556
+        ],
+        "players": 4960,
+        "validation": {
+          "nll_including_draws": 0.6866379343961273,
+          "accuracy_decisive": 0.5461333333333334,
+          "auc_decisive": 0.5792900492202807,
+          "ndcg_at_1": 0.667057902973396,
+          "mean_defined_match_tau_b": 0.09226666666666666,
+          "defined_tau_matches": 1875,
+          "exp_mean_information_gain": 1.0094350896113564
+        },
+        "test": {
+          "nll_including_draws": 0.6886628187004528,
+          "accuracy_decisive": 0.5407680168332457,
+          "auc_decisive": 0.5623255834622016,
+          "ndcg_at_1": 0.6584507042253521,
+          "mean_defined_match_tau_b": 0.08153603366649131,
+          "defined_tau_matches": 1901,
+          "exp_mean_information_gain": 1.0064905394663648
+        }
+      },
+      {
+        "seed": 2,
+        "split_sha256": "b119f380681aa3dacf2609e7f26aa1875697a758a1794e1da4557af79210a00b",
+        "train_validation_test": [
+          20445,
+          2556,
+          2556
+        ],
+        "players": 4960,
+        "validation": {
+          "nll_including_draws": 0.6858518176628075,
+          "accuracy_decisive": 0.5545691906005222,
+          "auc_decisive": 0.58307145337372,
+          "ndcg_at_1": 0.6662754303599374,
+          "mean_defined_match_tau_b": 0.10913838120104438,
+          "defined_tau_matches": 1915,
+          "exp_mean_information_gain": 1.0105805663463439
+        },
+        "test": {
+          "nll_including_draws": 0.688100613119749,
+          "accuracy_decisive": 0.5296899632159747,
+          "auc_decisive": 0.5615168204099132,
+          "ndcg_at_1": 0.6498435054773083,
+          "mean_defined_match_tau_b": 0.05937992643194955,
+          "defined_tau_matches": 1903,
+          "exp_mean_information_gain": 1.0073072262480312
+        }
+      },
+      {
+        "seed": 3,
+        "split_sha256": "27cdd9c633f0f94c171f55076dab17468cebb5fd5c9cbf814f6932b0623e01ee",
+        "train_validation_test": [
+          20445,
+          2556,
+          2556
+        ],
+        "players": 4960,
+        "validation": {
+          "nll_including_draws": 0.6851954495935888,
+          "accuracy_decisive": 0.539832285115304,
+          "auc_decisive": 0.5793684426031023,
+          "ndcg_at_1": 0.6564945226917058,
+          "mean_defined_match_tau_b": 0.07966457023060797,
+          "defined_tau_matches": 1908,
+          "exp_mean_information_gain": 1.011537977688787
+        },
+        "test": {
+          "nll_including_draws": 0.6831673268401152,
+          "accuracy_decisive": 0.5678627145085804,
+          "auc_decisive": 0.5965632754879755,
+          "ndcg_at_1": 0.6748826291079812,
+          "mean_defined_match_tau_b": 0.1357254290171607,
+          "defined_tau_matches": 1923,
+          "exp_mean_information_gain": 1.01450203426391
+        }
+      },
+      {
+        "seed": 4,
+        "split_sha256": "7a96e0f3cfa9064c96cd647589b6a36fd9d79485776b890922d0512a982bb0e0",
+        "train_validation_test": [
+          20445,
+          2556,
+          2556
+        ],
+        "players": 4960,
+        "validation": {
+          "nll_including_draws": 0.6901908133764447,
+          "accuracy_decisive": 0.5391440501043842,
+          "auc_decisive": 0.5594167298823586,
+          "ndcg_at_1": 0.6545383411580594,
+          "mean_defined_match_tau_b": 0.07828810020876827,
+          "defined_tau_matches": 1916,
+          "exp_mean_information_gain": 1.0042742449136621
+        },
+        "test": {
+          "nll_including_draws": 0.694942571865901,
+          "accuracy_decisive": 0.5323331608898086,
+          "auc_decisive": 0.5446595486345327,
+          "ndcg_at_1": 0.6463223787167449,
+          "mean_defined_match_tau_b": 0.06466632177961718,
+          "defined_tau_matches": 1933,
+          "exp_mean_information_gain": 0.9974131495455222
+        }
+      }
+    ],
+    "winner": [
+      {
+        "seed": 0,
+        "split_sha256": "203fffd21e06d538c0f5a395d908c4f6237a40f0ea96f020e91f5d885071cdb6",
+        "train_validation_test": [
+          46217,
+          5777,
+          5778
+        ],
+        "players": 5933,
+        "validation": {
+          "ndcg_at_1": 0.28959667682647705,
+          "mean_defined_tau_b": 0.010731410428552959,
+          "defined_tau_matches": 5705
+        },
+        "test": {
+          "ndcg_at_1": 0.2872966527938843,
+          "mean_defined_tau_b": 0.01633924819932658,
+          "defined_tau_matches": 5697
+        }
+      },
+      {
+        "seed": 1,
+        "split_sha256": "00bd96c9cb0107856eca36b2a346e221e0ecd730e9bc0a1066039cea1d9f1b9f",
+        "train_validation_test": [
+          46217,
+          5777,
+          5778
+        ],
+        "players": 5933,
+        "validation": {
+          "ndcg_at_1": 0.2747100591659546,
+          "mean_defined_tau_b": -0.008914872065812885,
+          "defined_tau_matches": 5703
+        },
+        "test": {
+          "ndcg_at_1": 0.28366217017173767,
+          "mean_defined_tau_b": 0.0033426934341716508,
+          "defined_tau_matches": 5709
+        }
+      },
+      {
+        "seed": 2,
+        "split_sha256": "2ce0dc2a84087e2ac97df4f5c266872ecb9848c5a631578d44e5de2f92c593c5",
+        "train_validation_test": [
+          46217,
+          5777,
+          5778
+        ],
+        "players": 5933,
+        "validation": {
+          "ndcg_at_1": 0.28405746817588806,
+          "mean_defined_tau_b": 0.0035959735969091303,
+          "defined_tau_matches": 5709
+        },
+        "test": {
+          "ndcg_at_1": 0.2860851585865021,
+          "mean_defined_tau_b": 0.0157129348597353,
+          "defined_tau_matches": 5701
+        }
+      },
+      {
+        "seed": 3,
+        "split_sha256": "a2c2326fa7def4ded9b2f49ce6c1f8eb59f5dbc293c1b8f68c2c4092c067f6d2",
+        "train_validation_test": [
+          46217,
+          5777,
+          5778
+        ],
+        "players": 5933,
+        "validation": {
+          "ndcg_at_1": 0.2809416651725769,
+          "mean_defined_tau_b": 0.0015977734845394765,
+          "defined_tau_matches": 5706
+        },
+        "test": {
+          "ndcg_at_1": 0.2912772595882416,
+          "mean_defined_tau_b": 0.010390707147144275,
+          "defined_tau_matches": 5702
+        }
+      },
+      {
+        "seed": 4,
+        "split_sha256": "144bc2a881e321fff9f9d5c70ce97ca4ab12dc339d91baca7846ec51c9de75f2",
+        "train_validation_test": [
+          46217,
+          5777,
+          5778
+        ],
+        "players": 5933,
+        "validation": {
+          "ndcg_at_1": 0.29357796907424927,
+          "mean_defined_tau_b": 0.00949253446005092,
+          "defined_tau_matches": 5703
+        },
+        "test": {
+          "ndcg_at_1": 0.2886812090873718,
+          "mean_defined_tau_b": 0.014396845793631827,
+          "defined_tau_matches": 5696
+        }
+      }
+    ],
+    "pairs": [
+      {
+        "seed": 0,
+        "split_sha256": "203fffd21e06d538c0f5a395d908c4f6237a40f0ea96f020e91f5d885071cdb6",
+        "train_validation_test": [
+          46217,
+          5777,
+          5778
+        ],
+        "players": 5933,
+        "validation": {
+          "ndcg_at_1": 0.28613466024398804,
+          "mean_defined_tau_b": 0.007474300613452498,
+          "defined_tau_matches": 5705
+        },
+        "test": {
+          "ndcg_at_1": 0.28435444831848145,
+          "mean_defined_tau_b": 0.01171808354726222,
+          "defined_tau_matches": 5697
+        }
+      },
+      {
+        "seed": 1,
+        "split_sha256": "00bd96c9cb0107856eca36b2a346e221e0ecd730e9bc0a1066039cea1d9f1b9f",
+        "train_validation_test": [
+          46217,
+          5777,
+          5778
+        ],
+        "players": 5933,
+        "validation": {
+          "ndcg_at_1": 0.2844036817550659,
+          "mean_defined_tau_b": -0.0015094338277021665,
+          "defined_tau_matches": 5703
+        },
+        "test": {
+          "ndcg_at_1": 0.28193145990371704,
+          "mean_defined_tau_b": -0.004381313039690801,
+          "defined_tau_matches": 5709
+        }
+      },
+      {
+        "seed": 2,
+        "split_sha256": "2ce0dc2a84087e2ac97df4f5c266872ecb9848c5a631578d44e5de2f92c593c5",
+        "train_validation_test": [
+          46217,
+          5777,
+          5778
+        ],
+        "players": 5933,
+        "validation": {
+          "ndcg_at_1": 0.28561538457870483,
+          "mean_defined_tau_b": 0.006169248668919987,
+          "defined_tau_matches": 5709
+        },
+        "test": {
+          "ndcg_at_1": 0.2744894325733185,
+          "mean_defined_tau_b": -0.00936476574540808,
+          "defined_tau_matches": 5701
+        }
+      },
+      {
+        "seed": 3,
+        "split_sha256": "a2c2326fa7def4ded9b2f49ce6c1f8eb59f5dbc293c1b8f68c2c4092c067f6d2",
+        "train_validation_test": [
+          46217,
+          5777,
+          5778
+        ],
+        "players": 5933,
+        "validation": {
+          "ndcg_at_1": 0.2731521427631378,
+          "mean_defined_tau_b": 0.008488352227475805,
+          "defined_tau_matches": 5706
+        },
+        "test": {
+          "ndcg_at_1": 0.28193145990371704,
+          "mean_defined_tau_b": 0.01670891274408648,
+          "defined_tau_matches": 5702
+        }
+      },
+      {
+        "seed": 4,
+        "split_sha256": "144bc2a881e321fff9f9d5c70ce97ca4ab12dc339d91baca7846ec51c9de75f2",
+        "train_validation_test": [
+          46217,
+          5777,
+          5778
+        ],
+        "players": 5933,
+        "validation": {
+          "ndcg_at_1": 0.2927124798297882,
+          "mean_defined_tau_b": 0.012855408801890922,
+          "defined_tau_matches": 5703
+        },
+        "test": {
+          "ndcg_at_1": 0.28677743673324585,
+          "mean_defined_tau_b": 0.015632759261237073,
+          "defined_tau_matches": 5696
+        }
+      }
+    ]
+  }
+}

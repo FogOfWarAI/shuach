@@ -1,4 +1,4 @@
-"""Controlled Shuach adaptations for PIE and CEMOP on observed player and champion drafts."""
+"""Historical Shuach PIE adaptation and Elo controls on observed player and champion drafts."""
 
 import argparse
 import hashlib
@@ -9,12 +9,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.special import expit
-from sklearn.feature_extraction import DictVectorizer
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
 
 from gamematch.models.ratings import TeamElo
-from gamematch.models.survey_team_effects import MonotoneTeamRating, draft_effects, matchup_terms
+from gamematch.models.survey_team_effects import MonotoneTeamRating, matchup_terms
 
 
 def metrics(y, p):
@@ -26,7 +24,7 @@ def metrics(y, p):
     }
 
 
-def evaluate(path):
+def draft_days(path):
     if (
         hashlib.sha256(path.read_bytes()).hexdigest()
         != "dd5d01b8fc84ca4e9c788eab942f73bf9a580be542a2ef6041dbf03733e80a7c"
@@ -37,14 +35,8 @@ def evaluate(path):
     )
     f = data.loc[data.position.ne("team")].dropna()
     f["day"] = f.date.str[:10]
-    elo, model = TeamElo(), MonotoneTeamRating()
-    interaction_model = MonotoneTeamRating()
-    matchup_weights = Counter()
-    interaction_scores = []
-    dates, ys, elo_p, pie_p, lineups = [], [], [], [], []
     for day, group in f.groupby("day", sort=True):
-        changes, elo_changes = Counter(), Counter()
-        nonlinear_changes, matchup_changes = Counter(), Counter()
+        fixtures = []
         for _, game in group.groupby("gameid", sort=True):
             sides = [game.loc[game.side.eq(name)] for name in ("Blue", "Red")]
             if (
@@ -53,9 +45,27 @@ def evaluate(path):
                 or game.result.nunique() != 2
             ):
                 continue
-            y = int(sides[0].result.iloc[0])
-            rosters = [s.player.tolist() for s in sides]
-            champs = [s.champion.tolist() for s in sides]
+            fixtures.append(
+                (
+                    [s.player.tolist() for s in sides],
+                    [s.champion.tolist() for s in sides],
+                    int(sides[0].result.iloc[0]),
+                )
+            )
+        if fixtures:
+            yield day, fixtures
+
+
+def evaluate(path):
+    elo, model = TeamElo(), MonotoneTeamRating()
+    interaction_model = MonotoneTeamRating()
+    matchup_weights = Counter()
+    interaction_scores = []
+    dates, ys, elo_p, pie_p = [], [], [], []
+    for day, fixtures in draft_days(path):
+        changes, elo_changes = Counter(), Counter()
+        nonlinear_changes, matchup_changes = Counter(), Counter()
+        for rosters, champs, y in fixtures:
             p = model.probabilities(rosters)
             if not np.allclose(
                 p, model.probabilities([r[::-1] for r in rosters])
@@ -78,7 +88,6 @@ def evaluate(path):
             ys.append(y)
             elo_p.append(e)
             pie_p.append(p[0])
-            lineups.append(champs)
         model.skill.update(changes)
         interaction_model.skill.update(nonlinear_changes)
         matchup_weights.update(matchup_changes)
@@ -88,7 +97,7 @@ def evaluate(path):
     tr = dates < "2020-07"
     te = ~tr
     first = {
-        "original_status": "blocked",
+        "original_status_at_first_run": "blocked",
         "adaptation": "Monotone log-mean-exp pooling and multiway softmax. Daily simultaneous outcome-gradient updates, using only earlier dates. Two teams per observed match.",
         "tests": {
             "within_team_permutation": "all fixtures",
@@ -102,52 +111,13 @@ def evaluate(path):
             ),
         },
     }
-    variants = {}
-    selected = {}
-    for partner, opponent, name in [
-        (False, False, "individual"),
-        (True, False, "allies"),
-        (False, True, "opponents"),
-        (True, True, "both"),
-    ]:
-        rows = [draft_effects(x, partner, opponent) for x in lineups]
-        vectorizer = DictVectorizer()
-        X = vectorizer.fit_transform([rows[i] for i in np.flatnonzero(tr)])
-        Z = vectorizer.transform([rows[i] for i in np.flatnonzero(te)])
-        model = LogisticRegression(C=0.1, max_iter=1200).fit(X, y[tr])
-        variants[name] = {
-            "train_features": X.shape[1],
-            **metrics(y[te], model.predict_proba(Z)[:, 1]),
-        }
-        development = dates[tr] < "2020-06"
-        losses = {}
-        for c in (0.001, 0.01, 0.1, 1.0):
-            provisional = LogisticRegression(C=c, max_iter=1200).fit(
-                X[development], y[tr][development]
-            )
-            losses[c] = log_loss(
-                y[tr][~development], provisional.predict_proba(X[~development])[:, 1]
-            )
-        best = min(losses, key=losses.get)
-        fitted = LogisticRegression(C=best, max_iter=1200).fit(X, y[tr])
-        selected[name] = {
-            "C": best,
-            "june_validation_logloss": losses,
-            **metrics(y[te], fitted.predict_proba(Z)[:, 1]),
-        }
     return {
-        "records": [40, 53],
+        "records": [40],
         "source_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "train": int(tr.sum()),
         "test": int(te.sum()),
         "cutoff": "2020-07-01",
         "PIE": first,
-        "CEMOP": {
-            "original_status": "blocked",
-            "adaptation": "Signed champion, unordered within-team pair and antisymmetric between-team pair terms; logistic regularization chosen locally.",
-            "metrics": variants,
-            "validation_selected": selected,
-        },
     }
 
 

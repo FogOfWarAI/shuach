@@ -10,10 +10,6 @@ import requests
 
 PAPERS = {
     40: ("10.1109/CoG64752.2025.11114238", "Permutation-Invariant Multi-Entity Evaluation"),
-    53: (
-        "10.1117/12.3034800",
-        "Enhancing MOBA match outcome predictions by understanding teammates and opponents effects",
-    ),
     118: (
         "10.1145/3511808.3557070",
         "QuickSkill Novice Skill Estimation in Online Multiplayer Games",

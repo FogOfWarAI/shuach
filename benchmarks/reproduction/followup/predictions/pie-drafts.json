@@ -1,0 +1,92 @@
+{
+  "record": 40,
+  "source_sha256": "dd5d01b8fc84ca4e9c788eab942f73bf9a580be542a2ef6041dbf03733e80a7c",
+  "cutoff": "2020-07-01",
+  "test": 2479,
+  "train": 3280,
+  "protocol": "Shuach chronological transfer. Same fixture reader, dates and player IDs for both models. Preallocate random embeddings by ID only. Fit one mean cross-entropy gradient per date, with seed-specific LR selected on June.",
+  "shuach_log_mean_exp": {
+    "log_loss": 0.6683648742146954,
+    "brier": 0.2377025893182289,
+    "auc": 0.6871990135686612,
+    "accuracy": 0.6313029447357805
+  },
+  "paper_pie": [
+    {
+      "seed": 0,
+      "june_validation_nll": {
+        "0.01": 0.7089798329906277,
+        "0.05": 0.6997261689061915
+      },
+      "selected_lr": 0.05,
+      "holdout": {
+        "log_loss": 0.6939679664872488,
+        "brier": 0.250396395239489,
+        "auc": 0.520699171130931,
+        "accuracy": 0.5114965711980637
+      }
+    },
+    {
+      "seed": 1,
+      "june_validation_nll": {
+        "0.01": 0.7298406581661634,
+        "0.05": 0.7068659636264255
+      },
+      "selected_lr": 0.05,
+      "holdout": {
+        "log_loss": 0.6928835723795825,
+        "brier": 0.24985149640877335,
+        "auc": 0.5292513373179372,
+        "accuracy": 0.5195643404598629
+      }
+    },
+    {
+      "seed": 2,
+      "june_validation_nll": {
+        "0.01": 0.7300327135802169,
+        "0.05": 0.7151499609657003
+      },
+      "selected_lr": 0.05,
+      "holdout": {
+        "log_loss": 0.6945836809787981,
+        "brier": 0.2506656981846551,
+        "auc": 0.5323185712959464,
+        "accuracy": 0.5284388866478419
+      }
+    },
+    {
+      "seed": 3,
+      "june_validation_nll": {
+        "0.01": 0.7056858257334988,
+        "0.05": 0.699668668567139
+      },
+      "selected_lr": 0.05,
+      "holdout": {
+        "log_loss": 0.6957319130813047,
+        "brier": 0.2512065560813419,
+        "auc": 0.5295533861504725,
+        "accuracy": 0.527632109721662
+      }
+    },
+    {
+      "seed": 4,
+      "june_validation_nll": {
+        "0.01": 0.6950076564272529,
+        "0.05": 0.6933445834932493
+      },
+      "selected_lr": 0.05,
+      "holdout": {
+        "log_loss": 0.6923224423411664,
+        "brier": 0.2495306780128999,
+        "auc": 0.5409563833640394,
+        "accuracy": 0.5264219443323921
+      }
+    }
+  ],
+  "paper_pie_mean": {
+    "log_loss": 0.69389791505362,
+    "brier": 0.25033016478543185,
+    "auc": 0.5305557698518653,
+    "accuracy": 0.5227107704719645
+  }
+}
