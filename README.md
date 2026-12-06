@@ -2,19 +2,15 @@
 
 <img src="docs/assets/shuach-match.png" alt="Shuach matchmaking icon" width="96" height="96">
 
-Machine learning for balanced multiplayer matchmaking.
+**Machine learning for balanced multiplayer matchmaking.**
 
-[Literature coverage and open gaps](docs/literature-coverage.md) · [Paper-by-paper inventory](docs/literature-coverage.csv) · [Experiments and reproduction commands](benchmarks/literature/README.md) · [70-paper reproduction audit](docs/literature-reproduction.csv) · [Follow-up experiments](docs/literature-followup.csv) · [Method transfers and controls](docs/literature-transfers.csv)
+[Documentation](https://fogofwarai.github.io/shuach/) · [Python API Reference](https://fogofwarai.github.io/shuach/reference/) · [Getting Started](docs/getting-started.md) · [Python API](docs/api.md) · [CLI Reference](docs/cli.md) · [中文文档](README.zh-CN.md)
 
-[Documentation](https://fogofwarai.github.io/shuach/) · [Search the Python API](https://fogofwarai.github.io/shuach/reference/)
+Given a lobby of players, which teams should play each other? Shuach helps you score candidate lineups, keep premade parties together, fill required role slots, and choose the best feasible split. You can also train outcome predictors on historical matches, replay player ratings in strict time order, and evaluate assignment decisions on synthetic lobbies with a known outcome mechanism.
 
-[中文](README.zh-CN.md) · [Getting started](docs/getting-started.md) · [Python API](docs/api.md) · [Command reference](docs/cli.md)
+For one-on-one games, Shuach supports comparing Elo and Glicko-1 on recorded chess matches, pairing opponents from a pool, and simulating arrival queues with fixed or widening rating gaps. Dated account activity also supports a separate next-day participation forecast. See the [duel experiments](benchmarks/duels/README.md) and [opponent and queue APIs](docs/matching-api.md#pair-individual-opponents).
 
-Given a lobby, which teams should play each other? Shuach lets you score possible lineups, keep parties together, fill role slots, and compare feasible assignments. You can train outcome predictors on historical games, replay player ratings in time order, and measure the quality of assignment decisions on synthetic lobbies with a known outcome mechanism.
-
-For one-on-one games, compare Elo and Glicko-1 on recorded chess games, select opponents from a pool, or simulate ticket arrivals, service and expiry under a fixed or widening rating gap. Dated account activity also supports a separate forecast of next-day appearance. [Experiments](benchmarks/duels/README.md) · [Opponent and queue APIs](docs/matching-api.md#pair-individual-opponents)
-
-## Framework
+## Framework overview
 
 ```mermaid
 flowchart TB
@@ -47,29 +43,33 @@ flowchart TB
     class taskStep,dataStep,featuresStep,modelStep,prediction,assignment content
 ```
 
-Benchmark configurations select data and models supported by the protocol, which determines the evaluation metrics. For schema-based models, a profile selects the features and prediction target. Custom data needs a mapping from source fields to those inputs.
+Each benchmark configuration selects a protocol, compatible datasets, and models, while the protocol defines the evaluation metrics. For schema-based models, a profile declares both the input features and the prediction target; bringing your own data simply requires mapping your source columns to those declared fields.
 
 ## Run your first match
 
-From the repository root, create and activate a Python 3.10+ virtual environment. On Windows PowerShell use `.\.venv\Scripts\Activate.ps1`; on macOS or Linux use `source .venv/bin/activate` after creating the environment.
+From the repository root, create and activate a Python 3.10+ virtual environment, then install the base package and run a CPU-only assignment example:
 
 ```sh
 python -m venv .venv
-# Activate the environment before continuing.
+# Activate the environment:
+#   macOS / Linux:       source .venv/bin/activate
+#   Windows PowerShell:  .\.venv\Scripts\Activate.ps1
 python -m pip install -e .
 python examples/constrained_assignment.py
 ```
 
-The example prints a feasible team assignment and role slots. It runs on CPU with generated players. The project originated as GameMatch. The Python import and CLI are both named `gamematch`, and the distribution is `gamematch-research`. **PyTorch is optional**: the base install runs the catalog, feature contracts and CPU assignment examples without downloading CUDA wheels.
+The script prints a feasible team split and role assignment using generated players on CPU.
 
-Inspect an executable input/output contract, or solve a lobby too large to enumerate, without any training dependencies:
+> **Naming & optional dependencies:** Shuach originated as **GameMatch**, so the Python import and CLI command remain `gamematch`, and the package distribution is `gamematch-research`. **PyTorch is optional** — the base install covers the model catalog, feature contracts, and CPU assignment search without downloading CUDA wheels.
+
+Without installing any training extras, you can inspect an executable feature contract or run approximate assignment search on a lobby too large to enumerate exhaustively:
 
 ```sh
 gamematch feature-schema --profile overwatch-history
 gamematch lobby-approx --players 20 --time-budget 1
 ```
 
-See [unified feature contracts](docs/feature-schema.md) for declaring new modalities, scopes and output heads, and [Supplying inputs](docs/inputs.md) for the exact arrays each declaration expects. A declared schema can be turned into a trainable model directly:
+To declare custom modalities, scopes, and output heads, see [Unified feature contracts](docs/feature-schema.md) and [Supplying inputs](docs/inputs.md). Any declared schema can be turned directly into a trainable neural model:
 
 ```sh
 python -m pip install -e '.[neural]'
@@ -78,7 +78,7 @@ python examples/schema_model.py --profile hero-roster --steps 20
 
 ## Train, evaluate, and inspect a report
 
-Training commands need the `neural` extra:
+Running training benchmarks requires the `neural` extra:
 
 ```sh
 python -m pip install -e '.[neural]'
@@ -86,14 +86,27 @@ gamematch decision-benchmark --config examples/synthetic-smoke.json --output run
 gamematch report runs/example
 ```
 
-Open `runs/example/report/report.md`. The smoke run compares two models and reports 18 decision results. A completed run also writes `decision-confidence.json` with paired bootstrap intervals for decision regret, summarized in the report. The synthetic evaluator lets you ask whether a better predictor also makes better teams. See the [matching API](docs/matching-api.md) for custom objectives, the [data contracts](docs/data-contracts.md) for feature timing, and the [reproduction guide](docs/reproduction.md) for auditing saved runs.
+Open `runs/example/report/report.md` to review the results. This smoke run compares two models across 18 decision configurations and writes `decision-confidence.json` with paired bootstrap intervals for decision regret. Because the synthetic evaluator has a known ground-truth mechanism, it lets you test whether a more accurate predictor actually produces fairer teams.
 
-## Why Shuach?
+Next steps:
+- Custom assignment objectives and constraints: [Team assignment API](docs/matching-api.md)
+- Feature schemas and strict timing rules: [Data and evidence contracts](docs/data-contracts.md)
+- Auditing and replaying saved runs: [Reproducing and auditing experiments](docs/reproduction.md)
 
-“耍起！” is a Sichuanese invitation to play. The name also draws letters from **S**mart Team S**hu**ffling for **a** Balanced Mat**ch**.
+## Literature coverage and reproduction
+
+Shuach tracks 224 matchmaking papers and industry sources alongside reproducible benchmarks and explicit adaptation controls:
+
+- [Literature coverage and open gaps](docs/literature-coverage.md) · [Paper-by-paper inventory (CSV)](docs/literature-coverage.csv)
+- [Experiments and reproduction commands](benchmarks/literature/README.md)
+- [70-paper reproduction audit (CSV)](docs/literature-reproduction.csv) · [Follow-up experiments (CSV)](docs/literature-followup.csv) · [Method transfers and controls (CSV)](docs/literature-transfers.csv)
+
+## Why "Shuach"?
+
+“耍起！” (*shuǎqǐ*) is a Sichuanese invitation to jump in and play. The name also spells out **S**mart Team S**hu**ffling for **a** Balanced Mat**ch**.
 
 ## Development and licensing
 
-See the [contribution guide](CONTRIBUTING.md) to run the tests and the [documentation index](docs/README.md) for model and dataset guides. The software uses the [Apache License 2.0](LICENSE). External datasets and dependencies have their own [terms and attribution requirements](THIRD_PARTY.md).
+Read the [contribution guide](CONTRIBUTING.md) to run tests and checks, or browse the [documentation index](docs/README.md) for model and dataset guides. Shuach's source code is released under the [Apache License 2.0](LICENSE); external datasets and dependencies remain under their own [terms and attribution notices](THIRD_PARTY.md).
 
-If your product uses Shuach, we welcome the credit “Shuach / Fog of War AI” in your acknowledgments. This is a voluntary request. Redistribution obligations are set out in the license and [notice](NOTICE).
+If your product or research uses Shuach, we appreciate the voluntary acknowledgment **"Shuach / Fog of War AI"**. Formal redistribution requirements are detailed in [LICENSE](LICENSE) and [NOTICE](NOTICE).

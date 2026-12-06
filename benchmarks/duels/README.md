@@ -1,34 +1,39 @@
-# Rating, opponent selection, queue release and next-day participation
+# Rating, opponent selection, queue release, and next-day participation
 
-The Lichess experiments forecast points in recorded games and the next appearance of an active account. Two simulations test how opponent selection changes match balance and how queue release trades off waiting time against rating differences. All four experiments use the public Shuach model and matching APIs.
+These four benchmarks exercise Shuach's public 1v1 model and matching APIs:
+1. **Frozen Lichess ratings:** Compare Elo and Glicko-1 on recorded chess games.
+2. **Fixed-pool opponent pairing:** Measure how recent-result pairing trades off single-game balance against winning/losing streaks.
+3. **Arrival-queue release:** Measure how widening skill tolerances trades off match rate and wait times against rating gap.
+4. **Next-day participation:** Forecast whether an active chess account appears in the archive on the following UTC day.
 
-## Frozen ratings on Lichess
+## 1. Frozen ratings on Lichess
 
-We used the January 2013 standard rated archive (121,332 games), released under CC0. Each cohort uses one time control, with zero increment. We retained games dated in January UTC with a recorded result and two distinct, known usernames. Names are matched case-insensitively. These are accounts from a public online service; the archive does not independently verify human identity. [Lichess source and licence](https://database.lichess.org/) · [Official SHA-256](https://database.lichess.org/standard/sha256sums.txt)
+We use the CC0 January 2013 Lichess standard-rated archive (`121,332` games; [source & license](https://database.lichess.org/) · [official SHA-256](https://database.lichess.org/standard/sha256sums.txt)), retaining January UTC games with a recorded result and two distinct known usernames (matched case-insensitively; platform accounts are not independently verified human identities) in two zero-increment time controls:
 
-| Clock | Jan 1–20 training | Jan 21 excluded | Jan 22–31 test | Test draws | Test games with at least one account absent from that clock's training data |
+| Time control | Jan 1–20 train | Jan 21 embargo | Jan 22–31 test | Test draws | Test games with ≥1 unseen account |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Five minutes | 6,463 | 305 | 3,396 | 124 | 1,294 |
-| Three minutes | 5,242 | 238 | 2,758 | 79 | 1,289 |
+| **5+0 (five minutes)** | 6,463 | 305 | 3,396 | 124 | 1,294 |
+| **3+0 (three minutes)** | 5,242 | 238 | 2,758 | 79 | 1,289 |
 
-For each clock, Elo and Glicko-1 start from a common population rating in their own parameterization. Ratings are learned from account IDs and training results in ascending UTC timestamp order, breaking ties by game ID. Elo uses K = 32 and scale 400. Glicko-1 uses one game per rating period, initial deviation 350 and zero inactivity inflation. Both models retain their fitted state throughout the ten test days. The one-day gap separates training and evaluation because the export lacks a verified game-end timestamp. No test results, platform ratings, rating changes or moves enter the predictions.
+**Protocol:**
+- Elo (`K = 32`, scale `400`) and Glicko-1 (1 game/period, initial RD `350`, zero inactivity inflation) learn strictly from account IDs and training results in ascending UTC order (breaking ties by game ID), then remain **frozen** across all 10 test days. The 1-day gap on Jan 21 guards against missing game-end timestamps; no test results, platform ratings, or moves enter predictions.
+- White scores `1` (win), `0.5` (draw), or `0` (loss). Both rating models add the log-odds of White's training mean score before applying the logistic map.
+- Primary metric: **MSE of expected White points** (decisive accuracy uses a `0.5` threshold excluding draws; JSON outputs also log fractional cross-entropy, unadjusted scores, and coverage slices—not a three-way WDL distribution).
 
-White receives one point for a win, half a point for a draw and zero for a loss. The constant baseline predicts White's training mean points. Both rating models add the log odds of this same mean to their relative-strength score before the logistic transform. The primary endpoint is mean squared error (MSE) of expected White points. Decisive accuracy uses a 0.5 threshold and excludes drawn games. JSON files also report fractional cross-entropy, results without color correction and results by prior account coverage. These forecasts do not estimate a three-way distribution.
-
-| Clock | White-mean MSE | Elo MSE | Glicko-1 MSE | Glicko-1 minus Elo, paired 95% interval | Decisive accuracy, Elo / Glicko-1 |
+| Time control | White-mean MSE | Elo MSE | Glicko-1 MSE | Glicko-1 − Elo (paired 95% CI) | Decisive accuracy (Elo / Glicko-1) |
 | --- | ---: | ---: | ---: | --- | --- |
-| Five minutes | 0.24099 | 0.23560 | 0.23726 | +0.00166 [−0.00174, +0.00550] | 55.87% / 57.85% |
-| Three minutes | 0.24114 | 0.23349 | 0.23047 | −0.00302 [−0.00483, −0.00115] | 58.79% / 61.33% |
+| **5+0** | 0.24099 | 0.23560 | 0.23726 | +0.00166 [−0.00174, +0.00550] | 55.87% / 57.85% |
+| **3+0** | 0.24114 | 0.23349 | 0.23047 | −0.00302 [−0.00483, −0.00115] | 58.79% / 61.33% |
 
-Glicko-1 gave the lower squared error at three minutes. At five minutes it classified more decisive results correctly, while its squared error was slightly higher and the interval spanned zero. The intervals resample the ten UTC test dates 10,000 times, preserving within-date pairing and weighting by the number of selected games. They describe variation across the observed test dates conditional on training. Players can recur across dates and clocks. Historical match outcomes allow forecast evaluation; the effect of changing opponents remains unobserved. [Five-minute results](lichess-5min.json) · [Three-minute results](lichess-3min.json)
+Glicko-1 achieved lower MSE at 3+0; at 5+0 it classified more decisive games correctly while its MSE was slightly higher with an interval spanning zero. Intervals resample the 10 test dates 10,000 times (preserving within-date pairing and weighting by game count, conditional on training; players may recur across dates and clocks). Historical games evaluate forecasts only—the causal effect of reassigning opponents remains unobserved. [5-min JSON](lichess-5min.json) · [3-min JSON](lichess-3min.json)
 
-## Pairing experiment with known win probabilities
+## 2. Opponent pairing with known win probabilities
 
-Each of 64 independent worlds contains 96 players with fixed true strengths drawn from a normal distribution with mean 1500 and standard deviation 200. In each round, 48 different players are sampled uniformly without replacement. Win probabilities use the Elo logistic curve with scale 400; every paired game ends in a win or loss. The policies share arrivals, a random 12-round warm-up and per-round outcome draws for each possible unordered pair. Each policy then plays 60 measured rounds, totaling 92,160 games per policy per condition. Apart from the realized common warm-up, each policy can access only its own players' result histories. No player waits beyond the current round.
+Across 64 independent worlds (96 players per world, fixed true strengths `N(1500, 200^2)`), 48 players arrive each round without replacement and play decisive Elo-logistic games (scale `400`, no waiting across rounds). All policies share identical arrivals, a 12-round random warm-up, and per-round pair outcomes across 60 measured rounds (`92,160` games per policy/condition), while each policy observes only its own players' histories.
 
-Random pairing uses arrival order. Rating-adjacent pairing sorts the pool on a fixed estimated rating. The recent-target rule adjusts each player's desired opponent rating using their last four results, then pairs consecutive desired ratings as in Yuksel's fixed-pool construction. We compared exact strengths with estimates containing a permanent, independent Gaussian error (SD 150 Elo points). This isolates the pairing rule while holding the supplied ratings fixed; it does not reproduce the paper's separate rating estimator. [Yuksel's paper](https://doi.org/10.1145/3651303)
+We compare **Random** (arrival order), **Rating-adjacent** (sorted by fixed estimated rating), and **Recent-target** (adjusting desired opponent rating from each player's last 4 results following [Yuksel's fixed-pool rule](https://doi.org/10.1145/3651303), holding ratings fixed rather than reproducing the paper's separate estimator) under exact ratings (`SD = 0`) and noisy ratings (`SD = 150` Elo):
 
-| Rating error SD | Policy | Mean absolute true win-probability gap from 50%, percentage points | Player appearances ending in four consecutive wins or losses |
+| Rating error SD | Policy | Mean \|true win prob − 50%\| (pp) | Appearances ending in a 4-game win/loss streak |
 | ---: | --- | ---: | ---: |
 | 0 | Random | 24.60 | 24.94% |
 | 0 | Rating-adjacent | 2.80 | 12.97% |
@@ -37,37 +42,46 @@ Random pairing uses arrival order. Rating-adjacent pairing sorts the pool on a f
 | 150 | Rating-adjacent | 17.32 | 20.15% |
 | 150 | Recent-target | 16.71 | 10.48% |
 
-The streak rate counts appearances with at least four completed games, including the current game. A longer run contributes each qualifying four-game window. With true ratings, recent-target pairing reduced the streak rate by 5.24 percentage points (paired 95% interval −5.56 to −4.92) and increased the single-game probability gap by 11.01 points (10.91 to 11.12). With noisy ratings, it reduced both by 9.67 points (−10.12 to −9.21) and 0.61 points (−0.80 to −0.42), respectively. Each independent world contributes one paired difference to the t interval. These results depend on the simulated strengths, attendance, rating errors and win mechanism; there are no observed measures of player preference or retention. [Simulation results](pairing.json)
+Streak rates count appearances with ≥4 completed games (each qualifying 4-game window in a longer run counts):
+- **Exact ratings:** Recent-target cut streaks by `5.24 pp` (95% paired *t* CI: `−5.56` to `−4.92`) at the cost of a `+11.01 pp` larger single-game balance gap (`10.91` to `11.12`).
+- **Noisy ratings (`SD = 150`):** Recent-target reduced both streaks (`−9.67 pp`, CI `−10.12` to `−9.21`) and balance gap (`−0.61 pp`, CI `−0.80` to `−0.42`).
 
-## Queue release under low and high arrival rates
+These outcomes depend on the simulated population, noise model, and win curve and include no observed player preference or retention data. [Simulation JSON](pairing.json)
 
-We generated 64 independent streams of 400 one-time entrants at each arrival rate. Interarrival times are exponential, arrival times are rounded down to seconds, and ratings are independent draws from a normal distribution with mean 1500 and standard deviation 200. Each pair of policies sees identical timestamps and ratings. Every entrant waits up to 30 seconds. At each arrival, widening threshold or expiry, the oldest waiting entrant takes the nearest eligible partner. Same-second arrivals are processed together, and a match on the deadline counts. One policy keeps the rating gap at or below 50 points. The other raises the limit to 150 once the older entrant has waited 12 seconds. The queue drains after the final arrival. Match outcomes and player returns are outside the simulation.
+## 3. Queue release under low and high arrival rates
 
-| Arrivals per second | Policy | Matched entrants / all entrants | Served wait P90 (s) | Mean absolute rating difference in matched pairs |
+We simulate 64 independent streams of 400 one-time entrants per arrival rate (exponential interarrivals rounded down to seconds, ratings `N(1500, 200^2)`, max wait `30 s`). Both policies see identical arrivals and ratings; at each arrival, threshold, or deadline, the oldest waiting player picks the closest eligible partner (same-second arrivals enter together; deadline matches count). **Fixed** caps rating gap at `50`; **Widening** expands the cap to `150` once the older entrant waits `12 s`.
+
+| Arrival rate (s⁻¹) | Policy | Matched / total entrants | Served wait P90 (s) | Mean \|rating diff\| in matches |
 | ---: | --- | ---: | ---: | ---: |
 | 0.15 | Fixed | 15,246 / 25,600 (59.55%) | 22.50 | 24.69 |
 | 0.15 | Widening | 21,856 / 25,600 (85.38%) | 19.36 | 64.22 |
 | 1.00 | Fixed | 24,140 / 25,600 (94.30%) | 12.05 | 23.69 |
 | 1.00 | Widening | 25,244 / 25,600 (98.61%) | 11.98 | 37.20 |
 
-Each world contributes equally. Wait P90 is calculated among served entrants within each world, then averaged. This population changes with the policy. All entrants are accounted for as served or expired. At low traffic, widening increased the matched share by 25.82 percentage points (95% paired t interval 25.20 to 26.44), reduced served wait P90 by 3.13 s (2.67 to 3.60), and increased mean rating difference by 39.53 points (38.72 to 40.34). At high traffic the matched share rose 4.31 points (4.08 to 4.54) and the gap rose 13.51 rating points (13.01 to 14.01). The wait P90 change at high traffic was −0.07 s (−0.38 to 0.24). These intervals quantify simulation variation for the stated arrival and patience assumptions. [Queue results](queue-release.json)
+Wait P90 is computed among served entrants per world (a population that shifts with the policy) and averaged equally across worlds:
+- **Low traffic (`0.15 / s`):** Widening boosted match rate by `+25.82 pp` (`25.20` to `26.44`) and lowered served wait P90 by `3.13 s` (`2.67` to `3.60`), while increasing rating gap by `+39.53` points (`38.72` to `40.34`).
+- **High traffic (`1.00 / s`):** Match rate rose `+4.31 pp` (`4.08` to `4.54`), gap rose `+13.51` points (`13.01` to `14.01`), and wait P90 changed by `−0.07 s` (`−0.38` to `0.24`).
 
-## Next-day participation in the game archive
+Match outcomes and repeat arrivals are outside this simulation. [Queue JSON](queue-release.json)
 
-At the end of each UTC day, we predicted whether an active account would appear in at least one recorded standard-rated game starting on the next calendar day. Each known account enters once per active day across all time controls. We used game dates and account names only. Of the 121,332 games in the January file, 121,197 carried January start dates. We dropped 217 unknown player slots and kept known opponents' appearances. Across January we observed 4,916 accounts.
+## 4. Next-day participation in the game archive
 
-The training anchors were January 7–19, each with six preceding dates in the archive. Training labels stopped on January 20. January 21 supplied no training labels or evaluation anchors. Test anchors were January 22–30; January 31 supplied only the final labels. Past activity through each anchor was available to its forecast. A logistic regression with training-standardized features and L2 regularization (C = 1) used the log of one plus games on the anchor day, the number of active days in the preceding six, and the log of one plus total games in those six days. The constant forecast used training prevalence. There were 7,900 positive account-days among 12,421 training observations (2,961 accounts) and 5,751 among 9,117 test observations (2,653 accounts).
+At the end of each UTC day, we predict whether an active account will start at least one standard-rated game the next calendar day (using only game dates and usernames across all clocks: `121,197` January-dated games, `217` unknown player slots dropped, `4,916` unique accounts observed).
 
-| Forecast | Test Brier score | Test log loss (nats) | Test ROC AUC |
+- **Chronological split:** Train anchors Jan 7–19 (each with 6 prior archive days; labels stop Jan 20; `7,900` positives / `12,421` account-days / `2,961` accounts), Jan 21 embargoed, test anchors Jan 22–30 (labels through Jan 31; `5,751` positives / `9,117` account-days / `2,653` accounts).
+- **Model:** Train-standardized L2 logistic regression (`C = 1`) on three features—`log1p(games_today)`, active days in prior 6 days, and `log1p(games_prior_6_days)`—compared against training prevalence.
+
+| Forecast | Test Brier | Test log loss (nats) | Test ROC AUC |
 | --- | ---: | ---: | ---: |
 | Training prevalence | 0.23292 | 0.65859 | 0.500 |
 | Recent-activity logistic regression | 0.18484 | 0.54810 | 0.770 |
 
-The Brier score was lower for the logistic model on each of the nine test dates. The mean paired difference was −0.04808 (95% interval −0.05211 to −0.04367, resampling whole dates 10,000 times). The interval describes date variation conditional on this training period. Accounts recur across dates, including 1,514 test accounts seen during training. Adding January 1–6 to training with unavailable prior dates filled as zero gave a logistic Brier score of 0.18688 versus 0.23290 for the constant. The endpoint covers game starts recorded in this one monthly archive. Activity in other modes, missing games near the month boundary and later play can go unobserved. Both forecasts use the same observed matches. Estimating how a matchmaking intervention affects participation would require a comparison across policies. [Participation results](participation.json)
+The logistic model beat the constant baseline on all 9 test dates (mean paired Brier difference `−0.04808`, 95% date-bootstrap CI `−0.05211` to `−0.04367`; adding Jan 1–6 with zero-padded history yields `0.18688` vs. `0.23290`). Note that `1,514` test accounts also appeared during training, off-archive activity is unobserved, and estimating how a matchmaking change alters participation requires comparing across policies. [Participation JSON](participation.json)
 
-## Reproduce
+## Reproduce all four experiments
 
-From the checkout root, install Shuach and the PGN decompressor. The rating script verifies the compressed archive against its pinned publisher checksum before reading it.
+From the repository root, install Shuach and `zstandard` (the Lichess script verifies the archive against its pinned publisher SHA-256 before reading):
 
 ```sh
 python -m pip install -e . zstandard
@@ -79,4 +93,4 @@ python benchmarks/duels/queue_release.py --output runs/duels/queue-release.json
 python benchmarks/duels/participation.py lichess_db_standard_rated_2013-01.pgn.zst --output runs/duels/participation.json
 ```
 
-The archived run used CPU, Python 3.11.3, NumPy 2.4.6, SciPy 1.17.1, scikit-learn 1.8.0 and zstandard 0.19.0. Dates, model defaults and random seeds are fixed in the scripts. The raw Lichess archive is downloaded separately.
+Reference environment: CPU, Python `3.11.3`, NumPy `2.4.6`, SciPy `1.17.1`, scikit-learn `1.8.0`, and zstandard `0.19.0`. Dates, defaults, and random seeds are fixed in the scripts; the Lichess archive is downloaded separately.

@@ -1,34 +1,44 @@
-# 文献复现实验
+# 文献复现实验索引
 
-[70 条逐篇结果](../../docs/literature-reproduction.csv)按原综述编号排序。可按 `previous_assessment` 查看原先的 21 条组件、47 条适配和 PIE、CEMOP 两条待核文献。每行给出原始来源、本次执行的实验、指标文件，以及仍缺的输入或未重现的结果。[224 条总目录](../../docs/literature-coverage.csv)保留原来的覆盖分类。
+本目录汇总 70 条核心方法的复现脚本与结果。[70 条逐篇结果（CSV）](../../docs/literature-reproduction.csv)按原始综述编号排序，可通过 `previous_assessment` 查看原先的 21 条组件、47 条适配以及 PIE、CEMOP 两条待核文献；每行记录原始来源、已执行实验、指标文件与剩余缺口。[224 条总目录（CSV）](../../docs/literature-coverage.csv)保留完整的原始覆盖分类。
 
-第二轮的 49 条部分复现和 9 条受阻工作逐项保留前后状态。对相邻领域的工作另标明原任务、迁移输入、比较基线、指标和缺口。[58 条复核](../../docs/literature-followup.csv) · [64 条迁移核查](../../docs/literature-transfers.csv)
+第二轮复核针对首轮的 49 条部分复现和 9 条受阻记录逐项保留前后对比，同时为相邻研究标明原任务、迁移输入、基线、指标和缺口：[58 条本轮复核（CSV）](../../docs/literature-followup.csv) · [64 条迁移核查（CSV）](../../docs/literature-transfers.csv)。
 
-| 第二轮实验 | 可复跑内容 |
+## 目录导航
+
+### 第二轮复核与迁移实验
+
+| 实验目录 | 可复跑内容 |
 | --- | --- |
-| [评级](followup/ratings/README.md) | 作者模型、比赛网络、评分库与模拟器。 |
-| [分配](followup/allocation/README.md) | 队列、求解器、真实延迟、策略训练与论文图表。 |
-| [预测](followup/predictions/README.md) | 英雄熟练度、多队交互、公开排位时间序列和完整数据分片。 |
-| [行为测量及相邻任务](followup/profiles/README.md) | PUBG、Halo、CS:GO、AoE、条件棋力、局内坐标、聊天、分数分布及遮蔽选角。 |
+| [评级（followup/ratings）](followup/ratings/README.md) | 作者模型、比赛网络、评分库与模拟器 |
+| [分配（followup/allocation）](followup/allocation/README.md) | 队列、求解器、真实延迟、策略训练与论文图表 |
+| [预测（followup/predictions）](followup/predictions/README.md) | 英雄熟练度、多队交互、公开排位时间序列与完整数据分片 |
+| [行为测量与相邻任务（followup/profiles）](followup/profiles/README.md) | PUBG、Halo、CS:GO、AoE、条件棋力、局内坐标、聊天、分数分布与遮蔽选角 |
 
-| 实验目录 | 包含的实验 |
+### 首轮核心复现实验
+
+| 实验目录 | 包含实验 |
 | --- | --- |
-| [技能评级与队列索引](ratings/README.md) | 棋类、Halo、炉石等原始对局评级，作者程序的数值对照，策略矩阵与 Fenwick 队列。 |
-| [分配与匹配策略](allocation/README.md) | 棋手留存与策略优化、GIMME 组队、EnMatch、OptMatch、等待时间与延迟。 |
-| [胜负预测与队伍关系](predictions/README.md) | PairWin(T)、GCN-WP、CHAMP、英雄知识图及 PUBG、Dota、LoL 数据实验。 |
-| [玩家表现与测量](profiles/README.md) | PandaSkill、AoE II 团队效应、FunNet、策略价值校准、ExerQuest 和 Htrae。 |
+| [技能评级与队列索引（ratings）](ratings/README.md) | 棋类、Halo、炉石等原始对局评级、作者程序数值对照、策略矩阵与 Fenwick 队列 |
+| [分配与匹配策略（allocation）](allocation/README.md) | 棋手留存与策略优化、GIMME 组队、EnMatch、OptMatch、等待时间与延迟 |
+| [胜负预测与队伍关系（predictions）](predictions/README.md) | PairWin(T)、GCN-WP、CHAMP、英雄知识图，以及 PUBG、Dota、LoL 数据实验 |
+| [玩家表现与测量（profiles）](profiles/README.md) | PandaSkill、AoE II 团队效应、FunNet、策略价值校准、ExerQuest 与 Htrae |
 
-表中的 `original_protocol` 指已按原协议重跑该行列出的表、图或实验。可直接用 `evidence` 中的路径核对样本量、参数与指标。`partial` 的每一行都列出替代数据、方法差异或尚缺的实验。`blocked` 的每一行说明恢复原实验所需的材料。PIE 和 CEMOP 的出版方、作者与代码检索记录另附请求结果。[原文和代码检索记录](predictions/access.json)
+## 状态口径与运行环境
 
-各目录的 README 列出外部输入、作者代码版本和运行命令。实验可分别运行；不同论文所需的 Python、Go、R、C++ 或 .NET 环境见对应说明。下载的原始对局、训练缓存及逐人问卷留在本地的数据目录。仓库保存脚本、测试和汇总指标。
+- **`original_protocol`**：已按原论文协议重跑该行列出的表、图或实验；可通过 `evidence` 路径直接核对样本量、参数与指标。
+- **`partial`**：逐行标明替代数据、方法差异或尚未覆盖的实验环节。
+- **`blocked`**：说明恢复原实验所需的缺失材料。PIE 与 CEMOP 的出版方、作者及代码检索记录见 [原文与代码检索记录](predictions/access.json)。
 
-## Fenwick 队列索引（#1）
+各子目录的 README 均列出所需的外部输入、作者代码版本、运行命令及对应语言环境（Python、Go、R、C++ 或 .NET）。原始对局、训练缓存和逐人问卷保存在本地数据目录，仓库仅存放脚本、测试与汇总指标。
 
-作者发布了逐小时队列结果、操纵窗口大小的敏感性实验、真实分数分布、Go 代码和计时记录。按原设置对连续 6 小时分块、重抽 4000 次，以 1 个百分点为劣质配对率的等效界。精确窗口在主实验 84 组、敏感性实验 48 组均通过。分桶窗口在主实验中只有 10/84 组通过。对 102 组分桶设置，采用经验分布预测劣质配对率的平均绝对误差为 0.068 个百分点。计时指标分别记录作者的机器和本机，三次百万票据排名查询为 12.04–12.39 ns/次。[统计与计时结果](ratings/fenwick-paper.json) · [作者程序和日志](https://github.com/IvanFekete/bucketed-fenwick-index-research/tree/c3ffbcdc71c4a09a3af685dd042b638019390030)
+## 示例：Fenwick 队列索引复现（#1）
 
-另外从 Lichess 的原月档提取 2026 年 9 月 1–3 日的 8,954,768 场对局，其中 4,127,086 场 blitz 产生 8,254,172 个到达记录。作者的 Go 模拟器在 278 个配置中复现了所有已发布字段，包含 20,294 个逐小时统计块。逐分钟数组、评分直方图和一百万个评分样本也完全一致。[原月档重放结果](ratings/fenwick-replay.json)
+原作者公开了逐小时队列结果、窗口大小敏感性实验、真实分数分布、Go 实现及计时日志：
+- **统计复现**：按原协议对连续 6 小时分块并重抽 4,000 次（劣质配对率等效界为 1 个百分点）。精确窗口在主实验 84 组和敏感性实验 48 组中全部通过；分桶窗口在主实验中仅 10/84 组通过。在 102 组分桶设置上，经验分布预测劣质配对率的 MAE 为 0.068 个百分点。计时记录区分作者机器与本机，三次百万票据排名查询耗时为 `12.04–12.39 ns/次`。[统计与计时结果](ratings/fenwick-paper.json) · [作者源码与日志](https://github.com/IvanFekete/bucketed-fenwick-index-research/tree/c3ffbcdc71c4a09a3af685dd042b638019390030)
+- **原月档重放**：从 Lichess 月档提取 2026 年 9 月 1–3 日的 8,954,768 场对局（其中 4,127,086 场 blitz 产生 8,254,172 条到达记录）。作者的 Go 模拟器在 278 个配置中完全复现了全部 20,294 个逐小时统计块、逐分钟数组、评分直方图及 100 万评分样本。[原月档重放结果](ratings/fenwick-replay.json)
 
-从 Shuach 根目录运行。第一条 Python 命令读取作者已发布的日志并执行 Go 测试。其余命令从 Lichess 2026 年 9 月月档重建前三日对局，再运行作者模拟器。月档按块读取，缓存放在指定的工作目录，可重复执行下载步骤续传。
+从 Shuach 根目录执行以下命令（第一条 Python 命令读取作者日志并运行 Go 测试；后续命令按块读取 Lichess 2026 年 9 月档重建前三日对局并重放，下载支持重复执行续传）：
 
 ```sh
 git clone https://github.com/IvanFekete/bucketed-fenwick-index-research.git fenwick-source

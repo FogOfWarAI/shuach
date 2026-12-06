@@ -1,22 +1,22 @@
 # Command-line reference
 
-Run `gamematch --version` to identify the installed build. `python -m gamematch`
-uses the same commands through the active Python interpreter. Run
-`gamematch COMMAND --help` for accepted flags and defaults.
+Run `gamematch --version` to verify the installed build, or invoke `python -m gamematch` through your active Python interpreter. Pass `--help` to any subcommand (`gamematch COMMAND --help`) to list all flags and default values.
 
 ## Inspect the environment and choose inputs
 
-| Command | What it returns |
+| Command | Purpose & output |
 | --- | --- |
-| `doctor` | JSON with Python, PyTorch, device availability and import status for LightGBM, TrueSkill and OpenSkill. A missing optional dependency is reported in the JSON. |
-| `datasets` | JSON registry of dataset keys, data terms, source locations, byte sizes and hashes. |
-| `models [--task TASK]` | Model records and separate base/variant counts. Task filters are `outcome_prediction` and `future_observed_rating`. |
-| `input-profiles` | JSON list of input schemas, target definitions and available adapters. |
-| `feature-schema --profile NAME` | Prints the full feature and target declaration for the selected input profile as JSON. |
-| `schema-train --config FILE` | Validates a schema training configuration and prints its resolved JSON settings, including defaults. Accepts a top-level configuration or a `schema_training` block. |
-| `check-models --profile PROFILE --models MODEL [MODEL ...]` | Per-model compatibility and execution route, plus `input_compatible` and `native_runner_ready`. |
-| `fetch-data DATASET [--data-root DIR]` | Downloads or verifies the cached asset under `DIR` (default `datasets`), extracts required inputs and records a receipt at `DIR/acquisition/DATASET.json`. |
-| `inspect --dataset DATASET [--workspace DIR]` | Reads a prepared static hero dataset under `DIR/datasets` using the pilot split, then prints its manifest. |
+| `doctor` | Prints JSON with Python, PyTorch, accelerator availability, and import status for optional extras (LightGBM, TrueSkill, OpenSkill). Missing extras are reported cleanly inside the JSON. |
+| `datasets` | Prints the JSON registry of supported dataset keys, source terms, URLs, byte sizes, and SHA-256 hashes. |
+| `models [--task TASK]` | Lists registered models with separate counts for base entries and named variants. Optional filters: `outcome_prediction`, `future_observed_rating`. |
+| `input-profiles` | Prints all registered input schemas, target definitions, and available adapters as JSON. |
+| `feature-schema --profile NAME` | Prints the full executable feature and target declaration for `NAME` as JSON. |
+| `schema-train --config FILE` | Validates a schema training config (top-level or under a `schema_training` key) and prints the resolved JSON with defaults filled in. |
+| `check-models --profile PROFILE --models MODEL [...]` | Reports per-model compatibility, execution route, `input_compatible`, and `native_runner_ready`. |
+| `fetch-data DATASET [--data-root DIR]` | Downloads or verifies cached files under `DIR` (default: `datasets`), extracts required inputs, and writes a receipt at `DIR/acquisition/DATASET.json`. |
+| `inspect --dataset DATASET [--workspace DIR]` | Loads a prepared static hero dataset under `DIR/datasets` using the `pilot` split and prints its manifest. |
+
+Example checks that require neither downloads nor GPU hardware:
 
 ```bash
 gamematch check-models --profile league-history --models owo dawn
@@ -24,39 +24,31 @@ gamematch outcome-benchmark --config examples/uci-smoke.json --dry-run
 gamematch schema-train --config examples/schema-train.json
 ```
 
-In the first example both models accept the inputs. OwO uses an external driver
-and DAWN has a model API, so `native_runner_ready` is false. The command exits
-successfully when the requested inputs are compatible. A known incompatible
-pair prints its JSON explanation and exits with status 2. Unknown identifiers
-also exit with status 2. In the second example the program validates the
-declared native model/input combination and supplied training ranges without
-opening a dataset. Hardware and actual data are checked when running the job.
+**How to read exit codes and dry-run output:**
+- In the first command, both models accept `league-history` inputs, so `check-models` exits with status `0` even though `native_runner_ready` is `false` (`owo` uses an external driver and `dawn` is exposed via the model API only). Incompatible pairs or unknown IDs print an explanation as JSON and exit with status `2`.
+- In the second command, `--dry-run` validates the native model/input combination and training parameter ranges without touching any dataset; actual data files and hardware availability are checked when the job runs.
 
 ## Run a benchmark
 
-Training commands take `--config FILE`, `--output DIR` and optional
-`--workspace DIR`. Relative config and output paths are resolved from the
-current directory. The workspace defaults to the current directory and supplies
-the base for the adapter's inputs. Use a fresh output for a changed experiment.
+All benchmark subcommands accept `--config FILE`, `--output DIR`, and an optional `--workspace DIR` (defaults to the current directory and serves as the base path for adapter data). Relative `--config` and `--output` paths resolve from the current working directory. Always pick a fresh `--output` directory when changing a configuration.
 
-| Command | Task or protocol | Example config supplied in the source distribution |
+| Command | Task / protocol | Example config in source tree |
 | --- | --- | --- |
-| `outcome-benchmark` | Dispatches the four native outcome tracks according to the config. Accepts `--dry-run` without `--output`. | `examples/uci-smoke.json` |
-| `benchmark` | Hero-roster binary outcomes, pilot or final split | `examples/uci-smoke.json` |
+| `outcome-benchmark` | Dispatches any of the four native outcome tracks based on the config; supports `--dry-run` without `--output`. | `examples/uci-smoke.json` |
+| `benchmark` | Hero-roster binary win prediction (`pilot` or `final` split) | `examples/uci-smoke.json` |
 | `history-benchmark` | Player-history loss/draw/win prediction | `benchmarks/local-overwatch-history.json` |
 | `rating-benchmark` | Delayed-feedback rating replay and outcome calibration | `benchmarks/local-overwatch-ratings.json` |
-| `asymmetric-benchmark` | Five elimination-count probabilities | `benchmarks/local-asymmetric.json` |
-| `skill-benchmark` | Future observed-rating regression | `benchmarks/local-skill.json` |
-| `decision-benchmark` | Synthetic outcomes and assignment regret. Requires the `neural` extra. | `examples/synthetic-smoke.json` |
+| `asymmetric-benchmark` | Five-class elimination-count prediction (0–4) | `benchmarks/local-asymmetric.json` |
+| `skill-benchmark` | Post-game future observed-rating regression | `benchmarks/local-skill.json` |
+| `decision-benchmark` | Synthetic outcome prediction and assignment regret (requires the `neural` extra) | `examples/synthetic-smoke.json` |
 
-The two smoke configs select CPU. Check `training.device` and any
-`model_training` overrides in the larger local configs before starting.
-Training commands may print progress before the final path or JSON object.
-The hero runner writes `report.md`; the other native runners write
-`results.json`. The unified command prints the summary path in its final
-`report` field.
+**Before launching larger runs:**
+- Both `examples/*-smoke.json` configs run on CPU. For full configs under `benchmarks/`, review `training.device` and any `model_training` overrides first.
+- Benchmark runners may print progress lines before emitting the final path or JSON object. The hero runner writes `report.md`; the other native runners write `results.json`. `outcome-benchmark` prints the final summary path in its `report` field.
 
 ## Evaluate assignments and inspect results
+
+The assignment and schema inspection commands work on a base install; only training benchmarks require the `neural` extra:
 
 ```bash
 gamematch lobby-demo --seed 0
@@ -67,23 +59,10 @@ gamematch decision-benchmark --config examples/synthetic-smoke.json --output run
 gamematch report runs/first-decision
 ```
 
-`lobby-approx` runs a local-swap search. Set `--players` for the pool size,
-`--seed` for reproducibility and `--time-budget` for the budget in seconds.
-The JSON includes `candidate_count` and `exact_candidate_count`. A completed
-decision run writes `decision-confidence.json`; `report` adds its intervals to
-`report.md`. Both work in a base install; only the training commands need
-PyTorch.
+- **`lobby-demo`** (works even from a wheel-only install): runs an exact search over a 10-player lobby with exchangeable sides (`candidate_count: 126`) and prints JSON with the chosen split, predicted win probability, and regret against a hidden synthetic evaluator.
+- **`lobby-approx`**: runs a local-swap search for larger pools. Pass `--players` for lobby size, `--seed` for reproducibility, and `--time-budget` in seconds; output JSON includes both `candidate_count` and `exact_candidate_count`.
+- **`report RUN [--output DIR]`**: aggregates an existing run's manifest and saved metrics without fitting any model, printing the path to the generated Markdown report (default destination: `RUN/report/`, alongside a machine-readable `summary.json`).
+  - Missing model jobs or decision rows are flagged explicitly; aggregate means are computed only when every declared seed is present.
+  - For completed decision runs, `decision-confidence.json` is written automatically and its bootstrap intervals are folded into `report.md`.
 
-`lobby-demo` works from a wheel install alone. Its JSON includes
-`candidate_count` (126 for the ten-player, exchangeable-side lobby),
-the predicted win probability and regret against the hidden synthetic evaluator.
-The latter two commands use the config from the source tree.
-
-`report RUN [--output DIR]` reads a run manifest and saved metrics and prints
-the path to the generated Markdown report. The default destination is
-`RUN/report/`, alongside a machine-readable `summary.json`. The summary
-records missing model jobs and decision rows. Aggregate means require all
-declared seeds. A report aggregates existing results without fitting a model.
-
-For model inputs, return shapes and artifact layout, see the
-[Python API](api.md) and [predictor reference](inference-api.md).
+For model input arrays, return shapes, and saved directory layouts, see the [Python API guide](api.md) and [saved predictor reference](inference-api.md).

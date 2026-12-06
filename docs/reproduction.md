@@ -1,32 +1,27 @@
 # Reproducing and auditing experiments
 
-The full local configurations are in `benchmarks/`. `requirements-local-lock.txt` records executed versions, not a portable resolver lock. Copy and change the device explicitly for another host. Exact floating-point identity across Torch versions, hardware or MPS/CPU is not promised.
+Full benchmark configurations live under `benchmarks/`, and `requirements-local-lock.txt` records the package versions used in the reference runs (for provenance rather than as a cross-platform lock file). On a different machine, copy the config and update the device setting explicitly. Exact bit-for-bit floating-point identity across PyTorch versions, hardware, or MPS vs. CPU is not guaranteed.
 
-## Artifacts
+## Run artifacts and provenance
 
-For the literature benchmarks, use the commands and input versions in the
-four follow-up experiment guides. Individual JSON files record the evaluated
-cohort, comparison and metric. Each paper's ledger entry identifies the
-remaining data or protocol gaps. [Experiment commands](../benchmarks/reproduction/README.md) · [Paper-level outcomes](literature-reproduction.csv) · [Transfers and controls](literature-transfers.csv)
+For the survey and literature benchmarks, follow the exact commands and input versions in the four follow-up guides—each JSON artifact records the cohort, comparison, and metrics, while the ledgers document remaining data or protocol gaps: [Experiment commands](../benchmarks/reproduction/README.md) · [Paper-level outcomes](literature-reproduction.csv) · [Transfers and controls](literature-transfers.csv).
 
-Each run directory contains a manifest, resolved configuration and frozen `source-snapshot/gamematch`. Task outputs add exact split IDs, source SHA-256 values and train-fitted transformations. Each model records metrics and a checkpoint plus per-example predictions. NumPy archives use numeric or Unicode arrays and load with `allow_pickle=False`. Torch checkpoints are loaded with `weights_only=True`; joblib artifacts should come from a trusted producer.
+**What every native run saves:**
+- Run-level metadata: `manifest.json`, resolved config, and a frozen `source-snapshot/gamematch` copy.
+- Task-level provenance: exact split IDs, source SHA-256 hashes, and train-fitted transforms.
+- Per-model outputs: metrics, best checkpoint, and per-example predictions. NumPy archives store numeric or Unicode arrays (`allow_pickle=False`), PyTorch checkpoints load with `weights_only=True`, and `joblib` files should only be loaded from trusted producers.
 
-For a long job, run from an installed wheel in a dedicated environment or use
-an independent source copy on `PYTHONPATH`. An editable installation reads from
-the working tree. Editing that tree changes its fingerprint and can cause a
-subsequent resume to reject the directory. To replay an older experiment, use
-its frozen package, resolved configuration and recorded dependency versions.
-The native runners include Python, operating-system family, architecture and
-relevant dependency versions in the reuse identity. A changed fingerprint
-requires a fresh output directory. Completed fits with valid completion records
-can be reused. Interrupted fits restart training. Historical snapshots retain
-the recovery behavior of the source version saved with the run.
+**Resuming long runs safely:**
+- Launch long jobs from an installed wheel in a dedicated environment or from a separate frozen source copy on `PYTHONPATH`. Running from an editable install means editing your working tree changes the source fingerprint and causes resume checks to reject the directory.
+- Native runners include Python, OS family, CPU architecture, and key package versions in their reuse fingerprint. Completed fits with valid receipts are reused; interrupted fits restart from scratch; any fingerprint mismatch requires a fresh output directory. Historical runs retain the recovery behavior of their archived snapshot.
 
-The initial DBD archives contained object-string ID arrays. A recorded serialization migration converted only IDs to Unicode and verified unchanged numeric predictions; original archives were retained under `.cache/serialization-backups/`. `runs/asymmetric-v1/serialization-migration.json` records hashes. This is separate from a model or metric change.
-
-The current future-rating adapter stores snapshots under `snapshot-cache/<identity>/` within the reference data directory. Its identity includes both reference examples and rosters, raw performance data, the builder and snapshot times. Older `snapshots.npz` and its manifest remain untouched. A roster/duration update cannot reuse a stale feature cache, and invalid fractional, negative or out-of-range match IDs fail before indexing. For the existing research inputs, `audit_tuning_data.py` verifies every old/new array is identical before accepting the strengthened provenance alongside frozen manifests; it does not silently replace their identity. The current rebuild and original cache also have identical archive hashes.
+**Recorded archive & cache migrations:**
+- *DBD Unicode ID migration:* Early DBD archives stored object-string ID arrays. A documented migration converted IDs to Unicode while verifying zero change to numeric predictions (backups remain in `.cache/serialization-backups/`, hashes in `runs/asymmetric-v1/serialization-migration.json`).
+- *Dota snapshot cache identity:* Current skill adapters cache snapshots under `snapshot-cache/<identity>/` inside the reference directory, hashing reference examples, rosters, raw performance files, builder code, and snapshot times so stale caches can never be reused and invalid match IDs fail early. Older `snapshots.npz` archives remain untouched; `audit_tuning_data.py` verifies exact array equality against historical caches before accepting the strengthened identity.
 
 ## Independent metric audit
+
+Run the standalone verification scripts to recompute metrics, splits, calibration, and reference fidelity from saved artifacts:
 
 ```bash
 python scripts/audit_results.py runs/asymmetric-v1 runs/skill-v1 --output reports/audit.json
@@ -38,32 +33,27 @@ python scripts/verify_neuralac_reference.py
 python scripts/analyze_experiments.py
 ```
 
-The first command recomputes NLL/accuracy/Brier or regression MAE/RMSE/bias directly from stored predictions, checks row identity uniqueness, and verifies frozen source fingerprints. It does not prove causal validity or audit every possible preprocessing mistake. The split auditor independently checks saved group/time partitions, availability boundaries and the membership of every completed prediction file. The reference comparison needs the separately downloaded author repository; it is not bundled in the distribution. The decision auditor independently reconstructs the pair-sum oracle and every saved assignment metric. Primary lobby pools have zero overlap with any factual partition; the same five seed values are shared across additive/cooperative mechanisms.
-
-The calibration auditor requires the completed follow-up. It checks original validation membership, unchanged primary checkpoint and prediction hashes, unchanged test identities/labels, the saved validation objective and approximate bounded first-order optimality, then independently replays each saved slope/intercept. It does not independently refit the underlying validation predictor. The metric auditor rejects nonfinite values, invalid probability ranges and misaligned shapes before recomputation; deliberately corrupt artifacts exercise these failure paths.
-
-The calibration diagnostic reads all 105 existing affine fits, retaining each model and seed, and records parameter ranges, mean probabilities and unchanged-ranking checks. It does not refit or identify a causal side effect. Marginal probability agreement is not sufficient for calibration; a constant predictor's slope and intercept are not separately identifiable.
-
-`analyze_experiments.py` is a workspace report script with explicit run names. It marks incomplete seed sets and excludes them from paired comparisons. Summary tables use mean and sample standard deviation across seeds, never the NLL of an unreported probability ensemble. Deterministic models may have zero seed variation; duplicated runs are not independent model evidence.
+What each script checks (and what it does not):
+- **`audit_results.py`**: recomputes NLL, accuracy, Brier, MAE, RMSE, and bias directly from saved predictions; checks row-ID uniqueness and frozen source hashes; rejects nonfinite values, out-of-range probabilities, and misaligned shapes. (Does not establish causal validity or catch upstream preprocessing bugs.)
+- **`audit_splits.py`**: independently verifies saved group/time partitions, feedback-availability cutoffs, and row membership across every completed prediction file.
+- **`audit_decisions.py`**: reconstructs the pair-sum oracle and every saved assignment metric; confirms zero overlap between primary lobby pools and factual splits (the same 5 seeds are shared across additive and cooperative mechanisms).
+- **`audit_calibration.py`**: verifies original validation membership, unchanged primary checkpoint/prediction hashes, unchanged test IDs/labels, validation loss, and approximate bounded first-order optimality, then replays every saved slope/intercept. (Does not refit the underlying predictor.)
+- **`diagnose_calibration.py`**: inspects all 105 affine calibration fits (by model and seed), logging parameter ranges, mean probabilities, and unchanged-ranking checks. (Note: marginal probability agreement does not prove calibration, and a constant predictor's slope/intercept are not separately identifiable.)
+- **`verify_neuralac_reference.py`**: compares our PyTorch implementation against the separately downloaded upstream NeuralAC repository (excluded from the distribution).
+- **`analyze_experiments.py`**: generates workspace summary tables across explicit run names, flagging incomplete seed sets and excluding them from paired comparisons. Reports mean and sample SD across seeds (never an unreported probability ensemble's NLL); remember that deterministic models have zero seed variance.
 
 ## Uncertainty and interpretation
 
-Paired comparisons align exact row IDs and labels. The bootstrap resamples paired training seeds, then evaluation clusters, computing a row-weighted mean loss difference. Hero comparisons cluster canonical roster groups; Overwatch uses calendar days; DBD reports day and predator-account sensitivities; future-rating results report account and match sensitivities. These dimensions address different dependencies and do not jointly remove player dependence, shared matches and time drift. Eighteen Overwatch test days and less than one day of Dota future-rating coverage limit generalization.
-
-Intervals are exploratory, marginal percentile intervals with no multiple-comparison adjustment. They should accompany effect size and assumptions, not select a leaderboard winner. A small neural improvement whose interval crosses zero is reported as unresolved under this experiment. Distinct datasets and outcome spaces are not pooled into one universal score.
-
-These intervals condition on the recorded training/validation samples and fitted predictors. Models and calibrators are not refitted inside bootstrap replicates. Resampling optimization seeds and evaluation clusters does not quantify uncertainty over alternative training datasets or calibration histories. Where validation is used for both checkpoint selection and calibration, that shared validation use is part of the recorded protocol rather than an independent calibration holdout.
-
-Synthetic decision results use five independently drawn hidden worlds per mechanism. World seeds also control training and labels; 500 lobbies per world do not become 2,500 independent world replicates. Raw, temperature and offset transformations are diagnostics, not tuned methods. All candidates are scored once for the factorial experiment; candidate-score budgets are search comparisons, not measured production latency.
+- **Paired cluster bootstrap:** Comparisons align exact row IDs and labels, then resample paired training seeds and evaluation clusters to compute row-weighted mean loss differences. Cluster definitions reflect sensitivity choices—canonical roster groups (hero tracks), calendar days (Overwatch), days and predator accounts (DBD), and accounts and matches (future rating). None simultaneously eliminates player recurrence, shared matches, and time drift; 18 Overwatch test days and under 1 day of Dota future-rating coverage constrain generalization.
+- **Exploratory intervals, not leaderboards:** Intervals are marginal percentile intervals without multiple-comparison correction. Report them alongside effect sizes and assumptions; treat a small neural gain whose interval crosses zero as unresolved, and never pool distinct datasets or outcome spaces into one headline score.
+- **Conditional on fitted runs:** Bootstrap replicates do not refit models or calibrators, so intervals do not reflect variance over alternative training sets. Where validation data are shared between checkpoint selection and calibration, that reuse is part of the recorded protocol rather than an independent holdout.
+- **Synthetic decision caveats:** Each hidden mechanism uses 5 independent worlds (the same world seeds drive training and labels, so 500 lobbies per world do not equal 2,500 independent worlds). Raw, temperature, and offset transforms are diagnostics rather than tuned methods, and candidate-score budgets reflect search comparisons rather than production latency.
 
 ## Quality checks
 
-Run the test suite and static checks as described in [Building and verifying a distribution](release-readiness.md). Any claimed implementation speedup must use the same inputs, model semantics, numeric precision and an explicitly reported measurement setup. Concurrent training jobs include contention in their durations, and device probes are microbenchmarks rather than production latency measurements.
+Run unit tests, coverage, and static checks as described in [Building and verifying a distribution](release-readiness.md). Any speedup claim must keep inputs, model semantics, and numeric precision identical under an explicitly documented hardware setup (concurrent runs include resource contention, and device probes are microbenchmarks rather than production latency). Always reload saved checkpoints using the dependency versions recorded in their manifests.
 
-Reuse saved checkpoints with the dependency versions recorded in their manifests. Tests of supported installations and tests of cross-version artifact migration are different claims.
+## Research exports and update microbenchmarks
 
-## Research exports
-
-Install the optional `research` dependencies to export figures and complete-seed tables. `scripts/export_research_artifacts.py` consumes `reports/analysis/results.json` and records the input hash. Run `analyze_cohorts.py`, `analyze_calibration_comparisons.py` and `analyze_experiments.py` first. The calibration comparison requires a completed calibration manifest; its 36 comparisons were specified after inspecting calibration summaries and are labeled exploratory, not an additional model-training benchmark.
-
-`scripts/benchmark_neuralac_updates.py --device mps --previous PATH --output PATH` provides a separate old/new local update-loop benchmark with dropout, BCE loss and Adam. It uses a fixed synthetic input bank and five randomized paired blocks of 100 timed updates, synchronizing at block boundaries. It excludes loading, validation and checkpoints, does not compare the author implementation, and does not promise matching stochastic trajectories. These engineering update blocks are separate from model-quality experiment counts.
+- **Tables and figures (`research` extra):** Run `analyze_cohorts.py`, `analyze_calibration_comparisons.py`, and `analyze_experiments.py`, then `scripts/export_research_artifacts.py` (which hashes `reports/analysis/results.json`). The 36 calibration comparisons were specified after inspecting calibration summaries and are labeled exploratory.
+- **NeuralAC update-loop benchmark:** `scripts/benchmark_neuralac_updates.py --device mps --previous PATH --output PATH` compares old vs. new local update loops (dropout, BCE, Adam) over 5 randomized paired blocks of 100 timed updates on a fixed synthetic bank with block-boundary synchronization. It excludes data loading, validation, and checkpointing, does not benchmark the authors' repository, and does not guarantee identical stochastic trajectories.

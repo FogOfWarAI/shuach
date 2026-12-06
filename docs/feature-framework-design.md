@@ -1,176 +1,106 @@
 # Feature framework design
 
-This is the conceptual guide to the unified input framework. If you want the
-exact array shapes and error messages, see [Supplying inputs](inputs.md); for
-the declaration reference see [Unified feature contracts](feature-schema.md).
+This is the conceptual guide to Shuach's unified input framework. For exact array shapes and error messages, see [Supplying inputs](inputs.md); for the full declaration API, see [Unified feature contracts](feature-schema.md).
 
 ![Feature framework data flow](assets/feature-framework.svg)
 
 ## The one-sentence idea
 
-A benchmark track is declared once as a `FeatureSchema`; that single object
-drives validation, encoding, model construction, loss selection and reporting.
-You never edit a model signature or a runner to add a feature.
+Declare a benchmark track once as a `FeatureSchema`, and that single object drives validation, encoding, model construction, loss selection, and reporting—without editing model signatures or runners when you add a feature.
 
-## Why a framework at all
+## Why build a unified layer?
 
-Before this layer, each of the seven data tracks hard-coded its own tensor
-shape in an adapter, a doc table and a model signature. Adding a feature meant
-touching all three, and nothing checked that they agreed. The framework makes
-the declaration executable: one object owns the shapes, the timing rule and
-the output semantics, and every downstream component reads from it.
+Historically, each of the seven data tracks hard-coded its tensor shapes in three separate places: its data adapter, a documentation table, and a model signature. Adding a new feature meant updating all three by hand with nothing verifying they stayed in sync.
 
-The design has a deliberate split:
+The feature framework turns those descriptions into an executable contract split cleanly into two layers:
+- **Contract layer (`gamematch.features.schema`):** Pure Python plus optional NumPy. Runs on a base install with no PyTorch.
+- **Trainable bridge (`gamematch.features.torch_bridge`):** Requires the `neural` extra and loads lazily, keeping `import gamematch.features` lightweight.
 
-- **Contract layer** (`gamematch.features.schema`) is pure Python plus optional
-  NumPy. It works on a base install with no PyTorch.
-- **Trainable bridge** (`gamematch.features.torch_bridge`) needs the `neural`
-  extra and is imported lazily, so `import gamematch.features` stays light.
+## The structural axes
 
-## The axes
-
-A `FeatureSpec` places one field on four independent axes:
+Each `FeatureSpec` positions a field along four independent structural axes (with temporal availability handled by a single timestamp predicate described below):
 
 | Axis | Values | Question it answers |
 | --- | --- | --- |
 | `modality` | `COEFFICIENT`, `DENSE`, `SEQUENCE` | Is this a vocabulary of IDs, a fixed vector, or a masked time series? |
-| `scope` | `MATCH`, `TEAM`, `PLAYER` | Does this belong to the whole match, one side, or one player? |
-| sides | `schema.sides = 1 or 2` | Is there a left/right axis at all? |
-| `structure` | `SET`, `ORDERED`, `SINGLE` | Are the members exchangeable, ordered, or a single entity? |
+| `scope` | `MATCH`, `TEAM`, `PLAYER` | Does this belong to the whole match, one side, or an individual player? |
+| sides | `schema.sides = 1` or `2` | Does the task have a left/right team axis? |
+| `structure` | `SET`, `ORDERED`, `SINGLE` | Are members exchangeable, position-ordered, or a single entity? |
 
-`structure` is the semantic axis. It is inferred when omitted:
-`MATCH → SINGLE`, `TEAM → ORDERED`, `PLAYER → SET`. Unlike a comment, it has
-behaviour: `SET` uses permutation-invariant pooling, `ORDERED` applies
-position-dependent weights to sequence steps or static player slots, and
-`SINGLE` needs no pooling.
+When omitted, `structure` is inferred from `scope` (`MATCH → SINGLE`, `TEAM → ORDERED`, `PLAYER → SET`). This declaration directly governs model behavior: `SET` applies permutation-invariant pooling, `ORDERED` applies position-dependent weights to sequence steps or static player slots, and `SINGLE` skips pooling.
 
-One more declaration lives on the output side: `OutputSpec.orientation` says
-what happens when the two sides swap. `ANTISYMMETRIC` (win/loss, WDL) gives a
-side-sensitive context. Symmetric tasks use an invariant mean. Directional
-tasks with distinct sides use their ordered team representations.
+On the output side, `OutputSpec.orientation` specifies how labels respond when the two sides swap: `ANTISYMMETRIC` tasks (win/loss, WDL) produce a side-sensitive context, symmetric tasks use an invariant mean, and directional tasks with distinct sides preserve their ordered team representations.
 
 ## One canonical layout
 
-Every field is lifted to `[B, S, N, T, C]` — batch, sides, players per side,
-time steps, channels. Non-applicable axes collapse to 1. `B` is the only shape
-constant you ever pass; the rest comes from the schema.
+Every feature array is lifted into a single 5-D layout—`[B, S, N, T, C]` (batch, sides, players per side, time steps, channels)—with non-applicable axes collapsing to `1`. Callers only supply the batch size `B` and natural-shaped arrays; the schema derives every other dimension.
 
-The lift is not cosmetic. It is what lets a single validator check every
-track, a single encoder apply every modality, and a single model consume the
-result. A mask has the field's natural shape minus its channel axis and is
-lifted to `[B,S,N,T]` by the same rules, which is why `MATCH × SEQUENCE` works
-even though its natural mask is just `[B,T]`.
+This uniform lift lets one validator check every track, one encoder handle every modality, and one model interface consume the result. Masks follow the exact same rule: each mask has the feature's natural shape minus the channel axis and lifts to `[B, S, N, T]`, allowing `MATCH × SEQUENCE` fields to work seamlessly even though their natural mask is just `[B, T]`.
 
-## The flow, stage by stage
+## The pipeline, stage by stage
 
-1. **Declare.** Write `FeatureSpec(...)` objects and one `OutputSpec`. The
-   built-in schemas in `SCHEMAS` are examples you can copy.
-2. **Lift.** `FeatureBatch.from_natural(schema, **arrays)` turns natural-shaped
-   arrays into the canonical layout. Use `sample_inputs(schema)` to get a valid
-   batch without any data — useful for smoke tests and tutorials.
-3. **Evaluate time.** `schema.at(prediction_time, available_at)` returns a
-   `SchemaView`: the fields observable at that moment plus a report of what was
-   excluded. See the next section — this is the only availability rule.
-4. **Encode.** `SchemaEncoder` (trainable) or `FeatureEncoder` (deterministic
-   NumPy reference) turns the visible fields into token embeddings. Both use
-   the same visibility rule, so they cannot disagree about inputs.
-5. **Model inputs.** Both encoders return `ModelInputs` with `tokens [B,S,N,D]`,
-   `valid [B,S,N]`, `match_context` and `team_context`. This is the single
-   interface downstream code sees.
-6. **Derive.** `SchemaModel` builds the head from `OutputSpec`, and
-   `model.criterion()` / `model.targets()` derive the loss and target shape.
-   `model.augmented_batch()` applies side-swap with the correct label change.
+1. **Declare:** Define `FeatureSpec(...)` entries and one `OutputSpec` (the built-in definitions in `SCHEMAS` serve as ready-to-copy templates).
+2. **Lift:** Call `FeatureBatch.from_natural(schema, **arrays)` to lift natural-shaped arrays into canonical form, or `sample_inputs(schema)` to synthesize a valid data-free batch for smoke tests and tutorials.
+3. **Evaluate time:** Call `schema.at(prediction_time, available_at)` to obtain a `SchemaView` listing the fields observable at that moment alongside a report of any excluded steps.
+4. **Encode:** Pass the batch to `SchemaEncoder` (trainable PyTorch) or `FeatureEncoder` (deterministic NumPy reference). Both share the exact same visibility logic, so they can never disagree about which inputs are visible.
+5. **Produce model inputs:** Both encoders return a `ModelInputs` bundle containing `tokens [B, S, N, D]`, `valid [B, S, N]`, `match_context`, and `team_context`—the single interface seen by downstream models.
+6. **Derive training pieces:** `SchemaModel` builds the prediction head from `OutputSpec`, `model.criterion()` and `model.targets()` derive the loss and target shape, and `model.augmented_batch()` applies side-swap augmentation with the matching label flip.
 
 ## Time is one predicate, not a tag
 
-There is no `PRE_MATCH` / `POST_MATCH` field type. "Post-game" describes when
-you predict, not what a field is. The rule is:
+Shuach deliberately avoids `PRE_MATCH` / `POST_MATCH` field tags: "post-game" describes **when** you predict, not an intrinsic property of a feature. All temporal checks follow a single strict inequality:
 
+```text
+available_at < prediction_time   (strict; equality counts as a leak)
 ```
-available_at < prediction_time      (strict; equality is a leak)
-```
 
-`at(t)` shares its key resolution, scalar broadcasting, row alignment and mask
-handling with `FeatureBatch.validate()`. Both accept a timestamp keyed by the
-spec's `available_at` name or by the feature name. Observed steps only are
-checked; masked padding is ignored. A scalar prediction time applies to every
-row. Keeping one implementation is what prevents "validation passed but the
-model silently dropped an input".
+`schema.at(t)` and `FeatureBatch.validate()` share one implementation for key resolution, scalar broadcasting, row alignment, and mask handling—accepting timestamps keyed by either `spec.available_at` or the feature name, checking only unmasked steps, and broadcasting scalar prediction times across the batch. Sharing this code prevents silent mismatches where validation passes while an encoder quietly drops an input.
 
-Consequences worth remembering:
+Key implications:
+- A post-game forecast (such as Dota future rating) supplies a later `prediction_time`, keeping its snapshot features legally visible.
+- `available_at=None` marks a field with no temporal constraint (not an "untrusted" field).
+- Labels live exclusively in `OutputSpec` and never appear inside `features`.
+- `predictor_schema(schema)` is a legacy compatibility alias: with no timestamp argument it retains all fields; with a `prediction_time` it delegates to `at(...)`.
 
-- A post-game forecast (Dota future rating) uses a later prediction time and
-  keeps its snapshot inputs. They are legal inputs at that time.
-- `available_at=None` means no temporal constraint, not "untrusted".
-- Labels are declared by `OutputSpec` and never appear in `features`.
-- `predictor_schema(schema)` is a compatibility alias; with no argument it
-  keeps every field. Pass a prediction time to get the same evaluation as `at`.
+## What is derived instead of hand-coded
 
-## What is derived rather than hand-coded
-
-| Declaration | Derived behaviour |
+| Declaration | Derived behavior |
 | --- | --- |
-| `FeatureSpec.structure` | Pooling mode and content-dependent effects of ordered positions |
-| `OutputSpec.kind`, `link`, `dim` | Output head width and activation |
-| `OutputSpec.criterion()` | Loss (`BCEWithLogits`, `CrossEntropy`, `MSE`) |
-| `OutputSpec.orientation` | Signed side pooling, bias-free head where provable, side-swap label rule |
-| `schema.at(t)` | Batch-wide field visibility summary. Scoring applies the same cutoff per observation. |
-| `FeatureSchema` itself | Sample batches, validation report, CLI output, JSON round-trip |
+| `FeatureSpec.structure` | Pooling mode and position-dependent weighting |
+| `OutputSpec.kind`, `link`, `dim` | Output head width and inference activation |
+| `OutputSpec.criterion()` | Loss function (`BCEWithLogits`, `CrossEntropy`, `MSE`) |
+| `OutputSpec.orientation` | Signed side pooling, bias-free head where provable, and side-swap label rule |
+| `schema.at(t)` | Batch-wide field visibility summary (encoders apply the same cutoff per observation) |
+| `FeatureSchema` itself | Sample batch generation, validation report, CLI JSON output, and JSON round-trip |
 
-The point is not fewer lines of declaration. It is that a declaration cannot
-be silently ignored: either a component consumes it, or construction rejects
-it. Reductions that were declared but never implemented (`max`, `last`) are
-now rejected at construction rather than quietly behaving as `sum`.
+The core guarantee is that no declaration is silently ignored: every option is either honored by the runtime or rejected at construction. For example, unimplemented reductions (`max`, `last`) now raise `ValueError` immediately rather than quietly falling back to `sum`.
 
-## Adding a track
+## Adding a new track
 
-1. Write a `FeatureSchema` with your fields and one `OutputSpec`. Add it to
-   `SCHEMAS` if it should be discoverable by CLI and catalog.
-2. Call `sample_inputs(schema)` and `batch.validate()` to check the contract.
-3. Build `model = make_model_from_schema(schema)`; train with
-   `model.criterion()` and `model.targets(batch)`.
-4. Replace `sample_inputs` with `FeatureBatch.from_natural(schema, ...)` once
-   your real loader exists, passing `prediction_time` and `available_at` for
-   any timed field.
-5. Run `examples/schema_model.py --profile <name>` for an end-to-end smoke
-   test with no dataset.
-
-A full training loop lives in `examples/schema_model.py`.
+1. Define a `FeatureSchema` with your `FeatureSpec` fields and an `OutputSpec`, and register it in `SCHEMAS` if you want CLI and catalog discovery.
+2. Verify the contract with `sample_inputs(schema)` and `batch.validate()`.
+3. Build `model = make_model_from_schema(schema)` and train using `model.criterion()` and `model.targets(batch)`.
+4. Once your real data loader is ready, replace `sample_inputs` with `FeatureBatch.from_natural(schema, ...)`, supplying `prediction_time` and `available_at` for any timed fields.
+5. Run `python examples/schema_model.py --profile <name>` for a data-free end-to-end smoke test (a complete training loop lives in `examples/schema_model.py`).
 
 ## Where the input layer and the decision layer disagree
 
-This is the most important boundary to understand before adding a track.
+This is the most important architectural boundary to understand before wiring up a non-standard lobby: **the decision layer is more general than the input layer.**
 
-The **decision layer is more general than the input layer**:
+- `gamematch.matching.constraints.constrained_assignments` supports **unequal** team sizes, ordered role slots per side (with repeated role names treated as interchangeable), and premade party constraints.
+- `exchangeable_sides=True` is allowed only for equal team sizes with identical slot layouts and is rejected otherwise.
+- `gamematch.matching.search` streams feasible candidates in batches under time or candidate budgets rather than operating on one static roster tensor.
 
-- `matching/constraints.py::constrained_assignments` accepts two *unequal*
-  team sizes, ordered role slots per side (repeated role names mark
-  interchangeable slots) and party constraints.
-- `exchangeable_sides` is only permitted for equal sizes with identical slot
-  layouts, and the solver explicitly rejects it otherwise.
-- `matching/search.py` streams candidates with time / candidate budgets, so
-  the scorer is called on batches of feasible assignments rather than on a
-  fixed roster tensor.
-
-The adapter places each assignment into canonical `[B,S,N,T,C]` order.
-`players_per_side` supplies the number of real participants and `N` is the
-padded maximum. `side_roles` identifies factions and `role_slots` identifies
-the role of each real player position. Equal role names share a gate.
-Two equal-sized sides with matching faction and slot declarations support
-side-swap augmentation. The solver additionally requires a swap-invariant
-objective before it can discard mirrored candidates. Party membership and
-role eligibility remain feasibility rules in the assignment generator.
+When bridging the two layers, the adapter places each candidate assignment into canonical `[B, S, N, T, C]` order:
+- `players_per_side` records the actual player count per side while `N` is the padded maximum;
+- `side_roles` identifies factions and `role_slots` identifies each real player's role (identical role names share a gate);
+- Equal-sized sides with matching faction and slot declarations support side-swap augmentation, though the solver still requires a swap-invariant objective before discarding mirrored candidates;
+- Party membership and role eligibility remain feasibility rules inside the assignment generator.
 
 ## Current limits
 
-- The existing benchmark runners still consume their native tensors. They have
-  not been switched to `SchemaModel`; migrating a track should be done with a
-  regression comparison, one track at a time.
-- Only reductions implemented by both encoders are accepted. Custom
-  aggregations need a new modality or encoder change.
-- An `assignment` output has no canonical loss; supply an objective explicitly
-  through the matching API. `model.criterion()` raises for that kind.
-- Synthetic decision intervals remain exploratory marginal intervals: oracle
-  regret and training labels come from the same hidden generator.
-- Table widths in `SCHEMAS` mirror the current adapters (5/13 history channels,
-  114 heroes). Changing an adapter requires updating its spec.
+- **Native runners not yet migrated:** Existing benchmark runners still consume their native tensors rather than `SchemaModel`; any future migration should happen one track at a time with explicit regression comparisons.
+- **Supported reductions:** Only reductions implemented by both encoders (`sum`, `mean`) are accepted; custom aggregations require extending the encoders.
+- **Assignment outputs:** An `assignment` output kind has no canonical training loss—calling `model.criterion()` raises an error because assignment objectives must be passed explicitly through the matching API.
+- **Synthetic decision intervals:** Bootstrap intervals on synthetic decisions remain exploratory marginal intervals because oracle regret and training labels share the same hidden generator.
+- **Adapter widths:** Channel widths and vocabulary sizes in `SCHEMAS` mirror current adapters (e.g., 5/13 Overwatch history channels, 114 heroes); updating an adapter requires updating its schema spec as well.

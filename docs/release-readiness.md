@@ -1,11 +1,8 @@
 # Building and verifying a distribution
 
-This page is a packaging procedure for this checkout. The version comes from
-`gamematch.__version__`. Run the commands from the project root or from an
-unpacked source archive; the build frontend creates the source archive first
-and builds the wheel from it.
+This guide walks through building, inspecting, and testing Shuach's source distribution (`.tar.gz`) and wheel (`.whl`). Package versioning is read dynamically from `gamematch.__version__`. Run these commands from the project root or an unpacked source archive (`python -m build` builds the source archive first, then creates the wheel from it).
 
-## Build and inspect
+## Build and inspect archives
 
 ```bash
 python -m pip install -e '.[neural,dev]'
@@ -13,17 +10,13 @@ python -m build --outdir dist
 python scripts/inspect_distribution.py --dist-dir dist --output reports/package-inspection.json
 ```
 
-The inspector records SHA-256 digests for both archives, compares packaged
-Python modules with the source tree, checks license metadata and resolves
-relative Markdown links inside the source archive. The wheel installs the
-library and the `gamematch` console entry point. The source archive also
-carries the user guides, examples, benchmark configurations, contributor
-policies and tests.
+`inspect_distribution.py` checks SHA-256 digests for both archives, verifies that packaged Python modules match the source tree, validates license metadata, and confirms that every relative Markdown link inside the source archive resolves cleanly.
+- The **wheel** installs the `gamematch` package and CLI command.
+- The **source archive** additionally bundles user guides, examples, benchmark configs, contributor policies, and unit tests.
 
-## Verify an installed wheel
+## Verify the installed wheel in isolation
 
-Use a second virtual environment and run these commands outside the project
-directory:
+Create a fresh virtual environment and run these smoke checks **outside** the repository directory:
 
 ```bash
 python -m pip install --force-reinstall --no-deps --no-index dist/*.whl
@@ -34,11 +27,9 @@ gamematch lobby-demo --seed 0
 gamematch feature-schema --profile hero-roster
 ```
 
-`gamematch doctor` reports which optional extras are importable. PyTorch is
-optional: a base install runs the catalog, feature contracts and the CPU
-assignment examples, while training runners need `.[neural]`.
+`gamematch doctor` reports which optional extras can be imported. Remember that **PyTorch is optional**: a base install runs the catalog, feature contracts, and CPU assignment demos, while neural training runners require `.[neural]`.
 
-## Tests and static checks
+## Run tests and static checks
 
 ```bash
 python -m pip install -e '.[neural,tabular,rating,dev]'
@@ -47,7 +38,4 @@ python -m coverage run --source=gamematch -m unittest discover -s tests -v
 python -m coverage report --fail-under=85
 ```
 
-The CI workflow runs the same checks on Ubuntu and macOS with Python 3.10 and
-3.12, first with the base install and then with the neural extra. See
-`CONTRIBUTING.md` for the contributor workflow and `docs/reproduction.md` for
-auditing saved runs.
+CI executes this same matrix on Ubuntu and macOS with Python 3.10 and 3.12—first on a base install and then with the `neural` extra. See `CONTRIBUTING.md` for branching and release tagging rules, and `docs/reproduction.md` for auditing saved runs.

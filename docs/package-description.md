@@ -1,52 +1,31 @@
 # Shuach · 耍起
 
-Shuach is the public project name. Install this distribution from source and use the `gamematch` Python package and command-line tool.
+**Shuach** (distributed as `gamematch-research`, imported and run as `gamematch`) is a Python research framework for competitive multiplayer matchmaking—covering team outcome prediction, delayed-feedback player ratings, asymmetric 1v4 outcomes, post-game future observed-rating proxies, and independently evaluated synthetic team assignment.
 
-GameMatch is a Python research framework for competitive-team outcome prediction,
-delayed player ratings, asymmetric outcomes, future observed-rating proxies, and
-independently evaluated synthetic assignment decisions.
+## What is included
 
-The local development version provides seven verified public-data acquisition
-entries, PyTorch and tabular models, explicit OwO/DAWN/MMR-Net adaptations,
-train-only transforms, time-aware evaluation, saved predictors, and constrained
-batched exact search. It records source/data identities, split identifiers,
-checkpoints and per-example predictions for independent audits.
+- **Verified public-data acquisition & strict timing:** Seven public dataset downloaders with SHA-256 verification, train-only preprocessing, and chronological evaluation that enforces `available_at < prediction_time`.
+- **Outcome, rating & sequence models:** Tabular baselines, PyTorch roster/sequence models, explicit public-data adaptations of OwO, DAWN, and MMR-Net, and saved reloadable predictors.
+- **Model catalog & unified outcome dispatch:** Separates target task, input contract, and executable adapter—validate combinations with `gamematch check-models` and launch native tracks via `gamematch outcome-benchmark`.
+- **Constrained team assignment:** Batched exact and local-swap search supporting premade parties, role slots, unequal team sizes, and custom objectives, plus auditable provenance manifests and per-example prediction archives.
+- **Optional richer-history extensions:** Enriched Overwatch player summaries and a compact indexed League of Legends performance store with audited replay inference (see `docs/richer-history.md` in the source distribution).
 
-The model catalog separates target task, input contract and executable adapter.
-OwO and DAWN are outcome predictors with configurable history-model class heads.
-`gamematch check-models` checks compatibility, and `gamematch outcome-benchmark`
-dispatches compatible native outcome protocols without changing their semantics.
+## Quick start
 
-Optional player-history extensions provide delayed Overwatch summaries and
-individual-performance histories from a separate public LoL collection. Compact
-observation storage expands only requested batches; an indexed inference API
-reuses audited saved models. Preparation and controlled comparison commands are
-documented in `docs/richer-history.md` in the source distribution.
-
-## First run
-
-GameMatch requires Python 3.10 or later. In an activated virtual environment,
-install the local wheel with `python -m pip install /path/to/package.whl`
-(substitute the actual filename), or run `python -m pip install .` from the
-unpacked source distribution. Check the installation and run a data-free example
-from any directory:
+Requires Python 3.10+. In an activated virtual environment, install a local wheel (`python -m pip install /path/to/package.whl`) or install from an unpacked source archive (`python -m pip install .`), then run a data-free check from any directory:
 
 ```bash
 gamematch doctor
 gamematch lobby-demo --seed 0
 ```
 
-The demo selects a partition of ten synthetic players and reports the
-chosen teams, estimated win probability and regret against a known simulation.
-For a complete train-and-report example, use the source archive. It includes
-the `examples/` configurations, API reference, data contracts, model cards
-and reproduction guide under `docs/`. Start with `docs/getting-started.md`
-or the Chinese quickstart at `docs/start-zh.md`. For Python calls, read
-`docs/api.md` (English) or `docs/api-zh.md` (中文). The examples in
-`docs/model-additions.md` train two hero lineup models and replay three
-OpenSkill backends on real match histories.
+`lobby-demo` partitions 10 synthetic players into two teams and prints the chosen split, estimated win probability, and decision regret against a known synthetic simulator.
 
-Project-authored code uses Apache-2.0. Raw datasets must be acquired separately
-under each provider's terms. The public-data models adapt published architectures.
-Evaluation on logged teams measures prediction performance. The assignment
-experiments use an independent synthetic evaluator.
+For full training and reporting workflows, use the source archive—it bundles `examples/`, `benchmarks/`, and complete guides under `docs/`:
+- **Getting started:** `docs/getting-started.md` (English) · `docs/start-zh.md` (中文)
+- **Python API:** `docs/api.md` (English) · `docs/api-zh.md` (中文)
+- **Worked model comparisons:** `docs/model-additions.md` (trains two hero lineup models and replays three OpenSkill backends on real match histories)
+
+## Licensing & evidence scope
+
+Project-authored source code is licensed under Apache-2.0; external datasets must be acquired separately under each provider's own terms. Public-data neural models adapt published architectures rather than reproducing proprietary industrial deployments. Held-out historical splits measure prediction quality, while synthetic decision benchmarks provide independent intervention evaluation.

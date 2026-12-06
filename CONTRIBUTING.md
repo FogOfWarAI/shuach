@@ -1,29 +1,19 @@
-# Contributing
+# Contributing to Shuach
 
-Open a GitHub issue for reproducible bugs or a pull request for code and documentation
-changes. Include the package version so reviewers can distinguish your installation
-from frozen experiment sources. For sensitive
-reports, use the private route in the [security policy](SECURITY.md). Project
-discussions follow the [code of conduct](CODE_OF_CONDUCT.md).
+Welcome! Open a GitHub issue for reproducible bugs or a pull request for code and documentation improvements. Always include your installed `gamematch` version so maintainers can tell it apart from frozen experiment snapshots.
 
-For documentation changes, start with the [writing guide](docs/writing-guide.md). It uses a real predictor to show how to describe arguments, array shapes, output units, failure cases and an example a reader can verify.
+- **Security vulnerabilities:** Report privately following the [security policy](SECURITY.md).
+- **Community standards:** All discussions follow the [code of conduct](CODE_OF_CONDUCT.md).
+- **Documentation changes:** Start with the [writing guide](docs/writing-guide.md) for conventions on parameters, array shapes, units, failure cases, and verifiable examples.
 
-## Set up and test a change
+## Branching, releases, and local checks
 
-Start feature branches from `develop` and open pull requests back to `develop`.
-Promote a tested commit from `develop` to `release` by pull request. After
-release validation, merge `release` into `main`. Use a merge commit when
-promoting between long-lived branches to preserve their shared history.
+**Branching & release flow:**
+1. Cut feature branches from `develop` and open pull requests back into `develop`.
+2. Promote tested commits from `develop` → `release` via pull request, and after release validation merge `release` → `main` (use a merge commit between long-lived branches to preserve shared history).
+3. To publish on GitHub Releases, tag the verified commit on `release` as `v<version>` and push the tag. CI runs on Linux and macOS (Python 3.10 and 3.12), checks release ancestry, version, and artifact hashes, and attaches the wheel, source archive, and inspection report (development and RC versions are flagged as prereleases).
 
-To publish packages on GitHub Releases, tag the chosen commit on `release`
-as `v<package version>` and push that tag. CI tests the tag on Linux and
-macOS with Python 3.10 and 3.12. The publish job checks release ancestry,
-the exact version and the artifact hashes before attaching the inspected
-wheel, source archive and inspection report. Development and release-candidate
-versions are marked as prereleases.
-
-From the directory containing this version's `pyproject.toml`, activate a
-Python 3.10+ virtual environment and run:
+**Local development checks:** From the directory containing `pyproject.toml`, activate a Python 3.10+ virtual environment and run:
 
 ```bash
 python -m pip install -e '.[tabular,rating,dev]'
@@ -35,33 +25,23 @@ python -m coverage report --fail-under=85
 python examples/constrained_assignment.py
 ```
 
-Tests use generated fixtures and CPU execution. For a focused test, use
-`python -m unittest discover -s tests -p 'test_constraints.py'`.
-Describe the user-visible change and its inputs, add a regression case where
-the old behavior was wrong, and update the relevant API reference or example.
-Record changes to saved artifacts or public behavior in the [change log](CHANGELOG.md).
-The test suite also runs the Python examples in the introductory API, matching
-and getting-started guides. Keep those examples self-contained and data-free.
+- All unit tests use generated fixtures on CPU. Run a single test file with `python -m unittest discover -s tests -p 'test_constraints.py'`.
+- Document user-visible changes, add a regression test for bug fixes, update relevant API docs or examples, and record artifact or public-API changes in [CHANGELOG.md](CHANGELOG.md).
+- The test suite automatically executes every Python code block in the introductory API, matching, getting-started, and survey guides—keep those examples self-contained and data-free.
 
-## Write a reproducible bug report
+## Writing a reproducible bug report
 
-Linux and macOS are the full-suite CI targets. On Windows, the synthetic smoke
-benchmark works, but the full suite currently encounters Windows-specific
-symbolic-link permissions and file-locking errors in indexed-data and atomic-write tests.
+> **Platform note:** Full-suite CI targets Linux and macOS. On Windows, the synthetic smoke benchmark works, though the full test suite currently hits Windows-specific symlink permission and file-locking errors in indexed-data and atomic-write tests.
 
-Include the output of `gamematch --version` and `gamematch doctor`, the exact
-command or short Python example, the expected result and the observed result.
-For research runs, include the protocol, model, seed, array shapes and the
-first relevant traceback. Replace private data with generated values that
-preserve the behavior. For a documentation issue, identify the page and the
-first step whose result differs.
+Please include:
+- The output of `gamematch --version` and `gamematch doctor`.
+- The exact command or minimal Python snippet (using generated data instead of private records), plus expected vs. actual behavior.
+- For research runs: protocol, model ID, seed, input array shapes, and the first relevant traceback.
+- For documentation issues: the page path and the first step whose behavior differs.
 
-## Extend a research contract
+## Extending a research contract
 
-For a data adapter, document entity identity, side/role meaning, class ordering, feature and target availability, split policy, source/license, exclusions and unsupported claims. Include a small generated fixture that exercises delayed or boundary feedback. Do not embed downloaded records, account identifiers or private paths in the software package.
-
-For a model, specify tensor shapes and output semantics, cited equations, deviations from author code and the common input information set. Test masking, permutation behavior where intended, finite gradients and checkpoint reload. Public-data adaptation should remain labeled as such. Do not infer original-paper effectiveness from a different task or cohort.
-
-For a solver, keep model scores separate from an independently available evaluator. State the feasible set, objective, tie behavior, side-exchangeability assumption, and whether the search is exact. A model's predicted improvement alone is not an intervention result.
-
-Preserve source/config/data fingerprints for research runs. Changes that invalidate saved outputs should use a new output directory and an explicit changelog entry. Report failed or inconclusive experiments as well as favorable ones. Project-authored source follows Apache-2.0; cite third-party code and keep data licenses distinct.
+- **Data adapters:** Document entity identity, side/role meaning, class order, feature and target availability, split rules, license terms, exclusions, and unsupported claims. Include a small generated test fixture exercising delayed or boundary feedback, and never commit downloaded records, account IDs, or private paths.
+- **Models:** Specify tensor shapes, output semantics, cited equations, any deviations from author code, and the shared input information set. Test masking, intended permutation invariance, finite gradients, and exact checkpoint reload. Keep public-data adaptations clearly labeled and avoid projecting results onto different industrial tasks or cohorts.
+- **Assignment solvers:** Keep model predictions separate from an independent evaluator. Explicitly document the feasible set, objective, tie-breaking, side-exchangeability assumptions, and exactness—predicted score improvements alone are not intervention evidence.
+- **Reproducibility & transparency:** Preserve source, config, and data fingerprints; use a fresh output directory and changelog entry whenever changes invalidate saved runs. Report inconclusive or negative findings alongside positive ones. Project-authored code is Apache-2.0; credit third-party code and keep dataset licenses distinct.

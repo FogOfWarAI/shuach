@@ -1,21 +1,17 @@
 # Compare the added roster and rating models
 
-Use the roster models when the ten hero picks are known. Use the rating models
-when the same people appear in a sequence of matches and you know when each
-result becomes available. All four IDs work through `outcome-benchmark`.
+This walkthrough compares four native models available through `outcome-benchmark`: two **roster models** (for when you have 10 hero picks) and two **OpenSkill rating backends** (for when persistent players appear across time-ordered matches with feedback timestamps).
 
-| Model ID | What it learns or updates | Input profile |
+| Model ID | How it works | Input profile |
 | --- | --- | --- |
-| `signed_hero` | One learned effect per hero. Add the left team's effects, subtract the right team's effects, then add a learned side intercept. An unseen hero contributes zero. | `hero-roster` |
-| `set_transformer` | Self-attention within each team, followed by pooling with a learned query. The readout combines the two teams in side order. Reordering heroes within a team preserves its prediction. | `hero-roster` |
-| `openskill_bt_full` | OpenSkill's Bradley–Terry full-pairing update for player skills and their uncertainties. | `overwatch-ratings` |
-| `openskill_tm_full` | OpenSkill's Thurstone–Mosteller full-pairing update for the same player records. | `overwatch-ratings` |
+| `signed_hero` | Learns one shared weight per hero across sides: sums left-team weights, subtracts right-team weights, and adds a side intercept (unseen heroes contribute `0`). | `hero-roster` |
+| `set_transformer` | Applies within-team self-attention and learned-query pooling, then combines both teams in side order. Permutation-invariant within each team. | `hero-roster` |
+| `openskill_bt_full` | OpenSkill's Bradley–Terry full-pairing update for player skill means and uncertainties. | `overwatch-ratings` |
+| `openskill_tm_full` | OpenSkill's Thurstone–Mosteller full-pairing update on the same player event stream. | `overwatch-ratings` |
 
 ## Train on UCI, then score a new lineup
 
-Install the base package and start in the source directory. The dry run checks
-the requested model and dataset combination. The next two commands obtain the
-data and train using a capped CPU pilot with one seed.
+From the repository root (with the `neural` extra installed), verify the config with `--dry-run`, download UCI Dota2, and train both roster models in a capped single-seed CPU pilot:
 
 ```bash
 gamematch outcome-benchmark --config examples/uci-roster-models.json --dry-run
@@ -23,9 +19,7 @@ gamematch fetch-data uci-dota2 --data-root datasets
 gamematch outcome-benchmark --config examples/uci-roster-models.json --output runs/roster-example
 ```
 
-Run the following in the same working directory after training. The raw hero
-IDs do not need manual reindexing. Each predictor reads the training vocabulary
-from its parent directory.
+Once training finishes, reload both checkpoints from the same working directory and score a sample lineup. `HeroPredictor` automatically reads the saved training vocabulary from the parent directory, so you pass raw hero IDs directly:
 
 ```python
 from pathlib import Path
@@ -41,16 +35,14 @@ for name in ("signed_hero", "set_transformer"):
     print(f"{name}: left-team win probability {p[0]:.3f}")
 ```
 
-For the shipped configuration, the example lineup produced 0.497 for `signed_hero` and 0.539 for `set_transformer` on the checked CPU run. These are predictions for the single example. Check the run's `report.md` for evaluation across the held-out matches. `signed_hero` shares each
-hero's coefficient across sides. The existing `linear` model can fit different
-coefficients on each side. For `set_transformer`, `embedding_dim` is the width
-per head (two heads), and `hidden_dim` sets the feed-forward width. GameMatch
-uses the existing training loss, split and validation checkpoint selection.
+**Notes on interpretation and architecture:**
+- On the reference CPU run with the shipped config, this single lineup returned `0.497` (`signed_hero`) and `0.539` (`set_transformer`). Always check `runs/roster-example/report.md` for held-out evaluation across the full split.
+- Unlike the existing `linear` model (which can learn separate weights for the left and right sides), `signed_hero` shares one coefficient per hero across both sides.
+- In `set_transformer`, `embedding_dim` sets the per-head width (across 2 attention heads) and `hidden_dim` sets the feed-forward width. Both models share Shuach's standard binary loss, split groups, and validation checkpointing.
 
 ## Replay player ratings on Overwatch
 
-This source example uses all eligible events from the downloaded file. Install
-the rating extra, then run the three OpenSkill models on the same event order.
+Install the `rating` extra, fetch the Overwatch dataset, and replay all three OpenSkill update rules on the exact same chronological stream:
 
 ```bash
 python -m pip install -e '.[rating]'
@@ -59,34 +51,18 @@ gamematch outcome-benchmark --config examples/overwatch-rating-models.json --out
 gamematch report runs/ratings-example
 ```
 
-The report includes four rows of model results: the validation-calibrated
-prior, Plackett–Luce (`openskill`), Bradley–Terry and Thurstone–Mosteller.
-The example pools domains. Each model directory contains `predictions.npz` with
-three probability columns in **left loss, draw, left win** order. The rating
-models also save player means and uncertainties in `rating-state.json`. A tie
-is delivered using equal ranks. The runner fits calibration on validation
-events and keeps it fixed during test replay.
+What gets produced:
+- `runs/ratings-example/report/report.md` compares four rows (pooled across domains): the validation-calibrated prior, Plackett–Luce (`openskill`), Bradley–Terry full (`openskill_bt_full`), and Thurstone–Mosteller full (`openskill_tm_full`).
+- Each model directory stores `predictions.npz` with three probability columns ordered `[left_loss, draw, left_win]`, plus final player means and uncertainties in `rating-state.json`.
+- Draws are passed as tied ranks; calibration is fitted on validation events and frozen during test replay.
 
 ## Sources and scope of the update
 
-The entries below cover the Set Transformer baseline, the OpenSkill library and ranking methods, and the professional League of Legends study discussed here. [Download the BibTeX file](models.bib).
+The citations below cover the Set Transformer baseline, the OpenSkill library and ranking algorithms, the Dota 2 Draft AI study, and a related professional LoL forecasting preprint. [Download the full BibTeX file](models.bib).
 
-- **Signed hero effects.** The public Dota 2 Draft AI project reports a
-  draft-only linear candidate with signed per-hero contributions and a failed
-  temporal readiness check. GameMatch independently implements the shared
-  additive form in PyTorch and uses its own datasets, optimizer and protocol.
-  The upstream study's results belong to its own data. [Project and study](https://github.com/jbaptiste-q/dota2-draft-win-prediction)
-- **Set Transformer.** The original method uses attention to encode and pool
-  unordered sets. GameMatch implements a compact two-team adaptation using
-  PyTorch, a shared per-team encoder and one pooling seed. [ICML paper](https://proceedings.mlr.press/v97/lee19d.html) · [Authors' implementation](https://github.com/juho-lee/set_transformer)
-- **Rating backends.** Both adapters call the optional OpenSkill package
-  directly. The original `openskill` ID still selects Plackett–Luce. Two
-  additional IDs expose distinct update rules already provided by the upstream
-  library. [OpenSkill model API](https://openskill.me/en/v6.0.0/api/openskill/models/index.html) · [JOSS software paper](https://joss.theoj.org/papers/10.21105/joss.05901)
-- **A recent model with different data requirements.** Guan and Tung's
-  September 2026 LoL preprint models professional-team strength, recent
-  same-side results and first-pick information. The static hero adapter
-  lacks persistent professional-team IDs and first-pick history. That
-  forecasting protocol would need a separate adapter. [Preprint](https://arxiv.org/abs/2609.08060)
+- **Signed hero effects (`signed_hero`):** Inspired by the draft-only additive model in the [Dota 2 Draft AI study](https://github.com/jbaptiste-q/dota2-draft-win-prediction) (which also documents a failed temporal readiness check). Shuach implements the shared additive form independently in PyTorch under its own datasets, optimizer, and split protocol; the upstream study's numbers apply strictly to its own data.
+- **Set Transformer (`set_transformer`):** Adapts attention-based set encoding ([ICML paper](https://proceedings.mlr.press/v97/lee19d.html) · [authors' code](https://github.com/juho-lee/set_transformer)) into a compact two-team PyTorch encoder with shared per-team weights and a single learned pooling query.
+- **OpenSkill backends:** Both new rating IDs wrap the optional `openskill` library directly alongside the original `openskill` (Plackett–Luce) entry ([OpenSkill API](https://openskill.me/en/v6.0.0/api/openskill/models/index.html) · [JOSS paper](https://joss.theoj.org/papers/10.21105/joss.05901)).
+- **Why Guan & Tung (2026) is not included here:** Their [September 2026 LoL preprint](https://arxiv.org/abs/2609.08060) relies on persistent pro-team IDs, recent same-side records, and first-pick draft information—fields absent from static hero exports, which would require a dedicated adapter.
 
 <!-- bib: draftai settransformer openskill weng2011 guantung -->

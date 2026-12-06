@@ -1,15 +1,15 @@
 # Team assignment API
 
-Use `exact_balance` for two equal-size teams and a binary win predictor. Use
-`constrained_assignments` with `minimize_assignments` for parties, role slots,
-unequal team sizes or a custom objective. Both solvers evaluate a finite lobby.
+Choose the right solver for your matching problem:
+- **Equal-size teams with a binary win predictor:** use `exact_balance`.
+- **Premade parties, role slots, unequal team sizes, or custom objectives:** combine `constrained_assignments` with `minimize_assignments`.
+- **1v1 matchmaking pools and arrival queues:** use `pair_duels` and `simulate_duel_queue` below.
+
+Both team solvers exhaustively evaluate all feasible splits of a finite lobby.
 
 ## Work through a four-player lobby
 
-Ava and Bo can each captain a team. Each side needs one captain and one flex
-player. The example chooses the assignment with the smallest difference in total
-rating. Swapping the sides leaves this objective unchanged, so we can keep Ava
-on the left.
+Ava (rating 6) and Bo (4) can captain a team; Cy (3) and Di (1) can fill any role. Each side needs one `captain` and one `flex` slot, and we want the smallest difference in total team rating. Because swapping the two sides leaves this objective unchanged, setting `exchangeable_sides=True` fixes Ava on the left side and halves the search space:
 
 ```python
 from gamematch.matching.constraints import constrained_assignments
@@ -40,8 +40,7 @@ assert result["candidate_index"] == 1
 
 ## Generate candidates
 
-Import `Assignment` and `constrained_assignments` from
-`gamematch.matching.constraints`.
+Import `Assignment` and `constrained_assignments` from `gamematch.matching.constraints`:
 
 ```text
 constrained_assignments(players, sizes, parties=(), roles=None, allowed_roles=None,
@@ -50,75 +49,63 @@ constrained_assignments(players, sizes, parties=(), roles=None, allowed_roles=No
 
 | Parameter | Contract |
 | --- | --- |
-| `players` | Finite iterable of distinct, hashable IDs. Supply a reproducibly ordered iterable if tied solutions should be reproducible. |
-| `sizes` | Two positive Python integers in left/right order. Their sum must equal the player count. |
-| `parties` | Iterable of disjoint, nonempty groups of known players. Every member of a group must land on the same side. |
-| `roles` | Two ordered collections of role slots, one per player on each side. Repeating a role makes those slots interchangeable. The default leaves roles unspecified. |
-| `allowed_roles` | Mapping from player to permitted role names. A single string means one complete role name. Omitted players may take any role. An empty collection prevents that player from filling any slot. Restrictions require explicit slots. |
-| `exchangeable_sides` | With `True`, the first input player stays on the left. Both sides must have equal sizes and identical role layouts. The caller must also establish that the objective is invariant under swapping sides. |
+| `players` | Finite iterable of distinct, hashable player IDs. Use a deterministic order if you want reproducible tie-breaking. |
+| `sizes` | Two positive Python integers `(left_size, right_size)` summing to `len(players)`. |
+| `parties` | Iterable of disjoint, nonempty groups of known players; every member of a party is placed on the same team. |
+| `roles` | Pair of ordered role-slot sequences, one slot per player on each side. Repeating a role name marks those slots as interchangeable. Defaults to `None` (no role slots). |
+| `allowed_roles` | Mapping from player ID to permitted role names (a single string denotes one role name). Omitted players may fill any slot; an empty collection prevents that player from filling any slot. Requires `roles` to be set. |
+| `exchangeable_sides` | When `True`, pins the first player to the left side to eliminate mirror duplicates. Requires equal team sizes, identical role layouts, and a swap-invariant objective. |
 
-The generator yields frozen `Assignment(teams, roles)` instances.
-`teams[side][i]` fills `roles[side][i]` when roles are present. Without
-slots, `roles` is `None` and each team retains the input order of its members.
-Invalid configurations such as duplicate players, unknown party members and
-incompatible slot counts raise `ValueError` when iteration starts. A valid set
-of constraints can also produce no candidates, for example if a party is too
-large for either side.
+**Output & validation behavior:**
+- Yields frozen `Assignment(teams, roles)` objects. When `roles` is supplied, `teams[side][i]` occupies slot `roles[side][i]`; otherwise `roles` is `None` and each team preserves input order.
+- Invalid inputs (duplicate players, unknown party members, mismatched slot counts) raise `ValueError` once iteration begins.
+- Valid constraints can legitimately yield zero candidates—for example, when a party is larger than either team or a required role has no eligible player.
 
 ## Score candidates in batches
 
-Import `minimize_assignments` from `gamematch.matching.search`.
+Import `minimize_assignments` from `gamematch.matching.search`:
 
 ```text
 minimize_assignments(candidates, score_candidates, objective, batch_size=256)
 ```
 
-`score_candidates` receives an ordered list of up to `batch_size` items.
-`objective` receives its result and returns one finite real cost per item, in a
-vector of shape `(len(batch),)`. For a NumPy vector of binary win probabilities
-use `lambda p: abs(p - 0.5)`. For categorical predictions choose an objective
-that reflects the meaning and ordering of the classes. A scorer should evaluate
-each candidate consistently across different batch sizes.
+- `score_candidates` receives an ordered list of up to `batch_size` items and should score every candidate consistently regardless of batch size.
+- `objective` consumes the scorer's output and returns one finite real cost per item with shape `(len(batch),)`.
+  - For a NumPy vector of binary win probabilities, pass `lambda p: abs(p - 0.5)`.
+  - For multiclass predictions, define an objective matching your class order and semantics.
 
 | Returned field | Meaning |
 | --- | --- |
-| `assignment` | Original item from `candidates` with the lowest cost. |
-| `cost` | Selected objective value as a float. |
-| `candidate_index` | Zero-based position of the winner in the complete input stream. Equal costs select the earliest position, including across batch boundaries. |
+| `assignment` | Original item from `candidates` achieving the minimum cost. |
+| `cost` | Lowest objective value, cast to `float`. |
+| `candidate_index` | Zero-based position of the winner across the full stream; ties select the earliest candidate even across batch boundaries. |
 | `candidate_count` | Total number of candidates evaluated. |
-| `status` | `"optimal_over_enumerated_candidates"` refers to the supplied candidate set, scores and objective. |
-| `batch_size` | Requested maximum number of candidates per call. |
+| `status` | `"optimal_over_enumerated_candidates"` (optimal over the supplied candidate stream, scorer, and objective). |
+| `batch_size` | Maximum batch size requested per scorer call. |
 
-An empty stream, an invalid batch size, a cost vector of the wrong shape or
-nonfinite costs raise `ValueError`. Every candidate is scored. Batching limits
-the number of candidate objects held by the solver at once, while the total
-work still grows with the number of possible teams and role assignments.
+An empty candidate stream, invalid `batch_size`, wrong cost shape, or nonfinite cost raises `ValueError`. Batching bounds memory usage, though total runtime still scales with the total number of feasible teams and role permutations.
 
 ## Equal-size teams and a binary predictor
 
-Import `partitions` and `exact_balance` from `gamematch.matching.lobby`.
+Import `partitions` and `exact_balance` from `gamematch.matching.lobby`:
 
 ```text
 partitions(players, team_size, exchangeable_sides=False)
 exact_balance(players, team_size, predict_win, exchangeable_sides=False)
 ```
 
-`partitions` yields plain `(left, right)` tuple pairs. With ten distinct players
-and five per team it yields 252 ordered partitions, or 126 when sides are
-exchangeable. `exact_balance` passes a list of **all** pairs to `predict_win` in
-one call. Return one finite left-win probability in [0, 1] for each pair, with
-shape `(candidate_count,)`. A matrix of two class probabilities per row must be
-reduced to the left-win column by the scorer.
+- `partitions` yields `(left, right)` tuple pairs. For 10 distinct players split 5v5, it yields 252 ordered partitions (or 126 with `exchangeable_sides=True`).
+- `exact_balance` passes **all** pairs to `predict_win` in a single call. `predict_win` must return one finite left-win probability in `[0, 1]` per pair with shape `(candidate_count,)`—if your model returns two class columns, slice out the left-win column inside the scorer.
 
-The result contains `teams`, `predicted_win`, `predicted_imbalance`
-(`abs(predicted_win - 0.5)`), `candidate_index`, `candidate_count` and
-`status`. Ties select the first partition. The optimum refers to predicted
-imbalance. Measuring the effect of deploying the selected teams requires a
-separate evaluation.
+The returned dictionary includes `teams`, `predicted_win`, `predicted_imbalance` (`abs(predicted_win - 0.5)`), `candidate_index`, `candidate_count`, and `status`, breaking ties by earliest partition. Note that optimality refers strictly to **predicted** imbalance; measuring the real-world effect of deploying those teams requires an independent evaluation.
 
 ## Pair individual opponents
 
-`pair_duels` takes a rating per queued player and an oldest-first sequence of completed binary outcomes per player. A recent win raises the desired opponent rating. With `window=0`, adjacent ratings pair directly. Ties preserve input order. For an odd pool, the player whose target sorts last remains available for a later batch. [Yuksel’s two-player matchmaking study](https://doi.org/10.1145/3651303)
+`pair_duels` matches a pool of 1v1 players using each player's rating and an oldest-first sequence of recent completed binary outcomes (following [Yuksel's two-player matchmaking study](https://doi.org/10.1145/3651303)).
+
+- Recent wins raise a player's desired opponent rating; recent losses lower it.
+- Setting `window=0` ignores history and pairs adjacent ratings directly.
+- Ties preserve input order. With an odd number of players, the player whose target sorts last remains unmatched for a future batch.
 
 ```python
 from gamematch.matching.duels import pair_duels
@@ -131,7 +118,11 @@ assert pair_duels(ratings, history, window=1) == [("Bo", "Di"), ("Ava", "Cy")]
 
 ## Serve an arrival queue
 
-Each ticket supplies a unique ID, arrival time and rating. Service and expiry use the same time unit as arrival. When the oldest member of a prospective pair reaches `widen_after`, its rating-gap limit becomes `widened_gap`. Equal limits give a fixed-gap comparator. At a shared timestamp, all arrivals enter before matching, and unmatched tickets then expire. Oldest tickets choose first, choosing the nearest eligible rating and breaking ties by arrival then input order.
+`simulate_duel_queue` simulates a 1v1 ticket queue with fixed or age-widening rating gaps. Each entrant is `(player_id, arrival_time, rating)`, and all time arguments (`widen_after`, `max_wait`) use the same unit as `arrival_time`:
+
+- Once the older player in a candidate pair has waited at least `widen_after`, their allowed rating gap expands from `base_gap` to `widened_gap` (set both equal for a fixed-gap baseline).
+- At any shared timestamp, all arrivals enter the pool before matching runs, and unmatched tickets past `max_wait` expire afterward.
+- Oldest tickets choose first, picking the closest eligible rating and breaking ties by arrival time, then input order.
 
 ```python
 from gamematch.matching.queue import simulate_duel_queue
@@ -144,4 +135,4 @@ assert matches == [("Ava", "Bo", 4)]
 assert expired == [("Cy", 14)]
 ```
 
-These fixed-pool and arrival-queue examples can be run independently. The [benchmark drivers](../benchmarks/duels/README.md) compare policies under shared arrivals or latent skill populations.
+Both examples above run standalone on a base install. To compare policies under shared arrival streams or latent skill populations, see the [duel benchmark drivers](../benchmarks/duels/README.md).

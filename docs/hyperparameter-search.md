@@ -1,47 +1,60 @@
 # Validation-only hyperparameter search
 
-Run the bounded local matrix with:
+## Running the search
+
+Ensure prepared datasets and reference-run split artifacts exist locally (see [Reproducing experiments](reproduction.md)), then launch the bounded search matrix:
 
 ```bash
+# Default local plan (uses scripts/run_local.py for macOS OpenMP/MPS)
 .venv/bin/python scripts/run_local.py --python -m gamematch.tuning.search --workspace . --output runs/hpo-new
-```
 
-Use `--datasets uci-dota2` or `--models mlp deepsets` to run subsets of the same frozen matrix. Each output root freezes all candidate configurations, source and runtime identities before training. Resume requires identical identities; changed spaces require a new output root.
-
-This research driver expects the prepared datasets and reference-run split artifacts described in the reproduction guide. For CPU execution on Linux or another host, explicitly select the device:
-
-```bash
+# Explicit CPU run on Linux or other hosts
 python -m gamematch.tuning.search --workspace . --output runs/hpo-cpu --device cpu
 ```
 
-`--device cpu`, `--device mps` or `--device cuda` overrides neural candidates; tabular candidates remain CPU estimators with unchanged configurations. An unavailable requested backend fails before creating the run. Omitting the option preserves the historical local plan, which mixes CPU and Apple MPS. The explicit choice is part of the frozen protocol and must remain the same on resume. When splitting neural and tabular jobs into separate output roots, pass the same device declaration to both so their complete matrix protocols agree. Backend availability is checked; individual PyTorch operator support still depends on the chosen model and installed version.
+- **Subsetting:** Pass `--datasets uci-dota2` or `--models mlp deepsets` to run specific slices of the frozen matrix.
+- **Device selection:** `--device cpu`, `--device mps`, or `--device cuda` overrides neural candidates (tabular models stay on CPU) and fails fast if the requested backend is unavailable. Omitting `--device` preserves the historical mixed CPU/MPS plan. Because device choice is hashed into the frozen protocol, keep it identical on resume and across split neural/tabular output roots (note: operator support still depends on the model and PyTorch version).
+- **Freezing & resume:** Each output root freezes all candidate configs, source bytes, and runtime metadata before training begins. Any change to the search space or environment requires a fresh `--output` directory.
 
-The matrix covers three hero datasets, both DBD periods, Overwatch, future observed rating, and two synthetic mechanisms. It includes eight configurations per model and dataset, with one original-style configuration and seven fixed alternatives. Neural candidates vary activation dropout (0, .1, .2, .35, .5), learning rate (.0003–.003), weight decay (0–.01), Adam/AdamW, plateau scheduling, width, embedding dimension, depth where supported, and batch size. Regression also varies MSE, Huber and MAE training losses. FM has no activation dropout. Tabular comparators receive eight configurations for logistic C, ridge alpha, or LightGBM leaf count, learning rate, leaf support and L2 regularization.
+## Search space and budgets
 
-All candidates use full primary training data. Epoch caps are 60 for DBD/rating, 30 for Overwatch, 80 for ordinary hero networks, 150 for real-data NeuralAC and 200 for synthetic NeuralAC; early stopping uses eight non-improving validation epochs. These are bounded compute budgets, not a claim of convergence or exhaustive optimization.
+The matrix spans all 3 hero datasets, both DBD periods, Overwatch, Dota future observed rating, and both synthetic mechanisms—evaluating **8 configurations per `(model, dataset)` pair** (1 reference-style config + 7 fixed alternatives) on full primary training data:
 
-Stage one uses seed 100. The top three neural configurations are rerun with seed 101; selection minimizes their two-seed mean validation score. Deterministic real-data tabular estimators use one selection seed. Final neural configurations are independently trained with seeds 0–4; deterministic real-data tabular estimators are fitted once. Synthetic screening uses world 0, confirmation uses world 1, and final evaluation retains worlds 0–4. Validation labels select synthetic scorers; hidden oracle regret never selects a configuration.
+- **Neural candidates** vary activation dropout (`0`, `0.1`, `0.2`, `0.35`, `0.5`—excluding FM, which has no activation dropout), learning rate (`0.0003`–`0.003`), weight decay (`0`–`0.01`), Adam vs. AdamW, plateau LR scheduling, width, embedding size, depth (where supported), batch size, and—for regression—MSE, Huber, or MAE loss.
+- **Tabular comparators** vary 8 settings each for Logistic `C`, Ridge `alpha`, or LightGBM leaves, learning rate, minimum leaf support, and L2 regularization.
+- **Epoch caps & early stopping:** `60` epochs (DBD / future rating), `30` (Overwatch), `80` (standard hero models), `150` (real-data NeuralAC), and `200` (synthetic NeuralAC), with early stopping after `8` non-improving validation epochs. These are bounded compute budgets, not claims of full convergence or exhaustive optimization.
 
-The fitter accepts only train and validation partitions. Classification checkpoints and configurations minimize raw validation NLL. Future-rating checkpoints and configurations minimize validation MAE in original rating units; this differs from the old MSE checkpoint criterion and is reported as part of the new protocol. A hashed `selection.json` is persisted before any final test evaluation. DBD and Overwatch temperature calibration uses validation only after selection, matching the previous probability evaluation convention. Reusing validation for stopping, search and calibration can itself overfit; independent future confirmation is still needed.
+## Multi-stage selection and evaluation
 
-Primary partition IDs/targets are audited, train-only transforms are retained, and every final checkpoint is reloaded and compared on validation predictions. Search artifacts contain validation predictions and no test predictions. Final artifacts include all metrics, predictions, training curves, selected configuration and source identity. Original runs and their recorded results remain unchanged.
+1. **Screening (Stage 1):** Evaluates all 8 candidates on seed `100` (synthetic tracks use world `0`). Deterministic real-data tabular models require only one selection seed.
+2. **Confirmation (Stage 2):** Reruns the top 3 neural candidates on seed `101` (synthetic: world `1`) and selects the configuration with the lowest 2-seed mean validation score.
+3. **Lock & final training:** Writes a hashed `selection.json` **before** touching test data, then independently fits the winning neural config across seeds `0–4` (synthetic: worlds `0–4`; deterministic tabular models fit once). Hidden oracle regret never selects synthetic configs—only validation labels do.
 
-New runs use schema v2. Data identities include input arrays, split metadata and the fitted preprocessor; existing identity files are verified without rewriting them. Fit records hash checkpoints and saved validation predictions, and neural records also hash training curves. Resume checks model/configuration/seed identities and recomputes validation scores before replaying selection. A locked selection binds the complete candidate/seed inventory. Completed jobs still verify all final seeds, predictions, calibration and metrics; normal completed resume does not repeat training or neural inference. Hashes detect accidental drift within a trusted local archive; they are not signatures proving external provenance. The separate checkpoint replay audit supplies an independent inference check.
+**Objectives, calibration, and caveats:**
+- The fitter receives **train and validation partitions only**. Classification models minimize raw validation NLL; future-rating models minimize validation MAE in original rating units (note that this differs from the primary run's MSE checkpoint rule and is logged as part of the HPO protocol).
+- DBD and Overwatch apply validation-only temperature scaling **after** model selection. Reusing validation labels for early stopping, hyperparameter selection, and calibration can still overfit—independent confirmation remains necessary.
+- **Exploratory status:** Because primary test scores had already been seen before designing this search, these results are an **exploratory follow-up**, not an untouched confirmatory study. No protocol change is made to force deep networks ahead of simpler baselines.
+- **Target contracts:** Categorical targets must be in-range integers, binary targets must be `0`/`1`, and regression targets/scales must be finite. The generic history HPO track requires three loss/draw/win classes; binary LoL history runs via its dedicated two-class runner in [Richer player histories](richer-history.md).
 
-Categorical targets must be integer arrays in the declared class range, binary targets must be zero or one, and regression targets and scaling must be finite. The generic history tuning task currently requires three loss/draw/win classes. The optional binary LoL history experiment uses its dedicated runner and explicit two-class head, described in [richer-history.md](richer-history.md).
+## Schema v2 integrity checks
 
-This is an exploratory follow-up: original test scores had already been seen before the search was designed. The new test results are not an untouched confirmatory experiment, and no protocol change is made to force a deep network to outperform a simpler model.
+Primary split IDs and targets are audited, train-only transforms are preserved, every final checkpoint is reloaded and verified on validation predictions, and original primary runs are never modified.
 
-## Archived first round and specialist follow-up
+New search roots use **schema v2**:
+- Data identities hash input arrays, split metadata, and fitted preprocessors (existing identity files are verified without overwriting).
+- Fit records hash checkpoints, saved validation predictions, and (for neural models) training curves.
+- Resuming verifies model/config/seed hashes and recomputes validation scores before replaying selection; locked selections bind the full candidate/seed inventory, and completed resumes verify outputs without retraining.
+- These hashes detect accidental local drift (they are not cryptographic signatures of external provenance); independent inference verification is handled by the replay audit scripts below.
 
-The already-started `hpo-v1` and `hpo-v1-baselines` roots retain an earlier frozen implementation. Resume those experiments by placing their `source-snapshot` on `PYTHONPATH`, not by importing the evolving editable checkout. Those archives are not silently upgraded to schema v2. They do not contain the later completed-job data and artifact checks; independent current audits replay validation choices and compare retained split identities. Newly created runs use the stronger checks above.
+## Archived first round and Overwatch specialist follow-up
 
-The specialist driver waits for the five first-round Overwatch models, then records its own new source/driver snapshot. It gives each model 16 four-epoch candidates, six twelve-epoch candidates, and three 48-epoch candidates repeated on seeds 200/201, followed by five final fits. Every rung starts training from its declared seed rather than continuing the shorter checkpoint. The first-round selected configuration is retained through promotion. Trial counts are equal; parameter counts, optimizer steps and GPU seconds are not. Random dimensions include dropout, optimizer, weight decay, learning rate, width, heads, layers, batch size and normalization; declared large trials use width 128/256, eight heads and three layers. Deep Sets ignores attention-only dimensions.
+- **Resuming archived roots (`hpo-v1`, `hpo-v1-baselines`):** Place the archived `source-snapshot` on `PYTHONPATH` rather than importing an evolving editable checkout. Archived runs are not auto-upgraded to schema v2; current audit scripts independently replay their validation selections and check split identities.
+- **Overwatch specialist driver:** Runs after the five first-round Overwatch models finish, archiving its own source/driver snapshot and executing three successive rungs—`16` candidates (4 epochs), `6` candidates (12 epochs), and `3` candidates (48 epochs on seeds `200`/`201`)—followed by `5` final fits. Each rung trains from scratch from its declared seed while keeping the first-round winner in contention. Trial counts are matched across models, though parameter counts, optimizer steps, and GPU seconds differ. Search dimensions cover dropout, optimizer, weight decay, LR, width (up to `128`/`256` in large trials), heads (up to `8`), layers (up to `3`), batch size, and normalization (Deep Sets ignores attention-only parameters).
+- **`pooling="team"` variant:** Retains four ordered `(side, view)` means rather than one global mean (keeping DAWN's domain token separate). This is an explicit adaptation for unordered teams—not an exact CUPID/CHAMP reproduction—and promotions rely on raw validation NLL (with calibrated NLL reported alongside). No industrial economy-weighted loss can be reconstructed from public outcome-only records.
+- **Resuming specialist runs:** Set `GAMEMATCH_WORKSPACE` to the original workspace and `PYTHONPATH` to the specialist `source-snapshot`, then run its archived `source-driver.py` (mismatched source, driver, or dependency fingerprints fail fast).
 
-The `pooling="team"` attention variant keeps four ordered team/view means instead of one global mean; DAWN keeps its domain token separate. This is a new adaptation for unordered teams, not an exact CUPID/CHAMP reproduction. The other choice retains the reference global readout. No industrial economy-weighted loss can be reconstructed from the public outcome-only collection. Promotions and choices use raw validation NLL; final temperature-calibrated NLL is reported alongside raw NLL.
+## Auditing and exporting results
 
-To resume an archived specialist driver after checkout changes, set `GAMEMATCH_WORKSPACE` to the original workspace and `PYTHONPATH` to the specialist `source-snapshot`, and execute its `source-driver.py`. Outputs reject mismatched source, driver or dependency identities. Data and library dependencies must still be available locally.
-
-`scripts/audit_tuning_integrity.py` verifies the frozen source, re-scores archived validation predictions, replays shortlists/promotions and checks each locked choice against final configurations. `export_tuning_results.py` and `export_specialist_results.py` require complete declared seed sets before adding a model to their aggregate results. Concurrent wall times are cost records, not isolated throughput benchmarks.
-
-The broad exporter also writes `progress.md` and `partial-results.json` for tasks whose entire searched model set has finished, while other tasks remain pending. These files are explicitly incomplete and do not satisfy the final-delivery gate. `verify_tuned_predictors.py` independently restores completed final checkpoints on CPU, checks their original configuration identities, and compares up to 64 saved validation and test predictions using batch size 37. Only inference device and batching change; calibration parameters are reused, not refitted. Its report must be refreshed after the remaining fits complete.
+- `scripts/audit_tuning_integrity.py` verifies frozen source hashes, rescores archived validation predictions, replays shortlists/promotions, and checks every locked choice against final runs.
+- `export_tuning_results.py` and `export_specialist_results.py` include a model in aggregate summaries only when every declared seed is complete (concurrent wall times record compute cost, not isolated throughput). The broad exporter also writes explicitly labeled incomplete summaries (`progress.md`, `partial-results.json`) for finished tasks while others are still pending.
+- `verify_tuned_predictors.py` reloads completed final checkpoints on CPU, checks original config hashes, and compares up to 64 saved validation and test predictions at `batch_size=37` (reusing saved calibration parameters without refitting); rerun it after any remaining fits finish.
