@@ -53,6 +53,8 @@ class NextDayParticipation(ClassifierMixin, BaseEstimator):
         return matrix
 
     def fit(self, X, y):
+        """Fit the activity-feature classifier to aligned binary next-day appearance labels
+        containing both classes. Return self."""
         matrix = self._matrix(X)
         target = np.asarray(y)
         if target.ndim != 1 or not np.array_equal(np.unique(target), [0, 1]):

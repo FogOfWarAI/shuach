@@ -15,10 +15,14 @@ from torch import nn
 
 
 def masked_mean(x, valid):
+    """Average the penultimate (step) axis over valid steps for each record, yielding zero
+    for an empty finite sequence mask."""
     return (x * valid.unsqueeze(-1)).sum(-2) / valid.sum(-1, keepdim=True).clamp_min(1)
 
 
 class OmniEncoder(nn.Module):
+    """Sequence encoder with masked self-attention and configurable attention across encoder
+    layers."""
     def __init__(self, width=32, heads=4, layers=2, dropout=0.1, omni=True, norm_first=False):
         super().__init__()
         if width % heads or layers < 1:
@@ -49,6 +53,8 @@ class OmniEncoder(nn.Module):
             self.norm = nn.LayerNorm(width)
 
     def forward(self, x, valid=None):
+        """Encode a nonempty (batch, steps, width) sequence, returning the same layout with
+        invalid output positions zeroed."""
         if x.ndim != 3 or x.shape[1] < 1:
             raise ValueError("OmniEncoder expects batch x nonempty sequence x width")
         if valid is None:
@@ -95,6 +101,8 @@ class ScalarFeatureTokens(nn.Module):
         nn.init.normal_(self.weight, std=0.02)
 
     def forward(self, x):
+        """Apply a separate learned weight vector and bias to each scalar feature, appending
+        an embedding axis."""
         return x.unsqueeze(-1) * self.weight + self.bias
 
 
@@ -163,6 +171,8 @@ class OwO(nn.Module):
         )
 
     def forward(self, history, static, history_valid, domain=None, domain_attributes=None):
+        """Combine two teams' fixed-length histories, static player features and history
+        masks. Return the match head's logits in configured class order."""
         b, sides, players, steps, _ = history.shape
         if (sides, players, steps) != (2, self.team_size, self.history_length):
             raise ValueError("History shape does not match configured teams and history length")
@@ -245,6 +255,8 @@ class MMRNet(nn.Module):
         self.head = nn.Sequential(nn.Linear(steps * width, width), nn.GELU(), nn.Linear(width, 1))
 
     def forward(self, snapshots, lineup, valid):
+        """Encode the fixed-length snapshots, lineup IDs and valid-step mask, returning one
+        regression output per batch row."""
         if snapshots.shape[1] != self.steps or lineup.ndim != 3 or lineup.shape[1] != 2:
             raise ValueError("MMRNet requires fixed snapshot count and two hero lineups")
         rosters = self.lineup(lineup).mean(2).flatten(1)

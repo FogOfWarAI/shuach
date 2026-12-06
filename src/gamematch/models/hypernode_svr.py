@@ -45,9 +45,14 @@ def _columns(B, labels, regularization=16):
 def hypernode_svr_skills(fixtures, *, regularization=16, C=1.0, epsilon=0.1):
     """Infer skills from unit-contribution teams and shared absolute-margin outcome nodes.
 
-    Fixtures contain a left roster, a right roster and a signed outcome. Orient each
-    game towards the winning roster. Ricatte et al. use 0/1 labels for Halo 2,
-    one vertex per distinct label, and assign the training mean to unseen players.
+    Each fixture contains two nonempty, disjoint rosters of distinct player IDs and a
+    finite left-minus-right score margin. Negative margins reverse the rosters. Equal
+    absolute margins share an outcome vertex, as in Ricatte et al.'s Halo 2 setup.
+    Supply positive values for graph regularization and the SVR penalty C.
+    The epsilon-insensitive width can be zero.
+
+    Returns a dictionary of fitted skills for observed players, or {} for an empty
+    training set. The caller supplies any cold-start value for unseen players.
     """
     if (
         not np.isfinite([regularization, C, epsilon]).all()

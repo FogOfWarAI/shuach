@@ -4,6 +4,8 @@
 import ast
 import posixpath
 import re
+import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 from mkdocs.structure.files import File
@@ -14,6 +16,7 @@ GROUPS = {
     "matching": ("Team assignment", "matching-api"),
     "models": ("Models and ratings", "model-cards"),
     "data": ("Data and features", "data-contracts"),
+    "features": ("Feature schemas and encoders", "feature-schema"),
     "evaluation": ("Evaluation", "research-api"),
     "inference": ("Saved predictors", "inference-api"),
     "tuning": ("Hyperparameter search", "hyperparameter-search"),
@@ -100,6 +103,11 @@ def on_files(files, config):
         title, guide = GROUPS[group]
         slug = "-".join(parts)
         detail = [f"# `{module}`", f"[API index](index.md) · [{title} guide](../{guide}.md)"]
+        if module in {
+            "gamematch.matching.active_pairs", "gamematch.matching.team_policies",
+            "gamematch.models.hypernode_svr", "gamematch.models.survey_team_effects",
+        }:
+            detail.append("[Input contracts and runnable examples (中文)](../survey-api.md)")
         entries = []
         for node in symbols:
             detail.append(f"::: {module}.{node.name}")
@@ -127,6 +135,7 @@ def on_files(files, config):
         "# Python API reference",
         "Search by symbol or module. Select an entry for its signature and implementation documentation.",
         "[Model papers and BibTeX](../papers.md) · [Download the bibliography](../models.bib)",
+        "[文献方法与可运行示例](../survey-api.md)",
         '<label class="api-filter" for="api-query">Filter the API index'
         '<input id="api-query" type="search" placeholder="e.g. exact_balance or HeroPredictor"></label>'
         '<p id="api-count" aria-live="polite"></p>',
@@ -140,6 +149,20 @@ def on_files(files, config):
     return files
 
 
+@lru_cache(maxsize=1)
+def repository_revision():
+    """Link source-only files to the checkout that produced these API pages."""
+    if (ROOT / ".git").exists():
+        try:
+            return subprocess.check_output(
+                ["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT, text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    return "HEAD"
+
+
 def on_page_markdown(markdown, page, config, **kwargs):
     """Keep repository-only files reachable from guides deployed under /shuach/."""
     parent = posixpath.dirname(page.file.src_uri)
@@ -147,7 +170,7 @@ def on_page_markdown(markdown, page, config, **kwargs):
     def resolve(match):
         target = posixpath.normpath(posixpath.join(parent, match[1]))
         if target.startswith("../"):
-            return f"]({config.repo_url}/blob/main/{target[3:]})"
+            return f"]({config.repo_url}/blob/{repository_revision()}/{target[3:]})"
         return match[0]
 
     if "<!-- bib:" in markdown:

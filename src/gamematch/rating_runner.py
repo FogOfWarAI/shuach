@@ -76,10 +76,14 @@ def replay(events, model_name, separate_domains=False):
 
 
 def calibration_features(score, domain):
+    """Stack score, absolute score, domain and score-by-domain interaction into four columns,
+    one row per event."""
     return np.column_stack([score, np.abs(score), domain, score * domain])
 
 
 def fit_calibration(score, domain, outcome, valid):
+    """Fit a standardized logistic calibrator on the validation mask. Its labels must include
+    loss, draw and win."""
     if set(np.unique(outcome[valid])) != {0, 1, 2}:
         raise ValueError("Calibration partition must contain all three outcome classes")
     calibrator = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, max_iter=1000))
@@ -88,6 +92,8 @@ def fit_calibration(score, domain, outcome, valid):
 
 
 def snapshot_ratings(models):
+    """Serialize each domain's current per-player ratings as scalar values or mean and
+    standard deviation records."""
     result = {}
     for domain, model in models.items():
         result[str(domain)] = {
@@ -102,6 +108,8 @@ def snapshot_ratings(models):
 
 
 def evaluate_probabilities(outcome, probabilities, mask):
+    """Score masked loss/draw/win probability rows and, when available, conditional decisive
+    outcomes. Return None for an empty mask."""
     if not mask.any():
         return None
     result = multiclass_metrics(outcome[mask], probabilities[mask])
@@ -115,6 +123,8 @@ def evaluate_probabilities(outcome, probabilities, mask):
 
 
 def run_ratings(config_path: Path, workspace: Path, output: Path):
+    """Replay the temporal_delayed_feedback JSON configuration and return the path to
+    results.json in the output directory."""
     config_path, workspace, output = (Path(p).resolve() for p in (config_path, workspace, output))
     verify_completions(output)
     config = json.loads(config_path.read_text())

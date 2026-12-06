@@ -135,6 +135,8 @@ class IndexedHistoryStore:
             raise ValueError("History reference outside performance storage")
 
     def batch(self, rows, performance_columns=None):
+        """Gather selected rows with strictly earlier available history. Return standardized
+        model inputs and their aligned targets."""
         rows = np.asarray(rows)
         if rows.ndim != 1 or not np.issubdtype(rows.dtype, np.integer):
             raise ValueError("Batch rows must be a vector of integer indices")

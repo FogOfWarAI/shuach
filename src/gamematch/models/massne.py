@@ -6,6 +6,8 @@ from torch.nn import functional as F
 
 
 def pair_network(width: int) -> nn.Sequential:
+    """Construct the small neural scorer used by MassNE to map a game-unit feature vector of
+    the supplied width to a nonnegative scalar."""
     layers = nn.Sequential(
         nn.Linear(width, 64), nn.ReLU(), nn.Dropout(0.2), nn.Linear(64, 1), nn.ReLU()
     )
@@ -41,6 +43,8 @@ class MassNE(nn.Module):
         return F.relu(utility[..., :-1].detach() - utility[..., 1:]).sum()
 
     def forward(self, left: torch.Tensor, right: torch.Tensor) -> torch.Tensor:
+        """Score two game rosters given equally shaped (batch, unit types) count tensors.
+        Return one signed composition score per match."""
         if left.ndim != 2 or left.shape != right.shape or left.shape[1] != len(self.types):
             raise ValueError("expected a common (batch, n_units) shape")
         if left.dtype != torch.long or right.dtype != torch.long:

@@ -24,9 +24,13 @@ class RaceElo:
         self.mode, self.k = mode, k
 
     def skills(self, players):
+        """Return current ratings in the given player order, using zero for previously unseen
+        players."""
         return [self.ratings.get(player, 0.0) for player in players]
 
     def update(self, placements, time_seconds=None):
+        """Update ratings in place from a mapping of contestants to distinct finite
+        placements for one race."""
         places = list(placements.values())
         if len(places) < 2 or not np.isfinite(places).all() or len(set(places)) != len(places):
             raise ValueError("expected a strict order with at least two competitors")

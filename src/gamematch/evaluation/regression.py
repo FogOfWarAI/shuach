@@ -6,6 +6,8 @@ from scipy.stats import spearmanr
 
 
 def regression_metrics(target, prediction):
+    """Compute MAE, RMSE, bias, R² and Spearman correlation for aligned finite vectors.
+    Undefined R² or rank correlation is reported as None."""
     y, p = np.asarray(target, dtype=float), np.asarray(prediction, dtype=float)
     if (
         y.ndim != 1

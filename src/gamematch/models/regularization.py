@@ -8,6 +8,7 @@ from torch.nn import functional as F
 
 
 class ActivationDropoutSequential(nn.Sequential):
+    """Sequential Torch model that applies dropout after each ReLU during training."""
     def __init__(self, *layers, dropout=0.0):
         super().__init__(*layers)
         if not 0 <= dropout < 1:
@@ -15,6 +16,8 @@ class ActivationDropoutSequential(nn.Sequential):
         self.dropout_probability = float(dropout)
 
     def forward(self, x):
+        """Run the layers in order, applying the configured post-ReLU dropout only in
+        training mode."""
         for layer in self:
             x = layer(x)
             if isinstance(layer, nn.ReLU):

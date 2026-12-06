@@ -4,6 +4,11 @@ The full local configurations are in `benchmarks/`. `requirements-local-lock.txt
 
 ## Artifacts
 
+For the literature benchmarks, use the commands and input versions in the
+four follow-up experiment guides. Individual JSON files record the evaluated
+cohort, comparison and metric. Each paper's ledger entry identifies the
+remaining data or protocol gaps. [Experiment commands](../benchmarks/reproduction/README.md) · [Paper-level outcomes](literature-reproduction.csv) · [Transfers and controls](literature-transfers.csv)
+
 Each run directory contains a manifest, resolved configuration and frozen `source-snapshot/gamematch`. Task outputs add exact split IDs, source SHA-256 values and train-fitted transformations. Each model records metrics and a checkpoint plus per-example predictions. NumPy archives use numeric or Unicode arrays and load with `allow_pickle=False`. Torch checkpoints are loaded with `weights_only=True`; joblib artifacts should come from a trusted producer.
 
 For a long job, run from an installed wheel in a dedicated environment or use

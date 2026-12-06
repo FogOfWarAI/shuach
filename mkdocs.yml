@@ -58,6 +58,7 @@ nav:
       - Model comparisons: model-additions.md
       - Player histories: richer-history.md
       - Reproduction: reproduction.md
+      - Literature coverage: literature-coverage.md
       - Hyperparameter search: hyperparameter-search.md
   - API reference:
       - API index: reference/index.md
@@ -72,3 +73,4 @@ nav:
       - 中文入门: start-zh.md
       - 从阵容到评估: pipeline-zh.md
       - 中文 API: api-zh.md
+      - 文献方法 API: survey-api.md

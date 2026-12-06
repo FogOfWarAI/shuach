@@ -22,6 +22,8 @@ from ..models.tabular import hero_counts
 
 @dataclass
 class Partition:
+    """One tuning split with tensor inputs, target vector, row IDs, metadata and optional
+    tabular features."""
     inputs: tuple
     target: np.ndarray
     row_id: np.ndarray
@@ -31,6 +33,8 @@ class Partition:
 
 @dataclass
 class Bundle:
+    """Dataset name, task, prepared partitions, input specification and provenance for a
+    tuning run."""
     name: str
     task: str
     parts: dict
@@ -39,6 +43,8 @@ class Bundle:
 
 
 def partition(arrays, target, ids, metadata, tabular=None):
+    """Convert input arrays to Torch tensors and package them with targets, row IDs, metadata
+    and optional tabular features."""
     return Partition(
         tuple(torch.from_numpy(np.asarray(x)) for x in arrays),
         np.asarray(target),
@@ -49,6 +55,8 @@ def partition(arrays, target, ids, metadata, tabular=None):
 
 
 def load_bundle(root: Path, name: str, world=0):
+    """Prepare named dataset splits and preprocessing metadata from the workspace. The world
+    argument selects the seed of a synthetic environment."""
     if name in {"uci-dota2", "neuralac-dota2018", "neuralac-lol"} or name.startswith("synthetic-"):
         if name.startswith("synthetic-"):
             base = root / "runs/decisions-v1" / f"{name[10:]}-seed-{world}"

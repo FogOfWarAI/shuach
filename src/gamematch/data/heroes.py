@@ -25,6 +25,7 @@ SOURCES = {
 
 
 def file_hash(path: Path) -> str:
+    """Return the hexadecimal SHA-256 digest of a file, reading it in blocks."""
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
@@ -68,6 +69,8 @@ def group_ids(rosters: np.ndarray) -> np.ndarray:
 
 
 def group_uniform(groups: np.ndarray, salt: str) -> np.ndarray:
+    """Map each roster-group string and salt to a deterministic floating-point split value
+    using SHA-256."""
     return np.fromiter(
         (
             int.from_bytes(hashlib.sha256((salt + ":" + group).encode()).digest()[:8], "big")
@@ -80,6 +83,8 @@ def group_uniform(groups: np.ndarray, salt: str) -> np.ndarray:
 
 
 def read_records(path: Path, uci: bool = False) -> HeroRecords:
+    """Read the roster file into HeroRecords with labels, row IDs and canonical groups. Set
+    uci=True for the signed 113-hero UCI format."""
     if uci:
         values = pd.read_csv(path, header=None).to_numpy()
         if values.shape[1] != 117:

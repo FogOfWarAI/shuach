@@ -18,6 +18,8 @@ class Orientation(str, Enum):
 # Deprecated: kept only so old JSON configs keep loading. The PRE/POST binary
 # is no longer a predicate anywhere in validation, encoding or model building.
 class Availability(str, Enum):
+    """Time at which the task permits an input or observation to be used, before or after a
+    match."""
     PRE_MATCH = "pre_match"
     POST_MATCH = "post_match"
 

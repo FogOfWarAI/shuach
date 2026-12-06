@@ -29,6 +29,8 @@ class RolePerformance:
     """Fit monotone win classifiers by role and rank probabilities against training players."""
 
     def fit(self, rows, *, trees=2000):
+        """Fit one standardized XGBoost classifier and score reference per observed role from
+        labeled player rows. Return self."""
         from xgboost import XGBClassifier
 
         models = {}

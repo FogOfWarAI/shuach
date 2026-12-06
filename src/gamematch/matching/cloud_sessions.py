@@ -9,6 +9,7 @@ import numpy as np
 
 @dataclass(frozen=True)
 class CloudSession:
+    """One selected session with client indices, host site, render sites and rental cost."""
     players: tuple[int, ...]
     host: int
     render_sites: tuple[int, ...]

@@ -71,6 +71,8 @@ class DiscreteSkillFilter(_DuelFilter):
         return self._transition(p, self.drift**2 * elapsed) if elapsed else p
 
     def probabilities(self, left, right, day):
+        """Return left loss, draw and win probabilities at the supplied day by integrating
+        over both propagated discrete skill distributions."""
         a, b = self._elapsed(left, right, day)
         return np.einsum("i,ijk,j->k", self._mass(left, a), self.emission, self._mass(right, b))
 
@@ -91,6 +93,8 @@ class ParticleSkillFilter(_DuelFilter):
         self.rng = np.random.default_rng(seed)
 
     def probabilities(self, left, right, day):
+        """Return left loss, draw and win probabilities at the supplied day by averaging over
+        the two players' skill particles."""
         a, b = self._elapsed(left, right, day)
         # Integrate transition and observation noise together for a repeatable
         # forecast. Unknown skill has an independent unit normal prior.

@@ -100,6 +100,7 @@ class SchemaEncoder(nn.Module):
 
     @property
     def device(self):
+        """Return the device of the encoder's parameters, defaulting to CPU when it has none."""
         parameter = next(self.parameters(), None)
         return parameter.device if parameter is not None else torch.device("cpu")
 
@@ -108,6 +109,8 @@ class SchemaEncoder(nn.Module):
         return tuple(spec for spec, _ in batch.scoring_fields(self.schema))
 
     def forward(self, batch: FeatureBatch) -> ModelInputs:
+        """Encode visible features into ModelInputs containing player tokens, a participant
+        mask, match context and team context."""
         device = self.device
         B = batch.batch_size
         S, N, D = self.schema.sides, self.schema.players, self.dim
@@ -328,16 +331,22 @@ class SchemaModel(nn.Module):
         return self.schema.content_hash()
 
     def set_extra_state(self, state):
+        """Validate the checkpoint's stored schema hash against this model, raising
+        ValueError on a mismatch."""
         if state != self.schema.content_hash():
             raise ValueError("Feature contract mismatch between checkpoint and model")
 
     def forward(self, batch: FeatureBatch):
+        """Encode a FeatureBatch and return the task head's raw output, using team context
+        for reversible class heads."""
         inputs = self.encoder(batch)
         if isinstance(self.head, _ReversibleClassHead):
             return self.head(inputs.team_context)
         return self.head(inputs.match_context)
 
     def predict_proba(self, batch: FeatureBatch):
+        """Return negative/positive binary probabilities, class-ordered multiclass or ordinal
+        probabilities, or raw regression outputs according to the schema."""
         logits = self.forward(batch)
         task = self.schema.task
         if task.kind == "binary":
@@ -352,6 +361,8 @@ class SchemaModel(nn.Module):
         return make_criterion(self.schema.task)
 
     def targets(self, batch: FeatureBatch):
+        """Validate the batch schema and convert its targets to the configured loss's tensor
+        format on the encoder device."""
         self.schema.require_compatible(batch)
         return criterion_targets(self.schema.task, batch.targets, device=self.encoder.device)
 

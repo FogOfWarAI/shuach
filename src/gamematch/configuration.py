@@ -77,6 +77,8 @@ def runtime_identity():
 
 
 def validate_matrix(config, axes):
+    """Check that each requested axis has distinct valid values and that optional row or
+    lobby counts are positive. Raise ValueError on invalid configuration."""
     for name in axes:
         values = config.get(name)
         if not isinstance(values, list) or not values:

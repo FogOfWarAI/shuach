@@ -11,6 +11,8 @@ from .regularization import ActivationDropoutSequential
 
 
 class OrdinalMLP(nn.Module):
+    """Ordinal classifier mapping numeric features to a single latent score and ordered class
+    thresholds."""
     def __init__(self, features, hidden=64, classes=5, dropout=0.0):
         super().__init__()
         if classes < 2:
@@ -22,11 +24,15 @@ class OrdinalMLP(nn.Module):
         self.increments = nn.Parameter(torch.zeros(classes - 2))
 
     def thresholds(self):
+        """Return the learned cutpoints in increasing order, starting at the trainable
+        origin."""
         return torch.cat(
             [self.origin[None], self.origin + torch.cumsum(F.softplus(self.increments), 0)]
         )
 
     def forward(self, x):
+        """Return normalized log probabilities in ascending class order for a batch of
+        feature vectors."""
         cdf = torch.sigmoid(self.thresholds()[None] - self.score(x))
         probability = torch.cat([cdf[:, :1], cdf[:, 1:] - cdf[:, :-1], 1 - cdf[:, -1:]], 1)
         # Returning normalized log probabilities lets cross_entropy/NLL use the

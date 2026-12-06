@@ -14,6 +14,8 @@ class TeamGameGraph:
         self.features, self.edges, self.latest = [], [], {}
 
     def append(self, teams, delta):
+        """Append one completed game with two distinct team IDs and a finite
+        feature-difference vector of the configured width."""
         left, right = teams
         delta = np.asarray(delta, dtype=float)
         if left == right or delta.shape != (self.width,) or not np.isfinite(delta).all():
@@ -61,6 +63,8 @@ class TeamGraphPredictor(nn.Module):
         )
 
     def forward(self, sides):
+        """Select the configured graph basis features from both sides and return the
+        difference of their learned scores."""
         inputs = sides[:, :, self.basis, :].flatten(2)
         scores = self.head(inputs).squeeze(-1)
         return scores[:, 0] - scores[:, 1]

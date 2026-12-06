@@ -56,6 +56,8 @@ class SkillDecomposition:
         return csr_matrix((vals, cols, indptr), shape=(len(indptr) - 1, len(vocab)), dtype=float)
 
     def fit(self, fixtures, labels):
+        """Learn a feature vocabulary and logistic weights from the training fixtures and
+        their binary results. Return self."""
         vocab = {}
         x = self._design(fixtures, vocab, True)
         if set(labels) != {0, 1} or len(labels) != x.shape[0]:
@@ -66,4 +68,6 @@ class SkillDecomposition:
         return self
 
     def probabilities(self, fixtures):
+        """Score fixtures with the frozen vocabulary and return one fitted positive-class
+        probability per fixture."""
         return self.model.predict_proba(self._design(fixtures, self.vocab, False))[:, 1]

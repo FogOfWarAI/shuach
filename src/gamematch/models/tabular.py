@@ -18,6 +18,8 @@ def require_logistic_convergence(model):
 
 
 def hero_counts(encoded, vocab_size):
+    """Build a CSR matrix of shape (matches, 2 * vocab_size) with separate count columns for
+    each side's encoded hero IDs."""
     columns = (encoded + np.arange(2)[None, :, None] * vocab_size).reshape(-1)
     rows = np.repeat(np.arange(len(encoded)), encoded.shape[1] * encoded.shape[2])
     return csr_matrix(
@@ -47,6 +49,8 @@ def predict_kill_counts(model, features):
 
 
 def train_tabular(name, splits, vocabulary, config, seed, directory):
+    """Train logistic regression or LightGBM on encoded roster counts. Save checkpoint.joblib
+    and return (model, split feature matrices, selected epoch)."""
     data = {
         key: hero_counts(vocabulary.transform(value.rosters), vocabulary.size)
         for key, value in splits.items()

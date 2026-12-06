@@ -9,6 +9,8 @@ import numpy as np
 
 
 def load_predictions(path: Path):
+    """Read a numeric or Unicode prediction archive, reject duplicate row IDs and sort its
+    row-aligned arrays by ID."""
     with np.load(path, allow_pickle=False) as handle:
         data = dict(handle)
     order = np.argsort(data["row_id"])
@@ -18,6 +20,8 @@ def load_predictions(path: Path):
 
 
 def per_example_loss(data, metric="log_loss"):
+    """Return one loss per aligned target for the selected regression or classification
+    metric, checking shapes and probability validity."""
     y = np.asarray(data["y_true"])
     if y.ndim != 1 or not len(y):
         raise ValueError("Expected a nonempty one-dimensional target vector")

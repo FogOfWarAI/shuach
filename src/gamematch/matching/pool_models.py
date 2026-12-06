@@ -24,6 +24,8 @@ class MonotoneWaitPredictor(nn.Module):
         self.output = nn.Linear(width, wait_options)
 
     def forward(self, history):
+        """Map a batch of history sequences (batch, steps, features) to ordered outputs via
+        nonnegative cumulative increments."""
         if history.ndim != 3 or not 1 <= history.size(1) <= self.position.num_embeddings:
             raise ValueError("invalid history length")
         time = torch.arange(history.size(1), device=history.device)
@@ -52,6 +54,8 @@ class TeamComparison(nn.Module):
         self.weight = nn.Parameter(torch.full((len(view_dims),), 1 / len(view_dims)))
 
     def forward(self, views):
+        """Return one signed comparison per batch row from configured views shaped (batch, 2,
+        players, features)."""
         if len(views) != len(self.input):
             raise ValueError("expected one tensor per configured view")
         estimates = []
@@ -84,6 +88,8 @@ class AssignmentGraph(nn.Module):
 
     def forward(self, players, allowed):
         # Inputs (batch, player, feature), (batch, player, team).
+        """Score player/team edges from player features and a boolean eligibility tensor
+        (batch, players, teams). Returns one score per edge."""
         b, n, _ = players.shape
         d = self.teams.num_embeddings
         if allowed.shape != (b, n, d) or allowed.dtype != torch.bool:
@@ -124,6 +130,8 @@ class PoolPolicy(nn.Module):
         self.team_size = team_size
 
     def forward(self, pool, *, order=None, greedy=False, graph_mask=None):
+        """Roll out or replay a player permutation. Return the selected indices and their
+        per-step log probabilities, both shaped (batch, pool size)."""
         b, n, _ = pool.shape
         if not n or n % (2 * self.team_size):
             raise ValueError("pool must contain a whole number of matches")

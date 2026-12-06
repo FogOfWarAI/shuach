@@ -16,6 +16,8 @@ class DDElo:
 
     @property
     def rating(self):
+        """Current adjusted rating, equal to the underlying Elo plus its accumulated
+        correction."""
         return self.elo + self.correction
 
     def update(self, opponent, score, moves):

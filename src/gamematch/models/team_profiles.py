@@ -46,6 +46,8 @@ class GhostReconProfiles(nn.Module):
         self.enjoyment = nn.Sequential(nn.Linear(4 * width, width), nn.Tanh(), nn.Linear(width, 1))
 
     def forward(self, player_ids, prior_attributes, *, individual=False):
+        """Combine player embeddings and prior attributes to produce match balance logits or,
+        with individual=True, one enjoyment logit per participant."""
         profiles = self.embedding(player_ids) + self.attributes(prior_attributes)
         teams = profiles.sum(2)
         if not individual:
@@ -59,6 +61,8 @@ class TeamPlayerEffect:
     """Average player-specific signed team residuals from a separate reference period."""
 
     def fit(self, rosters, probabilities, scores):
+        """Estimate each player's mean signed residual from aligned rosters, reference
+        left-team probabilities and observed left scores. Return self."""
         if len(rosters) != len(probabilities) or len(rosters) != len(scores):
             raise ValueError("misaligned reference matches")
         sums, counts = Counter(), Counter()
@@ -74,6 +78,8 @@ class TeamPlayerEffect:
         return self
 
     def difference(self, teams, min_games=10):
+        """Subtract the right team's mean eligible player effect from the left's. Teams with
+        no players meeting min_games contribute zero."""
         def average(team):
             kept = [self.effects[p] for p in team if self.counts[p] >= min_games]
             return np.mean(kept) if kept else 0.0

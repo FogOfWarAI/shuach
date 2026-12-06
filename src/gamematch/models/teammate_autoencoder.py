@@ -22,6 +22,8 @@ class PerformanceNetwork:
         self.long = Counter()
 
     def observe(self, team, deltas):
+        """Add one completed team's per-player deltas to the directed short- and long-term
+        teammate histories."""
         if len(team) < 2 or len(set(team)) != len(team) or len(team) != len(deltas):
             raise ValueError("expected distinct teammates and one delta per player")
         if not np.isfinite(deltas).all():
@@ -42,6 +44,8 @@ class TeammateAutoencoder:
     """Reconstruct directed performance deltas with loss only on observed edges."""
 
     def fit(self, weights, *, dimension=16, width=64, epochs=200, seed=0):
+        """Train a masked reconstruction model on a square directed weight matrix and store
+        the rescaled reconstruction in weights_. Return self."""
         data = np.asarray(weights, dtype=np.float32)
         if (
             data.ndim != 2

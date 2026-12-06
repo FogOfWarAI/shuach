@@ -105,6 +105,8 @@ class FenwickQueue:
         return index
 
     def add(self, player, rating):
+        """Insert a new player ticket with an integer rating inside the index range,
+        preserving insertion order for tied candidates."""
         rating = _integer(rating)
         if player in self._ticket or not self.minimum <= rating <= self.maximum:
             raise ValueError("expected a new ticket with a rating in the index domain")
@@ -115,6 +117,8 @@ class FenwickQueue:
         self._change(b, 1)
 
     def remove(self, player):
+        """Remove the named ticket and decrement its bucket count. An unknown player raises
+        KeyError."""
         b = self._ticket.pop(player)
         del self._buckets[b][player]
         self._change(b, -1)

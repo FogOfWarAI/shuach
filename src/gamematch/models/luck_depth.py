@@ -12,6 +12,8 @@ class LuckDepth:
     """
 
     def fit(self, contests, *, seed=0, warmup=300, draws=350, leapfrog=10):
+        """Sample posterior player strengths, luck and depth from contest outcomes with the
+        configured warmup and retained draws. Return self."""
         if any(not isinstance(n, int) or n < 1 for n in (warmup, draws, leapfrog)):
             raise ValueError("expected positive integer sampling budgets")
         index = {}

@@ -38,18 +38,23 @@ MODEL_NAMES = (
 
 
 def side_counts(rosters: torch.Tensor, vocab_size: int) -> torch.Tensor:
+    """Convert integer roster indices (batch, sides, slots) into per-side vocabulary counts
+    flattened to (batch, sides * vocab_size)."""
     out = torch.zeros((*rosters.shape[:2], vocab_size), device=rosters.device)
     out.scatter_add_(2, rosters, torch.ones_like(rosters, dtype=out.dtype))
     return out.flatten(1)
 
 
 class Linear(nn.Module):
+    """Linear roster classifier on concatenated left and right hero counts."""
     def __init__(self, vocab_size: int):
         super().__init__()
         self.vocab_size = vocab_size
         self.head = nn.Linear(2 * vocab_size, 1)
 
     def forward(self, rosters):
+        """Return one raw left-win logit per match from the encoded hero counts on both
+        sides."""
         return self.head(side_counts(rosters, self.vocab_size)).squeeze(-1)
 
 
@@ -67,6 +72,8 @@ class SignedHero(nn.Module):
         self.side_bias = nn.Parameter(torch.zeros(()))
 
     def forward(self, rosters):
+        """Return side bias plus summed left hero contributions minus summed right
+        contributions for each encoded roster."""
         totals = self.contribution(rosters).squeeze(-1).sum(dim=-1)
         return self.side_bias + totals[:, 0] - totals[:, 1]
 
@@ -96,6 +103,8 @@ class RosterSetTransformer(nn.Module):
 
     def forward(self, rosters):
         # Treat each team as a separate set until the side-ordered readout.
+        """Pool within-team hero embeddings with attention and return one raw left-win logit
+        per match."""
         members = self.encoder(self.embedding(rosters.flatten(0, 1)))
         query = self.seed.expand(members.shape[0], -1, -1)
         pooled, _ = self.pool(query, members, members, need_weights=False)
@@ -104,6 +113,8 @@ class RosterSetTransformer(nn.Module):
 
 
 class FactorizationMachine(nn.Module):
+    """Roster classifier combining linear hero-count effects and low-rank pair interactions
+    across both sides."""
     def __init__(self, vocab_size: int, embedding_dim: int):
         super().__init__()
         self.vocab_size = vocab_size
@@ -112,12 +123,16 @@ class FactorizationMachine(nn.Module):
         nn.init.normal_(self.factors, std=0.01)
 
     def forward(self, rosters):
+        """Return left-win logits from linear count terms and their learned pairwise
+        interactions."""
         x = side_counts(rosters, self.vocab_size)
         pairwise = 0.5 * ((x @ self.factors).square() - x.square() @ self.factors.square()).sum(-1)
         return self.linear(x).squeeze(-1) + pairwise
 
 
 class MLP(nn.Module):
+    """Feed-forward classifier that takes encoded rosters and operates on concatenated
+    hero-count vectors."""
     def __init__(self, vocab_size: int, hidden_dim: int, dropout: float = 0.0):
         super().__init__()
         self.vocab_size = vocab_size
@@ -131,10 +146,12 @@ class MLP(nn.Module):
         )
 
     def forward(self, rosters):
+        """Convert rosters to side counts and return a batch vector of left-win logits."""
         return self.head(side_counts(rosters, self.vocab_size)).squeeze(-1)
 
 
 class DeepSets(nn.Module):
+    """Permutation-invariant within-team hero encoder with a joint left/right outcome head."""
     def __init__(self, vocab_size: int, embedding_dim: int, hidden_dim: int, dropout: float = 0.0):
         super().__init__()
         self.embedding = nn.Embedding(vocab_size, embedding_dim)
@@ -153,6 +170,8 @@ class DeepSets(nn.Module):
         )
 
     def forward(self, rosters):
+        """Average transformed hero embeddings within each team and return one left-win logit
+        per paired lineup."""
         sides = self.phi(self.embedding(rosters)).mean(dim=2)
         return self.rho(sides.flatten(1)).squeeze(-1)
 

@@ -28,6 +28,8 @@ class HandScoreRating:
         self.ratings = {}
 
     def benchmark_share(self, a, b, hand_a, hand_b):
+        """Estimate a's share of the final points using the current rating difference and the
+        two nonnegative hand scores."""
         if a == b or not all(map(math.isfinite, (hand_a, hand_b))) or min(hand_a, hand_b) < 0:
             raise ValueError("expected distinct players and nonnegative finite hand scores")
         difference = self.ratings.get(a, 1000.0) - self.ratings.get(b, 1000.0)
@@ -36,6 +38,8 @@ class HandScoreRating:
         )
 
     def update(self, a, b, hand_a, hand_b, final_a, final_b):
+        """Update both player ratings from hand and final scores using the model's sign-gated
+        residual rule."""
         if not all(map(math.isfinite, (final_a, final_b))) or min(final_a, final_b) < 0:
             raise ValueError("invalid final score")
         share = self.benchmark_share(a, b, hand_a, hand_b)

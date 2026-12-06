@@ -10,6 +10,8 @@ from .omninet import MMRNet
 
 
 class SnapshotBaseline(nn.Module):
+    """Snapshot and lineup regression baseline using either per-step MLP features or a
+    recurrent encoder."""
     def __init__(self, features, hero_vocab, kind, steps=12, width=32, layers=2, dropout=0.1):
         super().__init__()
         self.kind = kind
@@ -36,6 +38,8 @@ class SnapshotBaseline(nn.Module):
             raise ValueError(kind)
 
     def forward(self, snapshots, lineup, valid):
+        """Return a scalar prediction for each player's snapshots, lineup and validity mask
+        using the configured sequence model."""
         heroes = self.hero(lineup).mean(2).flatten(1)
         line = self.lineup_projection(heroes)[:, None].expand(-1, snapshots.shape[1], -1)
         x = torch.cat([line, self.feature(snapshots)], -1).masked_fill(~valid.unsqueeze(-1), 0)
@@ -49,6 +53,8 @@ class SnapshotBaseline(nn.Module):
 
 
 def make_skill_model(name, features, hero_vocab, config):
+    """Build the named future-rating model for 12 snapshots from the feature width, hero
+    vocabulary size and training configuration."""
     common = dict(
         steps=12, width=config["width"], layers=config["layers"], dropout=config["dropout"]
     )

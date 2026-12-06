@@ -63,5 +63,7 @@ class ProficiencyCongruency(nn.Module):
         return self.readout(self.composition(tokens)[:, 0]).squeeze(-1)
 
     def forward(self, current, past):
+        """Combine current champion/patch IDs and masked role histories into one signed
+        matchup logit per batch row."""
         summary = self._summary(current, past)
         return (self._score(summary) - self._score(summary.flip(1))) / 2

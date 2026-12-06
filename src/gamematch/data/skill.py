@@ -16,6 +16,8 @@ from .heroes import file_hash
 
 @dataclass
 class SkillData:
+    """Aligned Dota player snapshots, lineup IDs, validity masks, current and future
+    reference ratings, timestamps and provenance."""
     snapshots: np.ndarray
     valid: np.ndarray
     lineups: np.ndarray
@@ -44,6 +46,8 @@ def _indices(values, count, name):
 
 
 def load_skill(workspace: Path):
+    """Verify the workspace's derived Dota reference artifacts, build or reuse snapshots and
+    return (SkillData, match metadata)."""
     reference = workspace / "datasets/derived/dota2-reference-v2"
     metadata = json.loads((reference / "manifest.json").read_text())
     if metadata["status"] != "completed":
@@ -174,6 +178,8 @@ def load_skill(workspace: Path):
 
 
 def skill_splits(data, match_metadata):
+    """Return chronological split masks and two time boundaries, purging train and validation
+    rows whose future targets cross the next boundary."""
     start = np.sort(match_metadata["start_time"][match_metadata["valid"]])
     bounds = [float(start[int(len(start) * 0.7)]), float(start[int(len(start) * 0.85)])]
     train = (data.time < bounds[0]) & (data.target_available_at < bounds[0])

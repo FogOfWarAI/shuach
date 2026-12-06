@@ -20,6 +20,8 @@ class ContextFactorRating:
         self.dimensions, self.sweeps, self.burn_in, self.seed = dimensions, sweeps, burn_in, seed
 
     def fit(self, design, contexts, wins):
+        """Fit the context-dependent player factors to a signed player design, context IDs
+        and binary results. Retain post-burn-in draws and return self."""
         x = sparse.csr_matrix(design, dtype=float)
         wins = np.asarray(wins)
         if (
@@ -65,6 +67,8 @@ class ContextFactorRating:
         return self
 
     def probabilities(self, design, contexts):
+        """Average predicted win probabilities over fitted draws, integrating the factor
+        prior for an unseen context."""
         x = sparse.csr_matrix(design, dtype=float)
         if x.shape != (len(contexts), self.draws[0][0].shape[0]) or not np.isfinite(x.data).all():
             raise ValueError("expected the training player vocabulary and one context per row")

@@ -14,6 +14,8 @@ from torch import nn
 
 
 class NeuralAC(nn.Module):
+    """Five-a-side hero roster model with configurable individual, ally and opponent
+    contributions."""
     def __init__(
         self,
         vocab_size: int,
@@ -62,6 +64,8 @@ class NeuralAC(nn.Module):
     def pair_effect(self, left, right, network, projection, exclude_self=False):
         # Pack leading batch/side axes to avoid expensive high-rank MPS kernels.
         # Every pair, parameter and reduction retains the original semantics.
+        """Aggregate learned interactions over the two member axes, optionally masking
+        self-pairs. Preserve the leading batch dimensions."""
         leading_shape = left.shape[:-2]
         left = left.reshape(-1, *left.shape[-2:])
         right = right.reshape(-1, *right.shape[-2:])
@@ -86,6 +90,7 @@ class NeuralAC(nn.Module):
         return effects.sum(dim=(-2, -1)).reshape(leading_shape)
 
     def forward(self, rosters):
+        """Return one raw left-win logit per integer roster of shape (batch, 2, 5)."""
         if rosters.ndim != 3 or rosters.shape[1:] != (2, 5):
             raise ValueError("The verified NeuralAC implementation accepts 5v5 rosters only")
         scores = self.individual(rosters).squeeze(-1).sum(-1)

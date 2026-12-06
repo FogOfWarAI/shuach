@@ -86,6 +86,8 @@ def _validate_partition(task, part, spec):
 
 
 def model_factory(task, name, spec, cfg):
+    """Construct a neural tuning model for the named task using the dataset specification and
+    candidate hyperparameters."""
     if task == "binary":
         return make_model(
             name,
@@ -124,6 +126,8 @@ def model_factory(task, name, spec, cfg):
 
 
 def primary_loss(task, target, prediction, spec):
+    """Score raw predictions using log loss for classifiers or rating-scale absolute error
+    for future-rating regression."""
     prediction = np.asarray(prediction)
     classes = prediction.shape[1] if prediction.ndim == 2 else None
     target = _validate_target(task, target, spec, classes)
@@ -151,12 +155,16 @@ def primary_loss(task, target, prediction, spec):
 
 
 def forward(model, inputs, task):
+    """Call the model with the partition inputs, passing the domain by keyword for
+    player-history models."""
     if task == "history":
         return model(*inputs[:3], domain=inputs[3])
     return model(*inputs)
 
 
 def predict_raw(model, part, task, cfg):
+    """Return uncalibrated classification scores or regression predictions in partition order
+    for a tabular or neural candidate."""
     if cfg.get("tabular"):
         if task == "regression":
             return np.asarray(model.predict(part.tabular))
@@ -328,6 +336,8 @@ def fit(task, name, spec, train, valid, cfg, seed, directory):
 
 
 def reload_model(directory, task, name, spec, cfg):
+    """Load a local candidate checkpoint. Neural checkpoints must match the supplied model
+    name, configuration and specification."""
     if cfg.get("tabular"):
         return joblib.load(Path(directory) / "checkpoint.joblib")
     saved = torch.load(Path(directory) / "checkpoint.pt", map_location="cpu", weights_only=True)
@@ -339,6 +349,8 @@ def reload_model(directory, task, name, spec, cfg):
 
 
 def evaluate(model, bundle, cfg, directory):
+    """Score the test partition, save predictions.npz and return calibrated and raw metrics
+    plus the fitted temperature where applicable."""
     valid, test = bundle.parts["valid"], bundle.parts["test"]
     raw = predict_raw(model, test, bundle.task, cfg)
     fields = {"row_id": test.row_id, **test.metadata, "raw": raw}

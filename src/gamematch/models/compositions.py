@@ -36,6 +36,8 @@ class GameAvatarEmbedding(nn.Module):
         nn.init.xavier_uniform_(self.opposition)
 
     def forward(self, rosters):
+        """Score indexed two-team avatar rosters with individual, within-team and
+        opposing-team embedding terms. Return one left-side logit per match."""
         members = self.avatar(rosters)
         total = members.sum(2)
         all_pairs = ((total @ self.synergy) * total).sum(-1)
@@ -54,6 +56,8 @@ class NeuralRatingTable(nn.Module):
         self.strength = _network(vocab, hidden, 4, 1)
 
     def forward(self, rosters):
+        """Return the left-minus-right learned strength of two rosters from their count
+        vectors."""
         values = _counts(rosters, self.vocab)
         scores = self.strength(values).squeeze(-1)
         return scores[:, 0] - scores[:, 1]
@@ -78,6 +82,8 @@ class NeuralCounterTable(nn.Module):
         self.decoder = _network(2 * hidden, hidden, 4, 1)
 
     def components(self, rosters):
+        """Return the signed matchup residual, continuous team embeddings and corresponding
+        nearest codebook vectors."""
         latent = self.encoder(_counts(rosters, self.vocab))
         indices = torch.cdist(latent, self.codebook.weight).argmin(-1)
         entry = self.codebook(indices)
@@ -87,9 +93,13 @@ class NeuralCounterTable(nn.Module):
         return ((forward - reverse) / 2).squeeze(-1), latent, entry
 
     def forward(self, rosters):
+        """Return one antisymmetric matchup residual per roster pair for combination with the
+        base estimate."""
         return self.components(rosters)[0]
 
     def loss(self, rosters, outcome, base):
+        """Compute residual outcome error and codebook losses from the rosters, observed
+        outcomes and detached base predictions."""
         residual, latent, entry = self.components(rosters)
         mean = self.codebook.weight.mean(0).expand_as(latent)
         return (

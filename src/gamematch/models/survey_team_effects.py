@@ -22,6 +22,8 @@ class MonotoneTeamRating:
         self.skill = Counter()
 
     def probabilities(self, teams, offsets=None):
+        """Return winner probabilities in team order for at least two nonempty rosters.
+        Optional finite offsets add one logit per team."""
         if len(teams) < 2 or any(not len(t) for t in teams):
             raise ValueError("at least two nonempty teams required")
         values = [np.asarray([self.skill[p] for p in t]) / self.temperature for t in teams]
@@ -34,6 +36,9 @@ class MonotoneTeamRating:
         return softmax(logits)
 
     def gradients(self, teams, winner, offsets=None):
+        """Return a Counter of signed per-player changes for a zero-based winner index, with
+        the learning rate applied. Call skill.update(changes) to commit the observed
+        result."""
         if winner not in range(len(teams)):
             raise ValueError("invalid winner index")
         p = self.probabilities(teams, offsets)

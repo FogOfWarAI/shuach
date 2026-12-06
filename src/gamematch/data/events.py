@@ -133,6 +133,8 @@ def load_overwatch(path: Path, feedback_delay: float = 0):
 
 
 def temporal_boundaries(events, train_fraction=0.7, valid_fraction=0.15):
+    """Return the two timestamp cutoffs for train, validation and test from event start
+    times. Indistinguishable cutoffs raise ValueError."""
     if not (0 < train_fraction < train_fraction + valid_fraction < 1):
         raise ValueError("Temporal split fractions must leave three nonempty partitions")
     if len(events) < 10:

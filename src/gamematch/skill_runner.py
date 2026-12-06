@@ -28,6 +28,7 @@ from .runner import code_hash, set_seed, write_json
 
 
 def infer_skill(model, dataset, batch_size, device):
+    """Return the model's batched future-rating outputs as a NumPy array in dataset order."""
     model.eval()
     values = []
     with torch.no_grad():
@@ -41,6 +42,8 @@ def infer_skill(model, dataset, batch_size, device):
 
 
 def run_skill(config_path, workspace, output):
+    """Run the temporal_future_observed_rating JSON configuration and return the resulting
+    results.json path."""
     config_path, workspace, output = (Path(p).resolve() for p in (config_path, workspace, output))
     verify_completions(output)
     config = json.loads(config_path.read_text())

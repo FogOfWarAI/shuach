@@ -17,6 +17,8 @@ class MOVDA:
         self.ratings = {}
 
     def fit_margin(self, differences, home, margins):
+        """Estimate the rating-gap and home effects from aligned historical differences, home
+        indicators and signed margins. Return self."""
         diff, home, y = [np.asarray(v, dtype=float) for v in (differences, home, margins)]
         if (diff.ndim != 1 or diff.shape != home.shape or diff.shape != y.shape
                 or len(y) < 4 or not np.isfinite([diff, home, y]).all()):
@@ -34,14 +36,20 @@ class MOVDA:
         return self
 
     def difference(self, left, right):
+        """Return the current left-minus-right rating for distinct contestants, using zero
+        for unseen IDs."""
         if left == right:
             raise ValueError("expected distinct contestants")
         return self.ratings.get(left, 0.) - self.ratings.get(right, 0.)
 
     def probability(self, left, right):
+        """Return the logistic left-side win estimate from the current rating difference and
+        configured scale."""
         return expit(math.log(10) * self.difference(left, right) / self.scale)
 
     def update(self, left, right, score, margin, home=0.):
+        """Update both contestant ratings from the left outcome (0, 0.5 or 1), signed margin
+        and optional home indicator."""
         if score not in (0, .5, 1) or not np.isfinite([margin, home]).all():
             raise ValueError("invalid score, margin or home indicator")
         diff = self.difference(left, right)

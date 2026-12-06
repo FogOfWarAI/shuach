@@ -35,6 +35,8 @@ class GeographicLatency:
         return distance, (0.8 if nearby and shared else 1.0)
 
     def predict(self, a, b):
+        """Estimate RTT in milliseconds for two endpoint indices, using stored pair history
+        when available. A self-pair has zero RTT."""
         if a == b:
             return 0.0
         pair = tuple(sorted((a, b)))
@@ -44,6 +46,8 @@ class GeographicLatency:
         return distance + correction * (self.height[a] + self.height[b])
 
     def observe(self, a, b, median_rtt):
+        """Use one positive observed median RTT in milliseconds to update the two distinct
+        endpoints' network coordinates and uncertainty."""
         if a == b or not np.isfinite(median_rtt) or median_rtt <= 0:
             raise ValueError("expected distinct endpoints and positive median RTT in milliseconds")
         distance, correction = self._geometry(a, b)

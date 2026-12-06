@@ -32,6 +32,8 @@ class GraphContrast(nn.Module):
         self.balance = nn.Linear(width, 1)
 
     def forward(self, picks, history):
+        """Return win and balance logits, static and dynamic representations, and the latent
+        mean and log variance for the draft and its history."""
         w = self.hero.weight
         static_table = self.static(torch.cat((w, self.allies @ w, self.opponents @ w), 1))
         s = static_table[picks]
@@ -56,6 +58,8 @@ class GraphContrast(nn.Module):
         return logit.squeeze(-1), self.balance((left - right).abs()).squeeze(-1), s, d, mu, logvar
 
     def loss(self, picks, past, outcomes, balanced):
+        """Combine outcome and balance classification errors with contrastive and latent
+        regularization terms. Returns one training loss."""
         logits, balance, static, dynamic, mu, logvar = self(picks, past)
         # Match the two representations of each participant against other slots in the game.
         a, b = [F.normalize(x.flatten(1, 2), dim=-1) for x in (static, dynamic)]

@@ -26,4 +26,11 @@
 python -m unittest discover -s tests -p 'test_documented_examples.py'
 ```
 
+要按网站实际展示的样子核对公开签名和文档链接，可在仓库根目录构建 API 索引。打开生成的 `site/reference/index.html` 查找类名或函数名。[文献接口示例](survey-api.md)
+
+```bash
+python -m pip install -r scripts/docs-requirements.txt
+python -m mkdocs build --strict
+```
+
 新增公共接口时同步更新对应的 Python docstring 和 [API 导航](api.md)。新增模型时同步写明模型 ID、输入类别、依赖、输出和来源。数据准备、指标定义和高级训练参数可放在 [研究接口](research-api.md)，让入门页保留完成第一项任务所需的信息。

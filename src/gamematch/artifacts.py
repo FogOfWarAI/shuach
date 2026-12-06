@@ -12,6 +12,8 @@ from .data.heroes import file_hash
 
 
 def write_json(path, value):
+    """Write UTF-8 JSON by replacing the destination atomically. The parent directory must
+    exist and all numbers must be finite."""
     path = Path(path)
     content = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     temporary = None
@@ -33,6 +35,8 @@ def write_json(path, value):
 
 
 def fit_files(model):
+    """Return the three filenames required to mark this model's fit complete, including its
+    backend-specific checkpoint."""
     if model in {"prior", "history_frequency", "current", "mean_delta"}:
         extension = "json"
     elif model in {"logistic", "lightgbm", "ridge"}:
@@ -62,6 +66,8 @@ def _run_context_hash(manifest):
 
 
 def seal_artifacts(directory, names, root, marker="completion.json"):
+    """Write a completion receipt binding the named files to their content hashes, fit
+    directory and root run manifest."""
     directory, root = Path(directory), Path(root)
     manifest = json.loads((root / "manifest.json").read_text())
     write_json(
@@ -77,6 +83,8 @@ def seal_artifacts(directory, names, root, marker="completion.json"):
 
 
 def completed_fit(directory, names, root, marker="completion.json"):
+    """Return False for a missing receipt and True for an intact fit. A mismatched receipt or
+    changed artifact raises ValueError."""
     directory, root = Path(directory), Path(root)
     receipt = directory / marker
     if not receipt.exists():

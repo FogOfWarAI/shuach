@@ -44,10 +44,14 @@ class YukselDuel:
         return self.ratings.get(a, _State()), self.ratings.get(b, _State())
 
     def features(self, teams):
+        """Return the current left-minus-right duel rating difference scaled to natural log
+        odds."""
         a, b = self._states(teams)
         return Q * (a.rating - b.rating)
 
     def update(self, teams, outcome):
+        """Advance both duel rating states from an outcome coded as left loss (0), draw (1)
+        or win (2)."""
         if outcome not in (0, 1, 2):
             raise ValueError("expected left loss, draw or win encoded as 0, 1 or 2")
         a, b = self._states(teams)

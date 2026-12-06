@@ -29,6 +29,8 @@ __all__ = ["SchemaTrainConfig", "load_schema_train_config"]
 
 @dataclass(frozen=True)
 class SchemaTrainConfig:
+    """Optimizer, model width, device and reproducibility settings for schema-driven
+    training."""
     epochs: int = 20
     batch_size: int = 64
     learning_rate: float = 0.01
@@ -61,6 +63,8 @@ class SchemaTrainConfig:
         return self
 
     def to_dict(self):
+        """Return a dictionary containing the current training configuration's dataclass
+        fields."""
         return asdict(self)
 
 

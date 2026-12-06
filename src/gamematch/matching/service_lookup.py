@@ -6,6 +6,7 @@ from math import isfinite
 
 @dataclass(frozen=True)
 class Announcement:
+    """A service key, announcing origin, available member keys and advertised running time."""
     service_key: int
     origin_key: int
     member_keys: tuple[int, ...]
@@ -27,6 +28,8 @@ class ServiceDirectory:
         self.entries = {}
 
     def current(self, key: int, now: float):
+        """Return the unexpired announcement at the given clock time, removing expired
+        entries and returning None for a miss."""
         if not isfinite(now):
             raise ValueError("clock must be finite")
         entry = self.entries.get(key)
@@ -38,6 +41,8 @@ class ServiceDirectory:
         return None
 
     def announce(self, record: Announcement, now: float):
+        """Consider a service announcement under the runtime and key-distance rules. Return
+        True when it replaces or creates a directory entry."""
         if (
             not record.member_keys
             or len(set(record.member_keys)) != len(record.member_keys)
@@ -60,6 +65,8 @@ class ServiceDirectory:
         return True
 
     def lookup(self, key, requester, now, rng):
+        """Select a member of the current announcement using rng, creating an entry for the
+        requester on a lookup miss."""
         record = self.current(key, now)
         if record is None:
             record = Announcement(key, requester, (requester,), 0.0)

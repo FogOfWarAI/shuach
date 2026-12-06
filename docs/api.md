@@ -10,6 +10,17 @@ With a trained hero predictor, two lists of five **hero IDs** are enough to scor
 | Time-ordered player matches with results | Replay an online rating system | [Rating adapters](#rating-adapters) |
 | Dated account appearances in the same game archive | Estimate next-day appearance from an active day and its six-day history | `gamematch.models.participation.NextDayParticipation` · [Benchmark and risk set](../benchmarks/duels/README.md) |
 | A new dataset or a different neural architecture | Inspect record fields, shapes and factory signatures | [Research API reference](research-api.md) |
+| Observed multi-team winners, signed score margins or a queue of arrivals | Update player skills, choose when to release teams, or actively compare opponents | [Survey methods and runnable examples (中文)](survey-api.md) |
+
+For multi-team winner prediction, import `MonotoneTeamRating` from
+`gamematch.models.survey_team_effects`. Call `probabilities(teams)` before
+observing the winner. Once the result is available, pass its zero-based team
+index to `gradients` and apply the returned changes once with `skill.update`.
+For finished fixtures with score margins, `gamematch.models.hypernode_svr`
+fits a batch skill estimate. For queue decisions, `gamematch.matching.team_policies`
+accepts a binary arrival sequence, while `gamematch.matching.active_pairs`
+requests observations through a round callback. Each experiment records its
+published task, adapted endpoint and comparison data. [Reproduction ledger](literature-reproduction.csv) · [Transfer ledger](literature-transfers.csv)
 
 ## Try a four-player lobby
 

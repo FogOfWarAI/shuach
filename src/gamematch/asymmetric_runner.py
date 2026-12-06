@@ -33,6 +33,8 @@ from .runner import code_hash, set_seed, write_json
 
 
 def run_asymmetric(config_path, workspace, output):
+    """Run the temporal_predator_outcome JSON configuration in the workspace and return the
+    resulting results.json path."""
     config_path, workspace, output = (Path(p).resolve() for p in (config_path, workspace, output))
     verify_completions(output)
     config = json.loads(config_path.read_text())

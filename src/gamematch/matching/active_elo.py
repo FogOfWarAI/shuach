@@ -35,6 +35,8 @@ class MaxInElo:
         self.rounds = 0
 
     def pair(self):
+        """Select two distinct item indices for the next comparison, returning None when a
+        single candidate remains."""
         if self.rounds < self.batch:
             return tuple(self.rng.choice(self.n, size=2, replace=False))
         diag = self.inverse.diagonal()
@@ -50,6 +52,8 @@ class MaxInElo:
         return candidates[i[chosen]], candidates[j[chosen]]
 
     def observe(self, a, b, result):
+        """Record a comparison between two different indices from a's perspective (0, 0.5 or
+        1), updating the information matrix and batched ratings."""
         if not (0 <= a < self.n and 0 <= b < self.n) or a == b or result not in (0, 0.5, 1):
             raise ValueError("invalid comparison")
         v = self.inverse[:, a] - self.inverse[:, b]

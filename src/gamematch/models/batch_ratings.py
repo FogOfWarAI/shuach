@@ -122,6 +122,8 @@ class ThroughTime:
     """TrueSkill Through Time using Landfried's factor-graph implementation."""
 
     def fit(self, fixtures):
+        """Smooth dated duel results with TrueSkill Through Time and retain each player's
+        final posterior and the last training day. Return self."""
         import trueskillthroughtime as ttt
 
         teams, scores, days = [], [], []
@@ -142,6 +144,8 @@ class ThroughTime:
         return self
 
     def expected_score(self, day, a, b):
+        """Forecast a's expected duel score on or after the last training day, with a draw
+        counting as half a win."""
         if day < self.cutoff or a == b:
             raise ValueError("forecast future fixtures between distinct players")
 

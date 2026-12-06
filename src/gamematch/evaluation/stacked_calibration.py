@@ -4,6 +4,8 @@ import numpy as np
 
 
 class StackedCalibration:
+    """Calibrate held-out policy-value predictions against observed rewards using a linear
+    fit or Gaussian radial-basis corrections."""
     def __init__(self, method="rbf", *, centers=100, sigma=1.0, seed=0):
         if method not in ("linear", "rbf") or centers < 1 or not np.isfinite(sigma) or sigma <= 0:
             raise ValueError("invalid calibration configuration")
@@ -29,6 +31,8 @@ class StackedCalibration:
         return self
 
     def predict(self, scores):
+        """Apply the fitted calibration coefficients to numeric scores and return estimates
+        with the same shape as the input."""
         x = np.asarray(scores, dtype=float)
         pred = self._design(x.ravel()) @ self.coef
         if self.method == "rbf":

@@ -41,11 +41,15 @@ class EloRCC:
         return expit((self.ratings.get(a, 1000.0) - self.ratings.get(b, 1000.0)) * log(10) / 400)
 
     def probability(self, a, b):
+        """Return a's clipped expected score against b from the Elo baseline and the two
+        inferred categories' residual."""
         i = self.logits.get(a, self._zero).argmax()
         j = self.logits.get(b, self._zero).argmax()
         return float(np.clip(self._elo(a, b) + self.table[i, j], 0, 1))
 
     def update(self, a, b, score):
+        """Apply a's observed score (0, 0.5 or 1) to the Elo and counter-category estimates
+        in place."""
         if score not in (0.0, 0.5, 1.0):
             raise ValueError("score must be a loss, draw or win")
         if a == b:

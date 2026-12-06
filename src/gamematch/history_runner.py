@@ -37,6 +37,8 @@ from .runner import code_hash, set_seed, write_json
 
 
 def cached_history(workspace, config):
+    """Load or build the workspace's configured Overwatch histories and return the arrays
+    with their cache and provenance record."""
     if config.get("target_domain_features_only", False) and not config.get(
         "same_domain_only", False
     ):
@@ -91,6 +93,8 @@ def cached_history(workspace, config):
 
 
 def tensor_partition(data, mask):
+    """Select rows by mask and pack history, static features, validity, domain and outcome
+    into a TensorDataset in that order."""
     return TensorDataset(
         *[
             torch.from_numpy(array[mask])
@@ -100,6 +104,8 @@ def tensor_partition(data, mask):
 
 
 def predict_logits(model, dataset, batch_size, device):
+    """Return uncalibrated outcome logits in dataset order, batching the model in evaluation
+    mode on the selected device."""
     model.eval()
     predictions = []
     with torch.no_grad():
@@ -169,6 +175,8 @@ def audit_history_timing(data, *, max_contract_rows=512):
 
 
 def temperature_fit(logits, outcomes):
+    """Fit one positive temperature by minimizing validation multiclass log loss and return
+    the scalar."""
     def objective(log_temperature):
         probability = softmax(logits / np.exp(log_temperature), axis=1)
         return multiclass_metrics(outcomes, probability)["log_loss"]
@@ -180,6 +188,8 @@ def temperature_fit(logits, outcomes):
 
 
 def run_history(config_path, workspace, output):
+    """Fit and evaluate the temporal_completed_player_history JSON configuration and return
+    the results.json path."""
     config_path, workspace, output = (Path(p).resolve() for p in (config_path, workspace, output))
     verify_completions(output)
     config = json.loads(config_path.read_text())

@@ -11,6 +11,8 @@ from .regularization import ActivationDropoutSequential
 
 
 class HistoryDeepSets(nn.Module):
+    """Three-class team outcome model pooling masked player histories and static features
+    within each side."""
     def __init__(
         self, history_features, static_features, width=32, classes=3, use_history=True, dropout=0.0
     ):
@@ -28,6 +30,8 @@ class HistoryDeepSets(nn.Module):
         )
 
     def forward(self, history, static, history_valid, domain=None):
+        """Combine per-player masked history means, coverage and static features into
+        loss/draw/win logits per match."""
         sequence = masked_mean(history, history_valid)
         if not self.use_history:
             sequence = torch.zeros_like(sequence)
@@ -37,6 +41,8 @@ class HistoryDeepSets(nn.Module):
 
 
 def make_history_model(name, history_features, static_features, team_size, steps, config):
+    """Build the named three-class history model for the supplied feature widths, team size,
+    history length and configuration."""
     common = dict(width=config["width"], classes=3)
     if name in {"history_deepsets", "static_deepsets"}:
         return HistoryDeepSets(

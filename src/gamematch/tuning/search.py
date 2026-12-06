@@ -42,6 +42,8 @@ MATRIX = {
 
 
 def candidates(dataset, name):
+    """Return the ordered hyperparameter configurations used to search a model on the named
+    dataset."""
     tabular = name in {"logistic", "lightgbm", "ridge"}
     common = {"threads": 4, "tabular": tabular}
     if name == "logistic":
@@ -144,6 +146,7 @@ def candidates(dataset, name):
 
 
 def now():
+    """Return the current UTC timestamp as a timezone-aware ISO 8601 string."""
     return datetime.now(timezone.utc).isoformat()
 
 
@@ -169,6 +172,7 @@ def search_spaces(device=None):
 
 
 def fingerprint(value):
+    """Return the SHA-256 digest of a JSON-serializable value encoded with sorted keys."""
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
@@ -213,6 +217,8 @@ def audit_primary_split(root, bundle, world):
 
 
 def save_data_identity(directory, bundle, audit):
+    """Write or verify the bundle's split manifest, preprocessing artifacts and input
+    fingerprints in the dataset directory."""
     directory.mkdir(exist_ok=True, parents=True)
     provenance = dict(bundle.provenance)
     preprocessor = provenance.pop("preprocessor", None)
@@ -263,6 +269,8 @@ def save_data_identity(directory, bundle, audit):
 
 
 def array_identity(value):
+    """Return the shape, NumPy dtype and content hash of a contiguous array or tensor. Object
+    arrays raise ValueError."""
     array = np.ascontiguousarray(value.detach().cpu().numpy() if torch.is_tensor(value) else value)
     if array.dtype.hasobject:
         raise ValueError("Object arrays cannot identify immutable tuning data")
@@ -274,6 +282,8 @@ def array_identity(value):
 
 
 def partition_identity(part):
+    """Fingerprint the input tensors and optional dense or sparse tabular matrix in a tuning
+    partition."""
     tabular = part.tabular
     if sparse.issparse(tabular):
         matrix = tabular.tocsr()
@@ -287,6 +297,8 @@ def partition_identity(part):
 
 
 def require_identity(record, expected, context):
+    """Raise ValueError when a saved record lacks or differs from any expected identity
+    field."""
     if any(
         key not in record
         or (record[key] is not value if isinstance(value, bool) else record[key] != value)
@@ -296,6 +308,8 @@ def require_identity(record, expected, context):
 
 
 def check_artifacts(directory, hashes, expected):
+    """Verify that every expected artifact has a recorded hash and that its current file
+    contents match."""
     if not isinstance(hashes, dict) or set(hashes) != set(expected):
         raise ValueError("Missing or unexpected fit/data artifact inventory")
     for name, digest in hashes.items():
@@ -400,6 +414,8 @@ def audit_fit(directory, bundle, name, cfg, seed):
 
 
 def audit_decisions(directory, bundle, record):
+    """Recompute synthetic assignment costs and regret from the stored lobby selections and
+    check the reported metrics."""
     with (
         np.load(bundle.provenance["decision_environment"], allow_pickle=False) as environment,
         np.load(directory / "decisions.npz", allow_pickle=False) as saved,
@@ -438,6 +454,8 @@ def audit_decisions(directory, bundle, record):
 
 
 def audit_final(directory, bundle, fit_record, identity, synthetic, record=None):
+    """Validate a final evaluation's identity, prediction files and metrics against the
+    fitted candidate and held-out bundle. Return the checked record."""
     fresh = record is not None
     record = record if fresh else json.loads((directory / "result.json").read_text())
     require_identity(
@@ -523,6 +541,8 @@ def audit_final(directory, bundle, fit_record, identity, synthetic, record=None)
 
 
 def decision_evaluation(model, bundle, cfg, directory):
+    """Score all assignments for each saved synthetic lobby, write decisions.npz and return
+    oracle-relative regret and imbalance metrics."""
     with np.load(bundle.provenance["decision_environment"], allow_pickle=False) as f:
         lobbies, template, truth, oracle = (
             f["lobbies"],
@@ -569,6 +589,8 @@ def decision_evaluation(model, bundle, cfg, directory):
 
 
 def run(root, output, dataset_filter=None, model_filter=None, device=None):
+    """Run or resume the requested dataset/model tuning grid under output, select on
+    validation and evaluate the selected fits."""
     root, output = Path(root).resolve(), Path(output).resolve()
     if dataset_filter and set(dataset_filter) - set(MATRIX):
         raise ValueError("Unknown tuning dataset")
@@ -859,6 +881,8 @@ def run(root, output, dataset_filter=None, model_filter=None, device=None):
 
 
 def main():
+    """Parse workspace, output, dataset, model and device options and dispatch the tuning
+    search."""
     p = argparse.ArgumentParser()
     p.add_argument("--workspace", default=".")
     p.add_argument("--output", default="runs/hpo-v1")

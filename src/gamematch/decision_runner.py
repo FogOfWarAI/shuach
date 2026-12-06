@@ -32,6 +32,8 @@ from .runner import TrainConfig, code_hash, fit_one, write_json
 
 
 class SyntheticMechanism:
+    """Seeded player strengths and optional cooperative interactions defining the
+    ground-truth probability in a synthetic lobby."""
     def __init__(self, population, seed, kind):
         if kind not in {"additive", "cooperative"}:
             raise ValueError("Unknown mechanism")
@@ -41,6 +43,8 @@ class SyntheticMechanism:
         self.interaction = rng.normal(size=(population + 1, 4))
 
     def probability(self, rosters):
+        """Return a vector of oracle left-win probabilities for indexed rosters of shape
+        (matches, 2, players_per_team)."""
         strength = self.skill[rosters].sum(-1) / np.sqrt(rosters.shape[-1])
         if self.kind == "cooperative":
             vector = self.interaction[rosters]
@@ -51,6 +55,8 @@ class SyntheticMechanism:
 
 
 def synthetic_splits(population, sizes, seed, mechanism):
+    """Generate labeled five-a-side HeroRecords for each named split, with disjoint canonical
+    roster groups across splits."""
     if population < 10 or any(not isinstance(n, int) or n < 1 for n in sizes.values()):
         raise ValueError("At least ten entities and positive integer partition sizes required")
     if sum(sizes.values()) > math.comb(population, 10) * 126:
@@ -75,6 +81,8 @@ def synthetic_splits(population, sizes, seed, mechanism):
 
 
 def checkpoint_predictor(name, directory, vocabulary, config):
+    """Load a local roster-model checkpoint and return a callable mapping raw team ID batches
+    to left-side win probabilities."""
     if name == "logistic":
         model = joblib.load(directory / "checkpoint.joblib")
         return lambda roster: model.predict_proba(
@@ -102,6 +110,8 @@ def checkpoint_predictor(name, directory, vocabulary, config):
 
 
 def transformed_probability(probability, variant):
+    """Apply the raw, temperature2 or offset1 probability variant for the assignment
+    comparison."""
     if variant == "raw":
         return probability
     score = logit(np.clip(probability, 1e-7, 1 - 1e-7))
@@ -113,6 +123,8 @@ def transformed_probability(probability, variant):
 
 
 def select_candidates(probability, solver, sampled_indices):
+    """Return one column index per lobby from its candidate probabilities. Exact and sampled
+    searches minimize distance to 0.5."""
     cost = np.abs(probability - 0.5)
     if solver == "exact":
         return cost.argmin(1)
@@ -125,6 +137,8 @@ def select_candidates(probability, solver, sampled_indices):
 
 
 def run_decisions(config_path, workspace, output):
+    """Run the synthetic_independent_decisions JSON protocol and return the path to the
+    aggregated results.json."""
     config_path, workspace, output = (Path(p).resolve() for p in (config_path, workspace, output))
     verify_completions(output)
     config = json.loads(config_path.read_text())

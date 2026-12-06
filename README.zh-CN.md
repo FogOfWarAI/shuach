@@ -8,7 +8,7 @@
 
 GameMatch 是面向竞技游戏的 Python 研究库。给定一个小大厅，它可以找出满足组排和角色要求、评分最接近的两队。给定历史对局，它可以训练模型，估计新阵容的胜率或逐场更新玩家评级。当前开发版为 **0.1.0rc5.dev3**。
 
-[中文入门](docs/start-zh.md) · [中文 API 指南](docs/api-zh.md) · [Python API in English](docs/api.md) · [命令行参考](docs/cli.md) · [文档目录](docs/README.md)
+[中文入门](docs/start-zh.md) · [中文 API 指南](docs/api-zh.md) · [文献方法 API 与示例](docs/survey-api.md) · [Python API in English](docs/api.md) · [命令行参考](docs/cli.md) · [文档目录](docs/README.md)
 
 ## 框架概览
 

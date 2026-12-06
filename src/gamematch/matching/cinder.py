@@ -6,6 +6,8 @@ import numpy as np
 
 
 class Cinder:
+    """Build bucket and interval profiles for comparing two equally sized lobbies within the
+    configured rating range."""
     def __init__(self, low, high, buckets, min_width, *, normal_span=3.0):
         buckets = index(buckets)
         total = high - low
@@ -20,6 +22,8 @@ class Cinder:
         self.low, self.high, self.floor = low, high, total / buckets
 
     def profile(self, ratings):
+        """Clip a nonempty finite rating vector to the configured range. Return the lower
+        bound, upper bound and sorted bucket indices."""
         values = np.asarray(ratings, dtype=float)
         if values.ndim != 1 or not len(values) or not np.isfinite(values).all():
             raise ValueError("expected a nonempty sequence of finite ratings")
@@ -29,7 +33,8 @@ class Cinder:
 
     @staticmethod
     def compare(a, b, min_overlap=0.0):
-        """Return interval Jaccard and sum of bucket distances, or None for a rejected pair."""
+        """Return (interval Jaccard, sum of bucket distances). Below min_overlap the
+        second element is None."""
         if not 0 <= min_overlap <= 1 or len(a[2]) != len(b[2]):
             raise ValueError("expected equal-sized lobbies and a similarity in [0,1]")
         intersection = max(0., min(a[1], b[1])-max(a[0], b[0]))

@@ -19,6 +19,8 @@ class UncertainClassifier(nn.Module):
         self.log_scale = nn.Linear(hidden, classes)
 
     def forward(self, x, *, samples=32, noise=None):
+        """Return log class probabilities averaged over sampled Gaussian logits. Optional
+        noise has shape (samples, batch, classes)."""
         h = self.encoder(x)
         mu = self.mean(h)
         sigma = self.log_scale(h).clamp(-12.0, 8.0).exp()

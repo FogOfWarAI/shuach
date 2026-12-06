@@ -7,6 +7,8 @@ from .multiclass import multiclass_metrics
 
 
 def ordinal_metrics(y, probability):
+    """Score a matrix of ordered class probabilities against integer labels. Adds
+    expected-count errors and the summed ranked probability score."""
     value = multiclass_metrics(y, probability)
     expected = probability @ np.arange(probability.shape[1])
     value.update(

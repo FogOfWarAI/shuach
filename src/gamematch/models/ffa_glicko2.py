@@ -61,6 +61,8 @@ class FFAGlicko2:
         self.method, self.tau = method, tau
 
     def skills(self, players):
+        """Return rating means in the requested player order, substituting the prior mean for
+        a new player."""
         return [self.ratings.get(p, self.prior)[0] for p in players]
 
     def win_probabilities(self, players):
@@ -82,6 +84,9 @@ class FFAGlicko2:
         return np.asarray(probabilities) / sum(probabilities)
 
     def update(self, placements, time_seconds=None, *, scores=None):
+        """Update one free-for-all rating period from player-to-place ranks (smallest first).
+        The gaps method also needs scores. The adjacent-pair method requires distinct
+        ranks."""
         order = sorted(placements, key=placements.__getitem__)
         ranks = np.asarray([placements[p] for p in order], dtype=float)
         if len(order) < 2 or not np.isfinite(ranks).all() or ranks[1] == ranks[0]:

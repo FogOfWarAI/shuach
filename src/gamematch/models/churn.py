@@ -26,6 +26,8 @@ class OutcomeChurn:
         return state
 
     def fit(self, observations):
+        """Estimate the absence prior and state counts from (history, result, binary absence
+        label) observations. Return self."""
         counts = defaultdict(lambda: [0, 0])
         absent = total = 0
         for history, result, label in observations:
@@ -43,5 +45,7 @@ class OutcomeChurn:
         return self
 
     def risk(self, history, result):
+        """Return the smoothed probability of absence for a history and proposed result using
+        fitted counts."""
         absent, total = self.counts.get(self._state(history, result), (0, 0))
         return (absent + self.prior_weight*self.prior) / (total + self.prior_weight)

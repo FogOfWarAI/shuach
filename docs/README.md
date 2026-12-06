@@ -30,6 +30,7 @@ Ava (6) and Bo (4) can captain a team. Cy (3) and Di (1) fill the remaining slot
 | Estimate player skill using only results available at match time | [Player ratings](api.md#rating-adapters) · [Data contracts](data-contracts.md) |
 | Estimate a lineup’s win probability | [Choose a model](outcome-models.md) · [Reload a trained predictor](inference-api.md) |
 | Keep parties together and fill required roles | [Generate feasible teams](matching-api.md#generate-candidates) · [Score assignments in batches](matching-api.md#score-candidates-in-batches) |
+| Use a survey method in an experiment and check its reproduction status | [Method APIs and working examples (中文)](survey-api.md) · [Literature coverage](literature-coverage.md) |
 | Declare new input features or output heads | [Unified feature contracts](feature-schema.md) |
 | Understand how the framework runs | [Feature framework design](feature-framework-design.md) |
 | Build the arrays a schema expects | [Supplying inputs](inputs.md) · [Data contracts](data-contracts.md) |

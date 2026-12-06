@@ -32,6 +32,8 @@ from .models.tabular import train_tabular
 
 @dataclass(frozen=True)
 class TrainConfig:
+    """Training, batch, device and early-stopping settings shared by the hero benchmark's
+    neural and tabular fits."""
     epochs: int = 10
     batch_size: int = 512
     learning_rate: float = 0.001
@@ -47,6 +49,8 @@ class TrainConfig:
     logistic_c: float = 1.0
 
     def validate(self):
+        """Validate training settings, hidden width and availability of the requested compute
+        device, raising ValueError on failure."""
         validate_training_settings(asdict(self))
         if self.hidden_dim < 2:
             raise ValueError("hidden_dim must be at least 2")
@@ -57,6 +61,8 @@ class TrainConfig:
 
 
 def code_hash():
+    """Return the SHA-256 digest of relative Python source paths and contents under the
+    installed gamematch package."""
     digest = hashlib.sha256()
     root = Path(__file__).parent
     for path in sorted(root.rglob("*.py")):
@@ -66,6 +72,8 @@ def code_hash():
 
 
 def set_seed(seed: int, threads: int):
+    """Seed Python, NumPy and Torch, set the Torch thread count and enable deterministic
+    Torch algorithms for this process."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -78,12 +86,16 @@ def set_seed(seed: int, threads: int):
 
 
 def as_tensor_data(records: HeroRecords, vocabulary: HeroVocabulary):
+    """Encode raw hero rosters with the supplied vocabulary and return a TensorDataset of
+    roster indices and labels."""
     return TensorDataset(
         torch.from_numpy(vocabulary.transform(records.rosters)), torch.from_numpy(records.labels)
     )
 
 
 def predict(model, data, config):
+    """Return left-side win probabilities in dataset order from batched model logits on the
+    configured device."""
     model.eval()
     predictions = []
     with torch.no_grad():
@@ -93,6 +105,8 @@ def predict(model, data, config):
 
 
 def fit_one(name, splits, vocabulary, config: TrainConfig, seed: int, directory: Path):
+    """Train one model and seed on prepared splits, save its checkpoint and validation/test
+    predictions, and return the fit's metrics and settings."""
     config.validate()
     set_seed(seed, config.threads)
     directory.mkdir(parents=True, exist_ok=True)
@@ -221,6 +235,8 @@ def fit_one(name, splits, vocabulary, config: TrainConfig, seed: int, directory:
 
 
 def render_report(run_directory: Path):
+    """Write results.json and report.md from a pilot or final hero run's saved metrics and
+    return the collected result records."""
     manifest = json.loads((run_directory / "manifest.json").read_text())
     if manifest["config"].get("protocol") not in {"pilot", "final"}:
         raise ValueError("Legacy render_report supports hero runs only; use gamematch report")
@@ -293,6 +309,8 @@ def render_report(run_directory: Path):
 
 
 def run_benchmark(config_path: Path, workspace: Path, output: Path):
+    """Run a pilot or final hero benchmark from its JSON configuration and return the
+    generated report.md path."""
     config_path, workspace, output = (Path(p).resolve() for p in (config_path, workspace, output))
     raw = json.loads(config_path.read_text())
     if raw.get("protocol") not in {"pilot", "final"}:

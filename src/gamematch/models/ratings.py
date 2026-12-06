@@ -25,12 +25,16 @@ class TeamElo:
         self.ratings = defaultdict(float)
 
     def features(self, teams):
+        """Return the difference in mean team ratings on the natural log-odds scale, oriented
+        toward the left team."""
         difference = np.mean([self.ratings[p] for p in teams[0]]) - np.mean(
             [self.ratings[p] for p in teams[1]]
         )
         return float(difference * math.log(10) / self.scale)
 
     def update(self, teams, outcome):
+        """Update each team member's rating from a completed result coded as left loss (0),
+        draw (1) or win (2)."""
         error = outcome / 2 - expit(self.features(teams))
         for side, team in enumerate(teams):
             for player in team:
@@ -116,12 +120,16 @@ class TrueSkillRating:
         return [[self.ratings[p] for p in team] for team in teams]
 
     def features(self, teams):
+        """Return a clipped left-side log odds from the two teams' Gaussian means,
+        uncertainties and performance noise."""
         groups = self._teams(teams)
         delta = sum(r.mu for r in groups[0]) - sum(r.mu for r in groups[1])
         variance = sum(r.sigma**2 + self.environment.beta**2 for team in groups for r in team)
         return float(logit(np.clip(ndtr(delta / math.sqrt(variance)), 1e-8, 1 - 1e-8)))
 
     def update(self, teams, outcome):
+        """Rate the two teams together from a left loss (0), draw (1) or win (2), replacing
+        the participants' posterior ratings."""
         ranks = [1, 0] if outcome == 0 else [0, 0] if outcome == 1 else [0, 1]
         updated = self.environment.rate(self._teams(teams), ranks=ranks)
         for players, ratings in zip(teams, updated):
@@ -164,6 +172,8 @@ class OpenSkillRating:
         return [[self.ratings[p] for p in team] for team in teams]
 
     def features(self, teams):
+        """Return the left-side win probability from the configured OpenSkill model converted
+        to clipped log odds."""
         probability = self.environment.predict_win(self._teams(teams))[0]
         return float(logit(np.clip(probability, 1e-8, 1 - 1e-8)))
 

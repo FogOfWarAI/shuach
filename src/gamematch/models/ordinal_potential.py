@@ -85,6 +85,8 @@ class OrdinalPotential:
         self.cyclic_only, self.paper_schedule = cyclic_only, paper_schedule
 
     def fit(self, payoffs):
+        """Fit the ordinal model to a square payoff matrix, holding out missing entries.
+        Store reconstructed scores in payoffs_ and return self."""
         p = torch.tensor(np.asarray(payoffs), dtype=torch.float32)
         if p.ndim != 2 or p.shape[0] != p.shape[1] or p.shape[0] < 2 * self.cycles + 1:
             raise ValueError("expected square payoff matrix large enough for the disk rank")

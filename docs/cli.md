@@ -12,6 +12,8 @@ uses the same commands through the active Python interpreter. Run
 | `datasets` | JSON registry of dataset keys, data terms, source locations, byte sizes and hashes. |
 | `models [--task TASK]` | Model records and separate base/variant counts. Task filters are `outcome_prediction` and `future_observed_rating`. |
 | `input-profiles` | JSON list of input schemas, target definitions and available adapters. |
+| `feature-schema --profile NAME` | Prints the full feature and target declaration for the selected input profile as JSON. |
+| `schema-train --config FILE` | Validates a schema training configuration and prints its resolved JSON settings, including defaults. Accepts a top-level configuration or a `schema_training` block. |
 | `check-models --profile PROFILE --models MODEL [MODEL ...]` | Per-model compatibility and execution route, plus `input_compatible` and `native_runner_ready`. |
 | `fetch-data DATASET [--data-root DIR]` | Downloads or verifies the cached asset under `DIR` (default `datasets`), extracts required inputs and records a receipt at `DIR/acquisition/DATASET.json`. |
 | `inspect --dataset DATASET [--workspace DIR]` | Reads a prepared static hero dataset under `DIR/datasets` using the pilot split, then prints its manifest. |
@@ -19,6 +21,7 @@ uses the same commands through the active Python interpreter. Run
 ```bash
 gamematch check-models --profile league-history --models owo dawn
 gamematch outcome-benchmark --config examples/uci-smoke.json --dry-run
+gamematch schema-train --config examples/schema-train.json
 ```
 
 In the first example both models accept the inputs. OwO uses an external driver
@@ -45,8 +48,6 @@ the base for the adapter's inputs. Use a fresh output for a changed experiment.
 | `asymmetric-benchmark` | Five elimination-count probabilities | `benchmarks/local-asymmetric.json` |
 | `skill-benchmark` | Future observed-rating regression | `benchmarks/local-skill.json` |
 | `decision-benchmark` | Synthetic outcomes and assignment regret. Requires the `neural` extra. | `examples/synthetic-smoke.json` |
-| `feature-schema` | Print the executable input/output contract for an input profile (`--profile NAME`). Base install only. | — |
-| `lobby-approx` | Anytime local-swap assignment for lobbies too large to enumerate (`--players`, `--time-budget`). Base install only. | — |
 
 The two smoke configs select CPU. Check `training.device` and any
 `model_training` overrides in the larger local configs before starting.
@@ -66,8 +67,9 @@ gamematch decision-benchmark --config examples/synthetic-smoke.json --output run
 gamematch report runs/first-decision
 ```
 
-`lobby-approx` reports `candidate_count` against `exact_candidate_count` so an
-approximate answer is never mistaken for an enumerated optimum. A completed
+`lobby-approx` runs a local-swap search. Set `--players` for the pool size,
+`--seed` for reproducibility and `--time-budget` for the budget in seconds.
+The JSON includes `candidate_count` and `exact_candidate_count`. A completed
 decision run writes `decision-confidence.json`; `report` adds its intervals to
 `report.md`. Both work in a base install; only the training commands need
 PyTorch.

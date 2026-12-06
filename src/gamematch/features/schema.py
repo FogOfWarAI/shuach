@@ -107,12 +107,15 @@ __all__ = [
 # --------------------------------------------------------------------------
 
 class Modality(str, Enum):
+    """Feature representation kind used to select categorical coefficient, dense-vector or
+    sequence encoding."""
     COEFFICIENT = "coefficient"
     DENSE = "dense"
     SEQUENCE = "sequence"
 
 
 class Scope(str, Enum):
+    """Identify whether a feature describes a match, a team or an individual player."""
     MATCH = "match"
     TEAM = "team"
     PLAYER = "player"
@@ -414,9 +417,12 @@ class SchemaView:
 
     @property
     def field_names(self) -> list[str]:
+        """Return the visible feature names in their declared order."""
         return [f.name for f in self.visible]
 
     def report(self) -> dict:
+        """Describe visible and excluded fields and the strict feedback-availability
+        predicate for this task view."""
         return {
             "track": self.source.name,
             "visible_fields": self.field_names,
@@ -499,12 +505,16 @@ class FeatureSchema:
     # -- shape algebra -----------------------------------------------------
 
     def canonical_shape(self, spec: FeatureSpec, batch_size: int = -1) -> tuple[int, ...]:
+        """Return the five-axis field shape (batch, sides, players, steps, width), using
+        singleton axes where the scope has no such dimension."""
         s = self.sides if spec.scope in (Scope.TEAM, Scope.PLAYER) else 1
         n = self.players if spec.scope is Scope.PLAYER else 1
         t = spec.steps if spec.modality is Modality.SEQUENCE else 1
         return (batch_size, s, n, t, spec.width)
 
     def natural_shape(self, spec: FeatureSpec, batch_size: int) -> tuple[int, ...]:
+        """Return the caller-facing field shape for this scope and modality, omitting unused
+        side, player or sequence axes."""
         parts = [batch_size]
         if spec.scope in (Scope.TEAM, Scope.PLAYER):
             parts.append(self.sides)
@@ -516,6 +526,7 @@ class FeatureSchema:
         return tuple(parts)
 
     def mask_shape(self, batch_size: int) -> tuple[int, ...]:
+        """Return the shared mask shape (batch, sides, players, longest declared history)."""
         longest = max((f.steps for f in self.features), default=1)
         return (batch_size, self.sides, self.players, longest)
 
@@ -542,6 +553,8 @@ class FeatureSchema:
     # -- serialization -----------------------------------------------------
 
     def to_dict(self) -> dict:
+        """Serialize feature definitions, side and role layouts and output semantics into a
+        JSON-compatible dictionary."""
         return {
             "name": self.name, "sides": self.sides, "players": self.players,
             "players_per_side": list(self.players_per_side) if self.players_per_side else None,
@@ -573,10 +586,14 @@ class FeatureSchema:
         }
 
     def to_json(self, **kwargs) -> str:
+        """Encode the schema dictionary as Unicode JSON. Additional keyword arguments are
+        passed to json.dumps."""
         return json.dumps(self.to_dict(), ensure_ascii=False, indent=kwargs.pop("indent", 2), **kwargs)
 
     @classmethod
     def from_dict(cls, data: dict) -> "FeatureSchema":
+        """Rebuild and validate a feature schema from its serialized dictionary, rejecting
+        unknown declaration keys."""
         def check_keys(mapping, declaration, legacy=()):
             if not isinstance(mapping, dict):
                 raise ValueError(f"{declaration.__name__} must be a JSON object")
@@ -693,6 +710,8 @@ class FeatureSchema:
                              f"received {batch.schema.name} {received}")
 
     def validate(self, batch: "FeatureBatch", *, strict_time: bool = True) -> dict:
+        """Check this schema against the batch, validate its fields and return the batch
+        validation report."""
         self.require_compatible(batch)
         return batch.validate(strict_time=strict_time)
 
@@ -842,6 +861,8 @@ class FeatureBatch:
                 yield spec, mask
 
     def validate(self, *, strict_time: bool = True) -> dict:
+        """Validate field shapes, values, masks and availability times. Return a contract
+        report or raise ValueError for invalid data."""
         schema, batch = self.schema, self.batch_size
         problems = []
         for spec in schema.features:

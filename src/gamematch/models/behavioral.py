@@ -18,6 +18,8 @@ class BehavioralRating:
     """
 
     def fit(self, features, outcomes):
+        """Fit the feature scaler and normalized logistic weights on training feature rows
+        and binary outcomes. Return self."""
         x = np.asarray(features, dtype=float)
         if x.ndim != 2 or not np.isfinite(x).any(axis=0).all() or np.isinf(x).any():
             raise ValueError("each feature needs a finite training observation")
@@ -31,6 +33,8 @@ class BehavioralRating:
         return self
 
     def scores(self, features, *, method="weighted"):
+        """Return one score per row from fitted standardized features, using learned weights,
+        a sum or a single column index."""
         z = self.scaler.transform(np.asarray(features, dtype=float))
         z = np.nan_to_num(z)
         if method == "weighted":

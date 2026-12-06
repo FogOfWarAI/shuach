@@ -32,6 +32,8 @@ CATEGORICAL_FEATURES = ["environment_id", "avatar_id"]
 
 @dataclass
 class AsymmetricData:
+    """Aligned pre-match feature rows, observed predator outcome counts, player and match
+    IDs, timestamps and provenance."""
     features: pd.DataFrame
     outcome: np.ndarray
     row_ids: np.ndarray
@@ -97,6 +99,8 @@ def build_predator_features(frame, player_column, feedback_delay=0):
 
 
 def load_asymmetric(dataset, root: Path, feedback_delay=0):
+    """Read the configured DBD CSV under root and return AsymmetricData with kill-count
+    classes 0 through 4 and feedback availability times."""
     if dataset not in DBD_SOURCES or feedback_delay < 0:
         raise ValueError("Unsupported asymmetric dataset or negative delay")
     relative, player_column = DBD_SOURCES[dataset]
