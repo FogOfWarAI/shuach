@@ -1,0 +1,15 @@
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+World & Model & Factual NLL & Decision regret & True imbalance & True 40--60\%\\\midrule
+Additive & Deep Sets & 0.523604 & 0.019818 & 0.024354 & 99.76\%\\
+Additive & Logistic & 0.524346 & 0.025300 & 0.029836 & 99.24\%\\
+Additive & MLP & 0.524735 & 0.028182 & 0.032719 & 98.64\%\\
+Additive & FM & 0.526175 & 0.037268 & 0.041804 & 95.00\%\\
+Additive & NeuralAC & 0.537215 & 0.072508 & 0.077044 & 69.16\%\\
+Cooperative & MLP & 0.561734 & 0.133395 & 0.138835 & 42.12\%\\
+Cooperative & Deep Sets & 0.579395 & 0.145693 & 0.151132 & 39.04\%\\
+Cooperative & NeuralAC & 0.599549 & 0.169562 & 0.175002 & 31.96\%\\
+Cooperative & FM & 0.599566 & 0.181293 & 0.186733 & 28.88\%\\
+Cooperative & Logistic & 0.652370 & 0.204220 & 0.209660 & 26.60\%\\
+\bottomrule\end{tabular}\end{center}
+All entries average five complete synthetic worlds. Factual NLL and hidden-oracle assignment regret are distinct outcomes; mean ranks are descriptive. Worlds zero and one also contribute validation data to configuration selection. Neither the synthetic mechanism nor its oracle establishes real human matchmaking benefits.

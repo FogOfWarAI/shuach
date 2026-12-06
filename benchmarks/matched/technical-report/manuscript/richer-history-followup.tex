@@ -1,0 +1,207 @@
+\FloatBarrier
+\section{Richer History and Information-Scope Follow-up}
+\label{sec:rich-history}
+This exploratory extension follows inspection of the reference Overwatch results. It tests whether additional summaries of sparse outcomes help and whether past individual performance adds predictive information. Reference runs and frozen searches remain intact. Only complete declared seed sets enter aggregate comparisons.
+
+\subsection{Diagnostic Motivation and Overwatch Features}
+The original OwO, DAWN and Transformer adaptations predict left-side win as the most likely class on every reference test game, for every one of their five seeds. Their accuracy therefore equals the test majority-class fraction, 53.985\%. They still produce probabilities, so identical hard predictions do not imply identical LogLoss. Positive temperature scaling cannot change the most likely class. Removing draws would change the task and is not used to conceal this behavior.
+
+The test histories are sparse: 35.31\% of player appearances have no delivered prior observation, with median prior count two. Only 288 of the 8,732 test matches have all twelve players previously observed. An after-the-fact validation diagnostic uses a fixed random sample of 128 games and the original seed-zero predictors. Exchanging the two teams changes calibrated class probabilities by mean absolute amounts 0.03662 for History Deep Sets, 0.00014 for Transformer, 0.00044 for OwO and 0.00718 for DAWN. Within-team reversal has maximum discrepancy about $1.2\times10^{-7}$. This establishes weak side sensitivity for these fitted attention models on this sample; it does not establish exact invariance, a causal explanation of class collapse, or correct side equivariance.
+
+The new optional Overwatch builder increases sequence width from five to eight and static width from thirteen to forty-six. It adds multi-window outcome summaries, streaks, recency/activity, delayed-feedback Elo context and prior co-appearance counts. Three sequence fields record pre-event own-team strength, opponent strength and result minus pre-event expectation. An event's outcome updates these summaries only after its delivery time. Co-appearance is exposure, not a causal estimate of cooperation. Current team/opponent strength and familiarity depend on the proposed roster: candidate reassignment would require recomputing them. Permuting already computed feature rows is not a valid counterfactual feature builder. No absent kills, roles, parties or economic statistics are imputed. The original thirteen static and five sequence fields are retained as an exact prefix, enabling a common-cache input ablation.
+
+An independent reconstruction from all 58,211 original event records checks the complete eight-field sequence and forty-six-field static cache, totaling 88,015,032 scalar values. It uses a separate prediction/feedback event ordering and per-player/pair queries rather than the producing builder. Fifty fields agree exactly at stored float32 precision; four rolling mean-log-duration fields differ in 238 values by at most $2.39\times10^{-7}$ because of the independent summation order. Delayed Elo updates, captured historical pre-match expectations and current roster-dependent summaries agree. These checks establish consistency with the supplied records and declared feedback-time proxy, not the publisher timestamp semantics or counterfactual validity of fixed feature rows.
+
+A validation-only Logistic probe compares four information sets using the same training and validation rows, with $C\in\{0.01,0.1,1\}$. Every selected fit uses $C=0.01$. Validation LogLoss is 0.764765 for original inputs, 0.763580 for enhanced sequences, 0.763139 for enhanced static summaries and 0.763579 for both. The corresponding accuracies are 54.52\%, 54.73\%, 54.65\% and 54.50\%. These small selected-validation differences do not establish test improvements; more derived fields need not monotonically improve accuracy. None of the selected probes predicts a draw. All twelve candidate pipelines and validation predictions are archived with row identities and source hashes; reloads reproduce their probabilities exactly.
+
+All thirty declared control fits have completed. The separate neural control crosses original versus fully enhanced input with global versus team-specific readout for OwO and DAWN, plus the two input sets for History Deep Sets. All ten cells use seeds 11, 22 and 33, width sixteen, dropout .1, AdamW at $10^{-3}$ with weight decay $10^{-4}$, batch size 256, a twelve-epoch cap and patience five. Validation raw LogLoss selects the checkpoint, followed by validation-only temperature scaling. Parameter counts differ with the input and readout. OwO/DAWN encode static scalars as feature tokens: the input expansion also increases this stream from thirteen to forty-six tokens per player, before any DAWN context tokens. The temporal history length stays ten. The input-by-readout interaction is the paired loss contrast
+\[
+ (L_{\mathrm{rich,team}}-L_{\mathrm{original,team}})
+ -(L_{\mathrm{rich,global}}-L_{\mathrm{original,global}}),
+\]
+not a comparison of independently selected winners. Sequence-only and static-only neural ablations are not part of these thirty fits. All-class LogLoss, raw/calibrated probabilities, accuracy, balanced accuracy, macro-F1, class recalls and probability MAE/RMSE are retained.
+
+\Needspace{20\baselineskip}
+\subsection{Completed Overwatch Information and Readout Controls}
+\input{tables/overwatch-input-readout}
+
+The same 8,732 test games span eighteen UTC dates. The paired rich-minus-original calibrated-NLL contrasts are $-0.001091$ for History Deep Sets, $-0.000512$ for global-readout OwO and $+0.000136$ for team-readout OwO; all three marginal intervals include zero. For global-readout DAWN the contrast is $-0.001612$ with interval $[-0.002920,-0.000247]$, whereas its team-readout contrast is $-0.000327$ with an interval including zero. DAWN's team-minus-global contrast under original inputs is $-0.002049$ ($[-0.003628,-0.000542]$). These two DAWN contrasts also have negative raw-probability intervals. They are two logical comparisons, not four independent findings. All other full-test raw/calibrated intervals include zero, including both input-by-readout interactions. The analysis retains all eleven declared logical contrasts, their two probability treatments and all available coverage/mode strata; it applies no multiplicity correction.
+
+More derived outcome features do not consistently improve accuracy: the team-readout OwO mean decreases from 54.56\% to 53.87\%, and team-readout DAWN from 54.68\% to 54.12\%, despite the latter's lower mean NLL. All thirty predictors have zero draw recall under argmax classification; the true test loss/draw/win counts are 3,859/159/4,714. Original-input global DAWN predicts win for every game in all three seeds. Positive temperature scaling leaves every hard prediction unchanged and lowers test NLL in only six of the thirty fits; the other twenty-four increases remain reported. These diagnostics separate probability scores from hard-class behavior rather than dropping the draw class.
+
+Only 288 games (3.30\%) have all twelve players previously observed. Date-block intervals remain exploratory and may miss dependence from recurring players across dates. Twenty-eight fits reach the twelve-epoch cap, and twenty-one select the final epoch, so this experiment does not establish adequate optimization or architecture-level limits. Parameter counts, token counts, realized epochs and computation costs differ. All thirty checkpoints independently replay every validation/test logit at a different batch size, with maximum raw-output discrepancy $1.44\times10^{-6}$ and reported-probability discrepancy $2.39\times10^{-7}$; a separate calculation reproduces all 110 reported stratified intervals. Neither audit converts the observational task into a real reassignment experiment.
+
+A separate post-inspection diagnostic fixes Dirichlet$(1,1,1)$ smoothing for training-only global and current-mode outcome frequencies. The priors are locked before evaluating their new validation/test predictions. Current mode alone reduces test NLL from 0.766718 to 0.760597, while both argmax accuracies remain 53.99\%. The training draw probabilities differ substantially by mode (0.000886 versus 0.025552). Thus part of the gain over a global reference is already available from mode information. Zero argmax draw recall does not mean zero draw probability or, by itself, demonstrate calibration failure.
+
+A further declared sensitivity fits the same validation-only positive-temperature family to these two locked priors, one scalar per prior, with a shared scalar across modes. Both temperatures are locked before generating either new calibrated test array; no classifier is retrained.\par
+\Needspace{9\baselineskip}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Training-frequency prior & Temperature & Raw test NLL & Calibrated test NLL\\\midrule
+Global, Dirichlet$(1,1,1)$ & 1.057479 & 0.766718 & 0.766920\\
+Current mode, Dirichlet$(1,1,1)$ & 1.064939 & 0.760597 & 0.760801\\
+\bottomrule\end{tabular}\end{center}
+Both priors improve validation loss and slightly worsen test loss; both versions are retained. Using consistent float64 scoring, the ten neural configurations' three-seed means remain below the corresponding mode prior by 0.001376--0.003821 for raw probabilities and 0.001471--0.004030 for calibrated probabilities. These are descriptive differences without a new significance test or causal attribution to individual history. Original neural probabilities and temperatures remain unchanged; the common-precision calculation differs from the earlier diagnostic by at most $8.3\times10^{-8}$ in per-fit NLL. Neither the priors nor these residual differences establish cross-mode transfer to an unseen domain.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/overwatch-input-readout.pdf}
+\caption{All ten completed Overwatch control cells on the same 8,732 games. Points and error bars are three-seed means and sample standard deviations; faint lines pair individual seeds. Dotted lines show the original uncalibrated global training-prevalence predictor; the separate mode-prior and common-calibration diagnostics are reported in the text. The Set/global legend denotes different readouts as defined in the table: History Deep Sets retains side identity. These fixed-cap contrasts use all outcome classes and are separate from the broad hyperparameter search.}
+\label{fig:overwatch-input-readout}
+\end{figure}
+\FloatBarrier
+
+\subsection{New LoL Individual-Performance Collection}
+The separately downloaded \texttt{leagueData} collection \citep{leaguedata} contains 2,997,254 player-appearance rows and 245 fields across twelve Parquet shards (1,573,546,813 bytes). Original and converted revisions and each publisher LFS SHA-256 are pinned. This is distinct from NeuralAC's hero-roster LoL collection. The uploader samples active EUW SoloQ players and their recent games, excluding games of fifteen minutes or less; it is not a random sample of the whole player population.
+
+The raw export lacks native match IDs. We conservatively reconstruct contexts from millisecond start time, duration and version, requiring ten distinct player identities, two five-person teams and a consistent winning team. Duplicate identity rows are removed only after selected performance fields, roles and outcomes agree. After 108,893 repeated identity rows are removed, 288,601 complete contexts remain and 261 incomplete or ambiguous contexts are excluded. This cannot rule out every theoretically possible context collision. Duration supports grouping and feedback timing; current-game duration is never a predictor. The supplied \texttt{elo} is a later sampling snapshot, not a verified historical rank, and is excluded along with sampling membership. Persistent player IDs support lookup only, not learned identity embeddings.
+
+The adapter stores ten strictly completed prior appearances per participant. Its twenty-five sequence fields are past win and log duration, sixteen log-transformed per-minute personal statistics, six historical-role indicators and feedback age. The personal statistics cover kills/deaths/assists, gold, lane/jungle minions, damage dealt/taken, vision, wards, healing/shielding, crowd control, experience and level. Per-minute level is a literal feature transformation, not a supplied rate. Six static fields describe completed count, recency, recent outcome mean/variation, coverage and cold start. No current performance, champion or role enters the model. Only training features fit normalization. Time partitions contain 201,782 training, 43,055 validation and 43,291 test matches, with unavailable boundary outcomes purged. Test observations cover six UTC calendar days.
+
+All 8,448,803 nonempty stored history references pass strict availability, completion-order and right-alignment checks. An independent batch-moment calculation reproduces training-only normalization to maximum absolute discrepancy $5.3\times10^{-12}$. A subsequent full original-Parquet audit verifies player identities, outcomes, feedback times and all twenty-four stored fields for every one of the 2,886,010 retained appearances, including their repeated source rows. A separately implemented chronological heap replay reconstructs all 8,448,803 history references and six static features exactly. It imports neither the producing adapter nor its per-player index builder. These checks establish consistency with the downloaded records, not their real-world truth or native match identity. Archived producing source files match the data manifest. The complete store occupies 541,413,076 bytes and expands only requested batches. For the same twenty-five fields, repeating all float32 histories plus Boolean masks would require 2,914,870,100 payload bytes. Shared observations, indices and the timestamps needed to derive recency require 417,894,352 bytes, a 6.98-fold payload reduction. Common static features, labels, IDs and splits are excluded from that comparison. These are analytical array sizes, not measured peak process or GPU memory.
+
+A separate CPU check uses the predeclared six-process order indexed/dense/dense/indexed/indexed/dense over all 288,601 contexts, batch size 256. Each process performs three full delivery-and-sum passes and a separate complete byte-digest check; all five delivered arrays agree exactly across methods. Peak process RSS medians are 759.9 versus 3,560.2 MiB (ranges 741.2--768.4 and 3,404.8--3,562.0 MiB), a 4.68-fold ratio on this host. This includes imports, verification, mapped arrays and integrity checks, not GPU memory. Eager normalization takes 7.10--7.39 seconds, then each delivery pass 0.24--1.15 seconds; indexed delivery takes 6.79--7.45 seconds per pass because it recomputes features. This is a memory/recomputation trade-off against explicit eager materialization, not a model-training speedup. Concurrent training and uncleared OS caches make these times descriptive rather than isolated throughput measurements.
+
+A further research-only cache normalizes shared historical records once while calculating age at each query. Six fresh CPU processes in a fixed alternating order each deliver three identical random-permutation passes. Full output bytes agree; the median of three process-level mean pass times is 8.02 seconds for indexed delivery and 3.85 seconds for the cache. Cache construction takes 0.31--0.44 seconds, with 330.28 MiB of additional array payload and process RSS medians of 786.12/1,013.12 MiB. Effective normalization-parameter changes invalidate the cache. Mixed-precision operations preserve the original rounding. This loaded-host diagnostic is separate from the earlier dense-storage benchmark; it measures neither training nor GPU acceleration. Source arrays remain fixed in this benchmark; public API integration additionally requires immutable source ownership or array-version invalidation. The prototype remains outside the frozen release and running experiments.
+
+An additional source-metadata check finds that 2,900 retained accounts have both values of the publisher sampling flag, and 19,358 retained player appearances have conflicting flag values across duplicate raw rows. Independent grouped min/max aggregation confirms these counts. The flag therefore cannot directly define a stable reference-player membership; its collection semantics require clarification. It was excluded from the models throughout, and the previously verified identity, outcome, time and performance fields remain unchanged.
+
+The LoL test player-appearance cold-start fraction is 19.72\%, median history count three, with 9,282 games having every player previously observed and 2,532 having at least five histories for every player. Different game, side recording, sample population and team size prevent attributing differences from Overwatch solely to coverage. Models are compared within LoL on the same rows. A single ranked mode cannot test CHAMP's claimed cross-mode transfer benefit.
+
+A label-free participant-reuse diagnostic finds 260,527 unique test players. Players observed on multiple test dates account for 209,884 of 432,910 appearances (48.48\%). Connecting games that share any player places 43,288 of 43,291 games in one component; union-find and an independent bipartite graph calculation agree. This demonstrates substantial structural reuse across date blocks, not perfect error correlation or an effective sample size of one. The six-day bootstrap intervals below therefore retain their exploratory dependence limitation; no replacement interval is selected from this diagnostic.
+
+\subsection{Matched Information and Neural Comparisons}
+The outcome-only information set keeps three sequence fields (past outcome, duration and feedback age); the performance set keeps all twenty-five. Both receive the same six static summaries. The tabular adapter pools player sequences and then means/standard deviations within each side, preserving side order. Logistic candidates use three $C$ values and LightGBM candidates use three leaf/regularization settings. Validation LogLoss selects each candidate before test evaluation. These models do not use the current game's outcome statistics.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Past information & LogLoss & Accuracy & AUC & Probability RMSE\\
+\midrule
+Logistic & Outcome/time & 0.692941 & 50.72\% & 0.51292 & 0.499897\\
+Logistic & Individual performance & 0.688197 & 54.00\% & 0.55674 & 0.497533\\
+LightGBM & Outcome/time & 0.693332 & 50.75\% & 0.51380 & 0.500090\\
+LightGBM & Individual performance & 0.687875 & 53.94\% & 0.55681 & 0.497378\\
+History Deep Sets & Outcome/time & 0.692653 & 50.89\% & 0.51589 & 0.499753\\
+History Deep Sets & Individual performance & 0.686446 & 54.22\% & 0.56185 & 0.496691\\
+OwO (team) & Outcome/time & 0.692532 & 51.22\% & 0.51880 & 0.499693\\
+OwO (team) & Individual performance & 0.686037 & 54.57\% & 0.56614 & 0.496470\\
+\bottomrule
+\end{tabular}
+\end{center}
+Across the four model families, switching history sets reduces mean test LogLoss by 0.004744 to 0.006495. For comparison, the full spread across model families at fixed information is 0.000800 with outcome/time history and 0.002160 with performance history. Thus even the smallest within-family information contrast exceeds either observed between-family spread on these games. This descriptive comparison includes the effects of candidate selection and probability calibration in each reported pipeline.
+
+Neural entries are means of three independent fits, not ensembled probabilities. Both tabular models select one of three validation candidates. These completed test comparisons favor richer histories for both tabular baselines. Logistic improves by 0.00474 LogLoss, with a performance-minus-outcome interval of $[-0.00557,-0.00380]$. LightGBM improves by 0.00546, with interval $[-0.00626,-0.00455]$. These are exploratory 95\% day-cluster percentile intervals. Only six test days are available, repeated players cross days, and no multiplicity correction is applied. The intervals do not establish a population-wide or online benefit, or an OwO advantage over simple models.
+
+The declared neural extension compares History Deep Sets and a team-readout OwO adaptation under both information sets and three paired seeds. Both use explicit binary heads, width sixteen, dropout .1, AdamW, a twelve-epoch cap and validation patience four. It uses the same complete time partitions and expands batches from the compact store. Wider inputs change the history projection and parameter count; this contrast does not hold capacity exactly constant. Both information sets retain ten temporal steps and six static-feature tokens in OwO. This is a fixed configuration rather than the tabular models' three-candidate search; cross-model search budgets are therefore unequal. Reported tabular probabilities are uncalibrated; neural probabilities use validation-only temperature scaling. Raw neural scores are retained separately. Therefore cross-family probability-score comparisons also differ in calibration treatment. All twelve declared fits have completed. An independent inference API reconstructs every test prediction at a different batch size; all twelve full-test reloads pass, alongside the prior sampled checks.
+
+Both neural models benefit descriptively from individual-performance history. History Deep Sets changes from $0.692653\pm0.000060$ to $0.686446\pm0.000203$ LogLoss and OwO from $0.692532\pm0.000366$ to $0.686037\pm0.000424$ (sample standard deviations over three seeds). OwO accuracy rises from $51.22\pm0.60$\% to $54.57\pm0.13$\%; Deep Sets rises from $50.89\pm0.10$\% to $54.22\pm0.04$\%. The paired performance-minus-outcome LogLoss contrasts are $-0.006207$ for Deep Sets (95\% interval $[-0.007136,-0.005218]$) and $-0.006495$ for OwO ($[-0.007814,-0.005218]$). Raw, uncalibrated contrasts have the same direction. The original LoL, budget and feature-group contrasts use 2,000 resamples. Neural comparisons resample paired training seeds and calendar days; single-fit tabular comparisons resample days only. The original neural comparison has only three seeds and six days; it does not correct for post-inspection design, selection or multiple comparisons.
+
+OwO has the lowest mean LogLoss among these four performance-history models under their respective budgets. This is a descriptive ranking: OwO minus Deep Sets is $-0.000409$, with paired interval $[-0.001114,0.000183]$. The information-by-architecture interaction is $-0.000288$ with interval $[-0.001078,0.000415]$. Both intervals include zero; the evidence does not establish that OwO is superior or that it gains more from additional information. Cross-model capacity and training cost are unequal. The outcome-only Deep Sets fits all select the final twelfth epoch, motivating a separately declared longer-budget control rather than a convergence claim. The added LoL evidence concerns observed outcomes in one sampled population, not industrial-system reproduction or real reassignment utility.
+
+A constant predictor using only training prevalence assigns probability 0.498726 to a team100 win; test prevalence is 0.500196. Its test LogLoss is 0.693151 and accuracy is 49.98\%. The performance-history OwO mean accuracy is therefore about 4.59 percentage points higher in this window. Its mean class-zero/class-one recalls are 59.08\%/50.07\%, with 45.50\% positive predictions; it is not a constant-majority classifier. The near-balanced test labels explain the similar ordinary and balanced accuracies, but do not establish random matchmaking or a prediction ceiling. These descriptive checks reuse the original fixed predictions without new threshold selection.
+
+The existing coverage strata contain 34,009 games with at least one unseen player and 9,282 with all players seen; these partition the full test set. The 2,532 games with at least five observations per player are nested within the latter group. All four models retain a negative information contrast in every reported stratum, but the richer-coverage subgroup does not show a monotonically larger benefit. For OwO, the mean LogLoss reduction is 0.008500 in the all-seen group and 0.005873 in its at-least-five subset. These different populations are not randomized history amounts, and no between-stratum significance test is claimed. The 78.56\% of games with an unseen participant and the 19.72\% of player appearances without history have different denominators.
+
+Observed ranked games are already selected by a matchmaking policy. Riot's historical developer account describes an intention to balance teams while acknowledging unobserved factors \citep{riotmatchmaking2018}. Such a mechanism could restrict the residual signal available to a pre-game predictor; this is an interpretation, not a measured explanation for these scores. Neither that stated intention nor our near-chance results establishes a 50\%/51\% prediction ceiling, irreducible error, or the quality of alternative assignments.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/league-history-comparison.pdf}
+\caption{Matched LoL information contrasts on all 43,291 test games. Neural points show three-seed means and sample standard deviations, not confidence intervals. Tabular points are single validation-selected fits. All declared original twelve-epoch neural fits are included; the separate longer-budget control is not mixed into this figure.}
+\label{fig:league-history-comparison}
+\end{figure}
+
+\subsection{Common Probability Postprocessing}
+The main LoL table preserves the original probability treatments. A further exploratory control fits the same positive-temperature family to the four already selected Logistic/LightGBM classifiers, using their saved validation predictions. All four scalar parameters are locked before computing new test probabilities; no classifier is refitted, and the twelve existing neural temperatures are retained. Logits are reconstructed from strictly interior tabular probabilities, without silent clipping. Selection and calibration reuse validation labels, as in the neural protocol, so this is not independent calibration validation.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Information & Temperature & Raw LogLoss & Calibrated LogLoss\\
+\midrule
+Logistic & Outcome/time & 1.26797 & 0.692941 & 0.692852\\
+Logistic & Performance & 1.08253 & 0.688197 & 0.688206\\
+LightGBM & Outcome/time & 1.33963 & 0.693332 & 0.693003\\
+LightGBM & Performance & 0.91774 & 0.687875 & 0.687789\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All four hard-prediction vectors and AUC values are unchanged, as verified numerically. The performance-history Logistic test loss slightly increases; the protocol does not retain only improvements. Both tabular information contrasts retain their mean direction, and the descriptive neural ordering is unchanged under this common calibration family. Classifier search budgets, fitted parameter counts and numbers of seeds remain unequal, so probability postprocessing alone does not establish architecture superiority.
+
+\subsection{Fixed-Shape Masked-Information Control}
+To separate added information from a wider input projection, a subsequent declared control fits six models with the original twelve-epoch cap, patience four and seeds 11, 22 and 33. It retains the twenty-five-dimensional history tensor but zeros the twenty-two additional fields \emph{after} the original training-only normalization; outcome, duration, age, the six static fields and validity masks remain unchanged. All six selections are locked before the first new test prediction. The original performance-history and three-field fits are reused without refitting.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & History input & Parameters & LogLoss (mean $\pm$ SD) & Accuracy\\
+\midrule
+History Deep Sets & Outcome, three fields & 1,010 & $0.692653\pm0.000060$ & 50.89\%\\
+History Deep Sets & Outcome, padded to 25 & 1,362 & $0.692640\pm0.000068$ & 51.06\%\\
+History Deep Sets & Performance, 25 fields & 1,362 & $0.686446\pm0.000203$ & 54.22\%\\
+OwO (team) & Outcome, three fields & 17,458 & $0.692532\pm0.000366$ & 51.22\%\\
+OwO (team) & Outcome, padded to 25 & 17,810 & $0.692860\pm0.000028$ & 50.80\%\\
+OwO (team) & Performance, 25 fields & 17,810 & $0.686037\pm0.000424$ & 54.57\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Performance-minus-padded LogLoss is $-0.006195$ for Deep Sets ($[-0.007085,-0.005253]$) and $-0.006824$ for OwO ($[-0.008085,-0.005503]$). Both raw-probability contrasts also favor performance history. These two contrasts hold input shape, nominal parameter count and initialization fixed within each model. They do not equalize effective capacity: the weights attached to zero input columns receive no data gradient. Padded-minus-three-field comparisons instead change shape and initialization: reported-probability differences are $-0.000012$ for Deep Sets ($[-0.000157,0.000128]$) and $0.000329$ for OwO ($[-0.000039,0.000769]$). For raw OwO probabilities the corresponding interval is slightly above zero, $[0.000002,0.000794]$; this distinction is retained rather than selecting the more favorable postprocessing result.
+
+The information benefit therefore persists under this particular shape control, but it is not a new independent confirmation or proof of architecture superiority. All eight declared raw/reported contrasts use the same three-seed, six-day, 2,000-resample exploratory procedure. Independent checkpoint inference with explicit masking reproduces all validation and test predictions of the six new fits. Their research-specific model identifiers are rejected by the ordinary predictor API, which would otherwise omit the required transform.
+
+\subsection{Deep Sets Budget Sensitivity}
+After observing that all three outcome-only fits selected epoch twelve, we declared six additional Deep Sets fits under both information sets and the same three seeds. Only the epoch cap (12 to 48) and patience (4 to 8) change; the learning rate, initialization, order and other settings remain fixed. All six complete original training-curve prefixes match exactly, including the early-stopped ten-epoch prefix for performance-history seed eleven. New checkpoints are selected only by raw validation LogLoss. This is a post-inspection sensitivity analysis, not a fresh confirmation test.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Information & Cap/patience & LogLoss (mean $\pm$ SD) & Accuracy & Best epochs\\
+\midrule
+Outcome/time & 12/4 & $0.692653\pm0.000060$ & 50.89\% & 12, 12, 12\\
+Outcome/time & 48/8 & $0.692621\pm0.000023$ & 50.96\% & 20, 16, 18\\
+Performance & 12/4 & $0.686446\pm0.000203$ & 54.22\% & 6, 12, 11\\
+Performance & 48/8 & $0.686294\pm0.000064$ & 54.26\% & 18, 16, 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+All extended fits stop before the forty-eight-epoch cap. The performance-history benefit remains $-0.006327$ LogLoss, with paired interval $[-0.007200,-0.005359]$. Extended-minus-original budget effects are much smaller: $-0.000032$ ($[-0.000128,0.000027]$) for outcome/time history and $-0.000152$ ($[-0.000335,0]$) for performance history. The performance-history upper endpoint is exactly zero: seed thirty-three retains its original epoch-eleven predictions, so paired seed resampling has a point mass at zero. The input-by-budget interaction is $-0.000120$ ($[-0.000345,0.000122]$). Thus this particular extension does not explain away the information contrast; it does not establish convergence, global optima, or a matched-budget advantage for OwO. Intervals retain the three-seed/six-day and exploratory limitations above. Independent inference at a new batch size reproduces all 43,291 test predictions for each of the twelve old/new Deep Sets checkpoints, with maximum probability discrepancy below $2.0\times10^{-8}$.
+
+\subsection{Which Performance Fields Help the Tabular Baseline?}
+A further exploratory Logistic analysis partitions the twenty-two additional sequence fields into five non-overlapping groups: combat (kills, deaths, assists and damage dealt/taken), economy (gold, lane/jungle minions, experience and level), vision, support (healing, shielding and crowd control), and past role. Base outcome, duration and feedback age plus the six static summaries remain in every variant. Each group is separately added to the base or removed from the full set. All thirty new validation candidates use the same three $C$ options; all ten selected configurations are locked before evaluating any new test prediction. The two original references and their six candidates are re-audited, and explicit scaler-plus-linear inference reproduces every selected test probability.
+
+Combat gives the largest add-one reduction: $-0.004167$ LogLoss ($[-0.004708,-0.003534]$). Adding economy gives $-0.003167$, with interval $[-0.003733,-0.002393]$. Removing combat from the full set increases LogLoss by $0.000972$ ($[0.000820,0.001110]$); the economy-removal interval crosses zero despite its larger add-one benefit. Support has a smaller add-one decrease, whereas vision and past-role add-one intervals cross zero. Past-role removal has a lower point estimate but an interval crossing zero, so the primary full-feature result is retained rather than replaced by a test-selected subset. Group effects are conditional on the other fields, aggregation, regularization and this fitted model. Correlated inputs make them non-additive; the intervals use only six dates, omit selection uncertainty and have no multiplicity adjustment. These findings guide which data to collect next, not causal attribution or conclusions about OwO/DAWN feature use.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/league-feature-group-contrasts.pdf}
+\caption{All ten declared Logistic feature-group contrasts. Each point compares one validation-selected fit with its matched reference on the same 43,291 test games. Left and right panels use different baselines and horizontal scales. Intervals are exploratory 95\% paired date-block percentiles, conditional on the selected fits.}
+\label{fig:league-feature-groups}
+\end{figure}
+
+\subsection{Earlier-Window Robustness of the Information Contrast}
+Three additional expanding-training windows were declared after the primary baseline results were inspected. Their training/validation/test endpoints are the 45/55/65, 55/65/75 and 65/75/85 percent time positions. Each window recomputes normalization from its own training observations and excludes feedback not completed before each boundary. The two information sets and two tabular model families retain the same three-candidate validation selection, giving thirty-six candidate fits and twelve selected test evaluations. Training sets overlap; these windows are not independent random seeds.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Test window (UTC) & Model & Test games & $\Delta$LogLoss & $\Delta$ACC (pp) & $\Delta$AUC\\
+\midrule
+Mar 24--28 & Logistic & 28,642 & $-0.003640$ & $+2.573$ & $+0.034384$\\
+Mar 24--28 & LightGBM & 28,642 & $-0.002774$ & $+2.049$ & $+0.028339$\\
+Mar 28--Apr 1 & Logistic & 28,567 & $-0.001761$ & $+2.083$ & $+0.028137$\\
+Mar 28--Apr 1 & LightGBM & 28,567 & $-0.002118$ & $+1.232$ & $+0.022382$\\
+Apr 1--5 & Logistic & 28,625 & $-0.004623$ & $+2.774$ & $+0.039201$\\
+Apr 1--5 & LightGBM & 28,625 & $-0.003531$ & $+2.253$ & $+0.032320$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Differences are individual-performance minus outcome/time history; pp denotes percentage points. All six model/window contrasts favor performance history on LogLoss, accuracy, AUC, probability RMSE and probability MAE. Training/validation sizes are respectively 129,741/28,616, 158,486/28,642 and 187,372/28,567. The three test row sets are disjoint even where their boundary calendar dates coincide. The primary six-day test is reported separately.
+
+For each earlier window, five thousand paired date-block resamples use the same weights for both information sets and recompute AUC and RMSE in every replicate. All six marginal LogLoss intervals exclude zero, but each window spans only five UTC dates. These intervals are conditional on the fitted models, omit training and selection uncertainty, and receive no multiplicity adjustment; recurring players may also connect dates. Directional agreement across these windows strengthens the descriptive evidence that individual performance carries additional predictive information in this collection. It does not establish generalization to other populations, causal effects or improved online matching. The exporter independently reloads all thirty-six candidates, reproduces their validation predictions and selection, and rechecks the twelve selected test predictions. Repeated exports preserve every production artifact and reproduce the bootstrap results exactly.

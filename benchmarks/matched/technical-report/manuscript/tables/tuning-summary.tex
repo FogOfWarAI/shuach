@@ -1,0 +1,15 @@
+The mean test score improves for 31 of the 46 searched model--dataset groups and does not improve for the others. This descriptive count does not test a general tuning benefit. The table ranks each task separately, including unchanged reference baselines; it does not select an architecture for independent deployment.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrr}\toprule
+Task & Lowest observed mean & Fixed & Follow-up\\\midrule
+Dota2018 & NeuralAC & 0.66343 & 0.66293\\
+LoL & NeuralAC & 0.65182 & 0.65140\\
+UCI Dota2 & FM & 0.66152 & 0.66165\\
+Overwatch & History Deep Sets & 0.75718 & 0.75703\\
+DBD 2022 & Logistic & 1.56206 & 1.56206\\
+DBD 2023 & Logistic & 1.52735 & 1.52698\\
+Future rating & GRU & 1.12835 & 1.12968\\
+Synthetic additive & Deep Sets & 0.02267 & 0.01982\\
+Synthetic cooperative & MLP & 0.13900 & 0.13340\\
+\bottomrule\end{tabular}
+\caption{Descriptive leaders after the broad search: NLL for classification, MAE for future rating and independent decision regret for synthetic tasks. The fixed column is the same model under its original protocol, not the original task leader. All differences, seeds and selected configurations are retained in the accompanying result artifacts.}\end{table}

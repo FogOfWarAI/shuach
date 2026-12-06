@@ -1,0 +1,55 @@
+\section{Validation-Only Tuning and Specialist Follow-up}
+\label{sec:tuning-followup}
+
+The reference experiments above use fixed configurations; they do not estimate an architecture's best achievable performance. This follow-up addresses that limitation with explicit search spaces and retained trial artifacts. It was designed after the reference test results had been observed and is therefore exploratory. All new configuration choices and promotion decisions use validation data, but this does not make the existing tests fresh confirmation sets.
+
+\subsection{Task-Defined Error Metrics}
+For binary outcomes, probability MAE and RMSE compare the predicted win probability with the binary label; probability RMSE is the square root of the binary Brier score. For a categorical distribution with $C$ classes, we additionally report
+\[
+ \operatorname{RMSE}_{\rm prob}=\sqrt{\frac{1}{nC}\sum_{i=1}^{n}\sum_{c=1}^{C}(p_{ic}-\mathbf{1}[y_i=c])^2},
+ \qquad
+ \operatorname{MAE}_{\rm prob}=\frac{1}{nC}\sum_{i,c}|p_{ic}-\mathbf{1}[y_i=c]|.
+\]
+The categorical RMSE is $\sqrt{\text{Brier}_{\rm sum}/C}$. These are probability errors, not pure measures of calibration. Probability MAE is descriptive and is not a proper probabilistic selection score. For Overwatch, the expected outcome score uses loss/draw/win values $0,1/2,1$; its MAE and RMSE measure a different quantity. A secondary decisive-game analysis conditions win probability on a non-draw, $p(\mathrm{win})/[p(\mathrm{loss})+p(\mathrm{win})]$, and reports binary accuracy, NLL, MAE and RMSE on that explicitly identified subset. Draws remain in the primary three-class evaluation. DBD expected-count errors use the five count values $0,\ldots,4$. Continuous future-rating regression has MAE and RMSE but no LogLoss without an explicitly modeled predictive density. NLL remains the primary classification ranking metric, MAE the primary future-rating metric, and decision regret the primary synthetic-assignment metric.
+
+\subsection{Broad Hyperparameter Search}
+The first search declares eight configurations per model and dataset, covering dropout, learning rate, weight decay, Adam versus AdamW, plateau scheduling, width, embedding dimension, supported depth and batch size. Regression also compares squared, Huber and absolute training losses. Logistic regression, ridge and LightGBM receive their own eight-configuration searches. A single initial seed screens candidates; the top three neural configurations are repeated with a second seed, and the lowest two-seed mean validation score selects the configuration. Independent final neural fits use five seeds. Deterministic real-data tabular estimators use one final fit, whereas synthetic worlds are all retained.
+
+Synthetic screening uses world 0 and confirmation uses world 1; final evaluation retains worlds 0--4, so two final worlds also contribute validation data to configuration selection. World-specific factual test labels and hidden-oracle regret never select the configuration. Only three final worlds are absent from the configuration search, and the five-world intervals remain exploratory.
+
+All fits use the full original training partitions and train-fitted transformations. The fitter accepts only explicit training and validation partitions; a hashed selection record is saved before final test evaluation. DBD and Overwatch fit a validation temperature after selection, as in the reference protocol. Reusing validation for stopping, search and calibration introduces selection uncertainty that the conditional intervals below do not remove. Future-rating stopping changes from the reference normalized MSE to MAE in original rating units; changes therefore cannot be attributed only to dropout.
+
+\subsection{OwO and CHAMP/DAWN Search}
+OwO is the predictor within CUPID, and DAWN is the predictor within CHAMP. Both remain public-data adaptations here. The source papers' industrial economic features, team-role preferences and economy-weighted training objective cannot be reconstructed from the Overwatch outcome-history collection. No missing industrial field is synthesized and presented as observed data.
+
+The specialist search gives OwO, DAWN, the Transformer variant and both Deep Sets baselines the same declared trial and promotion counts. It uses 16 four-epoch candidates, promotes six to a 12-epoch budget, and promotes three to a 48-epoch budget with two selection seeds, retaining the first-round selected configuration at every stage. Every rung restarts from its declared seed rather than continuing the shorter checkpoint. Five final seeds evaluate the locked winner. Large candidates include width 128 and 256 with three layers and eight heads; attention-only dimensions do not affect Deep Sets. Equal candidate counts do not imply equal parameter counts or GPU time. Early low-fidelity pruning may discard slow-learning configurations; these are best-found validation configurations within the declared search, not global optima.
+
+For unordered teams, the original adaptation averages all player/view outputs before its prediction head. A separately recorded readout variant averages interchangeable players within each team and temporal/spatial view, then concatenates the four ordered team/view representations; DAWN retains its domain-summary token separately. This preserves within-team permutation invariance while retaining explicit between-team contrast. Pre- versus post-normalization is another declared search dimension. Neither modification is described as an exact original-author implementation. Matched tests check member permutation invariance and sensitivity to changing team assignments.
+
+\subsection{Completion and Results}
+\IfFileExists{tables/tuning-status.tex}{\input{tables/tuning-status}}{The expanded search is running. No incomplete seed set is used to claim a final tuned ranking.}
+\IfFileExists{tables/tuning-summary.tex}{\input{tables/tuning-summary}}{\IfFileExists{tables/tuning-completed-tasks.tex}{\input{tables/tuning-completed-tasks}}{}}
+\IfFileExists{tables/specialist-metrics.tex}{\input{tables/specialist-metrics}}{}
+
+A separate audit fixes an inventory of 140 completed final fits at 2026-11-14 17:14 UTC and replays every validation and test row on CPU, batch size 197, without the producing inference helper. This totals 3,631,080 validation-row and 3,647,934 test-row evaluations, including repeated rows across predictors rather than new independent observations. All classification decisions agree. Maximum discrepancies are below $1.15\times10^{-5}$ in raw outputs, $7.16\times10^{-7}$ in reported probabilities and $5.37\times10^{-7}$ in original-scale rating predictions. All 790 pinned files remain unchanged, with separate array identities for seventeen data/world bundles. Shared model classes and data construction limit this to artifact replay, not independent algorithm reproduction. Later fits fall outside this fixed full-replay inventory; the general audit also retains its separately dated sampled checks.
+
+A separately dated snapshot (2026-11-14 17:57 UTC) retains four completed five-seed Overwatch groups without ranking the unfinished task. With the original outcome-history inputs, the selected OwO adaptation changes mean calibrated NLL from 0.760838 to 0.758351 and reaches 54.33\% accuracy. Its tuned-minus-reference interval is $[-0.004296,-0.000787]$ using five paired seeds and eighteen UTC days. The selected Static Deep Sets mean instead increases from 0.757358 to 0.757580; this deterioration is retained. These within-model follow-ups are distinct from the thirty-fit information/readout control and do not identify a causal dropout effect or the best achievable architecture.
+
+Comparisons retain every declared completed configuration, including configurations whose test performance deteriorates. Seed variation and conditional paired intervals do not account for the search itself, repeated validation reuse or multiple comparisons. Changes in dropout, capacity, optimization and training budget are joint interventions, not evidence for a causal benefit of dropout alone. An independent future collection or temporal confirmation period remains necessary for stronger architecture-level conclusions.
+
+\IfFileExists{tables/tuning-decision-diagnostics.tex}{
+\subsection{Predictive and Assignment Objectives}
+Completed synthetic tasks retain a separate view of factual outcome prediction and the hidden mechanism's quality of newly assigned teams. For each selected configuration, exact search scores the same 252 candidate partitions; reported regret subtracts the minimum true imbalance achievable in that candidate pool. Predictive test NLL is not substituted for this decision outcome.\par
+\Needspace{18\baselineskip}
+\input{tables/tuning-decision-diagnostics}
+
+The selected five-model mean ordering happens to agree for factual NLL and decision regret in both mechanisms. This follow-up therefore does not supply a rank-reversal example. Mean changes from the reference can nevertheless differ in direction: cooperative FM changes NLL from 0.599586 to 0.599566 while regret increases from 0.177840 to 0.181293. The NLL change is very small; this is a descriptive joint change rather than a new significance claim. The selected cooperative NeuralAC regret of 0.169562 also does not improve upon the separate longer-budget diagnostic above (about 0.1513). The protocols differ, and that earlier test score does not replace validation-only selection.
+
+An additional checkpoint audit re-enumerates and scores all 252 ordered candidates for every lobby and all fifty selected predictors, totaling 6.3 million candidate scores. The 25,000 model--lobby evaluations repeat five models on 5,000 fixed lobbies, rather than 25,000 independent new observations. CPU replay changes 414 saved candidate indices, all by exchanging the two teams; no unordered member partition changes. Maximum model-objective gap is $8.95\times10^{-8}$ against a declared $10^{-5}$ tolerance, and maximum hidden-imbalance change is $1.12\times10^{-16}$. All 203 pinned inputs remain unchanged. Shared model classes limit this to artifact replay; independent enumeration and batching do not constitute a new published-algorithm implementation.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/tuned-prediction-versus-decision.pdf}
+\caption{Factual prediction and hidden-oracle assignment quality before and after validation-only tuning. Hollow points are fixed references and filled points selected configurations; arrows connect the same model. Five-world means are descriptive. Identical selected-model rank orders in this experiment do not make the objectives interchangeable.}
+\label{fig:tuned-prediction-decision}
+\end{figure}
+}{}

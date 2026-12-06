@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llrrr}
+\hline
+Dataset & Model & Seed & LogLoss & AUC \\
+\hline
+NAC Dota2018 & deepsets & 0 & 0.6776 & 0.6002 \\
+NAC Dota2018 & fm & 0 & 0.6789 & 0.6000 \\
+NAC Dota2018 & linear & 0 & 0.6795 & 0.6006 \\
+NAC Dota2018 & mlp & 0 & 0.6760 & 0.6047 \\
+NAC Dota2018 & prior & 0 & 0.6933 & 0.5000 \\
+NAC LoL & deepsets & 0 & 0.6715 & 0.6197 \\
+NAC LoL & fm & 0 & 0.6738 & 0.6203 \\
+NAC LoL & linear & 0 & 0.6739 & 0.6199 \\
+NAC LoL & mlp & 0 & 0.6732 & 0.6225 \\
+NAC LoL & prior & 0 & 0.6932 & 0.5000 \\
+UCI Dota2 & deepsets & 0 & 0.6706 & 0.6202 \\
+UCI Dota2 & fm & 0 & 0.6715 & 0.6204 \\
+UCI Dota2 & linear & 0 & 0.6725 & 0.6210 \\
+UCI Dota2 & mlp & 0 & 0.6726 & 0.6204 \\
+UCI Dota2 & prior & 0 & 0.6927 & 0.5000 \\
+\hline
+\end{tabular}
+\caption{Development pilot only: training limit 20000 records per dataset, 1 seed(s), at most 10 epochs. Evaluation uses an inner development holdout; publication test partitions remain unused. These measurements do not establish model superiority.}
+\label{tab:pilot}
+\end{table}

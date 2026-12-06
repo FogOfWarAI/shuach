@@ -1,0 +1,13 @@
+A dated subset contains 5 classification tasks for which every declared model and final seed is complete. The remaining tasks are omitted, not assigned ranks.
+\begin{center}\small
+\begin{tabular}{@{}llrlr@{}}\toprule
+Task & NLL leader & NLL & ACC leader & ACC (\%)\\\midrule
+Dota2018 & NeuralAC & 0.662925 & NeuralAC & 59.758\\
+LoL & NeuralAC & 0.651398 & NeuralAC & 61.532\\
+UCI Dota2 & FM & 0.661648 & FM & 59.913\\
+DBD 2022 & Logistic & 1.562064 & Logistic & 27.825\\
+DBD 2023 & Logistic & 1.526980 & Ordinal MLP & 32.470\\
+\bottomrule\end{tabular}
+\end{center}
+These complete-task leaders are descriptive means, not significance claims; validation NLL selects configurations. The full report retains every model, including deteriorations.
+The completed future-rating task has lowest MAE 1.129676 for GRU, and lowest RMSE 1.492408 for Transformer. It has no classification accuracy.

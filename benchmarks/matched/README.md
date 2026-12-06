@@ -1,6 +1,6 @@
 # 同条件离线对比
 
-[查看两张完整主表](results.md)
+[查看两张完整主表](results.md) · [Shuach 技术报告（PDF）](technical-report/Shuach-Technical-Report.pdf)
 
 [英雄阵容主表](heroes.tex)和 [Overwatch 评级主表](ratings.tex)报告测试负对数似然（NLL），数值越小越好。英雄表保留原有七个模型，新增五个模型。评级表的三个评级基线和校准先验均已重跑。逐种子测试指标、验证选轮、预测摘要哈希、切分指纹以及配对区间见[结果文件](results.json)。原主表的配置、基线 NLL、数据来源和下载哈希见[参考记录](reference.json)。
 

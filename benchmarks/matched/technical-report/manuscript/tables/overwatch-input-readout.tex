@@ -1,0 +1,16 @@
+% Source results SHA256: 32e49f665e969e5f019eca2085f1ed129e45243195bbfbae026cbe48acf71f48
+\begin{center}\small
+\begin{tabular}{@{}lllrrr@{}}\toprule
+Model & Inputs & Readout & NLL (mean $\pm$ SD) & ACC & Parameters\\\midrule
+History DS & Original & Set & $0.757863\pm0.001271$ & 54.47\% & 1,171\\
+History DS & Richer & Set & $0.756771\pm0.000475$ & 54.20\% & 1,747\\
+OwO & Original & Global & $0.758480\pm0.000533$ & 54.17\% & 16,211\\
+OwO & Original & Team & $0.757444\pm0.000312$ & 54.56\% & 17,747\\
+OwO & Richer & Global & $0.757968\pm0.000475$ & 54.09\% & 17,315\\
+OwO & Richer & Team & $0.757580\pm0.000507$ & 53.87\% & 18,851\\
+DAWN & Original & Global & $0.759330\pm0.000552$ & 53.99\% & 17,059\\
+DAWN & Original & Team & $0.757281\pm0.000536$ & 54.68\% & 19,107\\
+DAWN & Richer & Global & $0.757718\pm0.000490$ & 54.16\% & 18,163\\
+DAWN & Richer & Team & $0.756955\pm0.000113$ & 54.12\% & 20,211\\
+\bottomrule\end{tabular}\end{center}
+All thirty fits are included. Entries average individual predictors, not ensembles. History Deep Sets pools members within each side; its Set label is not the cross-team global readout of OwO/DAWN. Team readout preserves side identity, not role-ordered player slots.

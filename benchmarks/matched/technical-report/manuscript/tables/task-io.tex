@@ -1,0 +1,13 @@
+\begin{table}[htbp]\centering\small
+\caption{Implemented inputs and outputs. IDs used to retrieve histories are distinct from learned identity embeddings; prediction time determines which features are admissible.}\label{tab:task-io}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.49\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}@{}}
+\toprule Task & Inputs at the declared prediction time & Target or decision output\\\midrule
+Hero outcome & Two ordered five-hero rosters, represented as side-count vectors or embeddings; roster-known static prediction. & Binary left-side win probability.\\[4pt]
+Online rating & Two six-player rosters index earlier rating states. Delivered outcomes update states; calibration receives score $s$, $|s|$, target mode $d$, and $sd$. & Three-class loss/draw/win probabilities before a recorded match.\\[4pt]
+History outcome & Per player: ten steps of five completed-history fields, thirteen static summaries and validity mask. Target mode is available to all models. & Three-class loss/draw/win probabilities before a recorded match.\\[4pt]
+Predator outcome & Map and predator avatar; nine completed-history counts, smoothed outcome statistics and recency features. Primary transformed widths are 51/66 for the two DBD collections. & Five probabilities for 0--4 prey eliminated; expected count is derived.\\[4pt]
+Future rating & After match completion: twelve snapshots of six performance/rating features, valid-step mask, current posterior mean and both five-hero lineups, with the focal team first. & OpenSkill mean after five additional observed games; learned as a standardized residual around current mean.\\[4pt]
+Synthetic outcome & Two ordered five-participant ID sets. Latent skill and cooperation parameters remain hidden from the learner. & Bernoulli outcome and predicted left-win probability.\\[4pt]
+Synthetic assignment & Ten-person lobby, feasible team constraints and frozen scorer; exhaustive primary search evaluates 252 ordered 5v5 partitions. & Assignment minimizing $|\hat p-1/2|$; separate hidden probabilities evaluate imbalance and regret.\\
+\bottomrule
+\end{tabular}\end{table}
