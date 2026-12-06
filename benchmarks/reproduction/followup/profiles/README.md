@@ -16,7 +16,7 @@
 | #123、#149、#194 | `puzzle_progression.py candy_crush.csv cookie_cats_original_order.csv`。[Candy Crush](https://github.com/ryanschaub/Level-Difficulty-in-Candy-Crush-Saga) · [Cookie Cats](https://github.com/ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats) | 26,238 次留出尝试上比较关卡和玩家历史。另在 90,189 名随机分组玩家中，进度门槛后移十关的七日回访差为 −0.82 个百分点，95% 区间 [−1.33, −0.31] 个百分点。[观察性选关与随机干预](puzzle-progression.json) |
 | #163、#172 | `execution_controls.py`，默认种子 163172、192 位模拟玩家。 | 用相同 90 次观察预算比较只看任务结果和加上纯决策、纯执行测试。另在 43,200 个新动作上交叉检查预测。已知意图时估计执行噪声尺度的平均绝对误差为 0.083。[参数恢复与留出](execution-controls.json) |
 
-#191 的作者公开了 Paradox 的技能链。要检验 SHUACH 玩家的实际习得次序，还缺玩家录像、同步思维报告和独立编码。地图可达性只检验规则允许的动作顺序。[作者案例和研究程序](https://www.khoury.northeastern.edu/home/scooper/index_files/pub/horn2017adapting.pdf)
+#191 已因缺少玩家数据从离线实验中排除。作者公开了 Paradox 的技能链。要检验 SHUACH 玩家的实际习得次序，还缺玩家录像、同步思维报告和独立编码。地图可达性只检验规则允许的动作顺序。[作者案例和研究程序](https://www.khoury.northeastern.edu/home/scooper/index_files/pub/horn2017adapting.pdf)
 
 ## 多人排名与行为评级
 

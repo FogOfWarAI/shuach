@@ -9,6 +9,8 @@ This walkthrough compares four native models available through `outcome-benchmar
 | `openskill_bt_full` | OpenSkill's Bradley–Terry full-pairing update for player skill means and uncertainties. | `overwatch-ratings` |
 | `openskill_tm_full` | OpenSkill's Thurstone–Mosteller full-pairing update on the same player event stream. | `overwatch-ratings` |
 
+The full offline comparison includes Signed Hero, Set Transformer, GAE, NRT and NCT on three roster datasets with five seeds each. The Overwatch comparison replays PIE, Elo, TrueSkill and OpenSkill on the same loss/draw/win fixtures with the same feedback times. [Main tables and protocol](../benchmarks/matched/README.md)
+
 ## Train on UCI, then score a new lineup
 
 From the repository root (with the `neural` extra installed), verify the config with `--dry-run`, download UCI Dota2, and train both roster models in a capped single-seed CPU pilot:

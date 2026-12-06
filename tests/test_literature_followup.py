@@ -64,8 +64,8 @@ def test_adjacent_and_blocked_transfers_have_a_distinct_endpoint_or_an_explicit_
                 row[field] for field in ("shuach_task", "comparator", "evidence")
             )
         else:
-            assert row["transfer_status"] == "needs_distinct_inputs"
-            assert not row["evidence"]
+            assert row["record"] == "191" and row["transfer_status"] == "excluded_no_data"
+            assert not any(row[field] for field in ("shuach_task", "comparator", "evidence"))
 
 
 def test_author_verifier_and_transferred_jump_limits_have_separate_counts():
@@ -84,7 +84,7 @@ def test_author_verifier_and_transferred_jump_limits_have_separate_counts():
         tiers = group["tier_by_jump_budget"].values()
         assert sum(t["span_4_success"] for t in tiers) == author_passed
         assert all(t["span_1_success"] <= t["span_2_success"] <= t["span_4_success"] for t in tiers)
-    assert rows["191"]["transfer_status"] == "needs_distinct_inputs"
+    assert rows["191"]["transfer_status"] == "excluded_no_data"
 
 
 def test_randomized_gate_interval_uses_all_assigned_players():

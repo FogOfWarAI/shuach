@@ -1,0 +1,265 @@
+{
+  "report_sha256": "c2a755e8f75df1a02d241db7078dd26e4dc0a9002542b1aec45c4a24b81876f0",
+  "archived_hero_adapter_sha256": "0a359286cfa798474656a67f70435ed224764aaf309236368b90504ad3cf7cd0",
+  "hero_config": {
+    "protocol": "final",
+    "data_root": "datasets",
+    "datasets": [
+      "uci-dota2",
+      "neuralac-dota2018",
+      "neuralac-lol"
+    ],
+    "models": [
+      "prior",
+      "logistic",
+      "fm",
+      "lightgbm",
+      "mlp",
+      "deepsets",
+      "neuralac"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "split_seed": 0,
+    "max_train_rows": null,
+    "max_eval_rows": null,
+    "training": {
+      "epochs": 30,
+      "batch_size": 2048,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 5,
+      "embedding_dim": 20,
+      "hidden_dim": 64,
+      "device": "cpu",
+      "threads": 4,
+      "max_trees": 500,
+      "tree_learning_rate": 0.05,
+      "tree_patience": 30,
+      "logistic_c": 1.0
+    },
+    "model_training": {
+      "fm": {
+        "device": "mps"
+      },
+      "mlp": {
+        "device": "mps"
+      },
+      "deepsets": {
+        "device": "mps"
+      },
+      "neuralac": {
+        "epochs": 50,
+        "batch_size": 1024,
+        "device": "cpu"
+      }
+    },
+    "protocol_note": "Frozen reference configuration before final-holdout evaluation; no test-guided tuning. NeuralAC follows paper bias-free bilinear attention, uses author-width 50 interaction MLP and dropout 0.2, but uses group splits and validation early stopping. This is an adapted protocol, not an exact reproduction of the original result table."
+  },
+  "rating_config": {
+    "protocol": "temporal_delayed_feedback",
+    "source": "datasets/raw/overwatch.jsonl",
+    "train_fraction": 0.7,
+    "valid_fraction": 0.15,
+    "feedback_delay_seconds": 0,
+    "models": [
+      "elo",
+      "trueskill",
+      "openskill"
+    ],
+    "separate_domains": [
+      false,
+      true
+    ],
+    "selection_note": "Reference hyperparameters frozen before test scoring. Three-class calibration fit only on completed validation events; previous test outcomes update the rating state only after declared availability. Timestamp semantics remain an explicit assumption."
+  },
+  "downloads": [
+    {
+      "id": "neuralac",
+      "url": "https://codeload.github.com/bigdata-ustc/NAC/zip/refs/heads/main",
+      "filename": "neuralac-main.zip",
+      "sha256": "b9ad0cf52bcd015bdb90b623dce02813d6731985e2febc784d84cd3785df3d7a"
+    },
+    {
+      "id": "overwatch",
+      "url": "https://zenodo.org/records/10359600/files/overwatch.jsonl?download=1",
+      "filename": "overwatch.jsonl",
+      "sha256": "ffefc2e77e5769e79f25951af70c04bdda56fa2c7934067a823a76a1400b5d1a"
+    },
+    {
+      "id": "uci-dota2",
+      "url": "https://archive.ics.uci.edu/static/public/367/dota2+games+results.zip",
+      "filename": "uci-dota2.zip",
+      "sha256": "5bf3d2fe75c55ffba506f4aaee0d88684aa8e651f622ff32a0ec7928ae476717"
+    }
+  ],
+  "heroes": {
+    "neuralac-dota2018": {
+      "deepsets": [
+        0.6750781016054472,
+        0.6750994980898102,
+        0.6749751633619673,
+        0.6751110339621031,
+        0.6752432686229219
+      ],
+      "fm": [
+        0.6698217935963446,
+        0.6694505348768834,
+        0.6700904762419687,
+        0.6696341856209094,
+        0.6698032616803036
+      ],
+      "lightgbm": [
+        0.672364005280174,
+        0.672364005280174,
+        0.672364005280174,
+        0.672364005280174,
+        0.672364005280174
+      ],
+      "logistic": [
+        0.6749694491292245,
+        0.6749694491292245,
+        0.6749694491292245,
+        0.6749694491292245,
+        0.6749694491292245
+      ],
+      "mlp": [
+        0.6695811987097182,
+        0.6699382025896473,
+        0.6697350139761367,
+        0.6706835184600449,
+        0.6702350944370837
+      ],
+      "neuralac": [
+        0.663546051355586,
+        0.6635977316710586,
+        0.6634025581320971,
+        0.6634223545790621,
+        0.6631928081366256
+      ],
+      "prior": [
+        0.6931475316512926,
+        0.6931475316512926,
+        0.6931475316512926,
+        0.6931475316512926,
+        0.6931475316512926
+      ]
+    },
+    "neuralac-lol": {
+      "deepsets": [
+        0.6668987718121528,
+        0.6670724615285536,
+        0.6670999132019503,
+        0.6674135549181701,
+        0.6669326631082345
+      ],
+      "fm": [
+        0.6602938885978789,
+        0.6598906858939095,
+        0.6599843667448795,
+        0.6597738019975067,
+        0.660031168131121
+      ],
+      "lightgbm": [
+        0.6649995701237555,
+        0.6649995701237555,
+        0.6649995701237555,
+        0.6649995701237555,
+        0.6649995701237555
+      ],
+      "logistic": [
+        0.6668774035339265,
+        0.6668774035339265,
+        0.6668774035339265,
+        0.6668774035339265,
+        0.6668774035339265
+      ],
+      "mlp": [
+        0.6562286317847144,
+        0.6565078912112724,
+        0.6562891247314842,
+        0.6561552958794268,
+        0.6560309891562821
+      ],
+      "neuralac": [
+        0.6517291692079472,
+        0.6515264189671146,
+        0.6517437642220608,
+        0.6519364655195657,
+        0.6521592632557784
+      ],
+      "prior": [
+        0.6931587586025519,
+        0.6931587586025519,
+        0.6931587586025519,
+        0.6931587586025519,
+        0.6931587586025519
+      ]
+    },
+    "uci-dota2": {
+      "deepsets": [
+        0.6623660319649689,
+        0.6619375461795194,
+        0.6626806264759646,
+        0.6624362639579937,
+        0.6616784361361339
+      ],
+      "fm": [
+        0.6610663161801252,
+        0.6617191196161003,
+        0.6619599575311833,
+        0.6617891731291338,
+        0.6610582023820334
+      ],
+      "lightgbm": [
+        0.6647364554835233,
+        0.6647364554835233,
+        0.6647364554835233,
+        0.6647364554835233,
+        0.6647364554835233
+      ],
+      "logistic": [
+        0.6623173739123649,
+        0.6623173739123649,
+        0.6623173739123649,
+        0.6623173739123649,
+        0.6623173739123649
+      ],
+      "mlp": [
+        0.6616333246069735,
+        0.6619238483187231,
+        0.6615165133719958,
+        0.6624669458368175,
+        0.6616268833875667
+      ],
+      "neuralac": [
+        0.6675497872818118,
+        0.666686700892221,
+        0.6672048618982224,
+        0.6673219262071737,
+        0.6670664110671626
+      ],
+      "prior": [
+        0.6909008763553928,
+        0.6909008763553928,
+        0.6909008763553928,
+        0.6909008763553928,
+        0.6909008763553928
+      ]
+    }
+  },
+  "ratings": {
+    "calibrated_prior-pooled": 0.7610951750421161,
+    "elo-pooled": 0.760494698147029,
+    "elo-separate": 0.7606153129298855,
+    "openskill-pooled": 0.7604889891111682,
+    "openskill-separate": 0.7603642367429654,
+    "trueskill-pooled": 0.7609419843216159,
+    "trueskill-separate": 0.7607100079598198
+  }
+}

@@ -28,12 +28,15 @@ from .models.ratings import DEFAULT_RATING_MODELS, RATING_MODELS, REPLAY_MODELS
 from .runner import code_hash, write_json
 
 
-def replay(events, model_name, separate_domains=False):
+def replay(events, model_name, separate_domains=False, *, model_factory=None):
     """All predictions at t precede feedback with availability >= t.
 
     Updates use state at feedback delivery, including when games overlap. Event
     row IDs break equal-delivery-time ties deterministically; they are not model
     features. Counts describe completed, observed history, not account age.
+    An optional zero-argument model_factory supplies a fresh rating state per
+    domain. Its features(teams) returns a scalar pregame score, and its
+    update(teams, outcome) consumes a delivered loss (0), draw (1) or win (2).
     """
     models, pending = {}, []
     counts, domain_counts = defaultdict(int), defaultdict(int)
@@ -42,7 +45,8 @@ def replay(events, model_name, separate_domains=False):
     def model_for(event):
         domain = event.domain if separate_domains else 0
         if domain not in models:
-            models[domain] = REPLAY_MODELS[model_name]()
+            factory = REPLAY_MODELS[model_name] if model_factory is None else model_factory
+            models[domain] = factory()
         return models[domain]
 
     def update(event):
