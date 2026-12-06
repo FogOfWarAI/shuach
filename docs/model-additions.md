@@ -9,7 +9,15 @@ This walkthrough compares four native models available through `outcome-benchmar
 | `openskill_bt_full` | OpenSkill's Bradley–Terry full-pairing update for player skill means and uncertainties. | `overwatch-ratings` |
 | `openskill_tm_full` | OpenSkill's Thurstone–Mosteller full-pairing update on the same player event stream. | `overwatch-ratings` |
 
-The full offline comparison includes Signed Hero, Set Transformer, GAE, NRT and NCT on three roster datasets with five seeds each. The Overwatch comparison replays PIE, Elo, TrueSkill and OpenSkill on the same loss/draw/win fixtures with the same feedback times. [Main tables and protocol](../benchmarks/matched/README.md)
+The full offline comparison includes Signed Hero, Set Transformer, GAE (`gae`), NRT (`nrt`), and NCT (`NeuralCounterTable`) on three roster datasets with five seeds each. The Overwatch comparison replays PIE, Elo, TrueSkill, and OpenSkill on the same loss/draw/win fixtures with the same feedback times. [Main tables and protocol](../benchmarks/matched/README.md) · [All model architecture diagrams](model-cards.md)
+
+![Roster additive and tabular baselines](assets/models/roster-baselines.svg)
+
+![Roster Set Transformer architecture](assets/models/set-transformer.svg)
+
+![Game Avatar Embedding (GAE) architecture](assets/models/gae.svg)
+
+![Neural Rating Table (NRT) and Neural Counter Table (NCT) architecture](assets/models/nrt-nct.svg)
 
 ## Train on UCI, then score a new lineup
 
@@ -46,6 +54,8 @@ for name in ("signed_hero", "set_transformer"):
 
 Install the `rating` extra, fetch the Overwatch dataset, and replay all three OpenSkill update rules on the exact same chronological stream:
 
+![Online player rating systems and delayed-feedback replay](assets/models/online-ratings.svg)
+
 ```bash
 python -m pip install -e '.[rating]'
 gamematch fetch-data overwatch --data-root datasets
@@ -64,7 +74,9 @@ The citations below cover the Set Transformer baseline, the OpenSkill library an
 
 - **Signed hero effects (`signed_hero`):** Inspired by the draft-only additive model in the [Dota 2 Draft AI study](https://github.com/jbaptiste-q/dota2-draft-win-prediction) (which also documents a failed temporal readiness check). Shuach implements the shared additive form independently in PyTorch under its own datasets, optimizer, and split protocol; the upstream study's numbers apply strictly to its own data.
 - **Set Transformer (`set_transformer`):** Adapts attention-based set encoding ([ICML paper](https://proceedings.mlr.press/v97/lee19d.html) · [authors' code](https://github.com/juho-lee/set_transformer)) into a compact two-team PyTorch encoder with shared per-team weights and a single learned pooling query.
+- **Game Avatar Embedding (`gae`):** Implements [Chen et al. (2018), Eqs. 1–3](https://doi.org/10.48550/arXiv.1803.10402) with shared avatar embeddings, intra-team bilinear synergy `P`, and skew-symmetric inter-team opposition `Q − Qᵀ`.
+- **Neural Rating Table (`nrt`) & Neural Counter Table (`NeuralCounterTable`):** Implements [Lin et al. (TMLR 2024), Figs. 2–3](https://openreview.net/forum?id=2D36otXvBE) for transitive composition ratings plus a `K = 27` VQ-codebook antisymmetric counter residual on a frozen base.
 - **OpenSkill backends:** Both new rating IDs wrap the optional `openskill` library directly alongside the original `openskill` (Plackett–Luce) entry ([OpenSkill API](https://openskill.me/en/v6.0.0/api/openskill/models/index.html) · [JOSS paper](https://joss.theoj.org/papers/10.21105/joss.05901)).
 - **Why Guan & Tung (2026) is not included here:** Their [September 2026 LoL preprint](https://arxiv.org/abs/2609.08060) relies on persistent pro-team IDs, recent same-side records, and first-pick draft information—fields absent from static hero exports, which would require a dedicated adapter.
 
-<!-- bib: draftai settransformer openskill weng2011 guantung -->
+<!-- bib: draftai settransformer gae nrtnct openskill weng2011 guantung -->

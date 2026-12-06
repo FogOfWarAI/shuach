@@ -31,7 +31,10 @@ SYMBOL_PAPERS = {
     "models.heroes.DeepSets": "deepsets",
     "models.heroes.RosterSetTransformer": "settransformer",
     "models.heroes.MLP": "backprop",
-    "models.heroes.make_model": "fm deepsets settransformer neuralac",
+    "models.heroes.make_model": "fm deepsets settransformer gae nrtnct neuralac",
+    "models.compositions.GameAvatarEmbedding": "gae",
+    "models.compositions.NeuralRatingTable": "nrtnct",
+    "models.compositions.NeuralCounterTable": "nrtnct",
     "models.neuralac.NeuralAC": "neuralac",
     "models.history.HistoryDeepSets": "deepsets",
     "models.history.make_history_model": "deepsets cupid champ omninet",
@@ -40,8 +43,11 @@ SYMBOL_PAPERS = {
     "models.omninet.OwO": "cupid champ omninet",
     "models.omninet.MMRNet": "quickskill omninet",
     "models.ratings.TeamElo": "elo",
+    "models.ratings.GlickoDuel": "glickman1999",
     "models.ratings.TrueSkillRating": "trueskill",
     "models.ratings.OpenSkillRating": "openskill weng2011",
+    "models.yuksel.YukselDuel": "yuksel2024",
+    "models.hypernode_svr.hypernode_svr_skills": "hypernode",
     "models.skill.SnapshotBaseline": "gru transformer",
     "models.skill.make_skill_model": "gru transformer quickskill",
     "models.ordinal.OrdinalMLP": "ordinal",
@@ -49,6 +55,39 @@ SYMBOL_PAPERS = {
     "models.tabular.train_tabular": "logistic lightgbm",
     "evaluation.calibration.fit_binary_calibration": "temperature",
     "evaluation.calibration.apply_binary_calibration": "temperature",
+}
+
+# Architecture diagrams rendered directly on generated Python API reference pages.
+SYMBOL_DIAGRAMS = {
+    "models.heroes.Linear": ("roster-baselines.svg", "Roster additive and tabular baselines"),
+    "models.heroes.SignedHero": ("roster-baselines.svg", "SignedHero shared-weight roster model"),
+    "models.heroes.FactorizationMachine": ("factorization-machine.svg", "Factorization Machine architecture"),
+    "models.heroes.MLP": ("roster-baselines.svg", "Roster MLP architecture"),
+    "models.heroes.DeepSets": ("deepsets.svg", "Deep Sets architecture"),
+    "models.heroes.RosterSetTransformer": ("set-transformer.svg", "Roster Set Transformer architecture"),
+    "models.compositions.GameAvatarEmbedding": ("gae.svg", "Game Avatar Embedding (GAE) architecture"),
+    "models.compositions.NeuralRatingTable": ("nrt-nct.svg", "Neural Rating Table (NRT) and NCT architecture"),
+    "models.compositions.NeuralCounterTable": ("nrt-nct.svg", "Neural Counter Table (NCT) architecture"),
+    "models.neuralac.NeuralAC": ("neuralac.svg", "NeuralAC architecture"),
+    "models.history.HistoryDeepSets": ("deepsets.svg", "History and Static Deep Sets architecture"),
+    "models.omninet.OmniEncoder": ("omni-encoder.svg", "OmniEncoder architecture"),
+    "models.omninet.OwO": [
+        ("owo.svg", "OwO (CUPID) player-history architecture"),
+        ("dawn.svg", "DAWN (CHAMP) domain-aware player-history architecture"),
+    ],
+    "models.omninet.MMRNet": ("mmrnet-skill.svg", "MMR-Net (QuickSkill) architecture"),
+    "models.skill.SnapshotBaseline": ("mmrnet-skill.svg", "Snapshot future-rating baseline architectures"),
+    "models.ordinal.OrdinalMLP": ("ordinal-mlp.svg", "Ordinal MLP cumulative-link architecture"),
+    "models.pie.PIERating": ("pie-rating.svg", "PIE multi-entity evaluation architecture"),
+    "models.survey_team_effects.MonotoneTeamRating": ("pie-rating.svg", "MonotoneTeamRating and PIE comparison"),
+    "models.ratings.TeamElo": ("online-ratings.svg", "Online rating delayed-feedback replay"),
+    "models.ratings.GlickoDuel": ("online-ratings.svg", "Glicko-1 duel rating replay"),
+    "models.ratings.TrueSkillRating": ("online-ratings.svg", "TrueSkill rating replay"),
+    "models.ratings.OpenSkillRating": ("online-ratings.svg", "OpenSkill rating replay"),
+    "models.yuksel.YukselDuel": ("online-ratings.svg", "Yuksel duel rating replay"),
+    "models.hypernode_svr.hypernode_svr_skills": ("hypernode-svr.svg", "Hypernode Graph Laplacian SVR architecture"),
+    "models.participation.NextDayParticipation": ("participation.svg", "Next-day participation forecast pipeline"),
+    "models.tabular.train_tabular": ("roster-baselines.svg", "Tabular Logistic and LightGBM baselines"),
 }
 
 
@@ -85,6 +124,7 @@ def bibtex_blocks(keys, papers):
 def on_files(files, config):
     papers = read_papers()
     pending_symbols = set(SYMBOL_PAPERS)
+    pending_diagrams = set(SYMBOL_DIAGRAMS)
     files.remove(files.get_file_from_path("reference/index.md"))
     sections = {key: [] for key in GROUPS}
     for path in sorted(PACKAGE.rglob("*.py")):
@@ -114,6 +154,14 @@ def on_files(files, config):
         for node in symbols:
             detail.append(f"::: {module}.{node.name}")
             symbol = ".".join((*parts, node.name))
+            diagram = SYMBOL_DIAGRAMS.get(symbol)
+            if diagram:
+                items = diagram if isinstance(diagram, list) else [diagram]
+                for svg_name, alt_text in items:
+                    if not (ROOT / "docs" / "assets" / "models" / svg_name).is_file():
+                        raise ValueError(f"Missing model architecture diagram: {svg_name}")
+                    detail.append(f"![{alt_text}](../assets/models/{svg_name})")
+                pending_diagrams.remove(symbol)
             keys = SYMBOL_PAPERS.get(symbol)
             if keys:
                 detail.append(bibtex_blocks(keys, papers))
@@ -133,6 +181,8 @@ def on_files(files, config):
         )
     if pending_symbols:
         raise ValueError(f"BibTeX citations reference missing API symbols: {sorted(pending_symbols)}")
+    if pending_diagrams:
+        raise ValueError(f"Model diagrams reference missing API symbols: {sorted(pending_diagrams)}")
     index = [
         "# Python API reference",
         "Search by symbol or module. Select an entry for its signature and implementation documentation.",

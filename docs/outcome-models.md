@@ -21,13 +21,13 @@ The outcome and future-rating catalog lists **37 model IDs**: 33 base models/bas
 
 | Input profile | Target | Compatible estimators | Execution route |
 | --- | --- | --- | --- |
-| **Hero rosters** | Binary loss/win | Prior, Linear, Signed Hero, Logistic, LightGBM, FM, MLP, Deep Sets, Set Transformer, NeuralAC (+ 4 variants) | Unified native runner |
+| **Hero rosters** | Binary loss/win | Prior, Linear, Signed Hero, Logistic, LightGBM, FM, MLP, Deep Sets, Set Transformer, GAE, NRT, NeuralAC (+ 4 variants) | Unified native runner |
 | **Overwatch history** | Loss / draw / win | Static Deep Sets, History Deep Sets, OwO Transformer, OwO, DAWN | Unified native runner (all 3 classes retained) |
 | **LoL player history** | Binary loss/win | History Deep Sets, OwO, aggregated Logistic / LightGBM | Separate frozen research drivers |
 | **LoL player history** | Binary loss/win | Static Deep Sets, OwO Transformer, DAWN | General model API only (full dataset driver not yet integrated) |
 | **DBD context** | Ordered 0–4 eliminations | Prior, History Frequency, Logistic, LightGBM, MLP, Ordinal MLP | Unified native runner |
 | **Overwatch event replay** | Loss / draw / win | Elo, TrueSkill, OpenSkill (Plackett–Luce, Bradley–Terry full, Thurstone–Mosteller full) | Unified native runner with delayed state updates |
-| **Individual duel replay** | Expected left-side points (`0`, `0.5`, `1`) | Elo, Glicko-1 | [Lichess fixed-clock experiment](../benchmarks/duels/README.md) & event replay API |
+| **Individual duel replay** | Expected left-side points (`0`, `0.5`, `1`) | Elo, Glicko-1, Yuksel incremental, Yuksel zero-sum | [Lichess fixed-clock experiment](../benchmarks/duels/README.md) & event replay API |
 
 **Key rules:**
 - **Future-rating regression stays separate:** Future observed-rating models run under `skill-benchmark`; their continuous rating target must never be conflated with a match-outcome label or accuracy score.
@@ -36,7 +36,11 @@ The outcome and future-rating catalog lists **37 model IDs**: 33 base models/bas
 
 ## History models without game-specific class assumptions
 
-`build_history_outcome_model` constructs history networks from an explicit `HistoryOutcomeSpec`, supporting both binary 5v5 and three-class 6v6 tasks through the same API:
+`build_history_outcome_model` constructs history networks from an explicit `HistoryOutcomeSpec`, supporting both binary 5v5 and three-class 6v6 tasks through the same API. See [Model implementation cards](model-cards.md) for architecture diagrams of every model family.
+
+![OwO (CUPID) player-history architecture](assets/models/owo.svg)
+
+![DAWN (CHAMP) domain-aware player-history architecture](assets/models/dawn.svg)
 
 ```python
 from gamematch.models.outcomes import HistoryOutcomeSpec, build_history_outcome_model

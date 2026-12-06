@@ -39,6 +39,8 @@ assert after[1] > before[1] and np.isclose(after.sum(), 1)
 
 ## 按论文计算 PIE 评级
 
+![PIE 多实体置换不变评估架构图](assets/models/pie-rating.svg)
+
 从 `gamematch.models.pie` 导入 `PIERating`。先给玩家分配从零开始的整数 ID。单人赛在所有对手之间计算自注意力；团队赛分别在各队内部计算队员评分和 sigmoid 权重。两队可以有不同人数，用 `-1` 填充空位。训练时使用 logits 计算交叉熵，预测胜率时沿最后一维做 softmax。下例用三位玩家组成两队，第二队获胜后更新参数。
 
 ```pycon
@@ -106,6 +108,8 @@ assert run["unserved"] == [3] and run["total_wait"] == 10
 更多对比实验见 [队列与分配实验](../benchmarks/reproduction/followup/allocation/README.md)。
 
 ## 从已完成比赛估计个人技能
+
+![超节点图拉普拉斯 SVR 技能估计架构图](assets/models/hypernode-svr.svg)
 
 `gamematch.models.hypernode_svr.hypernode_svr_skills(fixtures, *, regularization=16, C=1.0, epsilon=0.1)` 根据已完成的带分差比赛估计每个玩家的连续技能值，返回 `{玩家 ID: 技能值}` 字典。
 

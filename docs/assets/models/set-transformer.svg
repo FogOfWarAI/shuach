@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="500" viewBox="0 0 1020 500" role="img">
+  <rect x="1" y="1" width="1018" height="498" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="24" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#112D37">Roster Set Transformer — SAB Self-Attention + PMA Seed Pooling</text>
+  <text x="24" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569">Faithful to Lee et al. (ICML 2019), Fig. 1: permutation-equivariant Set Attention Block (SAB) → learned Seed Query Pooling (PMA₁) shared across sides</text>
+  <rect x="877" y="16" width="119" height="24" rx="12" fill="#112D37"/>
+  <text x="936.5" y="31.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#FFFFFF">Roster Outcome</text>
+  <line x1="20" y1="60" x2="1000" y2="60" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="22.0" y="74.0" width="152.0" height="368.0" rx="10" fill="#FAFCFD" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="34.0" y="92.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#112D37">Team Roster Set</text>
+  <rect x="42.0" y="112.0" width="112.0" height="36.0" rx="7" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.25"/>
+  <text x="98.0" y="133.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#0C447C">Hero e_1 ∈ ℝ^W</text>
+  <rect x="42.0" y="166.0" width="112.0" height="36.0" rx="7" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.25"/>
+  <text x="98.0" y="187.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#0C447C">Hero e_2 ∈ ℝ^W</text>
+  <rect x="42.0" y="220.0" width="112.0" height="36.0" rx="7" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.25"/>
+  <text x="98.0" y="241.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#0C447C">Hero e_3 ∈ ℝ^W</text>
+  <rect x="42.0" y="274.0" width="112.0" height="36.0" rx="7" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.25"/>
+  <text x="98.0" y="295.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#0C447C">Hero e_4 ∈ ℝ^W</text>
+  <rect x="42.0" y="328.0" width="112.0" height="36.0" rx="7" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.25"/>
+  <text x="98.0" y="349.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#0C447C">Hero e_5 ∈ ℝ^W</text>
+  <text x="98.0" y="404.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#0C447C">No positional</text>
+  <text x="98.0" y="418.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="400" fill="#475569">encoding (set)</text>
+  <rect x="196.0" y="74.0" width="250.0" height="368.0" rx="10" fill="#FAFCFD" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="208.0" y="92.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#112D37">Encoder: SAB(X) = MAB(X, X)</text>
+  <rect x="218.0" y="114.0" width="206.0" height="62.0" rx="8" fill="#F3EEFF" stroke="#7C5CBF" stroke-width="1.25"/>
+  <text x="321.0" y="135.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="600" fill="#3B1F7A">Multihead Self-Attention</text>
+  <text x="321.0" y="148.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#5B3E96">2 heads, width W = 2·d</text>
+  <text x="321.0" y="161.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#5B3E96">Q = K = V = X  (all 5 heroes)</text>
+  <rect x="218.0" y="198.0" width="206.0" height="34.0" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
+  <text x="321.0" y="218.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1E293B">Add &amp; LayerNorm  (Residual)</text>
+  <rect x="218.0" y="254.0" width="206.0" height="56.0" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.25"/>
+  <text x="321.0" y="278.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#085041">Row-wise FFN  (rFF)</text>
+  <text x="321.0" y="292.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#0F6E56">Linear(W→H) → ReLU → Linear(H→W)</text>
+  <rect x="218.0" y="332.0" width="206.0" height="34.0" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
+  <text x="321.0" y="352.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="600" fill="#1E293B">Add &amp; LayerNorm  (Residual)</text>
+  <text x="321.0" y="398.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#085041">Output Z = [z₁ … z₅] ∈ ℝ^{5×W}</text>
+  <text x="321.0" y="414.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#475569">Permutation-equivariant hero states</text>
+  <line x1="174.0" y1="236.0" x2="191.3" y2="236.0" stroke="#378ADD" stroke-width="1.4"/>
+  <polygon points="196.0,236.0 190.4,239.2 190.4,232.8" fill="#378ADD"/>
+  <line x1="321.0" y1="176.0" x2="321.0" y2="193.3" stroke="#7C5CBF" stroke-width="1.35"/>
+  <polygon points="321.0,198.0 317.8,192.4 324.2,192.4" fill="#7C5CBF"/>
+  <line x1="321.0" y1="232.0" x2="321.0" y2="249.3" stroke="#64748B" stroke-width="1.35"/>
+  <polygon points="321.0,254.0 317.8,248.4 324.2,248.4" fill="#64748B"/>
+  <line x1="321.0" y1="310.0" x2="321.0" y2="327.3" stroke="#1D9E75" stroke-width="1.35"/>
+  <polygon points="321.0,332.0 317.8,326.4 324.2,326.4" fill="#1D9E75"/>
+  <rect x="468.0" y="74.0" width="258.0" height="368.0" rx="10" fill="#FAFCFD" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="480.0" y="92.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#112D37">Decoder: PMA₁(Z) = MAB(S, Z)</text>
+  <circle cx="498.0" cy="348.0" r="15.0" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.3"/>
+  <text x="498.0" y="351.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#085041">z_1</text>
+  <circle cx="548.0" cy="348.0" r="15.0" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.3"/>
+  <text x="548.0" y="351.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#085041">z_2</text>
+  <circle cx="598.0" cy="348.0" r="15.0" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.3"/>
+  <text x="598.0" y="351.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#085041">z_3</text>
+  <circle cx="648.0" cy="348.0" r="15.0" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.3"/>
+  <text x="648.0" y="351.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#085041">z_4</text>
+  <circle cx="698.0" cy="348.0" r="15.0" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.3"/>
+  <text x="698.0" y="351.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#085041">z_5</text>
+  <text x="598.0" y="380.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#085041">Keys &amp; Values  K = V = Z</text>
+  <rect x="518.0" y="114.0" width="160.0" height="44.0" rx="8" fill="#F3EEFF" stroke="#7C5CBF" stroke-width="1.25"/>
+  <text x="598.0" y="132.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#3B1F7A">Learned Seed Query  S</text>
+  <text x="598.0" y="146.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.7" font-weight="400" fill="#5B3E96">nn.Parameter (1 × 1 × W)</text>
+  <rect x="494.0" y="204.0" width="208.0" height="64.0" rx="8" fill="#F3EEFF" stroke="#7C5CBF" stroke-width="1.25"/>
+  <text x="598.0" y="226.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#3B1F7A">Multihead Cross-Attention</text>
+  <text x="598.0" y="239.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#5B3E96">Q = S,  K = V = Z  (2 heads)</text>
+  <text x="598.0" y="252.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#5B3E96">h_team = LayerNorm(S + attn)</text>
+  <line x1="598.0" y1="158.0" x2="598.0" y2="199.3" stroke="#7C5CBF" stroke-width="1.4"/>
+  <polygon points="598.0,204.0 594.8,198.4 601.2,198.4" fill="#7C5CBF"/>
+  <text x="612.0" y="185.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#3B1F7A">Q</text>
+  <line x1="498.0" y1="333.0" x2="595.0" y2="270.0" stroke="#1D9E75" stroke-width="1.1"/>
+  <polygon points="598.0,268.0 595.7,272.5 593.0,268.3" fill="#1D9E75"/>
+  <line x1="548.0" y1="333.0" x2="595.8" y2="270.9" stroke="#1D9E75" stroke-width="1.1"/>
+  <polygon points="598.0,268.0 597.3,273.0 593.4,269.9" fill="#1D9E75"/>
+  <line x1="598.0" y1="333.0" x2="598.0" y2="271.6" stroke="#1D9E75" stroke-width="1.1"/>
+  <polygon points="598.0,268.0 600.5,272.3 595.5,272.3" fill="#1D9E75"/>
+  <line x1="648.0" y1="333.0" x2="600.2" y2="270.9" stroke="#1D9E75" stroke-width="1.1"/>
+  <polygon points="598.0,268.0 602.6,269.9 598.7,273.0" fill="#1D9E75"/>
+  <line x1="698.0" y1="333.0" x2="601.0" y2="270.0" stroke="#1D9E75" stroke-width="1.1"/>
+  <polygon points="598.0,268.0 603.0,268.3 600.3,272.5" fill="#1D9E75"/>
+  <text x="598.0" y="412.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="400" fill="#5B3E96">Permutation-invariant team vector h ∈ ℝ^W</text>
+  <line x1="446.0" y1="348.0" x2="478.3" y2="348.0" stroke="#1D9E75" stroke-width="1.4"/>
+  <polygon points="483.0,348.0 477.4,351.2 477.4,344.8" fill="#1D9E75"/>
+  <rect x="748.0" y="74.0" width="250.0" height="368.0" rx="10" fill="#FAFCFD" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="760.0" y="92.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#112D37">Shared Sides → Readout</text>
+  <rect x="774.0" y="122.0" width="198.0" height="46.0" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.25"/>
+  <text x="873.0" y="141.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0C447C">Team Left Embedding  h_L</text>
+  <text x="873.0" y="155.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.7" font-weight="400" fill="#185FA5">SAB + PMA₁ (shared weights)</text>
+  <rect x="774.0" y="186.0" width="198.0" height="46.0" rx="8" fill="#FDF2F4" stroke="#C84B5B" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <text x="873.0" y="205.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#7F1D2C">Team Right Embedding  h_R</text>
+  <text x="873.0" y="219.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.7" font-weight="400" fill="#9B2C3E">SAB + PMA₁ (shared weights)</text>
+  <rect x="774.0" y="260.0" width="198.0" height="38.0" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
+  <text x="873.0" y="275.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#1E293B">Side-Ordered Concat [h_L, h_R]</text>
+  <text x="873.0" y="289.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#475569">∈ ℝ^{2W}  (learns side bias)</text>
+  <line x1="873.0" y1="171.2" x2="873.0" y2="182.8" stroke="#64748B" stroke-width="1.0" stroke-dasharray="4 3"/>
+  <polygon points="873.0,186.0 870.8,182.1 875.2,182.1" fill="#64748B"/>
+  <polygon points="873.0,168.0 875.2,171.9 870.8,171.9" fill="#64748B"/>
+  <path d="M 774.0,145.0 L 760.0,145.0 L 760.0,279.0 L 769.3,279.0" fill="none" stroke="#378ADD" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="774.0,279.0 768.4,282.2 768.4,275.8" fill="#378ADD"/>
+  <line x1="873.0" y1="232.0" x2="873.0" y2="255.3" stroke="#C84B5B" stroke-width="1.2"/>
+  <polygon points="873.0,260.0 869.8,254.4 876.2,254.4" fill="#C84B5B"/>
+  <rect x="774.0" y="332.0" width="198.0" height="66.0" rx="8" fill="#FFF4E6" stroke="#D97706" stroke-width="1.25"/>
+  <text x="873.0" y="355.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#7C2D12">2-Layer MLP Head</text>
+  <text x="873.0" y="368.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#9A3412">Linear(2W→H) → ReLU</text>
+  <text x="873.0" y="381.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#9A3412">Linear(H→1) → Left-Win Logit</text>
+  <line x1="873.0" y1="298.0" x2="873.0" y2="327.3" stroke="#D97706" stroke-width="1.4"/>
+  <polygon points="873.0,332.0 869.8,326.4 876.2,326.4" fill="#D97706"/>
+  <line x1="726.0" y1="236.0" x2="743.3" y2="236.0" stroke="#7C5CBF" stroke-width="1.4"/>
+  <polygon points="748.0,236.0 742.4,239.2 742.4,232.8" fill="#7C5CBF"/>
+  <rect x="20" y="458" width="980" height="28" rx="7" fill="#F1EFE8" stroke="#C9C6BC" stroke-width="0.9"/>
+  <text x="32" y="475.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#3F3F3C">Shuach: gamematch.models.heroes.RosterSetTransformer (catalog 'set_transformer')  |  width = 2 × embedding_dim, 2 attention heads, no positional encoding</text>
+</svg>

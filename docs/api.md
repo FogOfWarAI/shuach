@@ -81,11 +81,13 @@ To train the two hero models above, follow the [worked model comparison](model-a
 | **Build a raw network** | `gamematch.models.make_model` | Takes a model ID and vocabulary size. Expects **encoded** `int64` rosters shaped `[matches, 2, 5]` and outputs one raw logit per match (apply sigmoid once to get a probability). |
 | **Predict from a saved run** | `gamematch.inference.HeroPredictor` | Pass the trained seed directory to the constructor. `predict(rosters)` accepts **raw integer hero IDs** of shape `[matches, 2, 5]` and returns win probabilities directly. |
 
-Keep the model directory inside its original run tree so `HeroPredictor` can locate the saved vocabulary. In the returned array `p`, a value like `p[i] == 0.7` means the model estimates a 70% chance that the **first (left)** side in row `i` wins. See the [saved predictor guide](inference-api.md) for imports, directory layout, and a complete example.
+Keep the model directory inside its original run tree so `HeroPredictor` can locate the saved vocabulary. In the returned array `p`, a value like `p[i] == 0.7` means the model estimates a 70% chance that the **first (left)** side in row `i` wins. See the [saved predictor guide](inference-api.md) for imports, directory layout, and a complete example, or browse [Model implementation cards](model-cards.md) for architecture diagrams of every model family.
 
 ## Rating adapters
 
-`gamematch.models.ratings` provides `TeamElo()`, `TrueSkillRating()`, and `OpenSkillRating(algorithm="PlackettLuce")`. Install the `rating` extra for TrueSkill and OpenSkill. OpenSkill also accepts `BradleyTerryFull` and `ThurstoneMostellerFull` (see [model additions](model-additions.md) for their catalog IDs in JSON configs).
+![Online player rating systems and delayed-feedback replay](assets/models/online-ratings.svg)
+
+`gamematch.models.ratings` provides `TeamElo()`, `GlickoDuel()`, `TrueSkillRating()`, and `OpenSkillRating(algorithm="PlackettLuce")`. Install the `rating` extra for TrueSkill and OpenSkill. OpenSkill also accepts `BradleyTerryFull` and `ThurstoneMostellerFull` (see [model additions](model-additions.md) for their catalog IDs in JSON configs).
 
 | Operation | Behavior |
 | --- | --- |

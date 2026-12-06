@@ -34,24 +34,51 @@ Use this reference when building a new data adapter, modifying a neural architec
 
 ## Outcome and sequence models
 
-See [Model papers and BibTeX](papers.md) and [Model implementation cards](model-cards.md) for paper origins and Shuach's adaptations.
+See [Model papers and BibTeX](papers.md) and [Model implementation cards](model-cards.md) for paper origins, full architecture diagrams, and Shuach's adaptations.
 
-- **`gamematch.models.make_model(name, vocab_size, embedding_dim=20, hidden_dim=64, dropout=None, interaction_hidden=50)`**: builds a PyTorch binary roster model (`linear`, `signed_hero`, `fm`, `mlp`, `deepsets`, `set_transformer`, `neuralac`, or named NeuralAC ablations). Accepts `LongTensor [B, 2, 5]` and outputs binary logits `[B]` (apply sigmoid for probabilities). Tabular models (`prior`, `logistic`, `lightgbm`) are runner options rather than neural factory keys. Passing `dropout=None` preserves reference defaults (`0.2` for NeuralAC, `0.0` for MLP/Deep Sets); an explicit value sets activation dropout.
+- **`gamematch.models.make_model(name, vocab_size, embedding_dim=20, hidden_dim=64, dropout=None, interaction_hidden=50)`**: builds a PyTorch binary roster model (`linear`, `signed_hero`, `fm`, `mlp`, `deepsets`, `set_transformer`, `gae`, `nrt`, `neuralac`, or named NeuralAC ablations). Accepts `LongTensor [B, 2, 5]` and outputs binary logits `[B]` (apply sigmoid for probabilities). Tabular models (`prior`, `logistic`, `lightgbm`) are runner options rather than neural factory keys. Passing `dropout=None` preserves reference defaults (`0.2` for NeuralAC, `0.0` for MLP/Deep Sets); an explicit value sets activation dropout.
+- **`gamematch.models.compositions.GameAvatarEmbedding(vocab, width=16)` (`gae`)**: bilinear avatar synergy and skew-symmetric opposition model (Chen et al., 2018, Eqs. 1–3) mapping `[B, 2, 5]` rosters to antisymmetric left-win logits `[B]`.
+
+![Game Avatar Embedding (GAE) architecture](assets/models/gae.svg)
+
+- **`gamematch.models.compositions.NeuralRatingTable(vocab, hidden=128)` (`nrt`) & `NeuralCounterTable(vocab, hidden=128, categories=27)`**: two-stage composition model (Lin et al., TMLR 2024). NRT learns transitive composition log-strengths from count vectors; NCT trains on a frozen NRT using a `K = 27` VQ codebook and antisymmetric `tanh` decoder to predict cyclic counter residuals in `(-1, 1)`.
+
+![Neural Rating Table (NRT) and Neural Counter Table (NCT) architecture](assets/models/nrt-nct.svg)
+
 - **`NeuralAC(vocab_size, embedding_dim=20, interaction_hidden=50, dropout=0.2, cooperation=True, competition=True, attention=True, attention_bias=False)`**: 5v5 rosters only; disabling a component freezes its unused parameters. `attention_bias=False` matches the paper equations, while `True` matches the released author code's extra bias terms.
 
-<!-- bib: neuralac fm deepsets settransformer -->
+![NeuralAC architecture](assets/models/neuralac.svg)
+
+<!-- bib: neuralac fm deepsets settransformer gae nrtnct -->
 
 - **`gamematch.models.omninet.OmniEncoder(width=32, heads=4, layers=2, dropout=0.1, omni=True)`**: maps `[B, T, width]` → `[B, T, width]` using boolean mask `valid [B, T]` (`omni=False` disables cross-layer meta-attention; empty masked sequences return zeros).
+
+![OmniEncoder cross-layer attention architecture](assets/models/omni-encoder.svg)
+
 - **`OwO(history_features, static_features, team_size=5, history_length=10, width=32, heads=4, layers=2, dropout=0.1, classes=2, domains=0, domain_features=0, context_tokens=2, ordered_slots=True, omni=True, pooling="global", norm_first=False)`**: takes history, static, and mask tensors plus optional `domain [B]` and continuous domain attributes, returning class logits `[B, classes]`.
-  - Setting `domains > 0` enables DAWN-style domain context.
+  - Setting `domains > 0` enables DAWN-style domain context (`DAKE`).
   - `ordered_slots=True` preserves position-sensitive slots; for unordered teams, `pooling="global"` averages all tokens whereas `pooling="team"` (an explicit adaptation) averages within each side/view to retain four ordered summary tokens. `norm_first` selects pre- vs. post-layer normalization.
+
+![OwO (CUPID) player-history architecture](assets/models/owo.svg)
+
+![DAWN (CHAMP) domain-aware player-history architecture](assets/models/dawn.svg)
+
 - **`make_history_model(name, history_features, static_features, team_size, steps, config)`**: builds `static_deepsets`, `history_deepsets`, `owo_transformer`, `owo`, or `dawn` under the three-class public contract. **Watch out:** Deep Sets variants read `config["deepsets_dropout"]` (default `0.0` to preserve the reference runner), whereas attention models read `config["dropout"]`. The HPO engine maps its selected dropout automatically, but direct callers must set `deepsets_dropout` explicitly.
 - **`MMRNet(features, hero_vocab, steps=12, width=160, heads=10, layers=6, dropout=0.1, omni=True)` & `make_skill_model(name, features, hero_vocab, config)`**: `MMRNet` takes `snapshots [B, steps, features]`, `lineups [B, 2, P]`, and `valid [B, steps]`, returning scalar standardized future-rating residuals `[B]`. `make_skill_model` constructs `mlp`, `gru`, `transformer`, or `mmrnet` (note that reference benchmark widths and original paper defaults are intentionally distinct).
+
+![MMR-Net (QuickSkill) and snapshot future-rating architectures](assets/models/mmrnet-skill.svg)
+
 - **`gamematch.models.ordinal.OrdinalMLP(features, hidden=64, classes=5, dropout=0.0)`**: monotone cumulative-link ordinal head returning normalized log probabilities (converted to 5 class probabilities by the asymmetric runner).
 
-References: OwO originates in CUPID, domain-conditioned DAWN in CHAMP, cross-layer attention in OmniNet, MMR-Net in QuickSkill, and the ordinal link head in McCullagh (1980):
+![Ordinal MLP cumulative-link architecture](assets/models/ordinal-mlp.svg)
 
-<!-- bib: cupid champ omninet quickskill ordinal -->
+- **`gamematch.models.pie.PIERating(num_players, dimension=8, layers=1)`**: permutation-invariant set-attention evaluator (Yan et al., IEEE CoG 2025, Eqs. 1–8). `player_logits(ids)` scores competing individuals; `team_logits(ids)` sums sigmoid-weighted within-team member ratings (`-1` pads unequal rosters). See [Survey API (中文)](survey-api.md) for runnable examples.
+
+![PIE permutation-invariant multi-entity evaluation architecture](assets/models/pie-rating.svg)
+
+References: OwO originates in CUPID, domain-conditioned DAWN in CHAMP, cross-layer attention in OmniNet, MMR-Net in QuickSkill, the ordinal link head in McCullagh (1980), and PIE in Yan et al. (2025):
+
+<!-- bib: cupid champ omninet quickskill ordinal yan2025pie -->
 
 ## Evaluation
 

@@ -7,9 +7,11 @@
 - **NeuralAC** models individual hero strength alongside cooperation and competition interactions.
 - **Deep Sets** and **Set Transformer** motivate our permutation-invariant team encoders (Shuach adapts Set Transformer with a shared per-team encoder and one learned pooling query per side).
 - **Factorization Machines** provide the pairwise interaction baseline.
+- **GAE** models shared avatar embeddings with bilinear intra-team synergy and skew-symmetric inter-team opposition.
+- **NRT & NCT** decompose composition matchups into transitive Bradley–Terry ratings plus a vector-quantized antisymmetric counter residual.
 - **Signed Hero** learns one shared weight per hero across sides, following the additive draft formulation studied in the Dota 2 Draft AI project.
 
-<!-- bib: neuralac deepsets settransformer fm draftai -->
+<!-- bib: neuralac deepsets settransformer fm gae nrtnct draftai -->
 
 ## Player histories and future ratings
 
@@ -23,8 +25,9 @@
 - **PIE** evaluates competing players with set attention and scores a team as the sum of its members’ weighted ratings. [Reproduction and offline comparisons](../benchmarks/reproduction/followup/predictions/README.md#paper-pie)
 - Team ratings include mean-team **Elo**, **TrueSkill**, and **OpenSkill** (cite both the OpenSkill software paper and **Weng & Lin** for its approximate online update rules).
 - Individual duel ratings and recent-result opponent selection draw from **Glickman** (Glicko-1) and **Yuksel** (target win probability and adjacent pairing).
+- **Hypernode Graph Laplacian SVR** (Ricatte, Gilleron & Tommasi) infers batch player skills from signed score margins via the Moore–Penrose pseudoinverse kernel of the hypernode Laplacian.
 
-<!-- bib: yan2025pie elo trueskill openskill weng2011 glickman1999 yuksel2024 -->
+<!-- bib: yan2025pie elo trueskill openskill weng2011 glickman1999 yuksel2024 hypernode -->
 
 ## Prediction baselines and calibration
 
