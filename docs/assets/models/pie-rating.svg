@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="540" viewBox="0 0 1020 540" role="img">
+  <rect x="1" y="1" width="1018" height="538" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="24" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#112D37">PIE Rating — Permutation-Equivariant Contextual Player &amp; Team Rating</text>
+  <text x="24" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#475569">Faithful to Yan et al. (IEEE CoG 2025), Eqs. 1–8: shared player skill vectors → dual masked set self-attention encoders → monotone team score Σ w_i r_i</text>
+  <rect x="836" y="16" width="160" height="24" rx="12" fill="#112D37"/>
+  <text x="916.0" y="31.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#FFFFFF">Team &amp; Player Rating</text>
+  <line x1="20" y1="60" x2="1000" y2="60" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="22.0" y="74.0" width="212.0" height="408.0" rx="10" fill="#FAFCFD" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="34.0" y="92.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#112D37">Variable-Size Set Input</text>
+  <rect x="46.0" y="114.0" width="164.0" height="34.0" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.25"/>
+  <text x="128.0" y="134.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0C447C">p₁</text>
+  <rect x="46.0" y="168.0" width="164.0" height="34.0" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.25"/>
+  <text x="128.0" y="188.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0C447C">p₂</text>
+  <text x="128.0" y="212.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#64748B">⋮</text>
+  <rect x="46.0" y="222.0" width="164.0" height="34.0" rx="8" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.25"/>
+  <text x="128.0" y="242.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0C447C">p_m</text>
+  <rect x="46.0" y="276.0" width="164.0" height="34.0" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <text x="128.0" y="296.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#1E293B">pad (−1)</text>
+  <rect x="38.0" y="348.0" width="180.0" height="56.0" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.25"/>
+  <text x="128.0" y="366.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="600" fill="#085041">Shared Skill Table</text>
+  <text x="128.0" y="379.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#0F6E56">Embedding(N+1, d)</text>
+  <text x="128.0" y="392.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#0F6E56">padding_idx = 0  (ids + 1)</text>
+  <line x1="128.0" y1="314.0" x2="128.0" y2="343.3" stroke="#378ADD" stroke-width="1.35"/>
+  <polygon points="128.0,348.0 124.8,342.4 131.2,342.4" fill="#378ADD"/>
+  <text x="128.0" y="424.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#475569">Mask: present = (ids ≠ −1)</text>
+  <text x="128.0" y="440.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#64748B">No positional encoding →</text>
+  <text x="128.0" y="453.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#0F6E56">exact permutation equivariance</text>
+  <path d="M 218.0,376.0 L 254.0,376.0 L 254.0,178.0 L 275.3,178.0" fill="none" stroke="#1D9E75" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="280.0,178.0 274.4,181.2 274.4,174.8" fill="#1D9E75"/>
+  <path d="M 254.0,376.0 L 254.0,378.0 L 275.3,378.0" fill="none" stroke="#7C5CBF" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="280.0,378.0 274.4,381.2 274.4,374.8" fill="#7C5CBF"/>
+  <rect x="280.0" y="74.0" width="418.0" height="198.0" rx="10" fill="#FAFCFD" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="292.0" y="92.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#112D37">Contextual Rating Encoder  (_SetEncoder → r_i)</text>
+  <rect x="298.0" y="108.0" width="224.0" height="106.0" rx="8" fill="#F3EEFF" stroke="#7C5CBF" stroke-width="1.25"/>
+  <text x="410.0" y="138.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#3B1F7A">Masked Set Self-Attention × L</text>
+  <text x="410.0" y="151.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#5B3E96">Q, K, V = Linear(d → 3d)</text>
+  <text x="410.0" y="164.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#5B3E96">scores = QKᵀ / √d  (mask pad → −∞)</text>
+  <text x="410.0" y="177.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#5B3E96">Add &amp; LayerNorm(x + attn·V)</text>
+  <text x="410.0" y="190.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#5B3E96">Add &amp; LayerNorm(x + ReLU-FFN(x))</text>
+  <circle cx="338.0" cy="246.0" r="11.0" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.3"/>
+  <text x="338.0" y="249.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#0C447C">e1</text>
+  <circle cx="386.0" cy="246.0" r="11.0" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.3"/>
+  <text x="386.0" y="249.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#0C447C">e2</text>
+  <circle cx="434.0" cy="246.0" r="11.0" fill="#E6F1FB" stroke="#378ADD" stroke-width="1.3"/>
+  <text x="434.0" y="249.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#0C447C">e3</text>
+  <circle cx="482.0" cy="246.0" r="11.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.3"/>
+  <text x="482.0" y="249.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1E293B">×</text>
+  <path d="M 346.0,237.0 Q 362.0,220.0 375.9,234.8" fill="none" stroke="#7C5CBF" stroke-width="1.1"/>
+  <polygon points="378.0,237.0 373.7,235.7 377.0,232.6" fill="#7C5CBF"/>
+  <path d="M 394.0,237.0 Q 410.0,220.0 423.9,234.8" fill="none" stroke="#7C5CBF" stroke-width="1.1"/>
+  <polygon points="426.0,237.0 421.7,235.7 425.0,232.6" fill="#7C5CBF"/>
+  <path d="M 346.0,255.0 Q 386.0,270.0 423.1,256.1" fill="none" stroke="#7C5CBF" stroke-width="1.1"/>
+  <polygon points="426.0,255.0 423.1,258.5 421.6,254.3" fill="#7C5CBF"/>
+  <rect x="550.0" y="128.0" width="132.0" height="66.0" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.25"/>
+  <text x="616.0" y="151.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#085041">Linear(d → 1)</text>
+  <text x="616.0" y="164.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#0F6E56">Member Ratings</text>
+  <text x="616.0" y="177.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#0F6E56">(r₁, r₂, …, r_m, 0)</text>
+  <line x1="522.0" y1="161.0" x2="545.3" y2="161.0" stroke="#7C5CBF" stroke-width="1.35"/>
+  <polygon points="550.0,161.0 544.4,164.2 544.4,157.8" fill="#7C5CBF"/>
+  <rect x="280.0" y="286.0" width="418.0" height="196.0" rx="10" fill="#FAFCFD" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="292.0" y="304.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#112D37">Contextual Weight Encoder  (_SetEncoder + σ → w_i)</text>
+  <rect x="298.0" y="322.0" width="224.0" height="100.0" rx="8" fill="#F3EEFF" stroke="#7C5CBF" stroke-width="1.25"/>
+  <text x="410.0" y="356.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#3B1F7A">Masked Set Self-Attention × L</text>
+  <text x="410.0" y="369.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#5B3E96">Independent QKV + FFN parameters</text>
+  <text x="410.0" y="382.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#5B3E96">Within-team context attention</text>
+  <text x="410.0" y="395.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#5B3E96">Padded slots masked to −∞</text>
+  <rect x="550.0" y="336.0" width="132.0" height="72.0" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.25"/>
+  <text x="616.0" y="356.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#085041">Linear(d → 1) + σ</text>
+  <text x="616.0" y="369.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#0F6E56">Positive Weights</text>
+  <text x="616.0" y="382.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#0F6E56">(w₁, w₂, …, w_m, 0)</text>
+  <text x="616.0" y="395.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="400" fill="#0F6E56">w_i ∈ (0, 1)</text>
+  <line x1="522.0" y1="372.0" x2="545.3" y2="372.0" stroke="#7C5CBF" stroke-width="1.35"/>
+  <polygon points="550.0,372.0 544.4,375.2 544.4,368.8" fill="#7C5CBF"/>
+  <text x="488.0" y="456.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="600" fill="#085041">Positive w_i &gt; 0 guarantees monotonicity: raising any player's r_i raises R_t</text>
+  <rect x="718.0" y="74.0" width="280.0" height="408.0" rx="10" fill="#FAFCFD" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="730.0" y="92.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#112D37">Dual Rating Protocols</text>
+  <rect x="738.0" y="114.0" width="240.0" height="88.0" rx="8" fill="#FFF4E6" stroke="#D97706" stroke-width="1.25"/>
+  <text x="858.0" y="142.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="600" fill="#7C2D12">Player Protocol  (1v1 / FFA, Eq. 4)</text>
+  <text x="858.0" y="155.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#9A3412">player_logits(ids)  [pad → −∞]</text>
+  <text x="858.0" y="168.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#9A3412">Softmax over competing players</text>
+  <text x="858.0" y="181.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#9A3412">P(player i wins) = softmax(r)_i</text>
+  <line x1="682.0" y1="158.0" x2="733.3" y2="158.0" stroke="#D97706" stroke-width="1.4"/>
+  <polygon points="738.0,158.0 732.4,161.2 732.4,154.8" fill="#D97706"/>
+  <circle cx="762.0" cy="314.0" r="13.0" fill="#F3EEFF" stroke="#7C5CBF" stroke-width="1.2"/>
+  <text x="762.0" y="318.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#3B1F7A">⊙</text>
+  <path d="M 682.0,182.0 L 706.0,182.0 L 706.0,306.0 L 744.3,306.0" fill="none" stroke="#1D9E75" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="749.0,306.0 743.4,309.2 743.4,302.8" fill="#1D9E75"/>
+  <path d="M 682.0,372.0 L 706.0,372.0 L 706.0,322.0 L 744.3,322.0" fill="none" stroke="#1D9E75" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="749.0,322.0 743.4,325.2 743.4,318.8" fill="#1D9E75"/>
+  <rect x="796.0" y="278.0" width="182.0" height="72.0" rx="8" fill="#E1F5EE" stroke="#1D9E75" stroke-width="1.25"/>
+  <text x="887.0" y="304.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="600" fill="#085041">Monotone Team Score</text>
+  <text x="887.0" y="317.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" font-weight="400" fill="#0F6E56">R_t = Σ_{i ∈ team t} w_i · r_i</text>
+  <text x="887.0" y="330.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" font-weight="400" fill="#0F6E56">(computed per team t)</text>
+  <line x1="775.0" y1="314.0" x2="791.3" y2="314.0" stroke="#7C5CBF" stroke-width="1.35"/>
+  <polygon points="796.0,314.0 790.4,317.2 790.4,310.8" fill="#7C5CBF"/>
+  <rect x="738.0" y="384.0" width="240.0" height="76.0" rx="8" fill="#FFF4E6" stroke="#D97706" stroke-width="1.25"/>
+  <text x="858.0" y="406.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="600" fill="#7C2D12">Team Protocol  (Eq. 7)</text>
+  <text x="858.0" y="419.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#9A3412">team_logits(ids)  →  (..., teams)</text>
+  <text x="858.0" y="432.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#9A3412">Softmax over teams (2 or more)</text>
+  <text x="858.0" y="445.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="400" fill="#9A3412">Trained with cross-entropy loss</text>
+  <line x1="887.0" y1="350.0" x2="887.0" y2="379.3" stroke="#D97706" stroke-width="1.4"/>
+  <polygon points="887.0,384.0 883.8,378.4 890.2,378.4" fill="#D97706"/>
+  <rect x="20" y="498" width="980" height="28" rx="7" fill="#F1EFE8" stroke="#C9C6BC" stroke-width="0.9"/>
+  <text x="32" y="515.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#3F3F3C">Shuach: gamematch.models.pie.PIERating (player_logits Eq. 4; team_components/team_logits Eqs. 5–7)  |  Companion MonotoneTeamRating uses log-mean-exp pooling</text>
+</svg>

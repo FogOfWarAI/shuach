@@ -78,8 +78,19 @@ def bibtex_blocks(keys, papers):
     return "\n\n".join(blocks)
 
 
+def architecture_section(body):
+    """Render the versioned walkthrough from a page one level below docs/."""
+    body = body.strip().replace("](model-api-signatures.md", "](../model-api-signatures.md")
+    body = re.sub(r" · (\[[^\]]+\]\(assets/models/)", r"\n\n!\1", body)
+    return "## 模型结构（复现版本）\n\n" + body.replace("](assets/models/", "](../assets/models/")
+
+
 def on_files(files, config):
     papers = read_papers()
+    guide_text = (ROOT / "docs/model-structures.md").read_text(encoding="utf-8")
+    structures = dict(re.findall(
+        r"^### `(gamematch[.\w]+)`\n+(.*?)(?=^#{2,3} |\Z)", guide_text, re.M | re.S
+    ))
     pending_symbols = set(SYMBOL_PAPERS)
     files.remove(files.get_file_from_path("reference/index.md"))
     sections = {key: [] for key in GROUPS}
@@ -100,6 +111,8 @@ def on_files(files, config):
         title, guide = GROUPS[group]
         slug = "-".join(parts)
         detail = [f"# `{module}`", f"[API index](index.md) · [{title} guide](../{guide}.md)"]
+        if module in structures:
+            detail.append(architecture_section(structures.pop(module)))
         entries = []
         for node in symbols:
             detail.append(f"::: {module}.{node.name}")
@@ -121,11 +134,23 @@ def on_files(files, config):
             f'<div class="api-module" data-name="{module}" markdown="1">\n\n'
             f'[`{module}`]({slug}.md)\n\n' + "\n".join(entries) + "\n\n</div>"
         )
+    # The default branch publishes these module guides alongside its own installed API.
+    for module, body in structures.items():
+        parts = module.split(".")[1:]
+        slug = "-".join(parts)
+        group = parts[0] if parts[0] in GROUPS else "research"
+        content = f"# `{module}`\n\n[API index](index.md)\n\n" + architecture_section(body)
+        files.append(File.generated(config, f"reference/{slug}.md", content=content))
+        sections[group].append(
+            f'<div class="api-module" data-name="{module}" markdown="1">\n\n'
+            f'[`{module}`]({slug}.md) · 复现版本\n\n</div>'
+        )
     if pending_symbols:
         raise ValueError(f"BibTeX citations reference missing API symbols: {sorted(pending_symbols)}")
     index = [
         "# Python API reference",
         "Search by symbol or module. Select an entry for its signature and implementation documentation.",
+        "[模型结构与源码片段](../model-structures.md) · [复现版本模型 API](../model-api-signatures.md)",
         "[Model papers and BibTeX](../papers.md) · [Download the bibliography](../models.bib)",
         '<label class="api-filter" for="api-query">Filter the API index'
         '<input id="api-query" type="search" placeholder="e.g. exact_balance or HeroPredictor"></label>'

@@ -5,6 +5,7 @@ recursive-include docs *.md
 include docs/models.bib
 include docs/assets/shuach-match.png
 include docs/assets/feature-framework.svg
+recursive-include docs/assets/models *.svg
 recursive-include examples *.py *.json
 recursive-include benchmarks *.json
 recursive-include tests *.py

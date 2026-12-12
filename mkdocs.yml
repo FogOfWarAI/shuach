@@ -66,9 +66,12 @@ nav:
       - Saved predictors: inference-api.md
       - Research API: research-api.md
       - Model cards: model-cards.md
+      - Model structures (中文): model-structures.md
+      - Reproduction model signatures: model-api-signatures.md
       - Papers and BibTeX: papers.md
   - CLI: cli.md
   - 中文:
       - 中文入门: start-zh.md
       - 从阵容到评估: pipeline-zh.md
       - 中文 API: api-zh.md
+      - 文献方法 API: survey-api.md
