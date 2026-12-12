@@ -79,7 +79,6 @@ SYMBOL_DIAGRAMS = {
     "models.skill.SnapshotBaseline": ("mmrnet-skill.svg", "Snapshot future-rating baseline architectures"),
     "models.ordinal.OrdinalMLP": ("ordinal-mlp.svg", "Ordinal MLP cumulative-link architecture"),
     "models.pie.PIERating": ("pie-rating.svg", "PIE multi-entity evaluation architecture"),
-    "models.survey_team_effects.MonotoneTeamRating": ("pie-rating.svg", "MonotoneTeamRating and PIE comparison"),
     "models.ratings.TeamElo": ("online-ratings.svg", "Online rating delayed-feedback replay"),
     "models.ratings.GlickoDuel": ("online-ratings.svg", "Glicko-1 duel rating replay"),
     "models.ratings.TrueSkillRating": ("online-ratings.svg", "TrueSkill rating replay"),
@@ -123,20 +122,27 @@ def bibtex_blocks(keys, papers):
 
 def on_files(files, config):
     papers = read_papers()
+    guide = (ROOT / "docs" / "model-structures.md").read_text(encoding="utf-8")
+    structures = dict(re.findall(
+        r"^### `(gamematch[.\w]+)`\n+(.*?)(?=^#{2,3} |\Z)", guide, re.M | re.S
+    ))
     pending_symbols = set(SYMBOL_PAPERS)
     pending_diagrams = set(SYMBOL_DIAGRAMS)
     files.remove(files.get_file_from_path("reference/index.md"))
     sections = {key: [] for key in GROUPS}
     for path in sorted(PACKAGE.rglob("*.py")):
-        if path.stem.startswith("_") or path.stem == "cli":
+        model_package = path == PACKAGE / "models" / "__init__.py"
+        if (path.stem.startswith("_") and not model_package) or path.stem == "cli":
             continue
         parts = path.relative_to(PACKAGE).with_suffix("").parts
+        if model_package:
+            parts = parts[:-1]
         module = ".".join(("gamematch", *parts))
         symbols = [
             node for node in ast.parse(path.read_text(encoding="utf-8")).body
             if isinstance(node, (ast.ClassDef, ast.FunctionDef)) and not node.name.startswith("_")
         ]
-        if not symbols:
+        if not symbols and not model_package:
             continue
         group = parts[0] if parts[0] in GROUPS else "research"
         if path.stem == "indexed_inference":
@@ -144,6 +150,12 @@ def on_files(files, config):
         title, guide = GROUPS[group]
         slug = "-".join(parts)
         detail = [f"# `{module}`", f"[API index](index.md) · [{title} guide](../{guide}.md)"]
+        if group == "models" or module in structures:
+            body = structures.pop(module).strip()
+            # Source links in the shared guide are one level closer to the repository root.
+            body = body.replace("](../src/", "](../../src/")
+            body = body.replace("](assets/models/", "](../assets/models/")
+            detail.extend(["## 模型结构与实现", body])
         if module in {
             "gamematch.matching.active_pairs", "gamematch.matching.team_policies",
             "gamematch.models.hypernode_svr", "gamematch.models.survey_team_effects",
@@ -179,6 +191,8 @@ def on_files(files, config):
             f'<div class="api-module" data-name="{module}" markdown="1">\n\n'
             f'[`{module}`]({slug}.md)\n\n' + "\n".join(entries) + "\n\n</div>"
         )
+    if structures:
+        raise ValueError(f"Architecture guide references missing API modules: {sorted(structures)}")
     if pending_symbols:
         raise ValueError(f"BibTeX citations reference missing API symbols: {sorted(pending_symbols)}")
     if pending_diagrams:
@@ -187,7 +201,7 @@ def on_files(files, config):
         "# Python API reference",
         "Search by symbol or module. Select an entry for its signature and implementation documentation.",
         "[Model papers and BibTeX](../papers.md) · [Download the bibliography](../models.bib)",
-        "[文献方法与可运行示例](../survey-api.md)",
+        "[模型结构与源码片段](../model-structures.md) · [文献方法与可运行示例](../survey-api.md)",
         '<label class="api-filter" for="api-query">Filter the API index'
         '<input id="api-query" type="search" placeholder="e.g. exact_balance or HeroPredictor"></label>'
         '<p id="api-count" aria-live="polite"></p>',

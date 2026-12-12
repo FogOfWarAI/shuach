@@ -1,5 +1,7 @@
 # Model implementation cards
 
+[逐文件模型结构与源码片段](model-structures.md)
+
 Every experimental conclusion in Shuach is scoped to its supplied inputs, compute/search budget, and data split. The summary below describes the **fixed-configuration reference runs** and matched offline model comparisons (validation-only hyperparameter search is documented separately in [Hyperparameter search](hyperparameter-search.md)). Throughout these cards, we keep three claims strictly separate: architectural adaptation, numerical fidelity to reference equations, and reproduction of an original paper's published scores.
 
 > **Note on OwO and DAWN:** Both are outcome predictors whose distinction lies in their player-history input contract rather than a separate target task. See [Outcome models, inputs, and execution](outcome-models.md) for the executable catalog and compatibility API.

@@ -1,5 +1,7 @@
 # Python API guide
 
+[Model architecture walkthroughs and source excerpts (中文)](model-structures.md)
+
 Start from the data you have. To score a hero lineup with a trained predictor, two lists of five **hero IDs** are enough. To track **player ratings**, you also need persistent player IDs and timestamps telling when each previous outcome became available. [中文 API 指南](api-zh.md)
 
 | What you have | What you want | Entry point |

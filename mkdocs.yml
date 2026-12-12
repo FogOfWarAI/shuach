@@ -67,6 +67,7 @@ nav:
       - Saved predictors: inference-api.md
       - Research API: research-api.md
       - Model cards: model-cards.md
+      - Model structures (中文): model-structures.md
       - Papers and BibTeX: papers.md
   - CLI: cli.md
   - 中文:
