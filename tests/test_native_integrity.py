@@ -137,6 +137,9 @@ class NativeIntegrityTests(unittest.TestCase):
                 {"protocol": "pilot", "datasets": ["uci-dota2"], "models": ["prior"], "seeds": [0]},
             )
             run_benchmark(config, fixture.root, output)
+            report = (output / "report.md").read_text(encoding="utf-8")
+            self.assertIn("LogLoss \u2193", report)
+            self.assertIn("AUC \u2191", report)
             directory = output / "uci-dota2/seed-0-prior"
             files = {p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in directory.iterdir()}
             with patch("gamematch.runner.fit_one", side_effect=AssertionError("Unexpected refit")):
@@ -183,6 +186,26 @@ class NativeIntegrityTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "epochs"):
                     run_benchmark(config, root, root / "output")
             self.assertFalse((root / "output").exists())
+
+    def test_transient_windows_replacement_retries_the_same_file(self):
+        error = PermissionError("temporarily locked")
+        error.winerror = 32
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "result.json"
+            original = Path.replace
+            attempts = []
+
+            def replace(path, destination):
+                attempts.append(path)
+                if len(attempts) == 1:
+                    raise error
+                return original(path, destination)
+
+            with patch.object(Path, "replace", replace):
+                write_json(target, {"value": 1})
+            self.assertEqual(len(attempts), 2)
+            self.assertEqual(attempts[0], attempts[1])
+            self.assertEqual(json.loads(target.read_text()), {"value": 1})
 
     def test_concurrent_json_writes_and_failed_replacement(self):
         with tempfile.TemporaryDirectory() as temp:

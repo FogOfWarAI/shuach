@@ -1,0 +1,15 @@
+Across the 46 searched model--dataset groups, mean test score improves in 31 cases and stays flat or worsens in the remaining 15. The table below lists the lowest mean score per task (including unchanged reference baselines) as a quick summary, not a deployment recommendation.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrr}\toprule
+Task & Lowest observed mean & Fixed & Follow-up\\\midrule
+Dota2018 & NeuralAC & 0.66343 & 0.66293\\
+LoL & NeuralAC & 0.65182 & 0.65140\\
+UCI Dota2 & FM & 0.66152 & 0.66165\\
+Overwatch & History Deep Sets & 0.75718 & 0.75703\\
+DBD 2022 & Logistic & 1.56206 & 1.56206\\
+DBD 2023 & Logistic & 1.52735 & 1.52698\\
+Future rating & GRU & 1.12835 & 1.12968\\
+Synthetic additive & Deep Sets & 0.02267 & 0.01982\\
+Synthetic cooperative & MLP & 0.13900 & 0.13340\\
+\bottomrule\end{tabular}
+\caption{Best-scoring model per task after the broad search (NLL for classification, MAE for future rating, and hidden-oracle decision regret for synthetic tasks). The \emph{Fixed} column shows that same model's original fixed-budget score, not the original task leader; full per-seed results and selected configs are archived.}\end{table}

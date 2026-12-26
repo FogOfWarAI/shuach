@@ -6,9 +6,21 @@
 import hashlib
 import json
 import tempfile
+import time
 from pathlib import Path
 
 from .data.heroes import file_hash
+
+
+def code_hash():
+    """Return the SHA-256 digest of relative Python source paths and contents under the
+    installed gamematch package."""
+    digest = hashlib.sha256()
+    root = Path(__file__).parent
+    for path in sorted(root.rglob("*.py")):
+        digest.update(str(path.relative_to(root)).encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
 
 
 def write_json(path, value):
@@ -26,7 +38,15 @@ def write_json(path, value):
         ) as handle:
             temporary = Path(handle.name)
             handle.write(content)
-        temporary.replace(path)
+        # Windows can briefly deny replacement while another writer releases the file.
+        for attempt in range(7):
+            try:
+                temporary.replace(path)
+                break
+            except PermissionError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 6:
+                    raise
+                time.sleep(0.005 * 2**attempt)
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)

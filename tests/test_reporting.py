@@ -14,6 +14,20 @@ from gamematch.runner import render_report
 
 
 class ReportingTests(unittest.TestCase):
+    def test_utf8_dataset_survives_manifest_and_report_roundtrip(self):
+        with tempfile.TemporaryDirectory() as temp:
+            run = Path(temp)
+            name = "\u9635\u5bb9\u2193"
+            config = {"protocol": "pilot", "datasets": [name], "models": ["mlp"], "seeds": [0]}
+            manifest = json.dumps({"config": config, "status": "running"}, ensure_ascii=False)
+            (run / "manifest.json").write_bytes(manifest.encode("utf-8"))
+            folder = run / name / "seed-0-mlp"
+            folder.mkdir(parents=True)
+            record = {"dataset": name, "model": "mlp", "seed": 0, "metrics": {"log_loss": 0.4}}
+            (folder / "metrics.json").write_text(json.dumps(record), encoding="utf-8")
+            report = create_run_report(run)
+            self.assertIn(name, report.read_text(encoding="utf-8"))
+
     def test_all_tracks_preserve_inputs_and_separate_decision_rows(self):
         cases = [
             ("final", {"datasets": ["heroes"]}, "heroes", "mlp"),
@@ -102,7 +116,7 @@ class ReportingTests(unittest.TestCase):
             summary = json.loads(saved)
             self.assertIsNone(summary["summaries"][0]["metrics"]["log_loss"]["mean"])
             self.assertEqual(summary["missing_model_jobs"], [["overwatch", "history_deepsets", 1]])
-            self.assertIn("pending", (run / "report/report.md").read_text())
+            self.assertIn("pending", (run / "report/report.md").read_text(encoding="utf-8"))
             with self.assertRaises(ValueError):
                 render_report(run)
             for destination in [run, directory]:

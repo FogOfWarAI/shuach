@@ -71,7 +71,7 @@ class LeagueManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "twelve"):
             self.validate(missing)
 
-    def test_escaped_and_symlinked_paths_rejected(self):
+    def test_escaped_paths_rejected(self):
         for relative in [
             "../0000.parquet",
             "/tmp/0000.parquet",
@@ -82,10 +82,17 @@ class LeagueManifestTests(unittest.TestCase):
                 manifest["files"][0]["file"] = relative
                 with self.assertRaisesRegex(ValueError, "path"):
                     self.validate(manifest)
+
+    def test_symlinked_path_rejected(self):
         target = self.root / "datasets/raw/leagueData/0000.parquet"
         outside = self.root / "outside.parquet"
         target.rename(outside)
-        target.symlink_to(outside)
+        try:
+            target.symlink_to(outside)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) == 1314:
+                self.skipTest("Windows requires symlink privileges for this fixture")
+            raise
         with self.assertRaisesRegex(ValueError, "inside"):
             self.validate()
 

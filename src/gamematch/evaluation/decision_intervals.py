@@ -14,7 +14,42 @@ from pathlib import Path
 
 import numpy as np
 
-from .comparison import paired_cluster_bootstrap
+
+def world_lobby_bootstrap(delta, replicates, seed):
+    """Resample worlds, then independently draw lobbies for each selected world."""
+    if type(replicates) is not int or replicates < 100:
+        raise ValueError("At least 100 bootstrap replicates are required")
+    delta = np.asarray(delta, dtype=float)
+    if delta.ndim != 2 or min(delta.shape) < 2:
+        raise ValueError("Require at least two worlds and two lobbies per world")
+    if not np.isfinite(delta).all():
+        raise ValueError("Decision regrets must be finite")
+    worlds, lobbies = delta.shape
+    # A lobby index is local to one world. Sort after forming paired differences
+    # so a row permutation cannot affect even the finite Monte Carlo estimate.
+    ordered = np.sort(delta, axis=1)
+    rng = np.random.default_rng(seed)
+    draws = np.empty(replicates)
+    for i in range(replicates):
+        selected = rng.integers(worlds, size=(worlds, 1))
+        rows = rng.integers(lobbies, size=(worlds, lobbies))
+        draws[i] = ordered[selected, rows].mean()
+    means = ordered.mean(axis=1)
+    return {
+        "metric": "decision_regret",
+        "delta_first_minus_second": float(means.mean()),
+        "interval_level": 0.95,
+        "percentile_interval": np.quantile(draws, [0.025, 0.975]).tolist(),
+        "n_examples": lobbies,
+        "n_seed_pairs": worlds,
+        "n_clusters": worlds * lobbies,
+        "paired_seed_mean_differences": means.tolist(),
+        "paired_seed_sample_sd": float(means.std(ddof=1)),
+        "replicates": replicates,
+        "bootstrap_seed": seed,
+        "method": "hierarchical bootstrap of worlds and lobbies within each world",
+        "estimand": "mean across worlds of within-lobby paired regret differences",
+    }
 
 
 def build_decision_confidence(output, replicates=1000, seed=0):
@@ -47,9 +82,13 @@ def build_decision_confidence(output, replicates=1000, seed=0):
                 if not key.endswith("_regret"):
                     continue
                 variant, solver = key[: -len("_regret")].rsplit("_", 1)
-                grouped[(kind, parts[1], variant, solver)][world_seed] = np.asarray(
-                    handle[key], dtype=np.float64
-                )
+                values = np.asarray(handle[key], dtype=np.float64)
+                if values.ndim != 1 or not np.isfinite(values).all():
+                    raise ValueError(f"Invalid per-lobby regret vector: {path}/{key}")
+                bucket = grouped[(kind, parts[1], variant, solver)]
+                if world_seed in bucket:
+                    raise ValueError(f"Duplicate world seed: {path}/{key}")
+                bucket[world_seed] = values
 
     def stacked(by_seed):
         seeds = sorted(by_seed)
@@ -68,12 +107,7 @@ def build_decision_confidence(output, replicates=1000, seed=0):
             entry["status"] = "insufficient_or_unaligned_seed_replicates"
             intervals.append(entry)
             continue
-        entry.update(
-            paired_cluster_bootstrap(
-                delta, np.arange(delta.shape[1]), replicates=replicates, seed=seed,
-                metric="decision_regret",
-            )
-        )
+        entry.update(world_lobby_bootstrap(delta, replicates, seed))
         entry["status"] = "estimated"
         entry["single_group_interval"] = True
         entry["estimand"] = (
@@ -86,35 +120,29 @@ def build_decision_confidence(output, replicates=1000, seed=0):
     for kind, model, variant in sorted({(k, m, v) for k, m, v, _ in grouped}):
         exact = grouped.get((kind, model, variant, "exact"), {})
         random = grouped.get((kind, model, variant, "random"), {})
-        deltas = []
-        for world_seed in sorted(set(exact) & set(random)):
-            a, b = exact[world_seed], random[world_seed]
-            if len(a) != len(b):
-                deltas = []
-                break
-            deltas.append(a - b)
-        if len(deltas) < 2:
+        if set(exact) != set(random) or any(exact[s].shape != random[s].shape for s in exact):
             continue
-        delta = np.stack(deltas)
+        delta, seeds = stacked({s: exact[s] - random[s] for s in exact})
+        if delta is None:
+            continue
         contrasts.append(
             {
                 "identity": [kind, model, variant],
                 "comparison": "exact_minus_random",
-                "n_world_seeds": len(deltas),
+                "n_world_seeds": len(seeds),
+                "world_seeds": seeds,
                 "status": "estimated",
-                **paired_cluster_bootstrap(
-                    delta, np.arange(delta.shape[1]), replicates=replicates, seed=seed,
-                    metric="decision_regret",
-                ),
+                **world_lobby_bootstrap(delta, replicates, seed),
             }
         )
     return {
         "status": "completed",
-        "method": "paired training-seed / lobby-cluster percentile bootstrap (evaluation.comparison)",
+        "method": "hierarchical bootstrap of worlds and independent within-world lobbies",
         "interval_level": 0.95,
         "replicates": replicates,
         "bootstrap_seed": seed,
         "limitations": [
+            "Intervals condition on fitted scorers and the sampled synthetic worlds",
             "Synthetic known-mechanism evidence; not an online human trial",
             "Oracle regret uses the same hidden generator that produced the labels",
             "Exploratory marginal intervals; no multiple-comparison correction",

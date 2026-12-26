@@ -77,6 +77,7 @@ class LeagueNeuralTests(unittest.TestCase):
         self.protocol = "a" * 64
 
     def tearDown(self):
+        self.store.close()
         self.temporary.cleanup()
 
     def fit(self, name="history_deepsets", columns=None, tag="fit"):

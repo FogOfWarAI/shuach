@@ -1,0 +1,12 @@
+\begin{longtable}{@{}rrlrr@{}}
+\toprule
+Team size & Candidates & Implementation & Seconds & Traced peak MiB\\
+\midrule\endhead
+5 & 252 & Materialized & 0.0005 & 0.078\\
+5 & 252 & Stream, batch 256 & 0.0005 & 0.079\\
+8 & 12870 & Materialized & 0.0287 & 4.527\\
+8 & 12870 & Stream, batch 256 & 0.0280 & 0.387\\
+10 & 184756 & Materialized & 0.4773 & 70.758\\
+10 & 184756 & Stream, batch 256 & 0.4090 & 0.211\\
+\bottomrule
+\end{longtable}

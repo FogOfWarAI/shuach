@@ -183,6 +183,10 @@ class TuningEdgeContractTests(unittest.TestCase):
                 {}
                 if current is None
                 else {
+                    "player_id": np.arange(len(x)),
+                    "match_id": np.arange(len(x)) + start,
+                    "time": np.arange(len(x)) + start,
+                    "target_available_at": np.arange(len(x)) + start + 1,
                     "current_mu": np.asarray(current),
                     "y_true": np.asarray(current) + 3 + 2 * target,
                 }
@@ -311,6 +315,7 @@ class TuningEdgeContractTests(unittest.TestCase):
             player_id=np.arange(9),
             match_id=np.arange(9),
             time=np.arange(9),
+            target_available_at=np.arange(9) + 1,
             manifest={"fixture": "train transform isolation"},
         )
         masks = {name: np.arange(9) // 3 == i for i, name in enumerate(["train", "valid", "test"])}
@@ -387,7 +392,7 @@ class TuningEdgeContractTests(unittest.TestCase):
         np.savez(
             reference / "predictions.npz",
             row_id=bundle.parts["test"].row_id,
-            y_true=bundle.parts["test"].metadata["y_true"],
+            **bundle.parts["test"].metadata,
         )
         cfg = {"tabular": True, "threads": 1, "alpha": 0.0}
         output = self.root / "search"

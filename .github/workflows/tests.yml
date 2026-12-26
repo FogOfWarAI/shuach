@@ -72,6 +72,22 @@ jobs:
             dist/*.tar.gz
             reports/package-inspection.json
           if-no-files-found: error
+  windows-regression:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'torch>=2.3' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -e '.[neural,tabular,rating,dev]'
+      - name: Check Windows file handling, inference and split identity
+        shell: pwsh
+        run: |
+          foreach ($module in 'native_integrity','reporting','indexed_history','indexed_inference','league_neural','primary_identity','decision_intervals','decisions','dependency_diagnostics','acquisition','league_manifest') {
+            python -m unittest discover -s tests -p "test_$module.py" -v
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
   publish:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: cpu

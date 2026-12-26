@@ -19,13 +19,12 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .artifacts import completed_fit, seal_artifacts, verify_completions
+from .artifacts import code_hash, completed_fit, seal_artifacts, verify_completions, write_json
 from .configuration import runtime_identity
 from .data.events import load_overwatch, temporal_boundaries
 from .evaluation.binary import binary_metrics
 from .evaluation.multiclass import multiclass_metrics
 from .models.ratings import DEFAULT_RATING_MODELS, RATING_MODELS
-from .runner import code_hash, write_json
 
 
 def replay(events, model_name, separate_domains=False):

@@ -1,0 +1,1439 @@
+[
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "neuralac",
+    "missing_seed_pairs": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "mlp",
+    "evaluation_sha256": "dcc70c6a4fd38ec9f538fcd5fa760f5468a2b6e8df73bb1f8d12c73b8ff2b102",
+    "replay_scores": [
+      0.6700580221489092,
+      0.6684795751339848
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": -0.0015784470149242235,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0024101011205818405,
+          -0.0008014948770101556
+        ],
+        "n_examples": 57905,
+        "n_seed_pairs": 5,
+        "n_clusters": 57905,
+        "paired_seed_mean_differences": [
+          -0.0015276618760283825,
+          -0.0008515855795080268,
+          -0.0011947328173446989,
+          -0.0025542938862425963,
+          -0.0017639609154974129
+        ],
+        "paired_seed_sample_sd": 0.0006451425783537694,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.0003837179706216,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "fm",
+    "evaluation_sha256": "dcc70c6a4fd38ec9f538fcd5fa760f5468a2b6e8df73bb1f8d12c73b8ff2b102",
+    "replay_scores": [
+      0.6697600506401115,
+      0.6696502592180237
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": -0.0001097914220875753,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.00042624807560180704,
+          0.00018958002886514732
+        ],
+        "n_examples": 57905,
+        "n_seed_pairs": 5,
+        "n_clusters": 57905,
+        "paired_seed_mean_differences": [
+          -0.00017041817883131128,
+          0.0001889344697723788,
+          -0.0002941379365278835,
+          -4.452916666809358e-05,
+          -0.000228806298182967
+        ],
+        "paired_seed_sample_sd": 0.00019060436917966948,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 2.36829555966267e-10,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "deepsets",
+    "missing_seed_pairs": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "lightgbm",
+    "evaluation_sha256": "a6d7b16a9781170a0a74423c553b961abec1fa0a00140657aef66249d2926145",
+    "replay_scores": [
+      0.672364005280174,
+      0.6700764919513662
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": -0.002287513328807912,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.002712379809997824,
+          -0.0018617733977701369
+        ],
+        "n_examples": 57905,
+        "n_seed_pairs": 1,
+        "n_clusters": 57905,
+        "paired_seed_mean_differences": [
+          -0.002287513328807912
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 1.1102230246251565e-16,
+    "numerically_reproduced": true
+  },
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "logistic",
+    "evaluation_sha256": "a6d7b16a9781170a0a74423c553b961abec1fa0a00140657aef66249d2926145",
+    "replay_scores": [
+      0.6749694491292245,
+      0.6749695204941
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": 7.136487535791672e-08,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -5.102832591394472e-07,
+          6.169051749482764e-07
+        ],
+        "n_examples": 57905,
+        "n_seed_pairs": 1,
+        "n_clusters": 57905,
+        "paired_seed_mean_differences": [
+          7.136487535791672e-08
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 6.81490945625288e-18,
+    "numerically_reproduced": true
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "neuralac",
+    "missing_seed_pairs": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "deepsets",
+    "missing_seed_pairs": [
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "mlp",
+    "evaluation_sha256": "8ae853c8ab439c12a2e5bb534066f3ee65a2bd6b5e75fedd725daa5d4bc5fc18",
+    "replay_scores": [
+      0.6564176921415484,
+      0.6554356183980288
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": -0.000982073743519574,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0014931212952615852,
+          -0.0004594625728213643
+        ],
+        "n_examples": 75414,
+        "n_seed_pairs": 5,
+        "n_clusters": 75414,
+        "paired_seed_mean_differences": [
+          -0.0008473642106066982,
+          -0.0012842339361458747,
+          -0.0012996126271178053,
+          -0.0006606350044496721,
+          -0.0008185229392778192
+        ],
+        "paired_seed_sample_sd": 0.0002916976651455033,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.0001788076232448242,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "fm",
+    "evaluation_sha256": "8ae853c8ab439c12a2e5bb534066f3ee65a2bd6b5e75fedd725daa5d4bc5fc18",
+    "replay_scores": [
+      0.6599947826012336,
+      0.6599900374612818
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": -4.7451399517427304e-06,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0003062517277241735,
+          0.0002957096389074731
+        ],
+        "n_examples": 75414,
+        "n_seed_pairs": 5,
+        "n_clusters": 75414,
+        "paired_seed_mean_differences": [
+          -0.00037414041312556465,
+          0.00028080398585768356,
+          -2.5089868580159534e-05,
+          0.00017589946060780364,
+          -8.119886451847674e-05
+        ],
+        "paired_seed_sample_sd": 0.0002534179960007271,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 5.379648674772551e-10,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "lightgbm",
+    "evaluation_sha256": "78cc33a3342a6ff407152220bc4e93244b1cd5e293a8edd7521d65107a555043",
+    "replay_scores": [
+      0.6649995701237557,
+      0.6635938934494867
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": -0.0014056766742688918,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.001944406954717759,
+          -0.0008935730350679119
+        ],
+        "n_examples": 75414,
+        "n_seed_pairs": 1,
+        "n_clusters": 75414,
+        "paired_seed_mean_differences": [
+          -0.0014056766742688918
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 1.1102230246251565e-16,
+    "numerically_reproduced": true
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "logistic",
+    "evaluation_sha256": "78cc33a3342a6ff407152220bc4e93244b1cd5e293a8edd7521d65107a555043",
+    "replay_scores": [
+      0.6668774035339265,
+      0.6668768432331436
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": -5.603007830548478e-07,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -1.5006183630402987e-06,
+          3.8311659223763745e-07
+        ],
+        "n_examples": 75414,
+        "n_seed_pairs": 1,
+        "n_clusters": 75414,
+        "paired_seed_mean_differences": [
+          -5.603007830548478e-07
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 5.298191085075649e-19,
+    "numerically_reproduced": true
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "fm",
+    "evaluation_sha256": "405166dff67f5fe94c7381606097b2a4be321eda97b7e593be419fa509e16462",
+    "replay_scores": [
+      0.661518553829209,
+      0.661648136319735
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": 0.00012958249052597706,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0007245937996805758,
+          0.0008837462784446501
+        ],
+        "n_examples": 10294,
+        "n_seed_pairs": 5,
+        "n_clusters": 10294,
+        "paired_seed_mean_differences": [
+          2.750910552085686e-05,
+          8.1121090597527e-05,
+          -0.0001484932173746504,
+          9.503948565956598e-05,
+          0.0005927359882265861
+        ],
+        "paired_seed_sample_sd": 0.0002764950108733306,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 1.297573298374849e-09,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "deepsets",
+    "evaluation_sha256": "405166dff67f5fe94c7381606097b2a4be321eda97b7e593be419fa509e16462",
+    "replay_scores": [
+      0.6621207398655986,
+      0.6622531246592798
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": 0.00013238479368102868,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0006422951537885528,
+          0.0007997863340027318
+        ],
+        "n_examples": 10294,
+        "n_seed_pairs": 5,
+        "n_clusters": 10294,
+        "paired_seed_mean_differences": [
+          0.0009414889877384943,
+          0.00039661798264174037,
+          -0.000787795561299502,
+          -0.000671976929010379,
+          0.0007835894883347896
+        ],
+        "paired_seed_sample_sd": 0.0008127524217054063,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.0003362182352634217,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "mlp",
+    "evaluation_sha256": "405166dff67f5fe94c7381606097b2a4be321eda97b7e593be419fa509e16462",
+    "replay_scores": [
+      0.661788450729961,
+      0.662496747171309
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": 0.0007082964413479204,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.00014670667204002573,
+          0.0016382143433414762
+        ],
+        "n_examples": 10294,
+        "n_seed_pairs": 5,
+        "n_clusters": 10294,
+        "paired_seed_mean_differences": [
+          0.0005495570546730146,
+          0.0012944218955826296,
+          0.001600482991739191,
+          -0.0003189938899982334,
+          0.0004160141547430007
+        ],
+        "paired_seed_sample_sd": 0.0007591924067097772,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.00043739549827465215,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "lightgbm",
+    "evaluation_sha256": "49771a81ffed757a2228816a54e626221e05c1ebe45aaa1199c862875dc68b79",
+    "replay_scores": [
+      0.6647364554835233,
+      0.6623585347696315
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": -0.0023779207138918956,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0035834434437803826,
+          -0.0011258077737885935
+        ],
+        "n_examples": 10294,
+        "n_seed_pairs": 1,
+        "n_clusters": 10294,
+        "paired_seed_mean_differences": [
+          -0.0023779207138918956
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 8.673617379884035e-19,
+    "numerically_reproduced": true
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "logistic",
+    "evaluation_sha256": "49771a81ffed757a2228816a54e626221e05c1ebe45aaa1199c862875dc68b79",
+    "replay_scores": [
+      0.6623173739123649,
+      0.6625573115126282
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": 0.00023993760026340776,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0005641859453572184,
+          0.0010309884372927119
+        ],
+        "n_examples": 10294,
+        "n_seed_pairs": 1,
+        "n_clusters": 10294,
+        "paired_seed_mean_differences": [
+          0.00023993760026340776
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 6.25584653524136e-17,
+    "numerically_reproduced": true
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "neuralac",
+    "evaluation_sha256": "405166dff67f5fe94c7381606097b2a4be321eda97b7e593be419fa509e16462",
+    "replay_scores": [
+      0.6669790922774373,
+      0.6670777184261102
+    ],
+    "replay_intervals": {
+      "roster_group": {
+        "delta_first_minus_second": 9.862614867276179e-05,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0021966803479774874,
+          0.0025703525105424297
+        ],
+        "n_examples": 10294,
+        "n_seed_pairs": 5,
+        "n_clusters": 10294,
+        "paired_seed_mean_differences": [
+          -0.0006116431649727759,
+          0.0012035866954466156,
+          -0.0003743108714944908,
+          -0.0005831494488974771,
+          0.0008586475332819365
+        ],
+        "paired_seed_sample_sd": 0.0008648034752739291,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.00018684519188094662,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "overwatch",
+    "model": "history_deepsets",
+    "evaluation_sha256": "52bc96ed2c628499a5c978e8895f3b9a1c9fa243f6a37a4807faaa922524d3de",
+    "replay_scores": [
+      0.757162188655443,
+      0.7569719912071209
+    ],
+    "replay_intervals": {
+      "day": {
+        "delta_first_minus_second": -0.00019019744832213153,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.000762470022406934,
+          0.0003894571997259744
+        ],
+        "n_examples": 8732,
+        "n_seed_pairs": 5,
+        "n_clusters": 18,
+        "paired_seed_mean_differences": [
+          -0.0005554352124201475,
+          -0.00010665268477404601,
+          0.00023017191105161952,
+          -0.0001394653769747439,
+          -0.00037960587849333974
+        ],
+        "paired_seed_sample_sd": 0.0002981350560664743,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 7.920928428046143e-05,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "overwatch",
+    "model": "static_deepsets",
+    "evaluation_sha256": "52bc96ed2c628499a5c978e8895f3b9a1c9fa243f6a37a4807faaa922524d3de",
+    "replay_scores": [
+      0.7573928749250655,
+      0.7574070639983137
+    ],
+    "replay_intervals": {
+      "day": {
+        "delta_first_minus_second": 1.4189073248176861e-05,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0008953404610606018,
+          0.0008058398895108361
+        ],
+        "n_examples": 8732,
+        "n_seed_pairs": 5,
+        "n_clusters": 18,
+        "paired_seed_mean_differences": [
+          0.00039241659220319195,
+          -0.0009313165320139441,
+          -0.000276403619498302,
+          0.0005780923810679479,
+          0.0003081565444819903
+        ],
+        "paired_seed_sample_sd": 0.0006176335550851103,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.000350041038653721,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "overwatch",
+    "model": "owo_transformer",
+    "missing_seed_pairs": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "dataset": "overwatch",
+    "model": "owo",
+    "missing_seed_pairs": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "dataset": "overwatch",
+    "model": "dawn",
+    "missing_seed_pairs": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "dataset": "dbd-2022",
+    "model": "logistic",
+    "evaluation_sha256": "fc5f8eeffef3bc89f51568abb182c512bca905ae3c75a037d77494cdd35799f4",
+    "replay_scores": [
+      1.5620620659408855,
+      1.5620644238112333
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": 2.357870348012234e-06,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -6.585126231580787e-05,
+          7.359465074628352e-05
+        ],
+        "n_examples": 11558,
+        "n_seed_pairs": 1,
+        "n_clusters": 558,
+        "paired_seed_mean_differences": [
+          2.357870348012234e-06
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "day": {
+        "delta_first_minus_second": 2.357870348012234e-06,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -6.192843505662704e-05,
+          6.699621429347783e-05
+        ],
+        "n_examples": 11558,
+        "n_seed_pairs": 1,
+        "n_clusters": 24,
+        "paired_seed_mean_differences": [
+          2.357870348012234e-06
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 7.82957547537308e-14,
+    "numerically_reproduced": true
+  },
+  {
+    "dataset": "dbd-2022",
+    "model": "mlp",
+    "evaluation_sha256": "10a27b19fff47bd1d210eb56dfd327fcc6ef457c6f369958ff72f252039f669c",
+    "replay_scores": [
+      1.5671807989096027,
+      1.566275907895216
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": -0.0009048910143864085,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0031323666136574098,
+          0.0011140772966570529
+        ],
+        "n_examples": 11558,
+        "n_seed_pairs": 5,
+        "n_clusters": 558,
+        "paired_seed_mean_differences": [
+          -0.0012114493077564168,
+          0.0006624825900972532,
+          -0.003169554910171504,
+          6.797955654570782e-05,
+          -0.0008739130006470831
+        ],
+        "paired_seed_sample_sd": 0.0014685688057816343,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "day": {
+        "delta_first_minus_second": -0.0009048910143864085,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.00240951397547394,
+          0.00047022507729126633
+        ],
+        "n_examples": 11558,
+        "n_seed_pairs": 5,
+        "n_clusters": 24,
+        "paired_seed_mean_differences": [
+          -0.0012114493077564168,
+          0.0006624825900972532,
+          -0.003169554910171504,
+          6.797955654570782e-05,
+          -0.0008739130006470831
+        ],
+        "paired_seed_sample_sd": 0.0014685688057816343,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.00033376163826985767,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "dbd-2022",
+    "model": "lightgbm",
+    "evaluation_sha256": "fc5f8eeffef3bc89f51568abb182c512bca905ae3c75a037d77494cdd35799f4",
+    "replay_scores": [
+      1.5700902364820652,
+      1.5687591213907652
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": -0.0013311150913003203,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.003492451501399641,
+          0.000815707643111682
+        ],
+        "n_examples": 11558,
+        "n_seed_pairs": 1,
+        "n_clusters": 558,
+        "paired_seed_mean_differences": [
+          -0.0013311150913003203
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "day": {
+        "delta_first_minus_second": -0.0013311150913003203,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0028981793746464825,
+          0.0002724490640866435
+        ],
+        "n_examples": 11558,
+        "n_seed_pairs": 1,
+        "n_clusters": 24,
+        "paired_seed_mean_differences": [
+          -0.0013311150913003203
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 4.440892098500626e-16,
+    "numerically_reproduced": true
+  },
+  {
+    "dataset": "dbd-2022",
+    "model": "ordinal",
+    "evaluation_sha256": "10a27b19fff47bd1d210eb56dfd327fcc6ef457c6f369958ff72f252039f669c",
+    "replay_scores": [
+      1.5725903697508874,
+      1.5724195630529418
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": -0.00017080669794532406,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0014179543129399796,
+          0.0010880179223249837
+        ],
+        "n_examples": 11558,
+        "n_seed_pairs": 5,
+        "n_clusters": 558,
+        "paired_seed_mean_differences": [
+          -0.0005333617041700168,
+          3.1299207573558323e-06,
+          0.0002577517436448549,
+          -0.0006698245921143139,
+          8.827114215549965e-05
+        ],
+        "paired_seed_sample_sd": 0.00040666405166140285,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "day": {
+        "delta_first_minus_second": -0.00017080669794532406,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0011666856234656903,
+          0.0008555764335166103
+        ],
+        "n_examples": 11558,
+        "n_seed_pairs": 5,
+        "n_clusters": 24,
+        "paired_seed_mean_differences": [
+          -0.0005333617041700168,
+          3.1299207573558323e-06,
+          0.0002577517436448549,
+          -0.0006698245921143139,
+          8.827114215549965e-05
+        ],
+        "paired_seed_sample_sd": 0.00040666405166140285,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.002032346110907861,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "dbd-2023",
+    "model": "logistic",
+    "evaluation_sha256": "37055a7b26e728c8e5c1c45295df9a643ab3763dc88f0aca15ffdfcb3b312535",
+    "replay_scores": [
+      1.527351747613949,
+      1.5269797164575307
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": -0.00037203115641849083,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0010747064546198204,
+          0.0002987760688236817
+        ],
+        "n_examples": 15062,
+        "n_seed_pairs": 1,
+        "n_clusters": 180,
+        "paired_seed_mean_differences": [
+          -0.00037203115641849083
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "day": {
+        "delta_first_minus_second": -0.00037203115641849083,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0008926249694370434,
+          0.00015232435930341998
+        ],
+        "n_examples": 15062,
+        "n_seed_pairs": 1,
+        "n_clusters": 54,
+        "paired_seed_mean_differences": [
+          -0.00037203115641849083
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 7.534925374613755e-13,
+    "numerically_reproduced": true
+  },
+  {
+    "dataset": "dbd-2023",
+    "model": "mlp",
+    "evaluation_sha256": "5672b40a4e98b653f0481eefe042194de9594b76c0c34cad86cdb663657b6eb8",
+    "replay_scores": [
+      1.526471816584229,
+      1.527116427955127
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": 0.0006446113708976985,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0013937797640355312,
+          0.0027032644183237835
+        ],
+        "n_examples": 15062,
+        "n_seed_pairs": 5,
+        "n_clusters": 180,
+        "paired_seed_mean_differences": [
+          -0.0018578048443224587,
+          -0.00012241523120496792,
+          0.0017262625893397247,
+          0.0015468127761415983,
+          0.0019302015645345967
+        ],
+        "paired_seed_sample_sd": 0.001619189272636655,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "day": {
+        "delta_first_minus_second": 0.0006446113708976985,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.001080021109916866,
+          0.0021470157351543514
+        ],
+        "n_examples": 15062,
+        "n_seed_pairs": 5,
+        "n_clusters": 54,
+        "paired_seed_mean_differences": [
+          -0.0018578048443224587,
+          -0.00012241523120496792,
+          0.0017262625893397247,
+          0.0015468127761415983,
+          0.0019302015645345967
+        ],
+        "paired_seed_sample_sd": 0.001619189272636655,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.001146735568811137,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "dbd-2023",
+    "model": "lightgbm",
+    "evaluation_sha256": "37055a7b26e728c8e5c1c45295df9a643ab3763dc88f0aca15ffdfcb3b312535",
+    "replay_scores": [
+      1.530980488778426,
+      1.5291414390961318
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": -0.0018390496822939817,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.00403321140772696,
+          0.000458647289667467
+        ],
+        "n_examples": 15062,
+        "n_seed_pairs": 1,
+        "n_clusters": 180,
+        "paired_seed_mean_differences": [
+          -0.0018390496822939817
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "day": {
+        "delta_first_minus_second": -0.0018390496822939817,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0031220102062921914,
+          -0.0006382326436498233
+        ],
+        "n_examples": 15062,
+        "n_seed_pairs": 1,
+        "n_clusters": 54,
+        "paired_seed_mean_differences": [
+          -0.0018390496822939817
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 2.220446049250313e-16,
+    "numerically_reproduced": true
+  },
+  {
+    "dataset": "dbd-2023",
+    "model": "ordinal",
+    "evaluation_sha256": "5672b40a4e98b653f0481eefe042194de9594b76c0c34cad86cdb663657b6eb8",
+    "replay_scores": [
+      1.5336346391623858,
+      1.533999783642137
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": 0.00036514447975134165,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0005132196301022067,
+          0.0012546534529504327
+        ],
+        "n_examples": 15062,
+        "n_seed_pairs": 5,
+        "n_clusters": 180,
+        "paired_seed_mean_differences": [
+          -0.001027311507119899,
+          0.0014456128690585777,
+          0.00045561682283720115,
+          0.0004154251530371576,
+          0.000536379060943671
+        ],
+        "paired_seed_sample_sd": 0.0008869019518006721,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "day": {
+        "delta_first_minus_second": 0.00036514447975134165,
+        "metric": "log_loss",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.00040639516941913447,
+          0.0011976772213694723
+        ],
+        "n_examples": 15062,
+        "n_seed_pairs": 5,
+        "n_clusters": 54,
+        "paired_seed_mean_differences": [
+          -0.001027311507119899,
+          0.0014456128690585777,
+          0.00045561682283720115,
+          0.0004154251530371576,
+          0.000536379060943671
+        ],
+        "paired_seed_sample_sd": 0.0008869019518006721,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example log_loss difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.0005962599507543275,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "future-rating",
+    "model": "gru",
+    "evaluation_sha256": "cc0a3ecef4a9bd08ace64e30ad93e834d1880deed3d8c39d60da9368b944067f",
+    "replay_scores": [
+      1.1285759985091364,
+      1.1312012306199755
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": 0.0026252321108391364,
+        "metric": "absolute_error",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.004999194101914108,
+          0.008687846341573376
+        ],
+        "n_examples": 942,
+        "n_seed_pairs": 5,
+        "n_clusters": 381,
+        "paired_seed_mean_differences": [
+          0.00108290954242591,
+          0.006364793995787116,
+          0.006180384264718666,
+          0.004059449208992756,
+          -0.004561376457728765
+        ],
+        "paired_seed_sample_sd": 0.004547155985780466,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example absolute_error difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "match": {
+        "delta_first_minus_second": 0.0026252321108391364,
+        "metric": "absolute_error",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.005042440079929147,
+          0.008200082109167367
+        ],
+        "n_examples": 942,
+        "n_seed_pairs": 5,
+        "n_clusters": 829,
+        "paired_seed_mean_differences": [
+          0.00108290954242591,
+          0.006364793995787116,
+          0.006180384264718666,
+          0.004059449208992756,
+          -0.004561376457728765
+        ],
+        "paired_seed_sample_sd": 0.004547155985780466,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example absolute_error difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.0015253320929491387,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "future-rating",
+    "model": "transformer",
+    "evaluation_sha256": "cc0a3ecef4a9bd08ace64e30ad93e834d1880deed3d8c39d60da9368b944067f",
+    "replay_scores": [
+      1.1315306369859515,
+      1.1314145488606235
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": -0.00011608812532769591,
+        "metric": "absolute_error",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.008701584991673693,
+          0.00853754504283095
+        ],
+        "n_examples": 942,
+        "n_seed_pairs": 5,
+        "n_clusters": 381,
+        "paired_seed_mean_differences": [
+          -0.0009047302294655873,
+          0.0016906595325423325,
+          -0.003913941975626902,
+          -0.0010094396078457468,
+          0.0035570116537574237
+        ],
+        "paired_seed_sample_sd": 0.002854808495954796,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example absolute_error difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "match": {
+        "delta_first_minus_second": -0.00011608812532769591,
+        "metric": "absolute_error",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.007141145479993279,
+          0.006561294725068469
+        ],
+        "n_examples": 942,
+        "n_seed_pairs": 5,
+        "n_clusters": 829,
+        "paired_seed_mean_differences": [
+          -0.0009047302294655873,
+          0.0016906595325423325,
+          -0.003913941975626902,
+          -0.0010094396078457468,
+          0.0035570116537574237
+        ],
+        "paired_seed_sample_sd": 0.002854808495954796,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example absolute_error difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.0017789558703701532,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "future-rating",
+    "model": "mlp",
+    "evaluation_sha256": "cc0a3ecef4a9bd08ace64e30ad93e834d1880deed3d8c39d60da9368b944067f",
+    "replay_scores": [
+      1.1317485786919792,
+      1.1336981757903
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": 0.0019495970983207708,
+        "metric": "absolute_error",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.004807010801391215,
+          0.008151774046892386
+        ],
+        "n_examples": 942,
+        "n_seed_pairs": 5,
+        "n_clusters": 381,
+        "paired_seed_mean_differences": [
+          0.0032456630055325976,
+          -0.0014261876305228687,
+          0.00283126455688633,
+          0.0011037600305008586,
+          0.003993485529206936
+        ],
+        "paired_seed_sample_sd": 0.0021648306597764574,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example absolute_error difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "match": {
+        "delta_first_minus_second": 0.0019495970983207708,
+        "metric": "absolute_error",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0039621067502451195,
+          0.008312699407456386
+        ],
+        "n_examples": 942,
+        "n_seed_pairs": 5,
+        "n_clusters": 829,
+        "paired_seed_mean_differences": [
+          0.0032456630055325976,
+          -0.0014261876305228687,
+          0.00283126455688633,
+          0.0011037600305008586,
+          0.003993485529206936
+        ],
+        "paired_seed_sample_sd": 0.0021648306597764574,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example absolute_error difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.0024466909023028354,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "future-rating",
+    "model": "ridge",
+    "evaluation_sha256": "9e73bf2ec7644ff98f0c16882ae9872b50f53584b7f2a62ba34505ee75a2f930",
+    "replay_scores": [
+      1.1464266488614336,
+      1.13627032145414
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": -0.010156327407293388,
+        "metric": "absolute_error",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.021704010845049703,
+          0.001378378238516927
+        ],
+        "n_examples": 942,
+        "n_seed_pairs": 1,
+        "n_clusters": 381,
+        "paired_seed_mean_differences": [
+          -0.010156327407293388
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example absolute_error difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "match": {
+        "delta_first_minus_second": -0.010156327407293388,
+        "metric": "absolute_error",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.02289501504115184,
+          0.0020728091246279396
+        ],
+        "n_examples": 942,
+        "n_seed_pairs": 1,
+        "n_clusters": 829,
+        "paired_seed_mean_differences": [
+          -0.010156327407293388
+        ],
+        "paired_seed_sample_sd": null,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example absolute_error difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.00013002233147441436,
+    "numerically_reproduced": false
+  },
+  {
+    "dataset": "future-rating",
+    "model": "mmrnet",
+    "evaluation_sha256": "cc0a3ecef4a9bd08ace64e30ad93e834d1880deed3d8c39d60da9368b944067f",
+    "replay_scores": [
+      1.1311604722447484,
+      1.1392587155782514
+    ],
+    "replay_intervals": {
+      "player": {
+        "delta_first_minus_second": 0.008098243333503223,
+        "metric": "absolute_error",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          -0.0017750727325372237,
+          0.019618618077052525
+        ],
+        "n_examples": 942,
+        "n_seed_pairs": 5,
+        "n_clusters": 381,
+        "paired_seed_mean_differences": [
+          0.011839849860423055,
+          0.01291844344292513,
+          0.004465009654386344,
+          0.0036274625322838755,
+          0.007640451177497712
+        ],
+        "paired_seed_sample_sd": 0.004202136066778446,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example absolute_error difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      },
+      "match": {
+        "delta_first_minus_second": 0.008098243333503223,
+        "metric": "absolute_error",
+        "interval_level": 0.95,
+        "percentile_interval": [
+          0.00035935539716359135,
+          0.016226707292020748
+        ],
+        "n_examples": 942,
+        "n_seed_pairs": 5,
+        "n_clusters": 829,
+        "paired_seed_mean_differences": [
+          0.011839849860423055,
+          0.01291844344292513,
+          0.004465009654386344,
+          0.0036274625322838755,
+          0.007640451177497712
+        ],
+        "paired_seed_sample_sd": 0.004202136066778446,
+        "replicates": 1000,
+        "bootstrap_seed": 20261114,
+        "estimand": "mean single-run per-example absolute_error difference; lower favors first model",
+        "method": "paired training-seed and evaluation-cluster percentile bootstrap",
+        "interpretation": "Exploratory marginal interval; no multiple-comparison or causal superiority claim"
+      }
+    },
+    "max_absolute_difference": 0.006367295447842189,
+    "numerically_reproduced": false
+  }
+]

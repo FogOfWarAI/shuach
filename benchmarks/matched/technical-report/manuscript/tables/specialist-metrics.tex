@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrr}\toprule
+Model & Fixed NLL & Search NLL & Specialist NLL\\\midrule
+Static Deep Sets & 0.75736 & 0.75758 & 0.75720\\
+History Deep Sets & 0.75718 & 0.75703 & 0.75701\\
+Transformer & 0.76082 & 0.75813 & 0.75773\\
+OwO (adapted) & 0.76084 & 0.75835 & 0.75795\\
+DAWN (adapted) & 0.76031 & 0.75873 & 0.75833\\
+\bottomrule\end{tabular}
+\caption{Overwatch three-class NLL across three protocols. Every entry averages five fitted predictors; specialist variants are identified in the archived configurations.}\end{table}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Model & NLL & Prob. RMSE & Score MAE & Accuracy\\\midrule
+Static Deep Sets & 0.75720 & 0.41148 & 0.48159 & 0.54242\\
+History Deep Sets & 0.75701 & 0.41140 & 0.48159 & 0.54272\\
+Transformer & 0.75773 & 0.41154 & 0.48124 & 0.54317\\
+OwO (adapted) & 0.75795 & 0.41164 & 0.48155 & 0.54102\\
+DAWN (adapted) & 0.75833 & 0.41172 & 0.48161 & 0.53857\\
+\bottomrule\end{tabular}
+\caption{Specialist-search multi-metric results. Probability RMSE uses the three-class one-hot vector; score MAE uses loss/draw/win values 0, 1/2, 1.}\end{table}
