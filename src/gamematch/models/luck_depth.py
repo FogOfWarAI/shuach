@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Bayesian luck and competition depth model for decisive duels (Jerdee & Newman)."""
 
 import numpy as np

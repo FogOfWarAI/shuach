@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Masked nonnegative CP factors for individualized context representations (NICE)."""
 
 import numpy as np

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """A discrete, auditable predict-then-optimize waiting-budget example."""
 
 from numbers import Integral

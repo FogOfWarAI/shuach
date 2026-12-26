@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Count players assigned to their historically preferred role (Myślak & Deja)."""
 
 from collections import Counter, defaultdict, deque

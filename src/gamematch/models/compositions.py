@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Post-draft composition scoring using bilinear avatar effects or quantized counters."""
 
 import torch

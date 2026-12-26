@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Two-view outcome model adapted from KEGC's static hero and dynamic history graphs."""
 
 import torch

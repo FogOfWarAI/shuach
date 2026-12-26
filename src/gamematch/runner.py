@@ -22,7 +22,14 @@ from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
 from . import __version__
-from .artifacts import completed_fit, fit_files, seal_artifacts, verify_completions, write_json
+from .artifacts import (
+    code_hash,
+    completed_fit,
+    fit_files,
+    seal_artifacts,
+    verify_completions,
+    write_json,
+)
 from .configuration import runtime_identity, validate_matrix, validate_training_settings
 from .data.heroes import HeroRecords, HeroVocabulary, prepare
 from .evaluation.binary import binary_metrics
@@ -58,17 +65,6 @@ class TrainConfig:
             raise ValueError("CUDA is not available; choose cpu")
         if self.device == "mps" and not torch.backends.mps.is_available():
             raise ValueError("MPS is not available in this process; choose cpu")
-
-
-def code_hash():
-    """Return the SHA-256 digest of relative Python source paths and contents under the
-    installed gamematch package."""
-    digest = hashlib.sha256()
-    root = Path(__file__).parent
-    for path in sorted(root.rglob("*.py")):
-        digest.update(str(path.relative_to(root)).encode())
-        digest.update(path.read_bytes())
-    return digest.hexdigest()
 
 
 def set_seed(seed: int, threads: int):

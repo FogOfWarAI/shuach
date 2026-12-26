@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """GCN-WP team-fixture graph with chronological, observable neighborhoods."""
 
 import numpy as np

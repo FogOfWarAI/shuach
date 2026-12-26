@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Incremental and zero-sum duel ratings from Yuksel (2024), algorithms 1 and 2."""
 
 import math

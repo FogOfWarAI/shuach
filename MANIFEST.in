@@ -7,7 +7,13 @@ include docs/assets/shuach-match.png
 include docs/assets/feature-framework.svg
 recursive-include docs/assets/models *.svg
 recursive-include examples *.py *.json
-recursive-include benchmarks *.json
+recursive-include benchmarks *.json *.md
+include docs/literature-*.csv
+include benchmarks/matched/*.tex
+include benchmarks/matched/technical-report/Shuach-Technical-Report.pdf
+include benchmarks/reproduction/profiles/atlas_latency.py
+include benchmarks/reproduction/ratings/fenwick_replay.py
+include benchmarks/matched/overwatch_comparison.py
 recursive-include tests *.py
 include scripts/run_local.py scripts/analyze_experiments.py scripts/audit_results.py
 include scripts/prepare_dota_reference.py scripts/verify_neuralac_reference.py
@@ -31,6 +37,7 @@ include scripts/audit_calibration.py
 include scripts/analyze_calibration_comparisons.py
 include scripts/verify_neuralac_layout.py
 include scripts/diagnose_calibration.py
+include scripts/audit_decision_replay.py scripts/check_search_summaries.py
 include scripts/benchmark_neuralac_updates.py
 include scripts/run_specialist_search.py scripts/queue_specialist_search.py
 include scripts/audit_tuning_integrity.py scripts/extended_metrics.py

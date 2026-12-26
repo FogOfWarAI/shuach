@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Active threshold matching for a supplied ranking (Ferchichi et al., 2024)."""
 
 from math import ceil, log, pi, sqrt

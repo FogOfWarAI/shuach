@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Outcome-conditioned next-day absence estimates for EOMM-style duel pairing."""
 
 from collections import defaultdict

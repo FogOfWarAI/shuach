@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """The Overwatch adapter's active-row SGD must agree with full-table team PIE."""
 
 import importlib.util

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Bayesian team ratings with a shared latent player-by-context skill matrix."""
 
 import numpy as np

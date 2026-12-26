@@ -74,6 +74,7 @@ def paired_losses(first_paths, second_paths, metric="log_loss"):
         "time",
         "domain",
         "target_available_at",
+        "current_mu",
     )
     for first, second in zip(first_paths, second_paths):
         a, b = load_predictions(first), load_predictions(second)

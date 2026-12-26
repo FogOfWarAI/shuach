@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """OptMatch hero relationship weights, embeddings and pre-draft player vectors."""
 
 from collections import Counter, defaultdict

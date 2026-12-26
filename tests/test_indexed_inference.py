@@ -91,6 +91,7 @@ class IndexedInferenceTests(unittest.TestCase):
         )
 
     def tearDown(self):
+        self.store.close()
         self.temporary.cleanup()
 
     def fitted(self, name="history_deepsets", columns=None):
@@ -142,6 +143,9 @@ class IndexedInferenceTests(unittest.TestCase):
         for batch in [0, True, 1.5]:
             with self.assertRaises(ValueError):
                 predictor.predict_proba(np.array([1]), batch)
+        predictor.close()
+        with self.assertRaisesRegex(ValueError, "closed"):
+            predictor.predict_logits(rows)
         for arguments in [{"device": "other"}, {"threads": 0}, {"threads": True}]:
             with self.assertRaises(ValueError):
                 IndexedHistoryPredictor(directory, self.data, **arguments)

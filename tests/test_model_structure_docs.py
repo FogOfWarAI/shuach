@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Verify that the architecture guide quotes the implementation it describes."""
 
 import ast

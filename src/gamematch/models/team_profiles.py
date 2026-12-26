@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Match balance from player profiles and a residual-based team-player index."""
 
 from collections import Counter

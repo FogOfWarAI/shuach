@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """GIMME random search over groups and promoted interaction profiles (Gomes et al.)."""
 
 from numbers import Integral

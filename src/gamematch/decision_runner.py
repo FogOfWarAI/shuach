@@ -26,7 +26,7 @@ from .data.heroes import HeroRecords, HeroVocabulary, group_ids
 from .evaluation.binary import binary_metrics
 from .evaluation.decision_intervals import build_decision_confidence
 from .matching.lobby import partitions
-from .models import make_model
+from .models import MODEL_NAMES, make_model
 from .models.tabular import hero_counts
 from .runner import TrainConfig, code_hash, fit_one, write_json
 
@@ -83,7 +83,10 @@ def synthetic_splits(population, sizes, seed, mechanism):
 def checkpoint_predictor(name, directory, vocabulary, config):
     """Load a local roster-model checkpoint and return a callable mapping raw team ID batches
     to left-side win probabilities."""
-    if name == "logistic":
+    if name == "prior":
+        prior = json.loads((directory / "checkpoint.json").read_text())["positive_probability"]
+        return lambda roster: np.full(len(roster), prior)
+    if name in {"logistic", "lightgbm"}:
         model = joblib.load(directory / "checkpoint.joblib")
         return lambda roster: model.predict_proba(
             hero_counts(vocabulary.transform(roster), vocabulary.size)
@@ -145,6 +148,9 @@ def run_decisions(config_path, workspace, output):
     if config.get("protocol") != "synthetic_independent_decisions":
         raise ValueError("Explicit synthetic_independent_decisions protocol required")
     validate_matrix(config, ("mechanisms", "models", "seeds"))
+    unknown = set(config["models"]) - set(MODEL_NAMES)
+    if unknown:
+        raise ValueError(f"Unknown decision models: {sorted(unknown)}")
     training = TrainConfig(**config["training"])
     training.validate()
     if training.device != "cpu":

@@ -24,9 +24,8 @@ from plotting_fonts import configure_plot_font
 
 from gamematch.evaluation.binary import binary_metrics
 from gamematch.evaluation.comparison import (
-    load_predictions,
     paired_cluster_bootstrap,
-    per_example_loss,
+    paired_losses,
 )
 from gamematch.evaluation.multiclass import multiclass_metrics
 from gamematch.evaluation.ordinal import ordinal_metrics
@@ -154,6 +153,8 @@ def old_new_intervals(dataset, model, finals):
                 np.load(folder / "decisions.npz") as a,
                 np.load(old_path(dataset, model, seed) / "decisions.npz") as b,
             ):
+                if a["regret"].shape != b["raw_exact_regret"].shape:
+                    raise ValueError("Unaligned lobby regrets")
                 delta.append(float((a["regret"] - b["raw_exact_regret"]).mean()))
         rng = np.random.default_rng(20261114)
         draws = np.asarray(delta)[rng.integers(len(delta), size=(10000, len(delta)))].mean(1)
@@ -166,18 +167,13 @@ def old_new_intervals(dataset, model, finals):
                 "caution": "Only five worlds; this interval does not account for HPO selection uncertainty.",
             }
         ]
-    differences = []
-    meta = None
-    for folder in finals:
-        seed = int(folder.name.split("-")[-1])
-        a = load_predictions(folder / "predictions.npz")
-        b = load_predictions(old_path(dataset, model, seed) / "predictions.npz")
-        for k in ["row_id", "y_true", "group_id", "player_id", "match_id", "time", "domain"]:
-            if k in a and k in b:
-                np.testing.assert_array_equal(a[k], b[k])
-        metric = "absolute_error" if dataset == "future-rating" else "log_loss"
-        differences.append(per_example_loss(a, metric) - per_example_loss(b, metric))
-        meta = a
+    metric = "absolute_error" if dataset == "future-rating" else "log_loss"
+    differences, meta = paired_losses(
+        [folder / "predictions.npz" for folder in finals],
+        [old_path(dataset, model, int(folder.name.split("-")[-1])) / "predictions.npz"
+         for folder in finals],
+        metric,
+    )
     units = (
         {"player": meta["player_id"], "match": meta["match_id"]}
         if dataset == "future-rating"
@@ -191,7 +187,7 @@ def old_new_intervals(dataset, model, finals):
         {
             "unit": unit,
             **paired_cluster_bootstrap(
-                np.stack(differences), clusters, replicates=1000, seed=20261114, metric=metric
+                differences, clusters, replicates=1000, seed=20261114, metric=metric
             ),
         }
         for unit, clusters in units.items()

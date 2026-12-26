@@ -1,12 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 GameMatch contributors
 
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
 
 from gamematch.decision_runner import (
     SyntheticMechanism,
+    run_decisions,
     select_candidates,
     synthetic_splits,
     transformed_probability,
@@ -15,6 +19,28 @@ from gamematch.evaluation.binary import binary_metrics
 
 
 class DecisionTests(unittest.TestCase):
+    def test_prior_and_lightgbm_reload_for_decisions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cfg = {
+                "protocol": "synthetic_independent_decisions", "population": 20,
+                "mechanisms": ["additive"], "models": ["prior", "lightgbm"], "seeds": [1],
+                "training": {"max_trees": 5, "tree_patience": 2, "threads": 1},
+                "split_rows": {"train": 200, "valid": 40, "test": 40}, "lobbies": 3,
+            }
+            path = root / "config.json"
+            path.write_text(json.dumps(cfg))
+            run_decisions(path, root, root / "output")
+            world = root / "output/additive-seed-1"
+            for name in cfg["models"]:
+                with np.load(world / name / "decisions.npz") as predictions:
+                    p = predictions["base_probability"]
+                    self.assertEqual(p.shape, (3, 252))
+                    self.assertTrue(((p >= 0) & (p <= 1)).all())
+                    if name == "prior":
+                        with np.load(world / "data.npz") as data:
+                            np.testing.assert_allclose(p, data["train_labels"].mean())
+
     def test_oracle_orientation_and_roster_permutation(self):
         roster = np.arange(1, 11).reshape(1, 2, 5)
         for kind in ["additive", "cooperative"]:

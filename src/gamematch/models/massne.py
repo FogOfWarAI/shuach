@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Gu et al.'s MassNE for two armies represented by integer unit counts (WWW 2023)."""
 
 import torch

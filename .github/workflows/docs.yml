@@ -1,7 +1,7 @@
 name: Documentation
 on:
   push:
-    branches: [main]
+    branches: [main, master, survey/stage-models-dec2026]
   pull_request:
     branches: [main, develop]
   workflow_dispatch:

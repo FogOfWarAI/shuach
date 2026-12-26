@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Evidence regressors for estimating a continuous team-skill proxy from telemetry."""
 
 import numpy as np

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Asynchronous user reassignment in Wang & Wu (2018), Algorithm 3."""
 
 import numpy as np

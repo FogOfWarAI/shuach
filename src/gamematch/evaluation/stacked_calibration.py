@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Held-out value calibration for off-policy direct estimates (Laufer et al., 2013)."""
 
 import numpy as np

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Queue release and offline partition policies for scalar player skills."""
 
 from itertools import combinations

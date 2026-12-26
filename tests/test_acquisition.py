@@ -102,7 +102,12 @@ class AcquisitionTests(unittest.TestCase):
         receipt.parent.mkdir(parents=True)
         unrelated = self.root / "unrelated.json"
         unrelated.write_text("preserve this file")
-        receipt.symlink_to(unrelated)
+        try:
+            receipt.symlink_to(unrelated)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) == 1314:
+                self.skipTest("Windows requires symlink privileges for this fixture")
+            raise
         raw = data_root / "raw/test.zip"
         for cached in (False, True):
             with self.subTest(cached=cached):

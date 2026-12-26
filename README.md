@@ -86,9 +86,10 @@ gamematch decision-benchmark --config examples/synthetic-smoke.json --output run
 gamematch report runs/example
 ```
 
-Open `runs/example/report/report.md` to review the results. This smoke run compares two models across 18 decision configurations and writes `decision-confidence.json` with paired bootstrap intervals for decision regret. Because the synthetic evaluator has a known ground-truth mechanism, it lets you test whether a more accurate predictor actually produces fairer teams.
+Open `runs/example/report/report.md` to review the results. This smoke run compares two models across 18 decision configurations and writes `decision-confidence.json` with the decision-regret estimates. Intervals require at least two worlds. For each bootstrap draw, Shuach resamples worlds and then lobbies independently within each selected world. Because the synthetic evaluator has a known ground-truth mechanism, it lets you test whether a more accurate predictor actually produces fairer teams.
 
 Next steps:
+- [Synthetic decision replay, interval audit and technical report](benchmarks/matched/decision-audit.md)
 - Custom assignment objectives and constraints: [Team assignment API](docs/matching-api.md)
 - Feature schemas and strict timing rules: [Data and evidence contracts](docs/data-contracts.md)
 - Auditing and replaying saved runs: [Reproducing and auditing experiments](docs/reproduction.md)

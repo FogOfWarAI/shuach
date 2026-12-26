@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Learned pool-assignment components. Install the neural extra for these models."""
 
 import torch

@@ -244,7 +244,7 @@ def create_run_report(run_directory, output=None):
             "",
             "## Decision-quality intervals",
             "",
-            f"Paired seed / lobby-cluster percentile bootstrap, {confidence['replicates']} replicates.",
+            f"{confidence.get('method', 'Paired seed / lobby-cluster percentile bootstrap')}, {confidence['replicates']} replicates.",
             "",
             "Condition | Model | Variant | Solver | Seeds | Mean regret | 95% CI",
             "--- | --- | --- | --- | --- | ---: | ---:",

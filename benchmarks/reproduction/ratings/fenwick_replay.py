@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Rebuild the three-day Lichess input and run Fekete's pinned Go simulator.
 
 With the author's repository checked out at REVISION, use the same scratch

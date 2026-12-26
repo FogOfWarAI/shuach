@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Role-specific postgame performance and contextual/regional ratings (PandaSkill)."""
 
 from collections import defaultdict

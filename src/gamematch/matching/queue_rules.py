@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """2v2 party queues and choice-free 1v1 rules from Xu, Yu and Wu (2021)."""
 
 from math import isfinite

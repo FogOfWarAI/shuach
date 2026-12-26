@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Matched Overwatch prequential evaluation, including the team PIE draw adaptation."""
 
 import argparse

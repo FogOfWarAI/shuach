@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Signal-matched Gaussian rating control (Nozawa, Theorem 3.3)."""
 
 from math import isfinite, sqrt

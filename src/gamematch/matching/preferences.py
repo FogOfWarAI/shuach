@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Network, attribute, role and preference-based matchmaking components."""
 
 from itertools import combinations

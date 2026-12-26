@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Margin of Victory Differential Analysis (MOVDA, Algorithm 1)."""
 
 import math

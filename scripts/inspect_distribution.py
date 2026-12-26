@@ -6,16 +6,45 @@
 import argparse
 import hashlib
 import json
-import re
+import posixpath
 import tarfile
 import zipfile
 from datetime import datetime, timezone
 from email.parser import BytesParser
 from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlsplit
+
+from markdown_it import MarkdownIt
 
 from gamematch import __version__
 
 SOURCE_ROOT = Path(__file__).resolve().parents[1] / "src"
+
+
+def check_documentation_links(files):
+    """Check local Markdown links and images against paths in the source archive."""
+    parser = MarkdownIt("commonmark")
+    count = 0
+    for name, content in files.items():
+        if not name.endswith(".md"):
+            continue
+        for block in parser.parse(content.decode("utf-8")):
+            for token in block.children or ():
+                if token.type not in {"link_open", "image"}:
+                    continue
+                target = token.attrGet("src" if token.type == "image" else "href")
+                url = urlsplit(target)
+                if url.scheme or url.netloc or not url.path:
+                    continue
+                destination = posixpath.normpath(posixpath.join(
+                    posixpath.dirname(name), unquote(url.path)
+                ))
+                if destination == ".." or destination.startswith(("../", "/")):
+                    raise ValueError(f"Escaping documentation link: {name}: {target}")
+                if destination not in files:
+                    raise ValueError(f"Broken packaged documentation link: {name}: {target}")
+                count += 1
+    return count
 
 
 def inspect(path):
@@ -100,28 +129,7 @@ def inspect(path):
         if files.get(packaged) != source.read_bytes():
             raise ValueError(f"Distribution contains stale or missing source: {source}")
         source_files.append(packaged)
-    links = 0
-    if path.suffix != ".whl":
-        for name, content in files.items():
-            if not name.endswith(".md"):
-                continue
-            for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", content.decode()):
-                if "://" in target or target.startswith("#"):
-                    continue
-                target = target.split("#")[0]
-                # Resolve archive-relative paths without touching the filesystem.
-                parts = []
-                for part in (PurePosixPath(name).parent / target).parts:
-                    if part == "..":
-                        if not parts:
-                            raise ValueError(f"Escaping documentation link: {name}: {target}")
-                        parts.pop()
-                    elif part != ".":
-                        parts.append(part)
-                destination = "/".join(parts)
-                if destination not in files:
-                    raise ValueError(f"Broken packaged documentation link: {name}: {target}")
-                links += 1
+    links = check_documentation_links(files) if path.suffix != ".whl" else 0
     return {
         "file": str(path),
         "bytes": path.stat().st_size,

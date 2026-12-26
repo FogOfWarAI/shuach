@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Assignment-conditioned player histories and cross-team role interactions."""
 
 import torch

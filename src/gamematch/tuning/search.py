@@ -209,10 +209,22 @@ def audit_primary_split(root, bundle, world):
     with np.load(source, allow_pickle=False) as old:
         test = bundle.parts["test"]
         target = test.metadata["y_true"] if bundle.task == "regression" else test.target
-        if not np.array_equal(test.row_id, old["row_id"]) or not np.array_equal(
-            target, old["y_true"]
-        ):
-            raise ValueError(f"Primary test identity changed: {name}")
+        required = {
+            "binary": ("group_id",),
+            "history": ("time", "domain"),
+            "multiclass": ("player_id", "time"),
+            "regression": ("player_id", "match_id", "time", "target_available_at", "current_mu"),
+        }[bundle.task]
+        expected = {"row_id": test.row_id, "y_true": target}
+        if len(np.unique(test.row_id)) != len(test.row_id):
+            raise ValueError(f"Duplicate test row IDs: {name}")
+        for field in required:
+            if field not in test.metadata:
+                raise ValueError(f"Missing test identity: {name}/{field}")
+            expected[field] = test.metadata[field]
+        for field, values in expected.items():
+            if field not in old or not np.array_equal(values, old[field]):
+                raise ValueError(f"Primary test identity changed: {name}/{field}")
     return {"primary_prediction_sha256": file_hash(source), "test_identity_equal": True}
 
 

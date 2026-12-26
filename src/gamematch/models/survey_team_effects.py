@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Shuach monotone-team adaptation and antisymmetric matchup offsets."""
 
 from collections import Counter

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Batch rating methods. Fit completed fixtures only, then forecast from frozen states."""
 
 from collections import defaultdict

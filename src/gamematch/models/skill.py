@@ -14,9 +14,11 @@ class SnapshotBaseline(nn.Module):
     recurrent encoder."""
     def __init__(self, features, hero_vocab, kind, steps=12, width=32, layers=2, dropout=0.1):
         super().__init__()
+        if type(width) is not int or width < 2:
+            raise ValueError("Snapshot width must be an integer of at least two")
         self.kind = kind
         self.hero = nn.Embedding(hero_vocab, width // 2, padding_idx=0)
-        self.lineup_projection = nn.Linear(width, width // 2)
+        self.lineup_projection = nn.Linear(2 * (width // 2), width // 2)
         self.feature = nn.Linear(features, width - width // 2)
         if kind == "mlp":
             self.head = nn.Sequential(

@@ -134,9 +134,25 @@ class IndexedHistoryStore:
         ):
             raise ValueError("History reference outside performance storage")
 
+    def close(self):
+        """Release this store's mappings. Callers must also release any retained views."""
+        # Drop references instead of invalidating NumPy views held by callers.
+        for name in ("performance", "history", "available", "time", "static", "target", "row_id"):
+            setattr(self, name, None)
+
+    def __enter__(self):
+        if self.target is None:
+            raise ValueError("History store is closed")
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
     def batch(self, rows, performance_columns=None):
         """Gather selected rows with strictly earlier available history. Return standardized
         model inputs and their aligned targets."""
+        if self.target is None:
+            raise ValueError("History store is closed")
         rows = np.asarray(rows)
         if rows.ndim != 1 or not np.issubdtype(rows.dtype, np.integer):
             raise ValueError("Batch rows must be a vector of integer indices")

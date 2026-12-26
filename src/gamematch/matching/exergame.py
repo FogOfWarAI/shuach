@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Role composition for ExerQuest personality-pairing experiments."""
 
 import numpy as np

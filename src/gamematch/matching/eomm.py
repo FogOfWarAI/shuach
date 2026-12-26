@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Engagement-optimized one-on-one matching (Chen et al., 2017)."""
 
 from itertools import combinations

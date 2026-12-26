@@ -52,6 +52,24 @@ class DecisionIntervalTests(unittest.TestCase):
                 self.assertLess(contrast["delta_first_minus_second"], 0)
             json.dumps(payload, allow_nan=False)
 
+    def test_independent_lobby_order_and_within_lobby_pairing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for seed in range(3):
+                directory = root / f"additive-seed-{seed}" / "logistic"
+                directory.mkdir(parents=True)
+                raw = np.arange(16) / 32
+                np.savez(directory / "decisions.npz", raw_exact_regret=raw,
+                         raw_random_regret=raw + 0.125)
+            first = build_decision_confidence(root, replicates=200, seed=7)
+            np.savez(directory / "decisions.npz", raw_exact_regret=raw[::-1],
+                     raw_random_regret=raw[::-1] + 0.125)
+            second = build_decision_confidence(root, replicates=200, seed=7)
+            self.assertEqual(first, second)
+            contrast = first["solver_contrasts"][0]
+            self.assertEqual(contrast["percentile_interval"], [-0.125, -0.125])
+            self.assertEqual(contrast["n_clusters"], 48)
+
     def test_single_seed_does_not_produce_a_fabricated_interval(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -68,6 +86,16 @@ class DecisionIntervalTests(unittest.TestCase):
             payload = build_decision_confidence(Path(temporary), replicates=200)
             self.assertEqual(payload["single_group_intervals"], [])
             self.assertEqual(payload["solver_contrasts"], [])
+
+    def test_bad_vectors_rejected_even_for_one_world(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "additive-seed-0" / "logistic"
+            path.mkdir(parents=True)
+            for bad in (np.zeros((3, 1)), np.array([0.1, np.nan])):
+                np.savez(path / "decisions.npz", raw_exact_regret=bad)
+                with self.assertRaisesRegex(ValueError, "per-lobby"):
+                    build_decision_confidence(root)
 
     def test_invalid_replicates_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:

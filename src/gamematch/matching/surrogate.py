@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Slot and team assignment under the linear MGMatch surrogate objective."""
 
 from numbers import Integral

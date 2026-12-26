@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Local event model of SelfAid service algorithm discovery (section 4.2)."""
 
 from dataclasses import dataclass

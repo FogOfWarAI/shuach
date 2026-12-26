@@ -63,6 +63,6 @@ gamematch report runs/first-decision
 - **`lobby-approx`**: runs a local-swap search for larger pools. Pass `--players` for lobby size, `--seed` for reproducibility, and `--time-budget` in seconds; output JSON includes both `candidate_count` and `exact_candidate_count`.
 - **`report RUN [--output DIR]`**: aggregates an existing run's manifest and saved metrics without fitting any model, printing the path to the generated Markdown report (default destination: `RUN/report/`, alongside a machine-readable `summary.json`).
   - Missing model jobs or decision rows are flagged explicitly; aggregate means are computed only when every declared seed is present.
-  - For completed decision runs, `decision-confidence.json` is written automatically and its bootstrap intervals are folded into `report.md`.
+  - For completed decision runs, `decision-confidence.json` is written automatically and `report.md` shows the available estimates. With two or more worlds, bootstrap draws resample worlds, then independently resample lobbies within each selected world. Solver contrasts pair decisions from the same lobby before resampling. A single-world smoke run reports insufficient replicates.
 
 For model input arrays, return shapes, and saved directory layouts, see the [Python API guide](api.md) and [saved predictor reference](inference-api.md).

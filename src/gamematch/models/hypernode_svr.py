@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Soft-margin skill rating with the hypernode Laplacian pseudoinverse kernel."""
 
 from inspect import signature

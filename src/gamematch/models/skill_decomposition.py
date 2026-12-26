@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Seven signed player, champion and player–champion roster models (2017)."""
 
 from collections import Counter

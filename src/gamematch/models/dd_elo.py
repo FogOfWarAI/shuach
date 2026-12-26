@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Move evidence and inter-game memory for drift-diffusion-enhanced chess Elo."""
 
 import math

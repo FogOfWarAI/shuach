@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Finite-horizon fluid matching with skill levels and losing-streak churn."""
 
 from itertools import combinations_with_replacement

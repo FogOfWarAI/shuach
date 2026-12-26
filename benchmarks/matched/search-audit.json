@@ -1,0 +1,695 @@
+[
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "neuralac",
+    "fits": 5,
+    "checked_mean": 0.6629251570774398,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -0.0005071436974460084,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "mlp",
+    "fits": 5,
+    "checked_mean": 0.6688505823205462,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -0.0011840233139798757,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "fm",
+    "fits": 5,
+    "checked_mean": 0.6696502591615108,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -0.00010979124177115161,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "deepsets",
+    "fits": 5,
+    "checked_mean": 0.6696838183489728,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -0.005417594779477136,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "lightgbm",
+    "fits": 1,
+    "checked_mean": 0.6700764919513661,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -0.0022875133288079125,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-dota2018",
+    "model": "logistic",
+    "fits": 1,
+    "checked_mean": 0.6749695204941,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": 7.136487536191625e-08,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "neuralac",
+    "fits": 5,
+    "checked_mean": 0.6513979170548759,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -0.00042109917961746454,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "deepsets",
+    "fits": 5,
+    "checked_mean": 0.6538412820640209,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -0.01324219084979121,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "mlp",
+    "fits": 5,
+    "checked_mean": 0.6554201502858679,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -0.0008222362667680821,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "fm",
+    "fits": 5,
+    "checked_mean": 0.659990037689707,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -4.744583352152024e-06,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "lightgbm",
+    "fits": 1,
+    "checked_mean": 0.6635938934494868,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -0.0014056766742688916,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "neuralac-lol",
+    "model": "logistic",
+    "fits": 1,
+    "checked_mean": 0.6668768432331436,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -5.603007830548458e-07,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "fm",
+    "fits": 5,
+    "checked_mean": 0.6616481363123468,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": 0.00012958254463161554,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "deepsets",
+    "fits": 5,
+    "checked_mean": 0.6622184007175704,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -1.3802253455887396e-06,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "mlp",
+    "fits": 5,
+    "checked_mean": 0.6622939118299171,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": 0.000460408725501807,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "lightgbm",
+    "fits": 1,
+    "checked_mean": 0.6623585347696315,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": -0.002377920713891896,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "logistic",
+    "fits": 1,
+    "checked_mean": 0.6625573115126282,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": 0.000239937600263361,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "uci-dota2",
+    "model": "neuralac",
+    "fits": 5,
+    "checked_mean": 0.6672033857600106,
+    "comparisons": [
+      {
+        "unit": "roster_group",
+        "paired_mean": 3.744829069230709e-05,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "overwatch",
+    "model": "history_deepsets",
+    "fits": 5,
+    "checked_mean": 0.7570334132322437,
+    "comparisons": [
+      {
+        "unit": "day",
+        "paired_mean": -0.00014784016283364844,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "overwatch",
+    "model": "static_deepsets",
+    "fits": 5,
+    "checked_mean": 0.7575795481371147,
+    "comparisons": [
+      {
+        "unit": "day",
+        "paired_mean": 0.0002218167479830095,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "overwatch",
+    "model": "owo_transformer",
+    "fits": 5,
+    "checked_mean": 0.7581329880649665,
+    "comparisons": [
+      {
+        "unit": "day",
+        "paired_mean": -0.0026871062289186886,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "overwatch",
+    "model": "owo",
+    "fits": 5,
+    "checked_mean": 0.7583514638697574,
+    "comparisons": [
+      {
+        "unit": "day",
+        "paired_mean": -0.0024869597024772777,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "overwatch",
+    "model": "dawn",
+    "fits": 5,
+    "checked_mean": 0.7587325338985291,
+    "comparisons": [
+      {
+        "unit": "day",
+        "paired_mean": -0.0015790595819865972,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "dbd-2022",
+    "model": "logistic",
+    "fits": 1,
+    "checked_mean": 1.5620644238112344,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": 2.357870408782968e-06,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "day",
+        "paired_mean": 2.357870408782968e-06,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "dbd-2022",
+    "model": "mlp",
+    "fits": 5,
+    "checked_mean": 1.566069478153262,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": -0.0010893919907922517,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "day",
+        "paired_mean": -0.0010893919907922517,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "dbd-2022",
+    "model": "lightgbm",
+    "fits": 1,
+    "checked_mean": 1.5687591213907648,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": -0.0013311150913003203,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "day",
+        "paired_mean": -0.0013311150913003203,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "dbd-2022",
+    "model": "ordinal",
+    "fits": 5,
+    "checked_mean": 1.571756330537627,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": -0.0008156057556577839,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "day",
+        "paired_mean": -0.0008156057556577839,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "dbd-2023",
+    "model": "logistic",
+    "fits": 1,
+    "checked_mean": 1.5269797164571448,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": -0.00037203115682506296,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "day",
+        "paired_mean": -0.00037203115682506296,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "dbd-2023",
+    "model": "mlp",
+    "fits": 5,
+    "checked_mean": 1.5280763937974648,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": 0.0016058554722910452,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "day",
+        "paired_mean": 0.0016058554722910452,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "dbd-2023",
+    "model": "lightgbm",
+    "fits": 1,
+    "checked_mean": 1.529141439096132,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": -0.0018390496822939819,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "day",
+        "paired_mean": -0.0018390496822939819,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "dbd-2023",
+    "model": "ordinal",
+    "fits": 5,
+    "checked_mean": 1.533678286278453,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": 4.1485698500456314e-05,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "day",
+        "paired_mean": 4.1485698500456314e-05,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "future-rating",
+    "model": "gru",
+    "fits": 5,
+    "checked_mean": 1.1296758985270263,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": 0.001326271062998628,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "match",
+        "paired_mean": 0.001326271062998628,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "future-rating",
+    "model": "transformer",
+    "fits": 5,
+    "checked_mean": 1.1314140950925728,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": 0.00014997761054880832,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "match",
+        "paired_mean": 0.00014997761054880832,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "future-rating",
+    "model": "mlp",
+    "fits": 5,
+    "checked_mean": 1.1334407704860554,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": 0.0003562252762546499,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "match",
+        "paired_mean": 0.0003562252762546499,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "future-rating",
+    "model": "ridge",
+    "fits": 1,
+    "checked_mean": 1.1362703561896892,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": -0.010176137386164375,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "match",
+        "paired_mean": -0.010176137386164375,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "future-rating",
+    "model": "mmrnet",
+    "fits": 5,
+    "checked_mean": 1.1404149624244055,
+    "comparisons": [
+      {
+        "unit": "player",
+        "paired_mean": 0.01111600165436582,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      },
+      {
+        "unit": "match",
+        "paired_mean": 0.01111600165436582,
+        "missing_for_interval": "original paired per-row losses and cluster IDs"
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic-additive",
+    "model": "deepsets",
+    "fits": 5,
+    "checked_mean": 0.01981760883604238,
+    "comparisons": [
+      {
+        "unit": "world",
+        "paired_mean": -0.0028546253253710595,
+        "recomputed_world_interval": [
+          -0.0047424733579384416,
+          -0.0009994692665489982
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic-additive",
+    "model": "logistic",
+    "fits": 5,
+    "checked_mean": 0.025300029390173805,
+    "comparisons": [
+      {
+        "unit": "world",
+        "paired_mean": -0.00027024660170549324,
+        "recomputed_world_interval": [
+          -0.0005206485564912221,
+          -4.034623284797685e-05
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic-additive",
+    "model": "mlp",
+    "fits": 5,
+    "checked_mean": 0.02818238137586071,
+    "comparisons": [
+      {
+        "unit": "world",
+        "paired_mean": -0.0007975406290604613,
+        "recomputed_world_interval": [
+          -0.003259888366959092,
+          0.0012723778760867454
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic-additive",
+    "model": "fm",
+    "fits": 5,
+    "checked_mean": 0.03726760450067461,
+    "comparisons": [
+      {
+        "unit": "world",
+        "paired_mean": -0.0025733119422611138,
+        "recomputed_world_interval": [
+          -0.0069333673102785235,
+          0.0015118754184469726
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic-additive",
+    "model": "neuralac",
+    "fits": 5,
+    "checked_mean": 0.07250752665991068,
+    "comparisons": [
+      {
+        "unit": "world",
+        "paired_mean": -0.04256211310632726,
+        "recomputed_world_interval": [
+          -0.047699216228845424,
+          -0.03719143893919623
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic-cooperative",
+    "model": "mlp",
+    "fits": 5,
+    "checked_mean": 0.13339507908404433,
+    "comparisons": [
+      {
+        "unit": "world",
+        "paired_mean": -0.005602773759106755,
+        "recomputed_world_interval": [
+          -0.012374312619870556,
+          -0.00013803998180658434
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic-cooperative",
+    "model": "deepsets",
+    "fits": 5,
+    "checked_mean": 0.14569258731546647,
+    "comparisons": [
+      {
+        "unit": "world",
+        "paired_mean": -0.03161825444854217,
+        "recomputed_world_interval": [
+          -0.049300260599209014,
+          -0.013200701464768866
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic-cooperative",
+    "model": "neuralac",
+    "fits": 5,
+    "checked_mean": 0.16956224530492886,
+    "comparisons": [
+      {
+        "unit": "world",
+        "paired_mean": -0.03369448414294178,
+        "recomputed_world_interval": [
+          -0.048543173316004946,
+          -0.018845794969878604
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic-cooperative",
+    "model": "fm",
+    "fits": 5,
+    "checked_mean": 0.1812927996175206,
+    "comparisons": [
+      {
+        "unit": "world",
+        "paired_mean": 0.0034528769967934877,
+        "recomputed_world_interval": [
+          0.0005120285595969877,
+          0.00696810025424897
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "synthetic-cooperative",
+    "model": "logistic",
+    "fits": 5,
+    "checked_mean": 0.20422025688317244,
+    "comparisons": [
+      {
+        "unit": "world",
+        "paired_mean": 0.002285668108001118,
+        "recomputed_world_interval": [
+          -0.0007749915091978095,
+          0.005671322436927634
+        ]
+      }
+    ]
+  }
+]

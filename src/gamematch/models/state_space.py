@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Discrete and particle skill filters from Duffield, Power & Rimella (2024).
 
 The filters retain each competitor's last marginal posterior. Outcome indices are

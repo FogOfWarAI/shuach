@@ -1,4 +1,4 @@
-The mean test score improves for 31 of the 46 searched model--dataset groups and does not improve for the others. This descriptive count does not test a general tuning benefit. The table ranks each task separately, including unchanged reference baselines; it does not select an architecture for independent deployment.
+Across the 46 searched model--dataset groups, mean test score improves in 31 cases and stays flat or worsens in the remaining 15. The table below lists the lowest mean score per task (including unchanged reference baselines) as a quick summary, not a deployment recommendation.
 \begin{table}[htbp]\centering\small
 \begin{tabular}{llrr}\toprule
 Task & Lowest observed mean & Fixed & Follow-up\\\midrule
@@ -12,4 +12,4 @@ Future rating & GRU & 1.12835 & 1.12968\\
 Synthetic additive & Deep Sets & 0.02267 & 0.01982\\
 Synthetic cooperative & MLP & 0.13900 & 0.13340\\
 \bottomrule\end{tabular}
-\caption{Descriptive leaders after the broad search: NLL for classification, MAE for future rating and independent decision regret for synthetic tasks. The fixed column is the same model under its original protocol, not the original task leader. All differences, seeds and selected configurations are retained in the accompanying result artifacts.}\end{table}
+\caption{Best-scoring model per task after the broad search (NLL for classification, MAE for future rating, and hidden-oracle decision regret for synthetic tasks). The \emph{Fixed} column shows that same model's original fixed-budget score, not the original task leader; full per-seed results and selected configs are archived.}\end{table}

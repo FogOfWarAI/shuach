@@ -1,13 +1,13 @@
 \begin{table}[htbp]\centering\small
-\caption{Implemented inputs and outputs. IDs used to retrieve histories are distinct from learned identity embeddings; prediction time determines which features are admissible.}\label{tab:task-io}
+\caption{Inputs and outputs for each implemented task. Player IDs serve only to retrieve past histories (not as learned identity embeddings), and prediction timing determines which fields are allowed.}\label{tab:task-io}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.49\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}@{}}
-\toprule Task & Inputs at the declared prediction time & Target or decision output\\\midrule
-Hero outcome & Two ordered five-hero rosters, represented as side-count vectors or embeddings; roster-known static prediction. & Binary left-side win probability.\\[4pt]
-Online rating & Two six-player rosters index earlier rating states. Delivered outcomes update states; calibration receives score $s$, $|s|$, target mode $d$, and $sd$. & Three-class loss/draw/win probabilities before a recorded match.\\[4pt]
-History outcome & Per player: ten steps of five completed-history fields, thirteen static summaries and validity mask. Target mode is available to all models. & Three-class loss/draw/win probabilities before a recorded match.\\[4pt]
-Predator outcome & Map and predator avatar; nine completed-history counts, smoothed outcome statistics and recency features. Primary transformed widths are 51/66 for the two DBD collections. & Five probabilities for 0--4 prey eliminated; expected count is derived.\\[4pt]
-Future rating & After match completion: twelve snapshots of six performance/rating features, valid-step mask, current posterior mean and both five-hero lineups, with the focal team first. & OpenSkill mean after five additional observed games; learned as a standardized residual around current mean.\\[4pt]
-Synthetic outcome & Two ordered five-participant ID sets. Latent skill and cooperation parameters remain hidden from the learner. & Bernoulli outcome and predicted left-win probability.\\[4pt]
-Synthetic assignment & Ten-person lobby, feasible team constraints and frozen scorer; exhaustive primary search evaluates 252 ordered 5v5 partitions. & Assignment minimizing $|\hat p-1/2|$; separate hidden probabilities evaluate imbalance and regret.\\
+\toprule Task & Inputs available at prediction time & Target or decision output\\\midrule
+Hero outcome & Two ordered five-hero rosters encoded as side-count vectors or embeddings (static post-draft setup). & Binary left-side win probability.\\[4pt]
+Online rating & Two six-player rosters indexing prior rating states; completed outcomes update states, and calibration sees score $s$, $|s|$, target mode $d$, and $sd$. & Pre-match loss/draw/win probabilities.\\[4pt]
+History outcome & Per player: ten past completed games (five fields each), thirteen static summaries, and a validity mask, plus target mode for all models. & Pre-match loss/draw/win probabilities.\\[4pt]
+Predator outcome & Map, predator avatar, and nine completed-history counts, smoothed outcome stats, and recency features (transformed widths 51 and 66 across the two DBD sets). & Five probabilities for 0--4 eliminated prey (plus expected count).\\[4pt]
+Future rating & Post-match inputs: twelve snapshots of six performance/rating fields, valid-step mask, current posterior mean, and both five-hero lineups (focal team first). & OpenSkill mean after five more observed games (learned as a standardized residual).\\[4pt]
+Synthetic outcome & Two ordered five-player ID sets; true latent skills and synergy vectors stay hidden from every learner. & Bernoulli outcome and predicted left-win probability.\\[4pt]
+Synthetic assignment & Ten-player lobby, team constraints, and a frozen scorer; primary exact search checks all 252 ordered 5v5 splits. & Split minimizing $|\hat p-1/2|$; separate hidden probabilities grade true imbalance and regret.\\
 \bottomrule
 \end{tabular}\end{table}

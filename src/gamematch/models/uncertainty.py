@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Gaussian-logit data-uncertainty loss from Kim, Lee & Chung (2020)."""
 
 import math

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Exact small-instance reference for cloud session formation and server rental."""
 
 from dataclasses import dataclass

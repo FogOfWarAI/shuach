@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Cinder's two-stage compatibility test for equally sized, already-formed lobbies."""
 
 from operator import index

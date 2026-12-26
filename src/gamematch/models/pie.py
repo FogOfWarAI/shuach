@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """PIE player and team evaluation from Yan et al. (IEEE CoG 2025), Eqs. 1–8."""
 
 import math
