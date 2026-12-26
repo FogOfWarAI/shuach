@@ -233,12 +233,12 @@ def fit_one(name, splits, vocabulary, config: TrainConfig, seed: int, directory:
 def render_report(run_directory: Path):
     """Write results.json and report.md from a pilot or final hero run's saved metrics and
     return the collected result records."""
-    manifest = json.loads((run_directory / "manifest.json").read_text())
+    manifest = json.loads((run_directory / "manifest.json").read_text(encoding="utf-8"))
     if manifest["config"].get("protocol") not in {"pilot", "final"}:
         raise ValueError("Legacy render_report supports hero runs only; use gamematch report")
     results = []
     for path in sorted(run_directory.glob("*/seed-*/metrics.json")):
-        result = json.loads(path.read_text())
+        result = json.loads(path.read_text(encoding="utf-8"))
         result["artifact_path"] = str(path.relative_to(run_directory))
         results.append(result)
     write_json(run_directory / "results.json", results)
@@ -300,7 +300,7 @@ def render_report(run_directory: Path):
         "No hyperparameter search, interval estimation or model superiority claim is implied.",
         "",
     ]
-    (run_directory / "report.md").write_text("\n".join(lines))
+    (run_directory / "report.md").write_text("\n".join(lines), encoding="utf-8")
     return results
 
 
@@ -308,7 +308,7 @@ def run_benchmark(config_path: Path, workspace: Path, output: Path):
     """Run a pilot or final hero benchmark from its JSON configuration and return the
     generated report.md path."""
     config_path, workspace, output = (Path(p).resolve() for p in (config_path, workspace, output))
-    raw = json.loads(config_path.read_text())
+    raw = json.loads(config_path.read_text(encoding="utf-8"))
     if raw.get("protocol") not in {"pilot", "final"}:
         raise ValueError("Declare protocol pilot or final explicitly")
     validate_matrix(raw, ("datasets", "models", "seeds"))
@@ -331,7 +331,7 @@ def run_benchmark(config_path: Path, workspace: Path, output: Path):
     output.mkdir(parents=True, exist_ok=True)
     manifest_path = output / "manifest.json"
     if manifest_path.exists():
-        old = json.loads(manifest_path.read_text())
+        old = json.loads(manifest_path.read_text(encoding="utf-8"))
         if old["fingerprint"] != fingerprint:
             raise ValueError(
                 "Existing output belongs to different code/config/runtime; select a new output directory"
@@ -380,7 +380,7 @@ def run_benchmark(config_path: Path, workspace: Path, output: Path):
             dataset_dir = output / dataset
             dataset_dir.mkdir(exist_ok=True)
             data_path = dataset_dir / "data-manifest.json"
-            if data_path.exists() and json.loads(data_path.read_text()) != data_manifest:
+            if data_path.exists() and json.loads(data_path.read_text(encoding="utf-8")) != data_manifest:
                 raise ValueError(
                     "Dataset contents/splits changed; refusing to reuse completed runs"
                 )

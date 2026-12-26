@@ -15,7 +15,7 @@ from .models.ratings import DEFAULT_RATING_MODELS
 
 
 def _read(path):
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _hash(path):
@@ -278,6 +278,6 @@ def create_run_report(run_directory, output=None):
     ]:
         destination = output / filename
         temporary = destination.with_suffix(destination.suffix + ".tmp")
-        temporary.write_text(content)
+        temporary.write_text(content, encoding="utf-8")
         temporary.replace(destination)
     return output / "report.md"

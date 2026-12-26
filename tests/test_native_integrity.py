@@ -137,6 +137,9 @@ class NativeIntegrityTests(unittest.TestCase):
                 {"protocol": "pilot", "datasets": ["uci-dota2"], "models": ["prior"], "seeds": [0]},
             )
             run_benchmark(config, fixture.root, output)
+            report = (output / "report.md").read_text(encoding="utf-8")
+            self.assertIn("LogLoss \u2193", report)
+            self.assertIn("AUC \u2191", report)
             directory = output / "uci-dota2/seed-0-prior"
             files = {p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in directory.iterdir()}
             with patch("gamematch.runner.fit_one", side_effect=AssertionError("Unexpected refit")):
