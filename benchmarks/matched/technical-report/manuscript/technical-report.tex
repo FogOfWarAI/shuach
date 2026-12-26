@@ -11,7 +11,7 @@
 \AddToHook{cmd/section/before}{\Needspace{9\baselineskip}}
 \title{Shuach: Protocols, Reproduction Boundaries and Experimental Evidence}
 \author{Ge Fan}
-\date{Revised 6 December 2026}
+\date{Revised 26 December 2026}
 \hypersetup{pdftitle={Shuach: Protocols, Reproduction Boundaries and Experimental Evidence}, pdfauthor={Ge Fan}}
 \begin{document}
 \maketitle
@@ -241,7 +241,7 @@ For each mechanism we sampled five worlds with replacement. Within each sampled 
 The raw exact-search means for Logistic and FM agree with the archive to five decimal places. Other fits differ, with the largest absolute shift in the primary table for cooperative MLP ($0.13900$ to $0.13332$). The replay cannot isolate the cause. Longer NeuralAC training still reduced regret in both settings. The paired changes were $-0.02631$ in additive worlds (95\% interval $[-0.03179,-0.02113]$) and $-0.04899$ in cooperative worlds ($[-0.05732,-0.04071]$). In contrast, tuning the cooperative MLP changed its mean by only $+0.00016$ in this replay. Its interval spans zero. The archived tuning tables retain the original estimates.
 
 \paragraph{What the retained records support.}
-Rescoring saved predictions reproduced the three hero benchmarks, the Overwatch rating comparison and all 21 reported paired intervals. We checked all nine hero partition fingerprints against the input data. In the separate historical tuning study, we verified 46 validation choices, recomputed summaries from 186 final scores and checked 59 paired means. Ten world-only intervals could be regenerated from the recorded differences. For the remaining 49 cluster intervals across 36 model--dataset pairs, the original row-level predictions and cluster assignments were unavailable for this audit. Their endpoints remain historical estimates. The new replay intervals apply only to the new fits.
+Rescoring saved predictions reproduced the three hero benchmarks, the Overwatch rating comparison and all 21 reported paired intervals. We checked all nine hero partition fingerprints against the input data. In the separate historical tuning study, we verified 46 validation choices, recomputed summaries from 186 final scores and checked 59 paired means. Ten world-only intervals could be regenerated from the recorded differences. For the remaining 49 cluster intervals across 36 model--dataset pairs, the original row-level predictions and cluster assignments were unavailable for this audit. The archived endpoints remain historical estimates. Section~\ref{sec:real-replay} reports a separate replay from the original inputs.
 
 \section{Software Validation and Reuse}
 \paragraph{Test coverage and artifact replay.}
@@ -296,12 +296,24 @@ All timing checks above ran locally after the main training and calibration jobs
 
 \input{tuning-followup}
 
+\subsection{Real-Data Replay of Locked Configurations}
+\label{sec:real-replay}
+We rebuilt the primary and tuned fits from the registered data, using the original validation choices without searching again. Neural roster and Overwatch history fits ran on an RTX 5070 under WSL. The tabular, DBD and future-rating fits ran on a Windows CPU. We checked row IDs, labels and grouping fields across each pair and across seeds, including the prediction and target availability times for the rating proxy. A training interruption left some models without all five seed pairs. Their rows in \path{benchmarks/matched/real-audit.md} list missing seeds and carry no new estimates.
+
+We drew 1,000 paired bootstrap samples of seeds and clusters for each comparison. Each difference is tuned minus primary, measured in NLL or, for future ratings, MAE. A pair matches when both scores and all endpoints agree with the archived summaries within $10^{-10}$ in absolute value. This is a numerical check on summaries. The missing historical row arrays prevent a direct comparison of predictions.
+
+\input{tables/real-audit.tex}
+
+\noindent The table counts only complete pairs. Lower and Higher count intervals entirely below and above zero. Changed counts intervals that switched among those two categories and inclusion of zero relative to the archive. DBD and future ratings contribute two clustering schemes per model. These sensitivity analyses reuse observations.
+
+LightGBM reduced NLL on all three hero datasets. The choice of resampling unit matters on the other tasks. For DBD 2023, the LightGBM interval by day lies below zero while the interval by player includes zero. For the future-rating MMR-Net adaptation, the change in MAE is positive with a match-based interval of $[0.00036,0.01623]$, but the player-based interval includes zero. With multiple comparisons and incomplete coverage, these patterns remain exploratory.
+
 \input{richer-history-followup}
 
 \section{Remaining Research and Release Work}
 The core takeaway of this report is methodological: strict feedback timing and independent decision evaluators determine what an experiment actually proves, and narrow predictive gains cannot be read apart from their training budgets and uncertainty intervals. Public logs alone cannot replicate studio-scale models, confirm faster newcomer estimation, or prove that reshuffling live lobbies improves player experience. Going forward, the highest-value additions are richer player, role, and queue telemetry, longer temporal test windows, matched benchmarks against external packages, and independent external replication (we leave OptMatch and PTOM out of completed reproductions wherever their required code or input definitions remain unavailable).
 
-On the software-release side, preparing a journal submission still calls for a finalized public repository, accessible user documentation, confirmed authorship and funding declarations, and cover-letter evidence of an active user community. Hosted CI, external replication, and sustained maintenance would further strengthen the submission, even where they are not mandatory review gates. As it stands, this report gives reviewers a transparent record of the code, data rules, and empirical boundaries behind every number.
+The repository now includes API documentation, a technical report, hosted Linux and macOS tests, and Windows regression checks. Independent replication and evidence of sustained use remain open questions. As it stands, this report gives reviewers a transparent record of the code, data rules, and empirical boundaries behind every number.
 
 \setlength{\bibsep}{3pt}
 \bibliographystyle{plainnat}

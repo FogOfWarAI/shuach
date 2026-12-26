@@ -11,6 +11,7 @@ recursive-include benchmarks *.json *.md
 include docs/literature-*.csv
 include benchmarks/matched/*.tex
 include benchmarks/matched/technical-report/Shuach-Technical-Report.pdf
+include benchmarks/matched/technical-report/manuscript/tables/real-audit.tex
 include benchmarks/reproduction/profiles/atlas_latency.py
 include benchmarks/reproduction/ratings/fenwick_replay.py
 include benchmarks/matched/overwatch_comparison.py
@@ -37,7 +38,7 @@ include scripts/audit_calibration.py
 include scripts/analyze_calibration_comparisons.py
 include scripts/verify_neuralac_layout.py
 include scripts/diagnose_calibration.py
-include scripts/audit_decision_replay.py scripts/check_search_summaries.py
+include scripts/audit_decision_replay.py scripts/check_search_summaries.py scripts/replay_search_pairs.py scripts/render_search_replay.py
 include scripts/benchmark_neuralac_updates.py
 include scripts/run_specialist_search.py scripts/queue_specialist_search.py
 include scripts/audit_tuning_integrity.py scripts/extended_metrics.py

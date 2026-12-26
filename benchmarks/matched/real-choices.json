@@ -1,0 +1,1374 @@
+{
+  "neuralac-dota2018": {
+    "neuralac": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "scheduler": true,
+        "dropout": 0.2,
+        "hidden_dim": 64,
+        "embedding_dim": 32,
+        "interaction_hidden": 50,
+        "width": 32,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 150,
+        "patience": 8,
+        "batch_size": 1024,
+        "device": "mps",
+        "loss": "mse"
+      },
+      "scores": [
+        0.6634323007748859,
+        0.6629251570774398
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.001004636550017035,
+          -2.5412632809502837e-05
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 57905,
+          "n_clusters": 57905
+        }
+      }
+    },
+    "mlp": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.5,
+        "hidden_dim": 256,
+        "embedding_dim": 20,
+        "interaction_hidden": 96,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 80,
+        "patience": 8,
+        "batch_size": 512,
+        "device": "mps",
+        "loss": "mae"
+      },
+      "scores": [
+        0.6700346056345262,
+        0.6688505823205462
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0020263831499602405,
+          -0.0004530088030953781
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 57905,
+          "n_clusters": 57905
+        }
+      }
+    },
+    "fm": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "scheduler": false,
+        "dropout": 0.0,
+        "hidden_dim": 64,
+        "embedding_dim": 20,
+        "interaction_hidden": 50,
+        "width": 32,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 80,
+        "patience": 8,
+        "batch_size": 2048,
+        "device": "mps",
+        "loss": "mse"
+      },
+      "scores": [
+        0.6697600504032819,
+        0.6696502591615108
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0004262481984971304,
+          0.0001895801074480226
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 57905,
+          "n_clusters": 57905
+        }
+      }
+    },
+    "deepsets": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.2,
+        "hidden_dim": 128,
+        "embedding_dim": 32,
+        "interaction_hidden": 96,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 80,
+        "patience": 8,
+        "batch_size": 512,
+        "device": "mps",
+        "loss": "mae"
+      },
+      "scores": [
+        0.67510141312845,
+        0.6696838183489728
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0070935386243632355,
+          -0.003600484193696942
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 57905,
+          "n_clusters": 57905
+        }
+      }
+    },
+    "lightgbm": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "num_leaves": 63,
+        "learning_rate": 0.03,
+        "reg_lambda": 10.0,
+        "min_child_samples": 100
+      },
+      "scores": [
+        0.672364005280174,
+        0.6700764919513661
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.002712379809997824,
+          -0.0018617733977701373
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 57905,
+          "n_clusters": 57905
+        }
+      }
+    },
+    "logistic": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "C": 100.0
+      },
+      "scores": [
+        0.6749694491292245,
+        0.6749695204941
+      ],
+      "intervals": {
+        "roster_group": [
+          -5.102832591326323e-07,
+          6.169051749510305e-07
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 57905,
+          "n_clusters": 57905
+        }
+      }
+    }
+  },
+  "neuralac-lol": {
+    "neuralac": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "scheduler": true,
+        "dropout": 0.2,
+        "hidden_dim": 64,
+        "embedding_dim": 32,
+        "interaction_hidden": 50,
+        "width": 32,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 150,
+        "patience": 8,
+        "batch_size": 1024,
+        "device": "mps",
+        "loss": "mse"
+      },
+      "scores": [
+        0.6518190162344932,
+        0.6513979170548759
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0007625024227536657,
+          -9.076793271348499e-05
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 75414,
+          "n_clusters": 75414
+        }
+      }
+    },
+    "deepsets": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.001,
+        "weight_decay": 0.001,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.1,
+        "hidden_dim": 64,
+        "embedding_dim": 20,
+        "interaction_hidden": 50,
+        "width": 32,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 80,
+        "patience": 8,
+        "batch_size": 2048,
+        "device": "mps",
+        "loss": "huber"
+      },
+      "scores": [
+        0.6670834729138122,
+        0.6538412820640209
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.014295321181449425,
+          -0.012090693247618915
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 75414,
+          "n_clusters": 75414
+        }
+      }
+    },
+    "mlp": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "scheduler": true,
+        "dropout": 0.1,
+        "hidden_dim": 32,
+        "embedding_dim": 8,
+        "interaction_hidden": 32,
+        "width": 16,
+        "heads": 4,
+        "layers": 1,
+        "epochs": 80,
+        "patience": 8,
+        "batch_size": 2048,
+        "device": "mps",
+        "loss": "mae"
+      },
+      "scores": [
+        0.656242386552636,
+        0.6554201502858679
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0014123480310140454,
+          -0.0002806549495765401
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 75414,
+          "n_clusters": 75414
+        }
+      }
+    },
+    "fm": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "scheduler": false,
+        "dropout": 0.0,
+        "hidden_dim": 64,
+        "embedding_dim": 20,
+        "interaction_hidden": 50,
+        "width": 32,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 80,
+        "patience": 8,
+        "batch_size": 2048,
+        "device": "mps",
+        "loss": "mse"
+      },
+      "scores": [
+        0.6599947822730592,
+        0.659990037689707
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.000306251312751322,
+          0.0002957101768723406
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 75414,
+          "n_clusters": 75414
+        }
+      }
+    },
+    "lightgbm": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "num_leaves": 31,
+        "learning_rate": 0.1,
+        "reg_lambda": 1.0,
+        "min_child_samples": 100
+      },
+      "scores": [
+        0.6649995701237555,
+        0.6635938934494868
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0019444069547177598,
+          -0.0008935730350679122
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 75414,
+          "n_clusters": 75414
+        }
+      }
+    },
+    "logistic": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "C": 0.3
+      },
+      "scores": [
+        0.6668774035339265,
+        0.6668768432331436
+      ],
+      "intervals": {
+        "roster_group": [
+          -1.5006183630408286e-06,
+          3.8311659223781035e-07
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 75414,
+          "n_clusters": 75414
+        }
+      }
+    }
+  },
+  "uci-dota2": {
+    "fm": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.0,
+        "hidden_dim": 128,
+        "embedding_dim": 32,
+        "interaction_hidden": 96,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 80,
+        "patience": 8,
+        "batch_size": 512,
+        "device": "mps",
+        "loss": "mae"
+      },
+      "scores": [
+        0.6615185537677152,
+        0.6616481363123468
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0007245950972538742,
+          0.0008837475470605578
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 10294,
+          "n_clusters": 10294
+        }
+      }
+    },
+    "deepsets": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "scheduler": false,
+        "dropout": 0.0,
+        "hidden_dim": 64,
+        "embedding_dim": 20,
+        "interaction_hidden": 50,
+        "width": 32,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 80,
+        "patience": 8,
+        "batch_size": 2048,
+        "device": "mps",
+        "loss": "mse"
+      },
+      "scores": [
+        0.662219780942916,
+        0.6622184007175704
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0009785133890519745,
+          0.0007701271617140183
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 10294,
+          "n_clusters": 10294
+        }
+      }
+    },
+    "mlp": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.2,
+        "hidden_dim": 128,
+        "embedding_dim": 32,
+        "interaction_hidden": 96,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 80,
+        "patience": 8,
+        "batch_size": 512,
+        "device": "mps",
+        "loss": "mae"
+      },
+      "scores": [
+        0.6618335031044154,
+        0.6622939118299171
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0005841021703146779,
+          0.0013952820083124539
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 10294,
+          "n_clusters": 10294
+        }
+      }
+    },
+    "lightgbm": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "num_leaves": 63,
+        "learning_rate": 0.03,
+        "reg_lambda": 10.0,
+        "min_child_samples": 100
+      },
+      "scores": [
+        0.6647364554835233,
+        0.6623585347696315
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0035834434437803835,
+          -0.0011258077737885937
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 10294,
+          "n_clusters": 10294
+        }
+      }
+    },
+    "logistic": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "C": 0.01
+      },
+      "scores": [
+        0.6623173739123649,
+        0.6625573115126282
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.000564185945357281,
+          0.001030988437292673
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 10294,
+          "n_clusters": 10294
+        }
+      }
+    },
+    "neuralac": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "scheduler": true,
+        "dropout": 0.1,
+        "hidden_dim": 32,
+        "embedding_dim": 8,
+        "interaction_hidden": 32,
+        "width": 16,
+        "heads": 4,
+        "layers": 1,
+        "epochs": 150,
+        "patience": 8,
+        "batch_size": 1024,
+        "device": "mps",
+        "loss": "mae"
+      },
+      "scores": [
+        0.6671659374693183,
+        0.6672033857600106
+      ],
+      "intervals": {
+        "roster_group": [
+          -0.0021739304143398868,
+          0.0024826699867550556
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "roster_group": {
+          "n_examples": 10294,
+          "n_clusters": 10294
+        }
+      }
+    }
+  },
+  "overwatch": {
+    "history_deepsets": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "scheduler": false,
+        "dropout": 0.0,
+        "hidden_dim": 64,
+        "embedding_dim": 20,
+        "interaction_hidden": 50,
+        "width": 32,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 30,
+        "patience": 8,
+        "batch_size": 128,
+        "device": "mps",
+        "loss": "mse"
+      },
+      "scores": [
+        0.7571812533950775,
+        0.7570334132322437
+      ],
+      "intervals": {
+        "day": [
+          -0.0007766398895962397,
+          0.0004686664840064358
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "day": {
+          "n_examples": 8732,
+          "n_clusters": 18
+        }
+      }
+    },
+    "static_deepsets": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0,
+        "optimizer": "adam",
+        "scheduler": false,
+        "dropout": 0.0,
+        "hidden_dim": 32,
+        "embedding_dim": 8,
+        "interaction_hidden": 32,
+        "width": 16,
+        "heads": 4,
+        "layers": 1,
+        "epochs": 30,
+        "patience": 8,
+        "batch_size": 256,
+        "device": "mps",
+        "loss": "mse"
+      },
+      "scores": [
+        0.7573577313891316,
+        0.7575795481371147
+      ],
+      "intervals": {
+        "day": [
+          -0.0005452994224068808,
+          0.0009438960080923995
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "day": {
+          "n_examples": 8732,
+          "n_clusters": 18
+        }
+      }
+    },
+    "owo_transformer": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.2,
+        "hidden_dim": 128,
+        "embedding_dim": 32,
+        "interaction_hidden": 96,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 30,
+        "patience": 8,
+        "batch_size": 256,
+        "device": "mps",
+        "loss": "mae"
+      },
+      "scores": [
+        0.7608200942938854,
+        0.7581329880649665
+      ],
+      "intervals": {
+        "day": [
+          -0.004716470640711153,
+          -0.0005404521328302071
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "day": {
+          "n_examples": 8732,
+          "n_clusters": 18
+        }
+      }
+    },
+    "owo": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.2,
+        "hidden_dim": 128,
+        "embedding_dim": 32,
+        "interaction_hidden": 96,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 30,
+        "patience": 8,
+        "batch_size": 256,
+        "device": "mps",
+        "loss": "mae"
+      },
+      "scores": [
+        0.7608384235722347,
+        0.7583514638697574
+      ],
+      "intervals": {
+        "day": [
+          -0.004295876211873956,
+          -0.000786799490072963
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "day": {
+          "n_examples": 8732,
+          "n_clusters": 18
+        }
+      }
+    },
+    "dawn": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.2,
+        "hidden_dim": 128,
+        "embedding_dim": 32,
+        "interaction_hidden": 96,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 30,
+        "patience": 8,
+        "batch_size": 256,
+        "device": "mps",
+        "loss": "mae"
+      },
+      "scores": [
+        0.7603115934805156,
+        0.7587325338985291
+      ],
+      "intervals": {
+        "day": [
+          -0.003728779319210217,
+          0.00027991428901688424
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "day": {
+          "n_examples": 8732,
+          "n_clusters": 18
+        }
+      }
+    }
+  },
+  "dbd-2022": {
+    "logistic": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "C": 0.1
+      },
+      "scores": [
+        1.5620620659408258,
+        1.5620644238112344
+      ],
+      "intervals": {
+        "player": [
+          -6.585126223751212e-05,
+          7.359465081501077e-05
+        ],
+        "day": [
+          -6.192843500207013e-05,
+          6.699621435237963e-05
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "player": {
+          "n_examples": 11558,
+          "n_clusters": 558
+        },
+        "day": {
+          "n_examples": 11558,
+          "n_clusters": 24
+        }
+      }
+    },
+    "mlp": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.003,
+        "weight_decay": 0.001,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.35,
+        "hidden_dim": 128,
+        "embedding_dim": 32,
+        "interaction_hidden": 50,
+        "width": 32,
+        "heads": 4,
+        "layers": 1,
+        "epochs": 60,
+        "patience": 8,
+        "batch_size": 2048,
+        "device": "cpu",
+        "loss": "huber"
+      },
+      "scores": [
+        1.5671588701440544,
+        1.566069478153262
+      ],
+      "intervals": {
+        "player": [
+          -0.0033381529298477496,
+          0.0009695405278448449
+        ],
+        "day": [
+          -0.002743275613743798,
+          0.0004116790318912262
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "player": {
+          "n_examples": 11558,
+          "n_clusters": 558
+        },
+        "day": {
+          "n_examples": 11558,
+          "n_clusters": 24
+        }
+      }
+    },
+    "lightgbm": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "num_leaves": 15,
+        "learning_rate": 0.1,
+        "reg_lambda": 0.0,
+        "min_child_samples": 50
+      },
+      "scores": [
+        1.5700902364820652,
+        1.5687591213907648
+      ],
+      "intervals": {
+        "player": [
+          -0.003492451501399642,
+          0.0008157076431116817
+        ],
+        "day": [
+          -0.0028981793746464825,
+          0.00027244906408664335
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "player": {
+          "n_examples": 11558,
+          "n_clusters": 558
+        },
+        "day": {
+          "n_examples": 11558,
+          "n_clusters": 24
+        }
+      }
+    },
+    "ordinal": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "scheduler": true,
+        "dropout": 0.2,
+        "hidden_dim": 64,
+        "embedding_dim": 32,
+        "interaction_hidden": 50,
+        "width": 32,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 60,
+        "patience": 8,
+        "batch_size": 512,
+        "device": "cpu",
+        "loss": "mse"
+      },
+      "scores": [
+        1.5725719362932846,
+        1.571756330537627
+      ],
+      "intervals": {
+        "player": [
+          -0.0033863158249158865,
+          0.0013597058799186925
+        ],
+        "day": [
+          -0.0031990317343735513,
+          0.0013354833930625492
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "player": {
+          "n_examples": 11558,
+          "n_clusters": 558
+        },
+        "day": {
+          "n_examples": 11558,
+          "n_clusters": 24
+        }
+      }
+    }
+  },
+  "dbd-2023": {
+    "logistic": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "C": 0.01
+      },
+      "scores": [
+        1.5273517476139702,
+        1.5269797164571448
+      ],
+      "intervals": {
+        "player": [
+          -0.0010747064550615183,
+          0.0002987760680701892
+        ],
+        "day": [
+          -0.000892624970070993,
+          0.00015232435920597328
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "player": {
+          "n_examples": 15062,
+          "n_clusters": 180
+        },
+        "day": {
+          "n_examples": 15062,
+          "n_clusters": 54
+        }
+      }
+    },
+    "mlp": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.001,
+        "weight_decay": 0.01,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.5,
+        "hidden_dim": 256,
+        "embedding_dim": 20,
+        "interaction_hidden": 96,
+        "width": 64,
+        "heads": 4,
+        "layers": 2,
+        "epochs": 60,
+        "patience": 8,
+        "batch_size": 512,
+        "device": "cpu",
+        "loss": "mae"
+      },
+      "scores": [
+        1.5264705383251733,
+        1.5280763937974648
+      ],
+      "intervals": {
+        "player": [
+          -0.00024704419522439413,
+          0.003639367071124083
+        ],
+        "day": [
+          -3.9906331810226695e-05,
+          0.0031628744410402494
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "player": {
+          "n_examples": 15062,
+          "n_clusters": 180
+        },
+        "day": {
+          "n_examples": 15062,
+          "n_clusters": 54
+        }
+      }
+    },
+    "lightgbm": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "num_leaves": 7,
+        "learning_rate": 0.05,
+        "reg_lambda": 1.0,
+        "min_child_samples": 100
+      },
+      "scores": [
+        1.530980488778426,
+        1.529141439096132
+      ],
+      "intervals": {
+        "player": [
+          -0.00403321140772696,
+          0.00045864728966746646
+        ],
+        "day": [
+          -0.0031220102062921914,
+          -0.0006382326436498241
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "player": {
+          "n_examples": 15062,
+          "n_clusters": 180
+        },
+        "day": {
+          "n_examples": 15062,
+          "n_clusters": 54
+        }
+      }
+    },
+    "ordinal": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.003,
+        "weight_decay": 0.001,
+        "optimizer": "adamw",
+        "scheduler": true,
+        "dropout": 0.35,
+        "hidden_dim": 128,
+        "embedding_dim": 32,
+        "interaction_hidden": 50,
+        "width": 32,
+        "heads": 4,
+        "layers": 1,
+        "epochs": 60,
+        "patience": 8,
+        "batch_size": 2048,
+        "device": "cpu",
+        "loss": "huber"
+      },
+      "scores": [
+        1.5336368005799528,
+        1.533678286278453
+      ],
+      "intervals": {
+        "player": [
+          -0.0007229866044606843,
+          0.0006639797946375313
+        ],
+        "day": [
+          -0.0005275732196702412,
+          0.0006014172706151448
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "player": {
+          "n_examples": 15062,
+          "n_clusters": 180
+        },
+        "day": {
+          "n_examples": 15062,
+          "n_clusters": 54
+        }
+      }
+    }
+  },
+  "future-rating": {
+    "gru": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0,
+        "optimizer": "adam",
+        "scheduler": false,
+        "dropout": 0.0,
+        "hidden_dim": 32,
+        "embedding_dim": 8,
+        "interaction_hidden": 32,
+        "width": 16,
+        "heads": 4,
+        "layers": 1,
+        "epochs": 60,
+        "patience": 8,
+        "batch_size": 128,
+        "device": "cpu",
+        "loss": "mse"
+      },
+      "scores": [
+        1.128349627464028,
+        1.1296758985270263
+      ],
+      "intervals": {
+        "player": [
+          -0.005976181550837597,
+          0.007424117157505577
+        ],
+        "match": [
+          -0.005518314095752739,
+          0.0069997780167038275
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "player": {
+          "n_examples": 942,
+          "n_clusters": 381
+        },
+        "match": {
+          "n_examples": 942,
+          "n_clusters": 829
+        }
+      }
+    },
+    "transformer": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0,
+        "optimizer": "adam",
+        "scheduler": false,
+        "dropout": 0.0,
+        "hidden_dim": 32,
+        "embedding_dim": 8,
+        "interaction_hidden": 32,
+        "width": 16,
+        "heads": 4,
+        "layers": 1,
+        "epochs": 60,
+        "patience": 8,
+        "batch_size": 128,
+        "device": "mps",
+        "loss": "mse"
+      },
+      "scores": [
+        1.131264117482024,
+        1.1314140950925728
+      ],
+      "intervals": {
+        "player": [
+          -0.00692262912130354,
+          0.007021770139062378
+        ],
+        "match": [
+          -0.005517968601981561,
+          0.005618970736416532
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "player": {
+          "n_examples": 942,
+          "n_clusters": 381
+        },
+        "match": {
+          "n_examples": 942,
+          "n_clusters": 829
+        }
+      }
+    },
+    "mlp": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0,
+        "optimizer": "adam",
+        "scheduler": false,
+        "dropout": 0.0,
+        "hidden_dim": 32,
+        "embedding_dim": 8,
+        "interaction_hidden": 32,
+        "width": 16,
+        "heads": 4,
+        "layers": 1,
+        "epochs": 60,
+        "patience": 8,
+        "batch_size": 128,
+        "device": "mps",
+        "loss": "mse"
+      },
+      "scores": [
+        1.1330845452098006,
+        1.1334407704860554
+      ],
+      "intervals": {
+        "player": [
+          -0.00636195558647903,
+          0.006233062133810724
+        ],
+        "match": [
+          -0.006408797652547955,
+          0.006602240542239006
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "player": {
+          "n_examples": 942,
+          "n_clusters": 381
+        },
+        "match": {
+          "n_examples": 942,
+          "n_clusters": 829
+        }
+      }
+    },
+    "ridge": {
+      "choice": {
+        "threads": 4,
+        "tabular": true,
+        "alpha": 10000.0
+      },
+      "scores": [
+        1.1464464935758534,
+        1.1362703561896892
+      ],
+      "intervals": {
+        "player": [
+          -0.02179497602754286,
+          0.0013098793066400134
+        ],
+        "match": [
+          -0.022977142485206024,
+          0.0019427867931535252
+        ]
+      },
+      "seeds": 1,
+      "sampling": {
+        "player": {
+          "n_examples": 942,
+          "n_clusters": 381
+        },
+        "match": {
+          "n_examples": 942,
+          "n_clusters": 829
+        }
+      }
+    },
+    "mmrnet": {
+      "choice": {
+        "threads": 4,
+        "tabular": false,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0001,
+        "optimizer": "adam",
+        "scheduler": true,
+        "dropout": 0.1,
+        "hidden_dim": 32,
+        "embedding_dim": 8,
+        "interaction_hidden": 32,
+        "width": 16,
+        "heads": 4,
+        "layers": 1,
+        "epochs": 60,
+        "patience": 8,
+        "batch_size": 512,
+        "device": "mps",
+        "loss": "mae"
+      },
+      "scores": [
+        1.1292989607700397,
+        1.1404149624244055
+      ],
+      "intervals": {
+        "player": [
+          -0.0021940860050594026,
+          0.025985913524894714
+        ],
+        "match": [
+          0.0010166829788047435,
+          0.022158079314825815
+        ]
+      },
+      "seeds": 5,
+      "sampling": {
+        "player": {
+          "n_examples": 942,
+          "n_clusters": 381
+        },
+        "match": {
+          "n_examples": 942,
+          "n_clusters": 829
+        }
+      }
+    }
+  }
+}
