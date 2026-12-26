@@ -80,8 +80,7 @@ class IndexedStoreTest(unittest.TestCase):
         return IndexedHistoryStore(path)
 
     def test_batch_expansion_padding_and_order(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store = self.make_store(Path(tmp))
+        with tempfile.TemporaryDirectory() as tmp, self.make_store(Path(tmp)) as store:
             (history, static, valid, domain), target = store.batch([2, 0, 1])
             self.assertEqual(history.shape, (3, 2, 1, 2, 3))
             np.testing.assert_array_equal(target, [0, 0, 1])
@@ -96,14 +95,12 @@ class IndexedStoreTest(unittest.TestCase):
             self.assertEqual(int(valid.sum()), 4)
 
     def test_future_reference_rejected_at_batch_boundary(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store = self.make_store(Path(tmp), future=True)
+        with tempfile.TemporaryDirectory() as tmp, self.make_store(Path(tmp), future=True) as store:
             with self.assertRaisesRegex(ValueError, "unavailable"):
                 store.batch([1])
 
     def test_selected_columns_preserve_numpy_indexing_and_padding(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store = self.make_store(Path(tmp))
+        with tempfile.TemporaryDirectory() as tmp, self.make_store(Path(tmp)) as store:
             rows = [2, 0, 1, 2]
             # Include a nontrivial normalizer and the no-history row so that
             # selecting the age feature still preserves scaling and padding.
@@ -135,6 +132,10 @@ class IndexedStoreTest(unittest.TestCase):
             for rows in [[-1], [3], [0.5]]:
                 with self.assertRaises(ValueError):
                     store.batch(rows)
+            store.close()
+            store.close()
+            with self.assertRaisesRegex(ValueError, "closed"):
+                store.batch([1])
             np.save(path / "target.npy", np.array([1, 1, 1]))
             with self.assertRaisesRegex(ValueError, "checksum"):
                 IndexedHistoryStore(path)

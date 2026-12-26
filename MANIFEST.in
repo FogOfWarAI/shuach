@@ -8,6 +8,9 @@ include docs/assets/feature-framework.svg
 recursive-include docs/assets/models *.svg
 recursive-include examples *.py *.json
 recursive-include benchmarks *.json
+include benchmarks/matched/decision-audit.md
+include benchmarks/matched/technical-report/Shuach-Technical-Report.pdf
+include scripts/audit_decision_replay.py scripts/check_search_summaries.py
 recursive-include tests *.py
 include scripts/run_local.py scripts/analyze_experiments.py scripts/audit_results.py
 include scripts/prepare_dota_reference.py scripts/verify_neuralac_reference.py

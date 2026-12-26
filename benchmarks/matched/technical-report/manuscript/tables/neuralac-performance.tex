@@ -1,0 +1,18 @@
+\begin{longtable}{@{}llrrrr@{}}
+\toprule
+Device & Operation & Batch & Author ms & Local ms & Time ratio\\
+\midrule\endhead
+CPU & Inference & 256 & 1.901 & 1.962 & 0.97\\
+CPU & Forward/backward & 256 & 5.945 & 5.994 & 0.99\\
+CPU & Inference & 1024 & 6.945 & 6.896 & 1.01\\
+CPU & Forward/backward & 1024 & 24.936 & 22.579 & 1.10\\
+CPU & Inference & 2048 & 14.853 & 16.779 & 0.89\\
+CPU & Forward/backward & 2048 & 45.887 & 55.408 & 0.83\\
+MPS & Inference & 256 & 2.514 & 0.818 & 3.07\\
+MPS & Forward/backward & 256 & 4.576 & 2.322 & 1.97\\
+MPS & Inference & 1024 & 3.775 & 2.479 & 1.52\\
+MPS & Forward/backward & 1024 & 8.435 & 7.418 & 1.14\\
+MPS & Inference & 2048 & 8.367 & 4.337 & 1.93\\
+MPS & Forward/backward & 2048 & 18.641 & 14.081 & 1.32\\
+\bottomrule
+\end{longtable}

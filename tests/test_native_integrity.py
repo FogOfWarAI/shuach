@@ -184,6 +184,26 @@ class NativeIntegrityTests(unittest.TestCase):
                     run_benchmark(config, root, root / "output")
             self.assertFalse((root / "output").exists())
 
+    def test_transient_windows_replacement_retries_the_same_file(self):
+        error = PermissionError("temporarily locked")
+        error.winerror = 32
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "result.json"
+            original = Path.replace
+            attempts = []
+
+            def replace(path, destination):
+                attempts.append(path)
+                if len(attempts) == 1:
+                    raise error
+                return original(path, destination)
+
+            with patch.object(Path, "replace", replace):
+                write_json(target, {"value": 1})
+            self.assertEqual(len(attempts), 2)
+            self.assertEqual(attempts[0], attempts[1])
+            self.assertEqual(json.loads(target.read_text()), {"value": 1})
+
     def test_concurrent_json_writes_and_failed_replacement(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

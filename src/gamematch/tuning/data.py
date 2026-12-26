@@ -178,6 +178,7 @@ def load_bundle(root: Path, name: str, world=0):
                     "y_true": d.target_mu[m],
                     "player_id": d.player_id[m],
                     "match_id": d.match_id[m],
+                    "target_available_at": d.target_available_at[m],
                     "time": d.time[m],
                 },
                 matrix[m],

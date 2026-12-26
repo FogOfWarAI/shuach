@@ -68,8 +68,10 @@ gamematch report runs/first-decision
 
 `lobby-approx` reports `candidate_count` against `exact_candidate_count` so an
 approximate answer is never mistaken for an enumerated optimum. A completed
-decision run writes `decision-confidence.json`; `report` adds its intervals to
-`report.md`. Both work in a base install; only the training commands need
+decision run writes `decision-confidence.json`. With at least two worlds,
+`report` shows intervals from resampling worlds and then lobbies independently
+within each selected world. Solver contrasts pair decisions within each lobby.
+A single world gives insufficient replicates. Both work in a base install; only the training commands need
 PyTorch.
 
 `lobby-demo` works from a wheel install alone. Its JSON includes

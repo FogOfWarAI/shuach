@@ -9,6 +9,8 @@ import importlib.util
 import io
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -22,6 +24,34 @@ from gamematch.models.tabular import train_tabular
 
 
 class DependencyDiagnosticsTests(unittest.TestCase):
+    def test_rating_command_runs_without_torch(self):
+        program = """
+import sys
+class BlockTorch:
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname == "torch":
+            raise ModuleNotFoundError("torch blocked for rating-only install", name="torch")
+sys.meta_path.insert(0, BlockTorch())
+from gamematch.cli import main
+main(["rating-benchmark", "--workspace", sys.argv[1], "--output", sys.argv[2],
+      "--config", sys.argv[3]])
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / "events.jsonl"
+            teams = {"blue": list("abcdef"), "red": list("ghijkl")}
+            events = [
+                {"teams": teams, "time": i * 10, "duration": 1, "competitive": False,
+                 "result": ("WIN", "DRAW", "LOSS")[i % 3]} for i in range(60)
+            ]
+            data.write_text("\n".join(json.dumps(e) for e in events))
+            config = root / "config.json"
+            config.write_text(json.dumps({"source": data.name, "models": ["elo"],
+                                          "protocol": "temporal_delayed_feedback"}))
+            subprocess.run([sys.executable, "-c", program, tmp, str(root / "out"), str(config)],
+                           check=True)
+            self.assertTrue((root / "out/elo-pooled/predictions.npz").is_file())
+
     def doctor(self):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):

@@ -122,6 +122,7 @@ class WorkflowTests(unittest.TestCase):
             reference / "predictions.npz",
             row_id=bundle.parts["test"].row_id,
             y_true=bundle.parts["test"].target,
+            **bundle.parts["test"].metadata,
         )
         configs = [
             {**c, "epochs": 2, "hidden_dim": 8, "device": "cpu", "batch_size": 64}

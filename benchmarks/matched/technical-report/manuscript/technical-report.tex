@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathptmx,amsmath,booktabs,longtable,array,graphicx,microtype,needspace}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\pagestyle{fancy}\fancyhf{}\lhead{Shuach: Experimental Evidence}\rhead{Local research draft}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\AddToHook{cmd/subsection/before}{\Needspace{7\baselineskip}}
+\AddToHook{cmd/section/before}{\Needspace{9\baselineskip}}
+\title{Shuach: Protocols, Reproduction Boundaries and Experimental Evidence}
+\author{Ge Fan}
+\date{Revised 6 December 2026}
+\hypersetup{pdftitle={Shuach: Protocols, Reproduction Boundaries and Experimental Evidence}, pdfauthor={Ge Fan}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report accompanies the short Shuach software paper and documents the full details behind our local experiments: data assumptions, model adaptations, fixed training budgets, artifact audits, and uncertainty checks. Throughout, we group models strictly by task and by the information available at prediction time, keeping synthetic team-assignment experiments separate from outcome prediction on human matches. Whenever runs are incomplete at export time, we flag them openly and include only models with every planned seed finished in summary tables and paired comparisons. Treat this document as a technical record of the local experiments, not evidence of a public release or a live matchmaking deployment.
+\end{abstract}
+
+\section{Artifact Status and Interpretation}
+Reference numbers come from \path{reports/analysis/results.json} (whose SHA-256 hash is archived alongside the figures), while the newer offline comparisons live in \path{benchmarks/matched/results.json}, covering seven reference rating replays and ten PIE replays. The hyperparameter-search follow-up keeps its own manifests and result tables. The summary table below tallies every completed model job (including deterministic baselines) and validation-calibration fit; these are engineering job counts, not independent statistical replicates, and rows in the synthetic factorial study reuse the same checkpoints without retraining.
+\begin{center}\input{tables/run-status.tex}\end{center}
+
+We locked all primary model configurations before touching the final test splits. Every follow-up (whether testing model components, input scope, longer training, or post-hoc calibration) was designed after seeing those primary test numbers, so we treat all follow-ups as exploratory. Even so, every follow-up reports all planned models and seeds in full and never swaps out an unfavorable primary result. Early stopping on validation data operates inside a fixed local budget, so these runs neither exhaust hyperparameter tuning nor match industrial compute scales.
+
+Two early papers set important context for this work: neural matchmaking from player-profile features \citep{beyondskill} and bias in offline policy evaluation \citep{stackedcalibration}. We cite both for their original scope without attempting to rerun their experiments; in particular, our simple validation-fitted binary probability scaling is a diagnostic for prediction loss, not a reimplementation of the stacked calibration method in \citet{stackedcalibration}.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{figures/architecture.pdf}
+\caption{Implemented workflow and evidence boundaries. A frozen predictor can rank feasible team splits by its own predicted balance score, but that internal score is separate from how balanced the chosen teams truly are. Here, hidden synthetic outcome generators supply that independent ground truth.}
+\end{figure}
+
+\section{Data Audit and Experimental Tasks}
+\input{tables/task-io}
+\subsection{Static Hero Outcomes}
+We use three static hero-lineup collections: UCI Dota2 \citep{ucidota} (92,650 official training and 10,294 test matches across 113 heroes) and the two public NeuralAC datasets \citep{neuralac} (580,270 Dota2018 matches and 754,700 LoL matches). Each kept match consists of two disjoint five-hero rosters and a binary win label. Because the IDs denote characters and not human accounts, these datasets test lineup modeling instead of player skill.
+
+To prevent trivial lineup leakage across splits, we assign every match a canonical roster group that treats teammate reordering and left--right team swaps as the same lineup, while still keeping side order explicit in the model inputs. Dota2018 and LoL follow roughly 80/10/10 group splits; UCI splits its official training file roughly 90/10 and keeps the full official test set, dropping any training or validation lineup that overlaps the test set. In this UCI export, the overlap check removes zero rows (we verify the purge logic separately on synthetic data with injected overlaps). Final train/validation/test sizes are 83,563/9,087/10,294 for UCI, 464,158/58,207/57,905 for Dota2018, and 603,677/75,609/75,414 for LoL, with exact row identities saved in split manifests and hero vocabularies built strictly from training games. Because splits group by hero lineup instead of players or timestamps, they do not test player-disjoint or temporal generalization.
+
+\subsection{Overwatch Player Events}
+The Zenodo/OverTrack export \citep{overwatchdata} starts with 61,867 raw records. Because the archive's accompanying text is inconsistent, we derive the 6v6 loss/draw/win schema directly from the raw data. After removing 522 exact duplicates, 2,767 incomplete rosters, and 367 matches with repeated player IDs, 58,211 clean matches remain. Splitting chronologically and purging matches whose outcomes finish across a split boundary gives 40,738 completed training games, 8,730 validation games, and 8,732 test games.
+
+We treat each record's raw timestamp as an approximate start time and assume its outcome becomes available after the recorded match duration. Because the exporter does not document whether that timestamp marks match start or end, a separate rating replay shifts every outcome delivery forward by 24 hours; this tests how sensitive the rankings are to feedback timing, though it cannot confirm the true logging convention. Histories are also quite sparse across the 18-day test window: only 288 test games have all twelve players previously seen, and just one game has every player with five or more prior completed matches. In addition, seeing an account for the first time does not mean the player is truly new, and blue-side logging by OverTrack users can introduce selection bias.
+
+Neural models see up to ten prior completed games per player, with five sequence fields each: outcome, log duration, game mode, log recency since feedback arrived, and whether that past game matched the current mode. Static features add global and per-mode match counts, smoothed result-score and draw rates, recency, and the current mode, all strictly excluding the current match. Note that the result-score summary awards 0.5 credit to draws, so its legacy field name \texttt{smoothed\_win\_fraction} should not be read as a pure win rate. Every model sees the same current-game mode. In the target-only follow-up, we mask out global and other-mode static summaries and keep only same-mode history steps; this isolates cross-mode information within public data and does not replicate CHAMP's full studio setup.
+
+\subsection{Asymmetric Predator Outcomes}
+We include two Dead by Daylight research collections \citep{dbd2022,dbd2023}: one with 77,047 games across 2,378 predator accounts and another with 100,412 games across 253 predator accounts. The labels ``2022'' and ``2023'' are local collection tags, not match years: the actual games took place in March--June 2019 and December 2020--June 2021. Each game's target is the number of eliminated prey, keeping all five classes (0--4).
+
+To avoid leakage, models see only the map, the predator's chosen avatar, and strictly completed predator history. In-match metrics (speed, damage, chase time, score, and duration) happen after launch and are dropped, as is the dataset's total-experience column, which aggregates across the entire study window. Instead, we rebuild match counts and outcome frequencies chronologically, releasing each result only after its recorded duration elapses. This produces train/validation/test splits of 53,926/11,553/11,558 for DBD 2022 and 70,283/15,059/15,062 for DBD 2023. Because the four prey players have no account IDs in either file, this benchmark only tests asymmetric outcome prediction from the predator side, not full 1v4 lobby reassignment.
+
+\subsection{Future Observed Rating from Dota Snapshots}
+The Kaggle Dota2 Matches version-2 bundle \citep{dota2matches} contains 50,000 parsed main matches (500,000 player rows) with per-minute performance snapshots, alongside 914,294 paired historical matches. Because that ``earlier'' history overlaps the first 360 main games, we discard the bundled aggregate rating table instead of treating it as leak-free pre-match context.
+
+In its place, we rebuild reference ratings from scratch using default OpenSkill Plackett--Luce. Since historical matches lack duration fields, we enforce a 24-hour embargo before the earliest main-match start, leaving 861,974 valid warm-up games after rejecting malformed outcomes and duplicate known accounts. Anonymous account \texttt{0} gets a fresh independent prior every time it appears instead of accumulating state as one person, while positive and negative nonzero encoded historical IDs stay distinct. Main games then update ratings at start time plus duration; 49,965 valid matches yield 318,588 known-player observations.
+
+For each eligible known player, the prediction target is their posterior OpenSkill mean five observed matches later, which is a transparent algorithmic state proxy and not true hidden skill or in-game MMR. Inputs come strictly after the focal match finishes (so the forecast is post-game, intended for future matchmaking): twelve three-minute snapshots carry log gold, last hits, and experience, paired with the player's updated reference mean, uncertainty, and log observed match count repeated across valid steps (steps beyond the match end are masked). A separate branch encodes both five-hero lineups with the focal player's team placed first and hero embeddings pooled per side. That lineup branch carries no focal-hero or role tag; only the snapshot stream identifies the focal player, making this an adapted public-data task instead of a mirror of QuickSkill's industrial feature set.
+
+Running the reference builder twice from raw source produces bit-identical arrays, and both the builder code and its hashes are archived. Out of 47,146 eligible future-target examples, ten lack any valid snapshot; removing examples whose five-match future targets spill across split boundaries leaves 25,172 training, 899 validation, and 942 test examples. Because the test slice covers just 381 accounts and 829 matches across less than a single day (with only 21 examples flagged as having limited observed history) and conditions on accounts that return for five more games, it cannot tell us how well these models serve genuine newcomers.
+
+\section{Models and Reproduction Boundaries}
+\subsection{Reference Budgets}
+On the hero datasets, all neural models train with Adam (learning rate $10^{-3}$, weight decay $10^{-4}$), early stopping on validation NLL with patience five, and five random seeds. FM, MLP, and Deep Sets cap at 30 epochs with batch size 2,048; NeuralAC caps at 50 epochs with batch size 1,024, 20-dimensional embeddings, 50-wide interaction layers, and dropout 0.2. For tabular baselines, logistic regression fixes $C=1$ with a convergence-checked solver, while LightGBM uses up to 500 trees, learning rate 0.05, 31 leaves, and early stopping after 30 stale validation rounds.
+
+On Overwatch, reference neural models use width 32, batch size 128, a 15-epoch cap, and patience four. The attention models add four heads, two encoder layers, and dropout 0.1, whereas the original Static and History Deep Sets baselines omitted activation dropout, so reference regularization differed across families until later tuning and rich-history runs passed dropout to Deep Sets as well. DBD neural models use width 64, batch size 1,024, up to 30 epochs, and patience five. Future-rating networks use width 32, four heads, two layers, batch size 256, up to 30 epochs, and patience five; they predict standardized residuals from the current reference rating under validation MSE, alongside current-rating, mean-residual, and ridge baselines that show how much any model actually beats simple persistence.
+
+Full model configs live in the run archives so nothing has to be inferred from prose alone. Running five seeds captures optimization variance (deterministic priors, logistic models, and trees naturally show zero seed spread), though parameter counts and optimizer steps are not equalized across families. Notably, all five primary UCI NeuralAC runs hit the 50-epoch cap and picked epochs 47--50, which prompted the longer-budget follow-up below; any ranking under a fixed local cap should be read strictly in light of that budget.
+
+\subsection{Specialized Networks}
+Our NeuralAC implementation follows the cooperation and competition equations of \citet{neuralac} with bias-free bilinear attention. The authors' released code adds attention biases; zeroing those biases lets us check numerical equivalence directly. Across five random initializations (with dropout turned off, both with and without attention), CPU float64 probabilities agree within $6.7\times10^{-16}$ and shared-parameter gradients within about $1.1\times10^{-14}$. Of course, matching the forward and backward math does not reproduce the paper's data splits, training randomness, or headline tables; we also run separate ablations dropping cooperation, competition, or attention, plus a variant that restores the author biases.
+
+OwO \citep{cupid} and DAWN \citep{champ} keep their three-stage temporal, feature-spatial, and player-permutation structure. Our dense OmniNet adaptation attends over stacked layer states, concatenates depth outputs per token, projects back to model width, and adds a normalized residual. Because public Overwatch logs lack MOBA role slots, we replace ordered 5v5 positions with unordered 6v6 side/view embeddings, pooled readout, and a three-class head. DAWN injects mode context inside its encoders, while comparison models still receive the target mode as an input feature. The Transformer ablation switches off cross-layer meta-attention without attempting to equalize parameter count.
+
+MMR-Net \citep{quickskill} combines separate lineup and snapshot projections, temporal positional encodings, a dense OmniNet encoder, and a regression head. Six continuous public fields stand in for QuickSkill's richer discretized studio features, and although the code exposes larger paper-style widths, all logged runs use the local reference budget. Across all three adapted architectures, public-data performance reflects these local adaptations; it neither replicates the original industrial evaluations nor speaks against the systems reported in those papers.
+
+\section{Prediction Results}
+The tables below preserve the original fixed-configuration runs as our reference baseline. Later validation-only hyperparameter tuning and the unordered-team readout extension appear in their own follow-up sections once all planned seeds finish, leaving these reference numbers untouched.
+
+Every table reports mean negative log-likelihood (NLL) except future rating, which reports MAE; in all cases, lower is better. Standard deviations are sample SDs across five seeds, with a dash marking single-run deterministic rating replays. Because the tasks have different outcome spaces, raw scores should only be compared within each task.
+\subsection{Static Hero Outcomes}
+A December follow-up adds five roster models (Signed Hero, Set Transformer, GAE, NRT, and NCT) on the exact same train, validation, and test roster groups (rebuilt with the archived adapter and verified to match all nine partition row, group, and label hashes). All five run on an RTX 5070 across seeds 0--4 using Adam, batch size 2,048, a 30-epoch cap, and patience five on validation NLL. Within that 30-epoch budget, NCT spends up to 15 epochs training its NRT base, freezes the best validation checkpoint, and spends up to 15 more epochs fitting its counter table. NRT optimizes squared probability error, while NCT fits a quantized residual and clips predicted probabilities to $[10^{-7},1-10^{-7}]$.
+\input{tables/heroes.tex}
+Under these budgets, GAE sits close to the archived NeuralAC run on NAC Dota2018 (0.66402 vs.\ 0.66343 mean NLL) and edges slightly ahead on NAC LoL (0.65106 vs.\ 0.65182). On UCI Dota2, Signed Hero (0.66150) and FM (0.66152) are virtually tied. The paired follow-up table in the next section compares each added roster model directly against logistic regression on matched test games.
+\Needspace{13\baselineskip}
+\subsection{Overwatch Neural Histories}
+\input{tables/history.tex}
+History Deep Sets reaches 0.75718 mean NLL, ahead of OwO (0.76084) and DAWN (0.76031), and the day-cluster paired intervals back that edge in this outcome-only setting. Its gap over Static Deep Sets is tiny, however, with an interval crossing zero, so mean-pooled outcome sequences show no clear advantage over static summaries alone here. Given how sparse these public histories are and the absence of in-game performance stats, this local ordering should not be extrapolated to the original studio systems.
+\subsection{Overwatch Rating Baselines}
+We also evaluate PIE alongside the classic rating baselines. PIE represents each player with an eight-dimensional vector combined through within-team attention; every player starts at zero, and each delivered match applies one SGD step (learning rate 0.01) with 0.5 credit for draws. Its team logit difference feeds the same validation-only three-class calibrator used by Elo, TrueSkill, and OpenSkill. All runs evaluate the exact same 8,732 test matches (including 159 draws), using five seeds for PIE and one replay per deterministic baseline. Rerunning the seven reference baselines reproduced every archived NLL to seven decimal places.
+\input{tables/ratings.tex}
+When competitive and non-competitive modes keep separate states, PIE (0.76035) and OpenSkill (0.76036) are indistinguishable, and all six PIE-minus-baseline day-cluster intervals span zero. As with all rating replays here, these numbers depend on the recorded match stream, the start-plus-duration delivery proxy, and the shared calibration step.
+\subsection{Asymmetric Predator Outcomes}
+\input{tables/asymmetric.tex}
+\subsection{Future Observed Rating}
+\input{tables/skill.tex}
+
+\section{Paired Uncertainty and Sensitivities}
+Before comparing any two models, we align their prediction rows and labels one-to-one. Write $d_{si}$ for the first model's loss minus the second's on training seed $s$ and example $i$; negative values favor the first model. We estimate the mean single-run loss difference (not the difference between ensembles) using 2,500 bootstrap replicates that resample paired seeds and then resample evaluation clusters uniformly with replacement, weighting clusters by row count.
+
+Evaluation clusters are canonical roster groups for hero data, calendar days for Overwatch, separate day and account clusterings for DBD, and separate account and match clusterings for future rating. Because recurring players and shared matches link observations across clusters, no single clustering axis removes all dependence. Moreover, the bootstrap conditions on the already-fitted models and calibrators without refitting them on new training histories, so the resulting 95\% marginal percentile intervals capture seed and evaluation-sample sensitivity only. They are exploratory, carry no multiplicity adjustment, and deserve extra caution whenever the number of time clusters or subgroup examples is small.
+
+\subsection{Matched Offline Follow-up}
+Here each newly added hero model is paired against a refitted deterministic logistic baseline, and PIE is paired against each rating baseline under the same pooled or separate mode rule. Every neural seed is matched directly against the deterministic baseline's predictions using the bootstrap scheme above.
+\input{tables/matched-paired.tex}
+
+\subsection{Original Heroes: Difference from Logistic Regression}
+\input{tables/paired-heroes.tex}
+\Needspace{11\baselineskip}
+\subsection{Overwatch: Difference from History Deep Sets}
+\input{tables/paired-history.tex}
+\subsection{Overwatch: Difference from the Calibrated Domain Prior}
+\input{tables/paired-history-vs-prior.tex}
+\subsection{History Deep Sets: Difference from Each Rating Configuration}
+\input{tables/paired-history-vs-ratings.tex}
+These post-hoc comparisons pair History Deep Sets (first) against all six rating configurations (second) on the exact same test matches and feedback timing. Because the two model families use completely different representations and feature pipelines, treat these rows as end-to-end workflow comparisons instead of isolated architecture swaps.
+\subsection{DBD: Difference from Logistic Regression}
+\input{tables/paired-asymmetric.tex}
+On DBD 2023, the MLP edges out logistic regression by about $-0.0009$ NLL, but both day- and account-cluster intervals cross zero. On DBD 2022, logistic regression comes out ahead under these fixed budgets.
+\subsection{Future Rating: Difference from Current-State Persistence}
+\input{tables/paired-skill.tex}
+MMR-Net averages 1.1293 MAE compared with 1.1335 for simply carrying forward the current rating, and the account-cluster interval spans zero. Over a test window shorter than a single day, that gap is too narrow and uncertain to call a practical gain.
+
+\Needspace{14\baselineskip}
+\subsection{Additional 24-Hour Rating Feedback Delay}
+\input{tables/ratings-delay.tex}
+\input{tables/paired-feedback-delay.tex}
+Each row subtracts the primary rating replay from its 24-hour-delayed counterpart. Pushing delivery back by a day also alters which validation outcomes are available when fitting the calibrator, so recalibration follows the delayed timeline as well; this measures the full delayed-feedback pipeline, not a test-time-only perturbation.
+
+\subsection{NeuralAC Component Sensitivity}
+\input{tables/heroes-ablation.tex}
+\input{tables/paired-heroes-ablation.tex}
+Taking the primary full NeuralAC model on UCI as the baseline, these post-hoc ablations freeze individual modules (dropping cooperation, competition, or attention) or restore the authors' attention biases.
+
+Every single component interval crosses zero. Dropping cooperation yields the largest mean NLL drop (about $-0.0020$), yet its interval still reaches zero, leaving no clear evidence under this data and budget that any single component helps or hurts overall. Note also that turning off attention follows the authors' unweighted-sum branch, which changes both the weighting and the scale of the interaction terms.
+
+\subsection{Target-Domain-Only Information}
+\input{tables/history-target-only.tex}
+\input{tables/paired-history-target-only.tex}
+Each target-only run pairs directly with its cross-domain counterpart under the same seed, tensor shapes, optimizer settings, and validation selection, but masks out global and other-mode static statistics before standardization (verified on synthetic tests to guarantee that changing other-mode outcomes leaves target-mode inputs untouched). Because training batches and normalization still span both modes, this isolates per-example input scope instead of full single-mode training, still within the limits of public data that lack role, rank, and in-game performance fields.
+
+All three paired intervals span zero, with mean NLL shifts of $+0.00040$ for History Deep Sets, $-0.00026$ for OwO, and $+0.00023$ for DAWN. On these sparse public histories, adding cross-mode features per example shows no consistent payoff.
+
+\subsection{NeuralAC Training-Budget Sensitivity}
+\input{tables/heroes-convergence.tex}
+\input{tables/paired-heroes-convergence.tex}
+Because every primary UCI NeuralAC run ran into the 50-epoch cap, we raised the cap to 200 epochs while holding the architecture, batch size, optimizer, and validation stopping rule fixed. An independent audit confirms that the extended runs reproduce the exact training and validation loss curves across each original 50-epoch prefix, along with unchanged test rows and labels.
+
+Raising the cap trims mean NLL only slightly, from 0.66717 to 0.66670, a paired shift of $-0.00046$ ($[-0.00107,0.00011]$) that still spans zero and leaves NeuralAC well behind logistic regression's 0.66232. Training longer alone does not close the UCI gap.
+
+\subsection{Earlier Overwatch Temporal Origin}
+\input{tables/history-earlier-origin.tex}
+\input{tables/ratings-earlier-origin.tex}
+\input{tables/paired-history-earlier-origin.tex}
+\input{tables/paired-earlier-origin-vs-prior.tex}
+\input{tables/paired-earlier-origin-vs-ratings.tex}
+Here we shift the chronological Overwatch split from 70/15/15 to 50/15/35, yielding 29,100 training, 8,726 validation, and 20,374 test matches spanning 44 calendar days (up from 18 in the primary split). All neural models keep their original inputs, architectures, optimizers, stopping rules, and five seeds, while the rating baselines and domain prior calibrate on the shifted validation window; the final table again subtracts each rating reference from History Deep Sets. Because the enlarged test window overlaps the primary test set (and training size, calibration period, and test composition all shift together), this check cannot cleanly separate temporal drift from training-set size, nor does it remove repeated-player dependence or source selection bias.
+
+Within the neural family, History Deep Sets again beats OwO and DAWN (0.76049 vs.\ 0.76280 and 0.76245 mean NLL), with day-cluster intervals of $[0.00100,0.00353]$ for OwO minus History Deep Sets and $[0.00075,0.00315]$ for DAWN, while Static Deep Sets stays within noise of History Deep Sets. Against the rating baselines, however, History Deep Sets's primary edge disappears: all six paired intervals now cross zero. Separate-mode OpenSkill even averages 0.75931 (0.00118 below History Deep Sets), though its interval crosses zero as well. Instead of naming a fixed winner across time periods, these numbers argue for keeping both simple learned models and online rating baselines side by side.
+
+\subsection{Validation-Only Binary Calibration}
+\input{tables/hero-calibration.tex}
+\input{tables/paired-hero-calibration.tex}
+To see how much of the raw NLL gap stems from miscalibration instead of weak representations, we apply two post-hoc scalers fitted strictly on original validation NLL (with bounded parameters, checked optimizer convergence, and probabilities clipped to $[10^{-7},1-10^{-7}]$ before taking logits): temperature scaling fits a single positive logit slope, while affine calibration adds an intercept. Test weights and labels stay fixed, every model and seed is reported, and each row compares a calibrated model against its own uncalibrated output. Because a positive slope preserves rank order (up to clipping), any improvement here reflects better probability scaling, not stronger discrimination. Note that NeuralAC's antisymmetric score difference cannot learn the same built-in side offset as baselines with a free intercept, though fitting one post-hoc does not by itself prove a causal side advantage.
+
+On UCI Dota2, NeuralAC's mean NLL drops from 0.66717 to 0.66512 under temperature scaling and all the way to 0.66263 under affine calibration (an affine-minus-raw interval of $[-0.00637,-0.00281]$). Changes on Dota2018 and LoL are minor, with intervals crossing zero. Most of NeuralAC's raw-NLL deficit on UCI therefore comes from output calibration, not an inability to capture hero interactions.
+
+Replaying all 105 affine fits makes the cause concrete (full per-seed values and input hashes are saved in \texttt{reports/calibration-diagnostics.json}). On UCI, NeuralAC's affine parameters average a slope of 0.7576 and an intercept of 0.1207. Raw test predictions average 0.4994 against an actual win rate of 0.5345, and affine calibration shifts that mean to 0.5281 (tracking the validation win rate of 0.5284). While matching the marginal win rate is not sufficient for full calibration (and antisymmetry does not force a 0.5 mean on arbitrary lineups), the numbers point straight to a sizable output offset mismatch.
+
+\subsection{Comparison under the Same Calibration Policy}
+\input{tables/paired-common-calibration.tex}
+Putting both sides on equal footing, we next pair all six non-logistic models against logistic regression under the same calibration policy across all three datasets (keeping all 36 comparisons without refitting any predictor).
+
+On UCI, affine calibration shrinks NeuralAC's deficit against logistic regression from 0.00485 down to 0.00040 ($[-0.00178,0.00248]$), erasing the raw gap; under temperature-only scaling, a smaller gap of 0.00279 ($[0.00034,0.00513]$) remains. Allowing an intercept therefore changes how the raw UCI table reads. On Dota2018 and LoL, NeuralAC stays ahead of logistic regression under both calibration modes within the recorded inputs and budgets.
+
+\subsection{Observed-History Cohorts}
+Next we slice test performance by player-history availability (NLL for Overwatch, MAE for future rating; means with across-seed sample SD where applicable). Because these cohorts differ in match mode, outcome rates, and player mix, treat the tables as subgroup summaries, not causal tests of history length.
+
+\paragraph{Primary Overwatch split.}
+\input{tables/cohorts-overwatch-primary.tex}
+Only 288 of the 8,732 test matches have all twelve players seen before. History Deep Sets posts lower NLL than OwO and DAWN in both slices, though 288 games is far too small a sample to judge how these architectures behave when deep histories are the norm.
+
+\Needspace{20\baselineskip}
+\paragraph{Earlier-origin Overwatch split.}
+\input{tables/cohorts-overwatch-earlier-origin.tex}
+Even in the 20,374-game enlarged test window, only 570 matches feature twelve previously seen players; shifting the split earlier does not supply the rich persistent histories missing from this dataset.
+
+\paragraph{Future observed-rating proxy.}
+\input{tables/cohorts-future-rating.tex}
+Across the 21 limited-history examples, MMR-Net averages 1.8904 MAE compared with 1.8308 for simply carrying forward the current rating; across the other 921 examples, the averages are 1.1119 and 1.1176. Remember that this flag only marks sparse observation in our crawl, not genuine new accounts, and 21 examples give no basis for a claim about novice modeling.
+
+\section{Independent Assignment Evaluation}
+To test team assignment directly without leaking counterfactual labels, we use two synthetic outcome generators: one purely additive and one with pairwise synergy. Each generator creates five independently seeded worlds (sharing each seed's exogenous draws across the two mechanism families). Within every world, 30,000 training, 5,000 validation, and 5,000 test matches are drawn with Bernoulli outcomes and disjoint canonical roster groups, and all models share the same historical splits plus 500 fresh ten-player evaluation lobbies. Models train solely on observed rosters and outcomes, while the hidden generator stays locked inside the evaluator to grade whichever team split the solver picks.
+
+Every world has 60 persistent players, each drawing a scalar skill $s_i\sim\mathcal N(0,1)$ and a synergy vector $v_i\sim\mathcal N(0,I_4)$ independently. For a five-player team $A$, team strength is
+\[
+ S_{\rm add}(A)=\frac{1}{\sqrt{5}}\sum_{i\in A}s_i,
+ \qquad
+ S_{\rm coop}(A)=0.4 S_{\rm add}(A)
+   +\frac{1}{\sqrt{40}}\sum_{\{i,j\}\subset A}v_i^\top v_j,
+\]
+and the left team wins with probability $p^*(A,B)=\sigma(S(A)-S(B))$. Every factual match samples ten distinct players, and none of the 500 evaluation lobby pools ever appears in the historical splits. Since the same 60 players reappear across partitions, this evaluates generalization to unseen team combinations within a fixed population, not to brand-new players. Primary neural scorers train with a 25-epoch cap under the standard validation stopping rule.
+
+Each ten-player lobby admits 252 ordered 5v5 splits. Given a scorer's predicted probability $\hat p(a)$ and the hidden ground truth $p^*(a)$, the solver minimizes perceived imbalance $\hat c(a)=|\hat p(a)-1/2|$. For the chosen split $\hat a$, we track two distinct errors: solver gap (how far $\hat a$ falls from the scorer's own best split) and decision regret (how far $\hat a$ falls from the truly fairest split),
+\[
+g(\hat a)=\hat c(\hat a)-\min_a\hat c(a),\qquad
+r(\hat a)=|p^*(\hat a)-1/2|-\min_a|p^*(a)-1/2|.
+\]
+Exact search drives solver gap to zero, yet still suffers substantial decision regret whenever the scorer is miscalibrated or misses team interactions. Comparing exact search against random selection and an eight-candidate budget isolates search depth while holding the scorer fixed (all candidate probabilities are cached up front, so these factorial runs measure decision quality, not production latency).
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.94\textwidth]{figures/decision-diagnostics.pdf}
+\caption{Synthetic logistic-scorer diagnostics under exhaustive search. Dots mark five world/seed replicates; bars show means and whiskers show sample SD (not confidence intervals). Halving the logits worsens prediction loss while keeping the nearest-0.5 split unchanged; adding a constant offset of $+1$ leaves ranking AUC untouched yet skews which split the solver picks.}
+\end{figure}
+
+Up to numerical clipping, the raw logits $z$, scaled logits $z/2$, and shifted logits $z+1$ induce the exact same ranking. On the additive worlds, logistic regression posts the exact same mean AUC of 0.8151 across all three variants; halving the logits leaves regret unchanged at 0.0256, whereas shifting by $+1$ pushes regret up to 0.2245. This diagnostic is a straightforward sanity check on how scoring errors propagate into assignment decisions, with full per-world tables for all five scorers and three solvers archived in \texttt{reports/analysis/results.json}.
+
+\subsection{Synthetic Training-Budget Sensitivity}
+\input{tables/decision-convergence.tex}
+Because every primary synthetic NeuralAC run hit the 25-epoch ceiling and chose epoch 25, we re-ran NeuralAC with a 200-epoch cap on the exact same worlds, labels, lobbies, optimizer, and architecture (means and sample SD across five worlds per mechanism). We report this separately from the five-model table so the longer budget is never mistaken for a matched-budget win over the other architectures.
+
+Giving NeuralAC room to converge makes a clear difference. In additive worlds, mean NLL drops from 0.57012 to 0.55075 and exact-search regret falls from 0.11507 to 0.09454 (picking epochs 57--76). In cooperative worlds, where pairwise interactions take longer to learn, NLL falls from 0.66156 to 0.58647 and regret drops from 0.20326 to 0.15132 (picking epochs 111--163). All ten runs stop via validation patience well before epoch 200 while matching their original 25-epoch training/validation curves and test splits exactly, revealing strong sensitivity to the initial cap, especially under cooperative dynamics.
+
+\IfFileExists{figures/convergence-curves.pdf}{
+\begin{figure}[htbp]
+\centering\includegraphics[width=\textwidth]{figures/convergence-curves.pdf}
+\caption{Validation loss trajectories for the extended-budget NeuralAC runs. Each curve tracks one seed; dots mark validation-selected checkpoints and dashed lines mark the original epoch cap. The two synthetic panels draw separate hidden worlds per seed while pairing exogenous randomness across mechanisms; test loss never influences checkpoint selection.}
+\end{figure}
+}{}
+
+\FloatBarrier
+\subsection{Independent CPU Replay and Uncertainty}
+\label{sec:cpu-replay}
+We repeated the synthetic experiment on a Windows CPU with Python 3.11 and PyTorch 2.4.1. We fit 50 primary models and ten longer NeuralAC runs, then refit 50 models using the archived validation choices on CPU. These 110 fits are separate from the original job counts. We verified test identities, training prefixes for all ten extensions, and the absence of evaluation lobbies in the historical splits. An independent pair-sum calculation reproduced all 540 primary and extended scorer/solver rows to within $10^{-12}$. We also recomputed the regret of each of the 25,000 selections saved by the refitted models.
+
+For each mechanism we sampled five worlds with replacement. Within each sampled occurrence we independently drew 500 lobbies with replacement. A lobby index has no shared meaning across worlds. We therefore paired outcomes within a lobby before resampling, including for the tuned-minus-primary differences below. We used 2,500 draws with seed 20261114 and report the 2.5th and 97.5th percentiles. These exploratory intervals condition on the fitted models and omit uncertainty from the hyperparameter search. Only five worlds inform each estimate.
+
+\input{tables/decision-replay.tex}
+
+The raw exact-search means for Logistic and FM agree with the archive to five decimal places. Other fits differ, with the largest absolute shift in the primary table for cooperative MLP ($0.13900$ to $0.13332$). The replay cannot isolate the cause. Longer NeuralAC training still reduced regret in both settings. The paired changes were $-0.02631$ in additive worlds (95\% interval $[-0.03179,-0.02113]$) and $-0.04899$ in cooperative worlds ($[-0.05732,-0.04071]$). In contrast, tuning the cooperative MLP changed its mean by only $+0.00016$ in this replay. Its interval spans zero. The archived tuning tables retain the original estimates.
+
+\paragraph{What the retained records support.}
+Rescoring saved predictions reproduced the three hero benchmarks, the Overwatch rating comparison and all 21 reported paired intervals. We checked all nine hero partition fingerprints against the input data. In the separate historical tuning study, we verified 46 validation choices, recomputed summaries from 186 final scores and checked 59 paired means. Ten world-only intervals could be regenerated from the recorded differences. For the remaining 49 cluster intervals across 36 model--dataset pairs, the original row-level predictions and cluster assignments were unavailable for this audit. Their endpoints remain historical estimates. The new replay intervals apply only to the new fits.
+
+\section{Software Validation and Reuse}
+\paragraph{Test coverage and artifact replay.}
+Automated tests on synthetic cases verify every task runner, train-only preprocessing, availability ties, overlapping matches, canonical roster grouping, future-target purging, permutation invariance, finite gradients, constrained candidate generation, and oracle isolation. Reloaded predictors apply their saved vocabularies, scalers, and temperatures without refitting, and integration tests verify batch-size invariance across hero, history, asymmetric, and skill families.
+
+The original reference audit checked 366 completed model artifacts (finding zero discrepancy in independently recomputed proper-score and regression metrics), 306 real-data and rating prediction files against 14 saved splits, and 285 reloadable real-data predictors. Reloading on CPU across 128 sampled rows at batch size 37 matches saved CPU/MPS predictions within $9.3\times10^{-7}$. Separately, all 210 calibration fits pass parameter-replay, validation-membership, and objective checks with a maximum probability discrepancy of $2.3\times10^{-16}$. We also replayed all 18 LoL Deep Sets and OwO checkpoints (original and extended budgets) across all 43,291 test rows using the installed rc4 wheel at batch size 197 in all four macOS environments and the Linux ARM64 VM described below (90 replays total on one host, with the VM shut down afterward). Every hard classification agrees, and probabilities agree within $1.03\times10^{-7}$.
+
+\paragraph{Decision and pipeline audits.}
+The metric auditor recomputes all scores directly from raw prediction arrays and checks source-snapshot hashes. A separate decision auditor rebuilds the cooperative oracle from explicit pair sums, enumerates all 252 candidates per lobby, confirms that no evaluation lobby appears in factual splits, and recomputes every saved assignment and regret across all 450 primary and 90 extended-budget scorer/solver rows. Note that reusing the same five world seeds pairs exogenous randomness across the additive and cooperative families, so any pooled analysis must preserve that pairing instead of treating the ten runs as independent worlds. We also log before/after hashes for the DBD ID-serialization migration (confirming identical numeric arrays) and run the Dota reference-rating builder twice from raw source with bit-identical results. These checks catch implementation bugs reliably, though of course they cannot verify external data-collection assumptions or establish causal effects on human players.
+
+\paragraph{Packaging, cross-environment checks, and safety guards.}
+The package ships under Apache-2.0 with dependency attribution, English API/model/protocol docs, hash-pinned data downloaders, runnable examples (both data-free and public-data), and a Linux/macOS CPU CI workflow. In the original macOS environment (Python 3.12, PyTorch 2.12, pandas 2.3), core statement coverage reaches 91.96\% (3,315/3,605 lines). The full 176-test CPU suite passes there as well as in three clean isolated wheel environments resolved through the local package mirror: Python 3.12/PyTorch 2.15/pandas 3.1, Python 3.10/PyTorch 2.14, and Python 3.10/PyTorch 2.2/NumPy 1.26/pandas 2.0 (where LightGBM uses a child-process-scoped native OpenMP runtime). Installing into the clean pandas 3.1 stack caught a timestamp-unit bug that is now pinned by regression tests, leaving every DBD timestamp, label, ID, and feature identical to the frozen inputs. Installing directly from the source archive in that fresh environment passes all 176 tests and matches all 45 frozen core source files. The same 176 tests, dependency checks, CLI commands, and assignment examples also pass inside an Ubuntu 24.04.5 ARM64 VM (Python 3.12.3, CPU PyTorch 2.12.0) sharing only package inputs and an output directory with the Mac host. This rc4 verification suite does not cover hosted CI, Linux x86\_64, CUDA tests, or independent third-party runs; MPS was tested on the Mac host (missing GPUs raise an explicit error), and report exports keep incomplete seed sets out of summary means. Because training jobs often ran concurrently, wall-clock runtimes are not used for speed rankings.
+
+Two extra safety guards protect future reuse without altering any archived score. First, snapshot-cache keys now cover rating examples, match rosters, and durations, rejecting fractional, negative, or out-of-range match IDs before indexing; rebuilding all 47,136 snapshots preserves all eleven arrays and the archive hash. Second, a shared logistic convergence guard checks each solver's iteration cap before saving a fit; all 118 inspected fits converged safely below their caps.
+
+\subsection{Executed Skillbench Interface Probe}
+To sanity-check our rating and acquisition math against an external codebase, we ran unmodified Skillbench modules (commit \texttt{4749a9a}) on synthetic cases under Python 3.10. Because this probes source modules directly without reproducing the authors' locked environment or CS:GO benchmark (and their simulator consumes all 12 records of a tiny smoke test in-sample), we treat it strictly as an interface check.
+
+Aligning TrueSkill 0.4.5 parameters, draw probability 0.1, and the \texttt{mpmath} backend (Shuach defaults to draw probability 0.02, which we never silently equate) yields close numerical agreement across 200 synthetic 5v5 matches: probabilities agree within $2.67\times10^{-15}$ and rating states within $3.56\times10^{-14}$. Across the 252 ordered partitions of a ten-player lobby, maximizing Skillbench's draw-likelihood acquisition selects the exact same split as minimizing $|p-1/2|$ for complementary win probabilities (objective difference $1.06\times10^{-15}$, zero gap under the author objective).
+
+Wrapping the Skillbench emulator in an explicit feedback queue reproduces Shuach's delayed predictions on 80 overlapping synthetic matches within $1.23\times10^{-15}$, whereas updating ratings immediately shifts some probabilities by up to 0.205. This shows concretely why feedback timing must be spelled out in any replay study; it is not a bug in Skillbench's different historical-acquisition setup, nor a claim of a new algorithm or speed edge. The exact source commit, parameters, and trace are saved in the software-comparison audit.
+
+\Needspace{19\baselineskip}
+\subsection{Matched Implementation Measurements}
+\input{tables/neuralac-performance.tex}
+Next we microbenchmark our vectorized NeuralAC against the cached author implementation using identical shared weights, valid rosters, float32 probabilities, zeroed and frozen author attention biases, and disabled dropout. CPU runs use four threads and MPS runs synchronize around every call, including NumPy-to-device transfers. Each setting runs five warm-ups followed by 30 paired repetitions in randomized order, reporting median latency and the author-to-local speedup ratio. Forward/backward timing covers a probability-mean backward pass and gradient reset without an optimizer step, so it reflects per-step kernel cost, not full stochastic training throughput.
+
+\Needspace{17\baselineskip}
+\input{tables/neuralac-layout-performance.tex}
+Early profiling revealed high-rank MPS kernel overhead in our original tensor layout. Packing the batch and side axes before batched matrix multiplies and flattening interaction features before dense layers keeps the exact same hero pairs, parameters, attention masks, and reductions while slashing MPS overhead. We archived the previous layout and timed it in the same randomized paired sequence alongside the packed and author implementations. Separate CPU float64 and MPS float32 checks compare probabilities and every active parameter gradient across five initializations (with attention on and off); primary training and calibration archives retain their original source snapshots, and saved predictors reload cleanly after the change.
+
+Across all six MPS settings, the packed layout runs 4.89--8.97$\times$ faster than the previous layout and 1.14--3.07$\times$ faster than the author code. At batch size 1,024, forward/backward medians drop from 65.21 ms (previous) to 7.42 ms (packed), compared with 8.44 ms for the author code. On CPU, old and packed layouts perform roughly the same, and the packed code trails the author code at batch 2,048. Numerical checks show zero probability discrepancy in both precisions, with maximum shared-gradient differences of $4.2\times10^{-17}$ on CPU and $1.2\times10^{-7}$ on MPS (bounding observed numerical drift on checked inputs, without claiming identical stochastic dropout paths).
+
+\Needspace{11\baselineskip}
+\subsection{Optimizer Update Throughput}
+
+A companion test times full training updates for the old versus packed local layouts using dropout 0.2, binary cross-entropy, and Adam ($10^{-3}$). At each batch size, five paired blocks share initialization and eight fixed random batches in randomized old/new order, running five warm-ups and 100 timed updates per block (four CPU threads; MPS synced at block boundaries). Timing covers host-to-device transfer, gradient reset, forward pass, loss, backward pass, and optimizer step, leaving out data loading, preprocessing, validation, checkpointing, and epoch bookkeeping.
+
+\input{tables/neuralac-update-performance.tex}
+
+On MPS, the packed layout speeds up full optimizer updates by 6.38--7.91$\times$, while CPU times stay nearly flat; every timed block finishes with finite losses and weights. Because changing tensor layout alters how dropout draws random masks, stochastic trajectories need not match bit-for-bit, and this timing test leaves all 366 archived model jobs and checkpoints untouched.
+
+\Needspace{14\baselineskip}
+\subsection{Candidate Search}
+
+\input{tables/search-performance.tex}
+To measure memory overhead in exact search, we compare materializing every candidate split up front against streaming batches of 256 candidates, using the same ordered generator, participant-index-sum scorer, objective, and first-tie rule. Both paths return identical assignments, costs, indices, and candidate counts across five randomized paired repetitions, with Python traced-memory checks run separately from timing (note that traced peak allocation tracks Python heap allocations, not full process RSS or GPU memory).
+
+At team size ten (184,756 candidates), streaming slashes median traced peak memory from 74,195,464 bytes down to 221,232 bytes and trims median runtime from 0.477 to 0.409 seconds. At 252 candidates (team size five), buffering a full batch brings no memory savings; the win only kicks in once candidate count outgrows the batch buffer. Of course, streaming lowers memory without changing combinatorial time complexity, and a lightweight sum scorer does not represent neural inference latency.
+
+All timing checks above ran locally after the main training and calibration jobs finished, without isolating background macOS activity. Treat them as matched local operation costs, not cross-framework speed rankings or production latency guarantees.
+
+\input{tuning-followup}
+
+\input{richer-history-followup}
+
+\section{Remaining Research and Release Work}
+The core takeaway of this report is methodological: strict feedback timing and independent decision evaluators determine what an experiment actually proves, and narrow predictive gains cannot be read apart from their training budgets and uncertainty intervals. Public logs alone cannot replicate studio-scale models, confirm faster newcomer estimation, or prove that reshuffling live lobbies improves player experience. Going forward, the highest-value additions are richer player, role, and queue telemetry, longer temporal test windows, matched benchmarks against external packages, and independent external replication (we leave OptMatch and PTOM out of completed reproductions wherever their required code or input definitions remain unavailable).
+
+On the software-release side, preparing a journal submission still calls for a finalized public repository, accessible user documentation, confirmed authorship and funding declarations, and cover-letter evidence of an active user community. Hosted CI, external replication, and sustained maintenance would further strengthen the submission, even where they are not mandatory review gates. As it stands, this report gives reviewers a transparent record of the code, data rules, and empirical boundaries behind every number.
+
+\setlength{\bibsep}{3pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

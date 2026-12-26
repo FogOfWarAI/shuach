@@ -136,6 +136,18 @@ class IndexedHistoryPredictor:
             raise ValueError("Checkpoint parameter count changed")
         self.model = model.to(self.device).eval()
 
+    def close(self):
+        """Release the feature store's file mappings."""
+        self.store.close()
+
+    def __enter__(self):
+        if self.store.target is None:
+            raise ValueError("History predictor is closed")
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
     def predict_logits(self, rows, batch_size=256):
         """Compute uncalibrated team 100 loss/win scores.
 
@@ -151,6 +163,8 @@ class IndexedHistoryPredictor:
         Raises:
             ValueError: Rows have the wrong type, shape or range, or batch size is invalid.
         """
+        if self.store.target is None:
+            raise ValueError("History predictor is closed")
         rows = np.asarray(rows)
         if rows.ndim != 1 or not np.issubdtype(rows.dtype, np.integer):
             raise ValueError("Rows must be a vector of integer indices")

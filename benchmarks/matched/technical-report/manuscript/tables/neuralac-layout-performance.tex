@@ -1,0 +1,18 @@
+\begin{longtable}{@{}llrrrr@{}}
+\toprule
+Device & Mode & Batch & Previous ms & Packed ms & Ratio\\
+\midrule\endhead
+CPU & Inference & 256 & 1.966 & 1.962 & 1.00\\
+CPU & Forward/backward & 256 & 5.896 & 5.994 & 0.98\\
+CPU & Inference & 1024 & 6.873 & 6.896 & 1.00\\
+CPU & Forward/backward & 1024 & 22.398 & 22.579 & 0.99\\
+CPU & Inference & 2048 & 16.827 & 16.779 & 1.00\\
+CPU & Forward/backward & 2048 & 55.043 & 55.408 & 0.99\\
+MPS & Inference & 256 & 4.003 & 0.818 & 4.89\\
+MPS & Forward/backward & 256 & 14.320 & 2.322 & 6.17\\
+MPS & Inference & 1024 & 18.071 & 2.479 & 7.29\\
+MPS & Forward/backward & 1024 & 65.211 & 7.418 & 8.79\\
+MPS & Inference & 2048 & 36.081 & 4.337 & 8.32\\
+MPS & Forward/backward & 2048 & 126.378 & 14.081 & 8.97\\
+\bottomrule
+\end{longtable}
